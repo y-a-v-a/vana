@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>"Untitled" (dropEffect: copy) — y-a-v-a</title>
+<style>
+  html,body{margin:0;height:100%;background:#f4f2ee;color:#1b1b1b;font:14px/1.45 Georgia,"Times New Roman",serif}
+  main{position:relative;min-height:100%;display:grid;grid-template-rows:1fr auto}
+  #floor{position:relative;overflow:hidden}
+  canvas#pile{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+  canvas#pile:active{cursor:grabbing}
+  #ghost{position:absolute;left:-500px;top:-500px}
+  #instr{position:absolute;top:1.2em;left:1.4em;margin:0;font-style:italic;color:#555}
+  #status{position:absolute;top:1.2em;right:1.4em;margin:0;text-align:right;font-variant-numeric:tabular-nums;min-height:1.4em;color:#555}
+  .label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1em 3em;padding:1.2em 1.4em 1.4em;border-top:1px solid #d8d4cc;background:#fbfaf7}
+  .label h1{font-size:15px;margin:0 0 .2em;font-weight:normal}
+  .label h1 i{font-style:italic}
+  .label p{margin:0;color:#444}
+  .ledger{font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0;white-space:pre;text-align:right}
+  .ledger b{font-weight:normal;color:#b0101a}
+  .lic{grid-column:1/-1;font-size:11px;color:#777}
+  .lic a{color:#777}
+  @media (max-width:640px){.label{grid-template-columns:1fr}.ledger{text-align:left}}
+</style>
+</head>
+<body>
+<main>
+  <div id="floor">
+    <canvas id="pile" draggable="true" aria-label="A pile of individually wrapped candies. Drag one out of the browser to take it."></canvas>
+    <p id="instr">Please take one. Drag it out of the browser.</p>
+    <p id="status" aria-live="polite"></p>
+    <canvas id="ghost" width="64" height="40" aria-hidden="true"></canvas>
+  </div>
+  <section class="label">
+    <div>
+      <h1>y-a-v-a, <i>"Untitled" (dropEffect: copy)</i>, 2026</h1>
+      <p>After Félix González-Torres, <i>"Untitled" (Portrait of Ross in L.A.)</i>, 1991.<br>
+      Candies individually wrapped in multicolour pixels, HTML Drag and Drop API. Ideal weight 175 lb.<br>
+      The pile loses weight only when a candy leaves the page. The browser records the transaction as a <i>copy</i>.</p>
+    </div>
+<pre class="ledger" id="ledger"></pre>
+    <p class="lic">CC BY-SA 4.0 — y-a-v-a. Homage to Félix González-Torres (1957–1996). No cookies, no storage, no network: what you take is counted here, in RAM, and nowhere else. Replenishment, as the certificate allows, is by reload.</p>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const LB = 453.59237, IDEAL_G = 175 * LB, CANDY_G = 7.5;
+  const N = Math.floor(IDEAL_G / CANDY_G);
+  const WRAP = ['#d7263d','#f4a259','#f6d743','#3bb273','#1e88e5','#7b4fb5','#e86fb0','#c0c0c8','#20b2aa'];
+  const cv = document.getElementById('pile'), ctx = cv.getContext('2d');
+  const ghost = document.getElementById('ghost'), gctx = ghost.getContext('2d');
+  const ledger = document.getElementById('ledger'), status = document.getElementById('status');
+  let W = 0, H = 0, dpr = 1, candies = [], taken = 0, refused = 0, returned = 0;
+  let picked = -1, droppedHome = false;
+
+  // the pile: a heap in the corner, as on the gallery floor (per visit, RAM only)
+  function seed() {
+    candies = [];
+    for (let i = 0; i < N; i++) {
+      // radial heap; later candies sit higher and nearer the centre
+      const t = i / N, r = Math.sqrt(1 - t) * (0.95 + Math.random() * 0.1);
+      const a = Math.PI + Math.random() * Math.PI / 2; // quarter circle from the corner
+      candies.push({ u: 1 + Math.cos(a) * r, v: 1 + Math.sin(a) * r * 0.9 + 0, rot: Math.random() * Math.PI,
+                     c: WRAP[(Math.random() * WRAP.length) | 0], gone: false });
+    }
+  }
+  function layout() {
+    dpr = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    draw();
+  }
+  function pos(k) { // map unit heap into the floor's bottom-right corner
+    const R = Math.min(W, H) * 0.92;
+    return [W - (1 - k.u) * R * 1.25 - 6, H - (1 - k.v) * R - 4];
+  }
+  function candy(g, x, y, rot, col, s) {
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+    g.fillStyle = col; g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = .6;
+    g.beginPath(); g.moveTo(-9,-3.2); g.lineTo(-5,0); g.lineTo(-9,3.2); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(9,-3.2); g.lineTo(5,0); g.lineTo(9,3.2); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(0,0,5.4,3.8,0,0,Math.PI*2); g.fill(); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-1.4,-1.4,1.8,.9,-.4,0,Math.PI*2); g.fill();
+    g.restore();
+  }
+  function draw() {
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    for (const k of candies) { if (k.gone) continue; const [x,y] = pos(k); candy(ctx, x, y, k.rot, k.c, 1); }
+    report();
+  }
+  function grams(g) { return Math.round(g).toLocaleString('en') + ' g'; }
+  function report() {
+    const present = (N - taken) * CANDY_G;
+    ledger.innerHTML =
+      'ideal weight        ' + grams(IDEAL_G) + '\n' +
+      'present weight      <b>' + grams(present) + '</b>\n' +
+      'candies taken       ' + taken + '\n' +
+      'put back (refused)  ' + returned + '\n' +
+      'dropEffect reported "copy"\n' +
+      'taken by others     not counted';
+  }
+  function hit(x, y) {
+    for (let i = candies.length - 1; i >= 0; i--) {
+      const k = candies[i]; if (k.gone) continue;
+      const [cx, cy] = pos(k);
+      if ((cx - x) ** 2 + (cy - y) ** 2 < 64) return i;
+    }
+    return -1;
+  }
+
+  cv.addEventListener('dragstart', e => {
+    const r = cv.getBoundingClientRect();
+    picked = hit(e.clientX - r.left, e.clientY - r.top);
+    if (picked < 0) { e.preventDefault(); status.textContent = 'That was floor. Take a candy.'; return; }
+    droppedHome = false;
+    const k = candies[picked];
+    gctx.clearRect(0,0,64,40); candy(gctx, 32, 20, 0, k.c, 2.6);
+    e.dataTransfer.setDragImage(ghost, 32, 20);
+    e.dataTransfer.effectAllowed = 'copy';
+    const msg = '1 candy (' + CANDY_G + ' g), taken from "Untitled" (dropEffect: copy) by y-a-v-a, after Félix González-Torres, "Untitled" (Portrait of Ross in L.A.), 1991. CC BY-SA 4.0. The pile you took it from now weighs ' + grams((N - taken - 1) * CANDY_G) + '.';
+    e.dataTransfer.setData('text/plain', msg);
+    status.textContent = 'Carrying one candy…';
+  });
+
+  // the page will not accept a candy back
+  document.addEventListener('dragover', e => { if (picked >= 0) e.preventDefault(); });
+  document.addEventListener('drop', e => { if (picked >= 0) { e.preventDefault(); droppedHome = true; } });
+
+  cv.addEventListener('dragend', e => {
+    if (picked < 0) return;
+    const eff = e.dataTransfer.dropEffect;
+    if (droppedHome) { returned++; status.textContent = 'It cannot be put back. You are still holding it.'; }
+    else if (eff === 'none') { refused++; status.textContent = 'Nowhere accepted it. The candy returns to the pile.'; }
+    else {
+      candies[picked].gone = true; taken++;
+      status.textContent = 'Taken. The browser calls this a ' + eff + '. The pile disagrees: −' + CANDY_G + ' g.';
+    }
+    picked = -1; draw();
+  });
+
+  if (matchMedia('(hover: none)').matches) {
+    document.getElementById('instr').textContent = 'Please take one. (A phone cannot carry anything out of its browser. You may look.)';
+  }
+
+  seed(); layout();
+  addEventListener('resize', layout);
+})();
+</script>
+</body>
+</html>

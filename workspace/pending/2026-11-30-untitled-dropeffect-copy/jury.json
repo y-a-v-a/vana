@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-11-30-untitled-dropeffect-copy",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The HTML Drag and Drop API as the literal mechanism of taking a candy out of a González-Torres pile is a genuinely fresh pairing — the OS-level handover between programs is a web-native gesture the catalogue has not used, and only the web could do it.",
+    "nuance": "Concept and execution collapse cleanly: the browser's copy economy and the pile's economy of loss run in one drag, with the dropEffect='copy' line in the ledger doing double duty as surface gag and literate reading; the phone fallback is honest restraint rather than apology.",
+    "narrative": "Names and answers prior works directly — Benjamin, The Original (2026), Perfect Lovers (Reset) — and sits legibly on the chance/order axis via the per-visit seeded heap; it extends the González-Torres lineage with a move the catalogue did not have (the OS handover as the moment of loss).",
+    "craft": "Single canvas, single API, one ledger, no unused code; the smallest build that completes the thought, with the touch-action:none and hover:none media query handling the honest boundary instead of papering over it.",
+    "wit": "The 'dropEffect reported copy' line in the ledger is the joke and the mechanism in one phrase; it lands on the surface and again on re-reading when you notice the pile subtracted weight anyway."
+  },
+  "weighted_total": 40,
+  "verdict": "strong",
+  "references_named": [
+    "Félix González-Torres, \"Untitled\" (Portrait of Ross in L.A.) (1991)",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Perfect Lovers (Reset) (2026)",
+    "HTML Drag and Drop API (WHATWG), dropEffect"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "The work earns its place by binding the González-Torres economy of loss to the browser's copy economy in a single drag gesture, with the dropEffect='copy' line in the ledger doing the double-coding work. The HTML Drag and Drop API is a genuinely fresh found-object for the catalogue, and the OS-level handover between programs is a web-native moment the existing works have not touched. The phone fallback is handled honestly via a media query rather than apologised for, and the build is the smallest one that completes the thought.",
+  "reservations": "The per-visit heap is seeded with Math.random rather than crypto.getRandomValues, which is a minor inconsistency with the catalogue's recent chance-axis works (Arranged According to the Laws of Chance) and slightly weakens the 'physically irreproducible' reading; the candy glyph is functional but not particularly memorable as a drawn object.",
+  "revision_suggestion": "Swap Math.random for crypto.getRandomValues in seed() to align with the catalogue's recent chance-axis discipline, and consider a slightly more distinctive candy silhouette so the drag image carries the work's identity rather than a generic ellipse.",
+  "jury_model": "minimax/minimax-m3"
+}
