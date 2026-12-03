@@ -1558,5 +1558,13 @@
     "source": "Félix González-Torres, \"Untitled\" (Portrait of Ross in L.A.) (1991); Félix González-Torres, candy spills and certificates of endless replenishment; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); y-a-v-a, The Original (2026); HTML Drag and Drop API (WHATWG), dropEffect",
     "mechanism": "HTML Drag and Drop API: canvas dragstart sets a text payload, dragend's dropEffect confirms an external drop before the candy is removed; drops back onto the page are refused; RAM only, reload replenishes.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-03-karawane-language-detected",
+    "title": "Karawane (Language Detected)",
+    "year": 2026,
+    "source": "Hugo Ball, Karawane (1916); Cabaret Voltaire / Zurich Dada (1916); Kurt Schwitters, Ursonate (1922-32); W3C/WICG Language Detector API (built-in AI); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "The built-in LanguageDetector API (on-device model, used only if already available, never downloaded by the page) runs detect() on each line and on the whole poem, and Intl.DisplayNames names each verdict in the viewer's locale; no network, no storage.",
+    "status": "pending"
   }
 ]

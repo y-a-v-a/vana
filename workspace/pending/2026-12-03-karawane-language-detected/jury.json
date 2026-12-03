@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-03-karawane-language-detected",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The LanguageDetector API as a found object interrogated against a sound-poem is a fresh pairing the catalogue lacks; only an on-device AI model can do this, and the refusal branches (no detector / downloadable-only) are themselves part of the work.",
+    "nuance": "Concept and execution collapse cleanly: the classifier that cannot say 'none of the above' is the argument, and the three refusal states each carry a distinct reading (Ball-would-have-liked / not-sending-for-a-judge / judge-would-not-sit) without wall text.",
+    "narrative": "Sits legibly on the chance/order axis (model imposes order on a poem made to resist it) and explicitly answers Modernipsum (2012) by reversing its direction; the Dada lineage and the AI-as-found-object chapter are both named and enacted.",
+    "craft": "Single public-domain poem, one API, Intl.DisplayNames, no network or storage; the build is the smallest that completes the thought, with the three refusal branches handled as first-class outcomes rather than fallbacks.",
+    "wit": "The gag lands on the surface (a nonsense poem confidently issued a passport) and again on re-reading (the classifier's compulsion to nation-stamp is the joke and the point); the refusal messages are themselves the best lines."
+  },
+  "weighted_total": 40,
+  "verdict": "strong",
+  "references_named": [
+    "Hugo Ball, Karawane (1916)",
+    "Cabaret Voltaire / Zurich Dada (1916)",
+    "Kurt Schwitters, Ursonate (1922-32)",
+    "W3C/WICG Language Detector API",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A sound-poem in no language is run through the browser's on-device LanguageDetector, which is forced to issue a verdict it was never designed to refuse. The mechanism is the argument: a classifier that cannot say 'none of the above' turns Dada's deliberate nonsense into a nationality, line by line. The three refusal branches (no API, downloadable-only, create() throws) are handled as first-class outcomes rather than errors, which keeps the work honest about its dependency on a found model. It answers Modernipsum (2012) by reversing its direction — real 1916 nonsense making a real 2026 model produce false meaning — and sits cleanly on the chance/order axis.",
+  "reservations": "The LanguageDetector API is currently Chromium-only and behind a flag, so most viewers will hit a refusal branch; this is conceptually correct but means the 'live interrogation' is rarely seen in practice. The work would be stronger if it cached or displayed the per-line verdict history across visits (it does not, by design — P8 — but the per-visit-only nature limits repeatability of the gag).",
+  "revision_suggestion": "Consider adding a small 'what other devices saw' panel that aggregates anonymous, opt-in verdicts from prior visitors via a same-origin BroadcastChannel or a lightweight shared endpoint, so the chance-axis becomes visible across viewers without breaking the no-network ethic for the individual page.",
+  "jury_model": "minimax/minimax-m3"
+}

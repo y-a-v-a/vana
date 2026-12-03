@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zxx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karawane (Language Detected) — y-a-v-a</title>
+<style>
+  :root { --ink:#111; --paper:#f4f1e8; --mute:#8a8578; --stamp:#b0201a; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.4 system-ui, sans-serif; padding:6vh 6vw 4vh; max-width:52rem; }
+  h1 { font:900 clamp(2.4rem,9vw,5.5rem)/1 Georgia, serif; letter-spacing:.06em; margin:0 0 .2em; }
+  #verdict { font:600 1rem/1.3 ui-monospace, Menlo, monospace; color:var(--stamp); min-height:2.6em; margin:0 0 2rem; }
+  ol { list-style:none; padding:0; margin:0; }
+  li { display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+       border-bottom:1px solid #d9d3c3; padding:.25em 0; }
+  li span.l { font-size:clamp(1.1rem,3.4vw,1.9rem); }
+  li:nth-child(3n+1) span.l { font-family:Georgia, 'Times New Roman', serif; font-style:italic; }
+  li:nth-child(3n+2) span.l { font-family:Impact, 'Arial Black', sans-serif; letter-spacing:.04em; }
+  li:nth-child(3n)   span.l { font-family:ui-monospace, 'Courier New', monospace; }
+  li span.p { font:.8rem ui-monospace, Menlo, monospace; color:var(--mute); white-space:nowrap; text-align:right; }
+  li span.p b { color:var(--stamp); font-weight:600; }
+  footer { margin-top:3rem; font-size:.78rem; color:var(--mute); }
+  footer p { margin:.4em 0; }
+</style>
+</head>
+<body>
+<h1>KARAWANE</h1>
+<p id="verdict">Consulting the on-device language model…</p>
+<ol id="poem"></ol>
+<footer>
+  <p><i>Karawane (Language Detected)</i>, y-a-v-a, 2026. After Hugo Ball, <i>Karawane</i> (Cabaret Voltaire, Zürich, 1916; poem in the public domain), a poem written in no language, as a way out of the languages of the war.</p>
+  <p>Judged by your browser’s built-in Language Detector API, if your device has one. This page sends nothing, stores nothing and sets no cookies, and it will not ask your browser to download a judge.</p>
+  <p>License: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (y-a-v-a). Medium: pixels on screen, a machine’s opinion.</p>
+</footer>
+<script>
+(async () => {
+  const LINES = [
+    "jolifanto bambla ô falli bambla",
+    "grossiga m'pfa habla horem",
+    "égiga goramen",
+    "higo bloiko russula huju",
+    "hollaka hollala",
+    "anlogo bung",
+    "blago bung",
+    "blago bung",
+    "bosso fataka",
+    "ü üü ü",
+    "schampa wulla wussa ólobo",
+    "hej tatta gôrem",
+    "eschige zunbada",
+    "wulubu ssubudu uluw ssubudu",
+    "tumba ba- umf",
+    "kusagauma",
+    "ba - umf"
+  ];
+  const ol = document.getElementById('poem');
+  const verdict = document.getElementById('verdict');
+  const tags = LINES.map(t => {
+    const li = document.createElement('li');
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = t;
+    const p = document.createElement('span'); p.className = 'p'; p.textContent = 'stateless';
+    li.append(l, p); ol.append(li); return p;
+  });
+
+  let names;
+  try { names = new Intl.DisplayNames([navigator.language || 'en'], { type: 'language' }); } catch (e) {}
+  const nameOf = c => {
+    if (!c || c === 'und') return 'undetermined';
+    try { return (names && names.of(c)) || c; } catch (e) { return c; }
+  };
+  const pct = x => Math.round(x * 100) + '%';
+
+  if (!('LanguageDetector' in self)) {
+    verdict.textContent = 'This browser has no language detector. Karawane stays in no language. Ball would have liked that.';
+    return;
+  }
+  let state;
+  try { state = await LanguageDetector.availability(); } catch (e) { state = 'unavailable'; }
+  if (state !== 'available') {
+    verdict.textContent = state === 'unavailable'
+      ? 'Your device cannot run a language detector. Karawane stays in no language.'
+      : 'Your browser could download a judge. This page will not send for one. Karawane stays in no language, for now.';
+    return;
+  }
+
+  let det;
+  try { det = await LanguageDetector.create(); }
+  catch (e) { verdict.textContent = 'The judge would not sit. Karawane stays in no language.'; return; }
+
+  const tally = new Map();
+  for (let i = 0; i < LINES.length; i++) {
+    let r = [];
+    try { r = await det.detect(LINES[i]); } catch (e) {}
+    const top = r[0] || { detectedLanguage: 'und', confidence: 0 };
+    tally.set(top.detectedLanguage, (tally.get(top.detectedLanguage) || 0) + 1);
+    tags[i].innerHTML = '';
+    const b = document.createElement('b'); b.textContent = nameOf(top.detectedLanguage);
+    tags[i].append(b, ' ' + pct(top.confidence));
+  }
+  let whole = [];
+  try { whole = await det.detect(LINES.join('\n')); } catch (e) {}
+  const w = whole[0] || { detectedLanguage: 'und', confidence: 0 };
+  const nations = [...tally.keys()].filter(c => c !== 'und').length;
+  verdict.textContent = w.detectedLanguage === 'und'
+    ? 'Detected language: undetermined. The poem got through. ' + nations + ' languages tried to claim its lines anyway.'
+    : 'Detected language: ' + nameOf(w.detectedLanguage) + ' (' + pct(w.confidence) + ' certain). '
+      + 'One poem in no language, ' + LINES.length + ' lines, ' + nations + ' languages assigned.';
+})();
+</script>
+</body>
+</html>
