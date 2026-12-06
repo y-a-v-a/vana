@@ -429,7 +429,7 @@
     "year": 2026,
     "source": "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Seth Siegelaub, Xerox Book / catalogue-as-exhibition (1968)",
     "mechanism": "A @media print stylesheet hides every element (body * display:none) and lets only a body::after epitaph through, so reproduction onto paper returns nothing; per-visit hues via client-side Math.random, no storage or network.",
-    "status": "pending"
+    "status": "published"
   },
   {
     "id": "2026-06-23-certificate-of-authenticity",
