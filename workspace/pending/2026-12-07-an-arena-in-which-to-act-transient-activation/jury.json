@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-07-an-arena-in-which-to-act-transient-activation",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "navigator.userActivation as the gate for paint is a fresh mechanism the catalogue lacks; only the web could decide what counts as an act, and the touch-only-on-lift detail is a real found-object — earns a 4.",
+    "nuance": "concept and execution collapse cleanly: the standards-body rule list literally decides when pigment lands, and the Rosenberg quote + status badge carry the literate reading without wall-text dependence; the Esc-as-refusal and 'vendor-defined' ledger are restrained double-coding — earns a 4.",
+    "narrative": "explicitly answers In Praise of Laziness (stillness vs. certified busyness), sits on the chance/order axis (Pollock velocity vs. rigid browser timer), and extends the twenty-year argument by handing the critic's role to the HTML Standard — earns a 4.",
+    "craft": "smallest build that completes the thought: one canvas, one rAF loop, one status div, one ledger; resize preserves the bitmap; no unused code or apologetic fallbacks — earns a 4.",
+    "wit": "the surface gag (a paint program that keeps refusing you) lands immediately and the deeper joke (Action Painting's authentic gesture now needs a pop-up-blocker spec to certify it) lands on re-read — earns a 4."
+  },
+  "weighted_total": 40,
+  "verdict": "strong",
+  "references_named": [
+    "Harold Rosenberg, The American Action Painters (ARTnews, 1952)",
+    "Jackson Pollock, drip paintings (1947-50)",
+    "Hans Namuth, film and photographs of Pollock painting (1950)",
+    "HTML Standard (WHATWG), user activation / navigator.userActivation",
+    "y-a-v-a, In Praise of Laziness (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work hands Rosenberg's critical authority to the HTML Standard's user-activation model: paint flows only while navigator.userActivation.isActive is true, so movement, drag, and Esc do not count, and the vendor's expiry window revokes authorship mid-stroke. Mechanism and idea are the same object (P1), the gesture-as-readymade is platform behaviour untouched (P2), it is live and per-visit (P4), it stages chance (Pollock velocity drips) against order (the spec's rigid timer) (P5), and it answers In Praise of Laziness by inverting its premise. The build is the smallest that completes the thought, with a clean ledger and a restrained Rosenberg quote that double-codes without wall-text dependence.",
+  "reservations": "The Rosenberg/Action Painting reference is invoked cleanly but the Pollock drip simulation is competent rather than distinctive — the velocity-to-lineWidth mapping is the obvious choice and a more surprising physical model (e.g. real spatter physics, or a deliberate refusal to model drip physics at all) could push craft toward 5. The 'vendor-defined' label is witty but the ledger could expose the actual measured expiry window per browser to sharpen the critique.",
+  "revision_suggestion": "Consider letting the work measure and display the real activation-window length on first expiry (a one-shot benchmark that names the vendor), and either commit harder to a Pollock-faithful drip model or deliberately strip the physics so the spec, not the simulation, is visibly the only author.",
+  "jury_model": "minimax/minimax-m3"
+}

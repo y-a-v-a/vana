@@ -1566,5 +1566,13 @@
     "source": "Hugo Ball, Karawane (1916); Cabaret Voltaire / Zurich Dada (1916); Kurt Schwitters, Ursonate (1922-32); W3C/WICG Language Detector API (built-in AI); y-a-v-a, Modernipsum (2012)",
     "mechanism": "The built-in LanguageDetector API (on-device model, used only if already available, never downloaded by the page) runs detect() on each line and on the whole poem, and Intl.DisplayNames names each verdict in the viewer's locale; no network, no storage.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-07-an-arena-in-which-to-act-transient-activation",
+    "title": "An Arena in Which to Act (Transient Activation)",
+    "year": 2026,
+    "source": "Harold Rosenberg, The American Action Painters (ARTnews, 1952); Jackson Pollock, drip paintings (1947-50); Hans Namuth, film and photographs of Pollock painting (1950); HTML Standard (WHATWG), user activation / navigator.userActivation; y-a-v-a, In Praise of Laziness (2026)",
+    "mechanism": "navigator.userActivation.isActive polled every frame gates pointer-driven canvas drips; the HTML Standard's list of activation-triggering events (not hover, not Esc, on touch only the lift) and its vendor-timed expiry decide when pigment lands; RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

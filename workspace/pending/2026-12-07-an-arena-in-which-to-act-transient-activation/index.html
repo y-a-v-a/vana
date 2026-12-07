@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Arena in Which to Act (Transient Activation) — y-a-v-a</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#e9e2d0;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#222}
+  canvas{position:fixed;inset:0;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  #status{position:fixed;top:14px;left:14px;padding:4px 8px;background:#222;color:#e9e2d0;letter-spacing:.05em;pointer-events:none}
+  #status.on{background:#b3261e;color:#fff}
+  #ledger{position:fixed;top:14px;right:14px;text-align:right;pointer-events:none;background:rgba(233,226,208,.8);padding:4px 8px}
+  #label{position:fixed;left:14px;bottom:14px;max-width:30em;background:#fff;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.2);font:12px/1.45 Georgia,serif}
+  #label b{font-size:13px}
+  #label small{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#555}
+  #label a{color:inherit}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="status">MOVEMENT (not an action)</div>
+<div id="ledger"></div>
+<div id="label">
+  <b>An Arena in Which to Act (Transient Activation)</b><br>
+  y-a-v-a, 2026<br>
+  Gestures, as certified by the browser's user-activation model (HTML Standard)<br>
+  <i>“At a certain moment the canvas began to appear … as an arena in which to act.”</i> — Harold Rosenberg, <i>The American Action Painters</i>, 1952. After Jackson Pollock.<br>
+  <small>Paint flows only while <code>navigator.userActivation.isActive</code> is true. Moving is not acting: a click or key press is; Esc is not; on touch, only lifting the finger is. The vendor decides how long an act lasts. Nothing stored, nothing sent, no cookies. Reload is a new canvas.<br>
+  CC BY-SA 4.0 — y-a-v-a. Reference: Harold Rosenberg; Jackson Pollock.</small>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('c'), cx = cv.getContext('2d');
+  const st = document.getElementById('status'), lg = document.getElementById('ledger');
+  const ua = navigator.userActivation;
+  const R = Math.random;
+  // per-visit paint cans: house-paint enamel, Pollock-adjacent, never the same order twice
+  const cans = ['#111','#f4f1ea','#8a8f94','#b0893a','#3b4a5c','#7a2e22','#c9c3b4','#2d2a26']
+    .sort(() => R() - .5);
+  let can = 0, dpr = 1;
+
+  function size() {
+    const old = document.createElement('canvas');
+    old.width = cv.width; old.height = cv.height;
+    if (cv.width) old.getContext('2d').drawImage(cv, 0, 0);
+    dpr = devicePixelRatio || 1;
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cx.setTransform(1,0,0,1,0,0);
+    if (old.width) cx.drawImage(old, 0, 0);
+    cx.setTransform(dpr,0,0,dpr,0,0);
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+  }
+  addEventListener('resize', size); size();
+
+  let last = null, moves = 0, acts = 0, inkMs = 0, wasActive = false, actStart = 0, lastLen = null, refused = 0;
+
+  const active = () => !!(ua && ua.isActive);
+
+  addEventListener('pointerdown', () => { acts++; });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') acts++; else refused++; });
+
+  cv.addEventListener('pointermove', e => {
+    moves++;
+    const p = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    if (last && active()) drip(last, p);
+    last = p;
+  });
+  cv.addEventListener('pointerleave', () => { last = null; });
+
+  function drip(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01;
+    const v = d / Math.max(1, b.t - a.t);             // px per ms
+    cx.strokeStyle = cx.fillStyle = cans[can % cans.length];
+    cx.globalAlpha = .92;
+    cx.lineWidth = Math.max(.5, 7 - v * 3.2) * (.6 + R() * .8);
+    cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+    if (v < .08 && R() < .5) {                         // hesitation pools
+      cx.beginPath(); cx.arc(b.x, b.y, 2 + R() * 6, 0, 7); cx.fill();
+    }
+    const n = Math.floor(v * 3 * R());                // flung spatter
+    for (let i = 0; i < n; i++) {
+      const s = 4 + R() * 40 * v;
+      cx.beginPath();
+      cx.arc(b.x + dx / d * s + (R() - .5) * 12, b.y + dy / d * s + (R() - .5) * 12, R() * 2.2 + .3, 0, 7);
+      cx.fill();
+    }
+  }
+
+  let prev = performance.now();
+  function frame(now) {
+    const on = active();
+    if (on) inkMs += now - prev;
+    if (on && !wasActive) { actStart = now; can++; }
+    if (!on && wasActive) lastLen = (now - actStart) / 1000;
+    wasActive = on; prev = now;
+
+    if (!ua) {
+      st.textContent = 'THIS BROWSER WILL NOT SAY WHETHER YOU ACTED';
+      st.className = '';
+    } else if (on) {
+      st.textContent = 'ACTION (certified, ' + ((now - actStart) / 1000).toFixed(1) + ' s and counting)';
+      st.className = 'on';
+    } else {
+      st.textContent = ua.hasBeenActive ? 'MOVEMENT (not an action) — your act has expired' : 'MOVEMENT (not an action)';
+      st.className = '';
+    }
+    lg.innerHTML =
+      'movements: ' + moves + '<br>' +
+      'acts submitted: ' + acts + '<br>' +
+      'Esc refused as an act: ' + refused + '<br>' +
+      'authorship granted: ' + (inkMs / 1000).toFixed(1) + ' s<br>' +
+      'last act lasted: ' + (lastLen == null ? '—' : lastLen.toFixed(1) + ' s (vendor-defined)');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
