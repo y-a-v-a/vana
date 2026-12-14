@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-14-private-viewing-room-navigator-webdriver",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 5,
+    "nuance": 4,
+    "narrative": 5,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "navigator.webdriver as a gate is a genuinely fresh found-object the catalogue lacks, and only the web could do it; the inversion (machines see, humans don't) is a new ontology for the viewing room.",
+    "nuance": "The mechanism is the argument cleanly: the door policy is one boolean, and the empty wall plus the label carry both the surface snub and the Farocki/Paglen reading without explanation; restraint is exemplary.",
+    "narrative": "It explicitly answers But is it art? and Images That Never Were, sits on the chance side of the axis, and adds a move the catalogue did not have (the human/machine audience split as art-historical subject).",
+    "craft": "Smallest build that completes the thought: one flag read, one canvas, one entropy buffer, no decoration, no fallback apologising for the gate.",
+    "wit": "The joke lands on the surface (empty wall, 'not on the list') and again on re-reading (the most devoted online collectors are bots; the jury agent itself sees what the human never will)."
+  },
+  "weighted_total": 45,
+  "verdict": "strong",
+  "references_named": [
+    "Harun Farocki, Eye/Machine (2001)",
+    "Trevor Paglen, Invisible Images (Your Pictures Are Looking at You) (2016)",
+    "Kazimir Malevich / Suprematism",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "Gallery online viewing rooms (OVRs, 2020)",
+    "W3C WebDriver specification, navigator.webdriver",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P10"
+  ],
+  "rationale": "All six hard gates pass. The work uses a web-native mechanism (navigator.webdriver) that could not exist as a print, and the mechanism enacts the idea rather than illustrating it: the door policy is the argument. It is materially distinct from the catalogue, including the recent AI-interrogation pieces, and it extends the twenty-year argument by adding the human/machine audience split as a new axis. Nuance is high but not quite every-element-carries-both-readings, since the wall text and footer do a small amount of explaining; craft is clean and minimal but the Suprematist generator is competent rather than exceptional.",
+  "reservations": "The Suprematist composition itself is a serviceable rule+chance generator rather than a distinctive one; the work's strength is the gate, not the painting. The footer carries a touch of explanation that the strictest reading of P7 would trim, though the surface gag still lands without it.",
+  "revision_suggestion": "Consider tightening the footer so the Farocki/Paglen attribution is the only explanatory surface and the empty wall does more of the talking; the generator could also be pushed further on the chance/order axis (e.g., a Kenneth-Martin-style line bundle rather than rectangles) to make the machine-only edition feel more earned.",
+  "jury_model": "minimax/minimax-m3"
+}
