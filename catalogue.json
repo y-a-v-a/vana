@@ -1582,5 +1582,13 @@
     "source": "Harun Farocki, Eye/Machine (2001); Trevor Paglen, Invisible Images (Your Pictures Are Looking at You) (2016); Kazimir Malevich / Suprematism; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Gallery online viewing rooms (OVRs, 2020); W3C WebDriver specification, navigator.webdriver; y-a-v-a, But is it art? (2025); y-a-v-a, Images That Never Were (2025)",
     "mechanism": "navigator.webdriver (WebDriver automation flag) gates whether a crypto.getRandomValues canvas composition is generated at all; nothing is generated, stored or sent for human visitors.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-17-i-will-not-make-any-more-boring-art-rangeerror",
+    "title": "I Will Not Make Any More Boring Art (RangeError)",
+    "year": 2026,
+    "source": "John Baldessari, I Will Not Make Any More Boring Art (1971, Nova Scotia College of Art and Design); Conceptual art / delegated execution by instruction; ECMA-262 maximum string length (2^53-1) and engine-imposed limits (V8, SpiderMonkey, JavaScriptCore); y-a-v-a, Modernipsum (2012); y-a-v-a, But is it art? (2025); y-a-v-a, 0.30000000000000004 (2026)",
+    "mechanism": "A string is doubled, then greedily filled, by concatenation until the engine's maximum string length throws (V8: RangeError: Invalid string length at 536,870,888 chars); the per-vendor line count and verbatim error are shown live, nothing stored or sent.",
+    "status": "pending"
   }
 ]

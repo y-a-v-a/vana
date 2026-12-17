@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Will Not Make Any More Boring Art (RangeError)</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #f4f1e8; color: #2a2a2a;
+    font: 16px/1.5 ui-serif, Georgia, "Times New Roman", serif;
+    display: grid; grid-template-rows: 1fr auto; overflow: hidden;
+  }
+  #sheet {
+    position: relative; overflow: hidden;
+    padding: 0 6vw 0 calc(6vw + 3.2em);
+    background:
+      linear-gradient(to right, transparent calc(6vw + 2.4em), #d98c8c calc(6vw + 2.4em), #d98c8c calc(6vw + 2.4em + 1px), transparent calc(6vw + 2.4em + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.9em - 1px), #a9c2d9 calc(1.9em - 1px), #a9c2d9 1.9em);
+    background-position: 0 0, 0 1.2em;
+  }
+  #lines {
+    margin: 0; padding-top: 1.2em; white-space: pre; line-height: 1.9em;
+    font: italic 1.05em/1.9em "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+    color: #3b3f6b;
+  }
+  #status {
+    position: absolute; right: 6vw; bottom: 1.4em; max-width: 30em;
+    background: #f4f1e8ee; border: 1px solid #2a2a2a; padding: .9em 1.1em;
+    font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  }
+  #count { font-size: 2em; font-weight: bold; display: block; letter-spacing: -.02em; }
+  #err { color: #b00020; display: block; margin-top: .5em; word-break: break-word; }
+  #verdict { display: block; margin-top: .5em; font-family: ui-serif, Georgia, serif; font-style: italic; font-size: 15px; }
+  footer {
+    font: 12px/1.5 ui-sans-serif, system-ui, sans-serif; color: #555;
+    padding: .7em 6vw; border-top: 1px solid #ccc; background: #ece8dc;
+  }
+  footer b { color: #222; font-weight: 600; }
+</style>
+</head>
+<body>
+<main id="sheet" aria-label="The punishment, in progress">
+  <pre id="lines"></pre>
+  <div id="status" role="status" aria-live="polite">
+    <span id="count">0</span>
+    <span id="what">times written. Writing&hellip;</span>
+    <span id="err"></span>
+    <span id="verdict"></span>
+  </div>
+</main>
+<footer>
+  <b>I Will Not Make Any More Boring Art (RangeError)</b> &middot; y-a-v-a, 2026 &middot;
+  after John Baldessari, <i>I Will Not Make Any More Boring Art</i> (1971), written on the walls of the
+  Nova Scotia College of Art and Design by students, on instruction from the artist, by mail.
+  Medium: one JavaScript string, held in memory until the engine refuses. Rewritten on every visit.
+  &middot; Licence: <b>CC BY-SA 4.0</b> &middot; No cookies, no storage, no tracking, no network.
+</footer>
+<script>
+(() => {
+  "use strict";
+  const LINE = "I will not make any more boring art.";
+  const UNIT = LINE + "\n";
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString();
+
+  // The visible sheet: only as many lines as the eye can check.
+  const shown = Math.ceil(innerHeight / 28) + 4;
+  $("lines").textContent = UNIT.repeat(shown);
+
+  // The punishment proper: one string, doubled until the engine will not.
+  // (Concatenation is done by reference; the engine, like Baldessari, writes by instruction.)
+  const pows = [UNIT];
+  let copies = 1, refusal = null, k = 0;
+
+  function doubling() {
+    if (pows.length < 40) {
+      try {
+        const last = pows[pows.length - 1];
+        pows.push(last + last);
+        copies = 2 ** (pows.length - 1);
+        $("count").textContent = fmt(copies);
+        return setTimeout(doubling, 90);
+      } catch (e) { refusal = e; }
+    }
+    // Fill the remainder greedily, smaller and smaller, until nothing more fits.
+    k = pows.length - 2;
+    acc = pows[pows.length - 1];
+    copies = 2 ** (pows.length - 1);
+    setTimeout(filling, 90);
+  }
+
+  let acc = "";
+  function filling() {
+    if (k >= 0) {
+      try { acc = acc + pows[k]; copies += 2 ** k; $("count").textContent = fmt(copies); }
+      catch (e) { refusal = e; }
+      k--;
+      return setTimeout(filling, 60);
+    }
+    finish();
+  }
+
+  function finish() {
+    const exact = acc.length / UNIT.length;
+    $("count").textContent = fmt(exact);
+    $("what").textContent = "times written (" + fmt(acc.length) + " characters, " +
+      fmt(exact - shown > 0 ? exact - shown : 0) + " lines held in memory, not shown). Then the engine said:";
+    $("err").textContent = refusal ? (refusal.name + ": " + refusal.message) : "nothing. (It never refused. That is worse.)";
+    $("verdict").textContent = refusal
+      ? "The engine will not make any more boring art."
+      : "The engine will make more boring art.";
+    console.log("[y-a-v-a] lines:", exact, "| length:", acc.length, "| refusal:", refusal);
+  }
+
+  setTimeout(doubling, 400);
+})();
+</script>
+</body>
+</html>

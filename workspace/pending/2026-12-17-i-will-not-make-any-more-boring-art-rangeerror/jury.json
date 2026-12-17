@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-17-i-will-not-make-any-more-boring-art-rangeerror",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The engine’s finite maximum string length and vendor-specific RangeError form a fresh found object, and pairing Baldessari’s delegated punishment with a live maximum-length fill is a mechanism the catalogue lacks and only a browser engine can perform.",
+    "nuance": "The ruled sheet and runaway counter make repetition an immediate gag, while the engine’s refusal reads as delegated authorship and an institution issuing the last word, creating the required double coding without explanatory wall text.",
+    "narrative": "Modernipsum, But is it art?, and 0.30000000000000004 are named as predecessors and the deterministic repetition is clearly placed at the order pole, but the claimed response to those works is mainly asserted rather than dramatized.",
+    "craft": "The doubling and binary fill are compact and clean, but the displayed exception was caught before the final maximum was reached and is replayed afterward instead of being provoked by a final rejected line, so the build needs one small causal closure.",
+    "wit": "The red engine refusal and the verdict that the engine will not make any more boring art land as a surface gag and then reopen as a reversal of Baldessari’s institutional punishment."
+  },
+  "weighted_total": 37,
+  "verdict": "borderline",
+  "references_named": [
+    "John Baldessari, I Will Not Make Any More Boring Art (1971, Nova Scotia College of Art and Design)",
+    "Conceptual art / delegated execution by instruction",
+    "ECMA-262 maximum string length (2^53-1) and engine-imposed limits (V8, SpiderMonkey, JavaScriptCore)",
+    "y-a-v-a, Modernipsum (2012)",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, 0.30000000000000004 (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The candidate is materially distinct and genuinely web-native: a live JavaScript string is delegated Baldessari’s punishment until the engine’s own capacity ends it. Its double coding and dry final pun are strong, while the lineage to the earlier y-a-v-a works is less enacted than claimed. The implementation is elegant but slightly mis-sequenced, because the shown error precedes the final packed string rather than being caused by the next append.",
+  "reservations": "The central causal sequence ends with a replayed exception: after a failed oversized append, smaller blocks are successfully added until the maximum, and no final one-line append is attempted to trigger the displayed RangeError. This weakens the claim that the engine’s refusal is the work’s last action.",
+  "revision_suggestion": "After the greedy fill reaches the engine maximum, attempt `acc + UNIT` once, catch that fresh RangeError, and make that final failure the displayed error; then either show a concise live echo of Modernipsum and 0.30000000000000004 or drop those lineage claims.",
+  "jury_model": "minimax/minimax-m3"
+}
