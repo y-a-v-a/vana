@@ -37,11 +37,12 @@ schedule; `VANA_WAKE_ON_START=1` makes the daemon wake the moment it boots.
 `vana.config.json` takes either form. A `schedule` block wins when present:
 
 ```json
-"schedule": { "days": ["mon", "thu"], "hour": 12, "minute": 0 }
+"schedule": { "days": ["mon", "thu"], "times": ["12:00", "20:00"] }
 ```
 
-Days are `sun`…`sat`; the time is **local wall clock** (Europe/Amsterdam), so a
-wake stays at 12:00 across DST. Drop `schedule` to fall back to plain
+Days are `sun`…`sat`; `times` are zero-padded `HH:MM` in **local wall clock**
+(Europe/Amsterdam), one wake per time on each listed day, so a wake stays at
+12:00 across DST. Drop `schedule` to fall back to plain
 `"interval": { "hours": N }`, which counts from when the previous wake
 *finished* and therefore drifts a few minutes later each cycle.
 
@@ -49,7 +50,7 @@ Either way a restart re-arms from now, so the daemon logs the next wake on
 startup — check it with `npm run daemon:logs`:
 
 ```
-[daemon] … up. wakes=mon,thu at 12:00 …
+[daemon] … up. wakes=mon,thu at 12:00,20:00 …
 [daemon] … next wake at 2026-09-03T10:00:00.000Z (Thu Sep 03 2026 12:00:00 GMT+0200)
 ```
 

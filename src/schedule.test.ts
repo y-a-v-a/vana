@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { nextWakeAt, describeSchedule, type Schedule } from "./schedule.ts";
 
-const monThuSat: Schedule = { days: ["mon", "thu", "sat"], hour: 12, minute: 0 };
+const monThuSat: Schedule = { days: ["mon", "thu", "sat"], times: ["12:00"] };
 
 // Local-time constructor, so these assertions read as wall clock — which is what
 // the schedule promises.
@@ -44,22 +44,35 @@ test("nextWakeAt keeps the wall-clock hour across the DST change", () => {
 });
 
 test("nextWakeAt honours a non-zero minute", () => {
-  const s: Schedule = { days: ["mon"], hour: 7, minute: 30 };
+  const s: Schedule = { days: ["mon"], times: ["07:30"] };
   assert.deepEqual(nextWakeAt(s, at(2026, 9, 7, 7, 29)), at(2026, 9, 7, 7, 30));
   assert.deepEqual(nextWakeAt(s, at(2026, 9, 7, 7, 31)), at(2026, 9, 14, 7, 30));
 });
 
 test("nextWakeAt with every day is never more than 24h out", () => {
-  const daily: Schedule = { days: ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], hour: 12, minute: 0 };
+  const daily: Schedule = { days: ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], times: ["12:00"] };
   const now = at(2026, 9, 7, 12, 1);
   assert.ok(nextWakeAt(daily, now).getTime() - now.getTime() <= 24 * 3_600_000);
 });
 
+test("nextWakeAt fires every slot of a day, then rolls to the next day", () => {
+  // Deliberately unsorted: config order must not matter.
+  const twice: Schedule = { days: ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], times: ["20:00", "12:00"] };
+  assert.deepEqual(nextWakeAt(twice, at(2026, 9, 7, 9)), at(2026, 9, 7, 12));
+  assert.deepEqual(nextWakeAt(twice, at(2026, 9, 7, 12, 6)), at(2026, 9, 7, 20));
+  assert.deepEqual(nextWakeAt(twice, at(2026, 9, 7, 20, 0)), at(2026, 9, 8, 12));
+});
+
+test("nextWakeAt rejects an empty time list", () => {
+  assert.throws(() => nextWakeAt({ days: ["mon"], times: [] }, at(2026, 9, 7)), /times is empty/);
+});
+
 test("nextWakeAt rejects an empty day list rather than looping forever", () => {
-  assert.throws(() => nextWakeAt({ days: [], hour: 12, minute: 0 }, at(2026, 9, 7)), /empty/);
+  assert.throws(() => nextWakeAt({ days: [], times: ["12:00"] }, at(2026, 9, 7)), /empty/);
 });
 
 test("describeSchedule renders a zero-padded wall clock for the log", () => {
   assert.equal(describeSchedule(monThuSat), "mon,thu,sat at 12:00");
-  assert.equal(describeSchedule({ days: ["mon"], hour: 7, minute: 5 }), "mon at 07:05");
+  assert.equal(describeSchedule({ days: ["mon"], times: ["07:05"] }), "mon at 07:05");
+  assert.equal(describeSchedule({ days: ["mon"], times: ["12:00", "20:00"] }), "mon at 12:00,20:00");
 });

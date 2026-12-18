@@ -1,6 +1,6 @@
 {
   "interval": { "hours": 24 },
-  "schedule": { "days": ["mon", "thu"], "hour": 12, "minute": 0 },
+  "schedule": { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "times": ["12:00", "20:00"] },
   "workBudget": { "minutes": 20 },
   "costFuse": { "perWakeUsd": 5, "perDayUsd": 20 },
   "models": {

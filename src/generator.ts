@@ -57,15 +57,20 @@ export function buildGeneratorTask(digest: string, guidance = ""): string {
 3. **meta.json** — strict JSON, no comments:
    {"title": string, "summary": string (one line), "mechanism": string (one line: the web/AI mechanism), "principles": string[] (DNA principle IDs), "references": string[] (named works/artists), "license": string}
 
+Work in this order:
+1. **Sketch.** Before writing any file, sketch at least five concepts in your reply, two or three sentences each: the web/AI mechanism, the work or artist it answers, and why the mechanism itself is the argument. Make them genuinely different: no two may share a mechanism or a reference.
+2. **Reject.** Try to kill every sketch. Test it against the hard gates G1–G6, the anti-patterns in DNA §8.5 and its nearest neighbour in the catalogue below, and give each rejected sketch its reason in one line. If nothing strong survives, sketch again rather than settle.
+3. **Build.** Choose the strongest survivor, not the safest, and build only that one. Keep the rejected sketches out of the three files.
+
 Constraints:
 - Must clear the hard gates G1–G6 (DNA §8.1): web/AI-native (could not be a static print), a real conceptual point, mechanism enacts the idea, license + attribution + no trackers, dry cheerful-cynic voice, and materially distinct from every catalogued work below (G6).
 - Smallest build that completes the thought (P3). Self-contained, client-side only.
-- Commit to one strong idea. Do not ask questions.
+- Once chosen, commit to that one idea. Do not ask questions.
 ${guidance ? `\nThe artist has given accumulated guidance from past rejections. Treat it as binding direction and heed it:\n${guidance}\n` : ""}
 Do NOT duplicate any of these existing works:
 ${digest}
 
-Write index.html, motivation.md, and meta.json now.`;
+Sketch and reject first, then write index.html, motivation.md, and meta.json.`;
 }
 
 /** Task for an in-place refinement driven by the artist's feedback. */

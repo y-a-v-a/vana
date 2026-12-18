@@ -17,6 +17,13 @@ test("task prompt embeds catalogue digest and the three filenames", () => {
   assert.match(task, /self-contained/i);
 });
 
+test("task prompt asks for sketches and rejections before any file is written", () => {
+  const task = buildGeneratorTask("- Catalogued Work");
+  const [sketch, reject, build] = ["**Sketch.**", "**Reject.**", "**Build.**"].map((s) => task.indexOf(s));
+  assert.ok(sketch! > 0 && sketch! < reject! && reject! < build!);
+  assert.match(task, /at least five concepts/);
+});
+
 test("validateSelfContained passes a clean inline page (license <a href> allowed)", () => {
   const html = `<!doctype html><html><head><style>body{background:#000;color:#fff}</style></head>
 <body><h1>YES</h1>

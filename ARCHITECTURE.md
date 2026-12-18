@@ -114,7 +114,7 @@ the source of truth; the public site is the *assembled, approved* subset.
 There are two ways a wake runs, and they are **separate OS processes**:
 
 - **The daemon** (`daemon.ts`, under launchd) — one persistent process that
-  **owns the dashboard** (binds port 4737) and self-schedules wakes every 6h. An
+  **owns the dashboard** (binds port 4737) and self-schedules wakes. An
   in-process flag prevents it overlapping its *own* wakes.
 - **`npm run once`** — a short-lived process that runs a single wake and exits.
   It does **not** start a dashboard (no port binding), so it never clashes with
@@ -125,7 +125,7 @@ They are independent processes that share on-disk state (the git repo,
 ~4-minute window as a scheduled daemon wake, they can race on the git
 index/push and those files (symptom: a git `index.lock` or a rejected push in
 one of them — recoverable, not corrupting). The window is small (the daemon
-wakes ~4 min once every 6h); `npm run status` shows whether a wake is in flight.
+wakes a few minutes at a time); `npm run status` shows whether a wake is in flight.
 A cross-process lockfile would make this airtight but was judged unnecessary.
 
 ## The two agents (division of labour)
@@ -146,7 +146,8 @@ Cost asymmetry: generation is ~99% of the spend (~$0.37–0.79/work), the jury i
 - **Time budget:** 20 min wall-clock per wake (loop-until-pass within it).
 - **$ fuse:** $5/wake and $20/day, computed from real token usage (`total_cost_usd`
   for the generator, OpenRouter pricing × usage for the jury). A trip stops the wake.
-- **Schedule:** every 6h, via the daemon's own timer.
+- **Schedule:** daily at 12:00 and 20:00 local time (`schedule` in
+  `vana.config.json`), via the daemon's own timer.
 - **Resilience:** launchd `RunAtLoad` + `KeepAlive` restart the daemon on crash
   and on reboot. Secrets reach it from `~/.config/vana/secrets.env`; the plist
   also runs `zsh -lc`, so `.zshenv` is sourced for anything not in that file.

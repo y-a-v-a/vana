@@ -25,8 +25,8 @@ const ConfigSchema = z.object({
   schedule: z
     .object({
       days: z.array(z.enum(DAY_NAMES)).min(1),
-      hour: z.number().int().min(0).max(23),
-      minute: z.number().int().min(0).max(59).default(0),
+      // Local wall-clock "HH:MM", one wake per entry on each listed day.
+      times: z.array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "expected HH:MM")).min(1),
     })
     .optional(),
   workBudget: z.object({ minutes: z.number().positive() }),
