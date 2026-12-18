@@ -36,6 +36,9 @@ const ConfigSchema = z.object({
   }),
   models: z.object({
     generator: z.string().min(1),
+    // How hard the generator thinks. Unset = the model's own default, which
+    // differs per model (Opus 5.5: medium; Opus 4.8: high).
+    generatorEffort: z.enum(["low", "medium", "high", "xhigh", "max"]).optional(),
     jury: z.string().min(1),
   }),
   thresholds: z.object({

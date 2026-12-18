@@ -188,6 +188,7 @@ async function runAgent(
   const cfg = loadConfig();
   const options: Options = {
     model: cfg.models.generator,
+    effort: cfg.models.generatorEffort,
     cwd: workDir,
     env: generatorEnv(),
     // Isolation: don't load ~/.claude or project settings — their `env`,

@@ -5,6 +5,7 @@
   "costFuse": { "perWakeUsd": 5, "perDayUsd": 20 },
   "models": {
     "generator": "claude-opus-5-5",
+    "generatorEffort": "high",
     "jury": "minimax/minimax-m3"
   },
   "thresholds": { "strong": 38, "borderline": 30 },
