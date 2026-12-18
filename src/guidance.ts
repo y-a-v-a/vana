@@ -27,7 +27,7 @@ export function appendGuidance(title: string, note: string, now: Date): void {
  * The most recent N guidance entries, for the generator prompt (bounds size).
  * Splits on the `## ` headers; returns "" when there's no guidance yet.
  */
-export function recentGuidance(text: string, n = 20): string {
+export function recentGuidance(text: string, n = 150): string {
   const entries = text
     .split(/\n(?=## )/)
     .map((s) => s.trim())

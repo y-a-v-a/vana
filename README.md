@@ -29,11 +29,29 @@ DNA  →  generate (Claude Opus)  →  jury (independent model)  →  hard human
   rubric. The harness, not the model, computes the gates and the verdict.
 - **Hard gate** — nothing goes live without my approval. The jury's verdict stays
   private; the work, and its motivation, go public.
-- **Autonomous** — a daemon wakes every few hours, bounded by a time + dollar
+- **Autonomous** — a daemon wakes twice a day, bounded by a time + dollar
   budget, and emails me when something clears the gate.
 
 The full as-built design is in **[ARCHITECTURE.md](ARCHITECTURE.md)**; the decision
 log and build history are in **[PLAN.md](PLAN.md)**.
+
+## Teaching it: rejection notes
+
+A note left when rejecting a work is added to
+[`identity/guidance.md`](identity/guidance.md). The generator reads the latest 150
+notes on every run and treats them as binding direction; the jury never sees them.
+
+- **Write notes that generalise.** The generator gets only the note, the work's
+  title and the date. "Too illustrative: the mechanism shows the idea instead of
+  doing it" teaches more than "don't like this one".
+- **No lesson, no note.** Rejecting without a note is fine, and the work still
+  counts as "do not duplicate".
+- **Prune.** After a long review, boil the notes in `guidance.md` down to a handful
+  of principles. Keep each one under its own `## ` heading: text without one is
+  ignored.
+
+Only rejection notes carry over to new works. Refine feedback applies to that one
+piece, and approvals teach nothing.
 
 ## Run it
 

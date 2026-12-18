@@ -28,6 +28,14 @@ test("recentGuidance drops the file header/blockquote and keeps entries", () => 
   assert.match(out, /rejected "C"/);
 });
 
+test("recentGuidance keeps 150 entries by default, dropping the oldest", () => {
+  const many = Array.from({ length: 151 }, (_, i) => `## 2026-12-19 — rejected "W${i}"\nnote`).join("\n\n");
+  const out = recentGuidance(many);
+  assert.equal(out.match(/^## /gm)?.length, 150);
+  assert.doesNotMatch(out, /"W0"/);
+  assert.match(out, /"W150"/);
+});
+
 test("recentGuidance caps to the last N entries", () => {
   const out = recentGuidance(file, 1);
   assert.match(out, /rejected "C"/);
