@@ -6,7 +6,7 @@ import { readAllVerdicts, histogram, modeShare } from "./jury-stats.ts";
 
 // `npm run jury:sample -- [n]` — re-jury n already-decided works with the
 // CURRENT prompt and print old → new totals side by side. Writes nothing; costs
-// about $0.005 per work. Use it to check whether a change to the §8.2 anchors
+// one jury call per work (~$0.23 on Opus, ~$0.02 on MiniMax). Use it to check whether a change to the §8.2 anchors
 // actually spreads the scores, before waiting weeks of scheduled wakes.
 
 const n = Number(process.argv[2] ?? 12);

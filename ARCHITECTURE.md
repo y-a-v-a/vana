@@ -19,8 +19,8 @@ The harness encodes **no taste of its own** — it *applies* `identity/DNA.md`.
         VANA_ANTHROPIC_API_KEY (first-party API)     index.html + motivation.md + meta.json
                                     │
                                     ▼
-        JURY — OpenRouter (minimax/minimax-m3)       applies DNA §8 → gates + 0–5 scores
-        OPENROUTER_API_KEY                           (harness computes weighting + verdict)
+        JURY — models.jury.provider                  applies DNA §8 → gates + 0–5 scores
+        anthropic (Opus, current) | openrouter       (harness computes weighting + verdict)
                                     │
                  reject / gate-fail │ strong | borderline
             ┌───────────────────────┴───────────────────────┐
@@ -56,12 +56,12 @@ wake:
   start a 20-min wall-clock timer and the cost meter
   repeat:
     generate candidate           (~3-4 min, ~$0.37-0.79 Opus)
-    jury candidate               (~8s, ~$0.0045 MiniMax)
+    jury candidate               (~15s, ~$0.23 Opus medium; ~$0.02 MiniMax)
     if passes gate  → pending/, commit+push, email, STOP
     if time budget exceeded → STOP (nothing this wake)
     if $ fuse tripped → STOP
     else → archive to rejected/, continue
-  sleep until next interval (6h)
+  sleep until the next scheduled wake (hourly)
 ```
 
 ## Components (`src/`)
@@ -74,7 +74,7 @@ wake:
 | `ids.ts` | `slugify` + `makeId` → candidate id `<UTC-date>-<title-slug>` |
 | `generator.ts` | Runs Opus via the Agent SDK (`claude_code` preset + DNA appended, Read/Write tools, `cwd`-scoped) to write the candidate; prompt = DNA + catalogue digest + **recent artist guidance**; `validateSelfContained()` blocks any external request; returns provider-accurate `total_cost_usd` |
 | `guidance.ts` | `identity/guidance.md` — artist guidance accumulated from reject-with-note. The **generator** reads recent entries each round and heeds them; the **jury never reads it**. Human-editable. |
-| `jury.ts` | One OpenRouter chat call (JSON mode) applying DNA §8; the **model supplies gate booleans + 0–5 scores**, the **harness computes** weighting (§8.2), gate-first logic and thresholds (§8.1/§8.3), and the verdict |
+| `jury.ts` | One tool-less model call applying DNA §8, to Claude (Agent SDK) or OpenRouter (JSON mode) per `models.jury.provider`; returns the verdict and its cost; the **model supplies gate booleans + 0–5 scores**, the **harness computes** weighting (§8.2), gate-first logic and thresholds (§8.1/§8.3), and the verdict |
 | `cost.ts` | `CostMeter` (persists daily spend to `.vana-state.json`); OpenRouter pricing lookup; `fuseCheck` (per-wake + per-day ceilings) |
 | `loop.ts` | `runWake()` — the orchestration above; routes to pending/rejected; writes `jury.json`; upserts the catalogue; `npm run once` entrypoint |
 | `git.ts` | Scoped stage (`workspace/` + `catalogue.json`) + commit + optional push; tolerant of an empty commit |
@@ -130,23 +130,30 @@ A cross-process lockfile would make this airtight but was judged unnecessary.
 
 ## The two agents (division of labour)
 
-The generator and the jury are **always different vendors** so no model grades
-its own output. The generator is Claude Opus (via the Agent SDK, which gives it
-a real file-writing tool loop). The jury is a single non-Anthropic OpenRouter
-model (`minimax/minimax-m3`, configurable) doing one structured call. Crucially
-the jury only supplies *judgements*; all arithmetic and the pass/fail decision
+The generator is Claude Opus (via the Agent SDK, which gives it a real
+file-writing tool loop). The jury is one structured call with no tools, to the
+provider selected by `models.jury.provider` in `vana.config.json`:
+
+- `anthropic` (current, since 2026-12-19): `claude-opus-5-5` at medium effort, on
+  Vana's own key, in a fresh session that shares nothing with the generator's.
+- `openrouter`: `minimax/minimax-m3`, a different vendor.
+
+The original design was **two vendors, always**, so no model grades its own
+output. The `anthropic` jury suspends that: generator and jury are then the same
+model. See [Switching the jury](README.md#switching-the-jury). Crucially the jury only supplies *judgements*; all arithmetic and the pass/fail decision
 are computed deterministically in `jury.ts`, so the gate is testable and not at
 the mercy of a model doing weighted sums.
 
-Cost asymmetry: generation is ~99% of the spend (~$0.37–0.79/work), the jury is
-~$0.0045/verdict. The $ fuse therefore mostly bounds *Opus generations*.
+Cost: generation is ~$0.37–0.79/work; a verdict is ~$0.23 on the Opus jury and
+~$0.02 on MiniMax. At one wake an hour the $20/day fuse can trip before the day is
+out; later wakes then stop at once until the next UTC day.
 
 ## Budget, scheduling, resilience
 
 - **Time budget:** 20 min wall-clock per wake (loop-until-pass within it).
 - **$ fuse:** $5/wake and $20/day, computed from real token usage (`total_cost_usd`
-  for the generator, OpenRouter pricing × usage for the jury). A trip stops the wake.
-- **Schedule:** daily at 12:00 and 20:00 local time (`schedule` in
+  for the generator, and for an `anthropic` jury, OpenRouter pricing × usage for an `openrouter` one). A trip stops the wake.
+- **Schedule:** every hour on the hour, local time (`schedule` in
   `vana.config.json`), via the daemon's own timer.
 - **Resilience:** launchd `RunAtLoad` + `KeepAlive` restart the daemon on crash
   and on reboot. Secrets reach it from `~/.config/vana/secrets.env`; the plist
@@ -154,14 +161,14 @@ Cost asymmetry: generation is ~99% of the spend (~$0.37–0.79/work), the jury i
 
 ## Configuration & secrets
 
-- `vana.config.json` — interval, work budget, `$` fuse, model ids, lifecycle
+- `vana.config.json` — interval, work budget, `$` fuse, model ids + jury provider, lifecycle
   paths, `thresholds`, dashboard port + tailnet host, email recipient, git remote/branch.
 - Secrets from `~/.config/vana/secrets.env` (chmod 600, loaded with override so it
   beats `.zshenv`; path overridable via `VANA_SECRETS_FILE`) or the environment:
-  `VANA_ANTHROPIC_API_KEY` (generator — a Vana-only key, passed to the Agent SDK
+  `VANA_ANTHROPIC_API_KEY` (generator and `anthropic` jury — a Vana-only key, passed to the Agent SDK
   subprocess as `ANTHROPIC_API_KEY` with `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN`
   stripped and `settingSources: []`, so it always hits the first-party API),
-  `OPENROUTER_API_KEY` (jury), and `ONI_MAIL_SERVER` / `ONI_MAIL_ADDRESS` /
+  `OPENROUTER_API_KEY` (`openrouter` jury), and `ONI_MAIL_SERVER` / `ONI_MAIL_ADDRESS` /
   `ONI_MAIL_PASSWORD` (SMTP, port 465). No secrets in the repo or the plist.
 
 ## Infrastructure
@@ -179,7 +186,7 @@ Cost asymmetry: generation is ~99% of the spend (~$0.37–0.79/work), the jury i
 |---|---|
 | `npm run check` | typecheck + tests (incl. hermetic dashboard smoke) + `build:site` — the CI gate; run after any change |
 | `npm test` / `npm run typecheck` | the unit suite / type check alone |
-| `npm run test:live` | opt-in: one real jury call (~$0.005) to verify the live OpenRouter contract — run after touching the jury |
+| `npm run test:live` | opt-in: one real call to the configured jury (~$0.23 Opus, ~$0.02 MiniMax) to verify the live contract — run after touching the jury |
 | `npm run once` | run one wake now, on demand |
 | `npm run status` | health: launchd state, dashboard, recent wakes, today's spend, pending |
 | `npm run daemon:start` / `:stop` / `:restart` | launchd lifecycle (restart after a code change) |
@@ -194,7 +201,8 @@ See [`ops/DAEMON.md`](ops/DAEMON.md) and [`ops/DEPLOY.md`](ops/DEPLOY.md).
 
 - **The hard gate is sacred** — nothing reaches `published/` (and the live site)
   without an Approve click. The loop is write-only to `pending/` and `rejected/`.
-- **Two vendors, always** — generator ≠ jury.
+- **The jury is a separate call** — it never sees the generator's session. Two
+  vendors is the default design, suspended while `models.jury.provider` is `anthropic`.
 - **Self-contained, enforced in layers** — `validateSelfContained` (a regex
   denylist) is a fast first pass that rejects obvious external requests at
   generation time; the real guarantee is a restrictive **CSP + sandboxed iframe**

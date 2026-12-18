@@ -6,7 +6,7 @@ description: Verify the vana app after changing it. Use aggressively — invoke 
 # verify — vana's change → validation cycle
 
 vana is an autonomous agent that generates web artworks in `identity/DNA.md`,
-juries them (OpenRouter), gates on human approval, and publishes to
+juries them (Claude or OpenRouter, per `models.jury.provider`), gates on human approval, and publishes to
 `vana.y-a-v-a.org`. It runs as a launchd daemon on this Mac Mini. Architecture:
 [`ARCHITECTURE.md`](../../../ARCHITECTURE.md). This skill is how you confirm a
 change didn't break it.
@@ -46,7 +46,7 @@ push, so a green check here means CI will pass too.
 ## Step 3 — Tier 1: live jury contract (only if you touched the jury)
 
 ```sh
-npm run test:live      # one real OpenRouter call (~$0.005); needs OPENROUTER_API_KEY
+npm run test:live      # one real call to the configured jury (~$0.23 Opus, ~$0.02 MiniMax)
 ```
 Confirms the configured jury model still exists, returns parseable JSON, and the
 verdict assembly holds against the real API. Skips cleanly if the key is absent.
@@ -83,7 +83,7 @@ To read a route's headers, use a GET (`curl -s -D - -o /dev/null <url>`):
 `curl -I` sends HEAD, which `handle()` doesn't route, so you'd see no CSP.
 
 Wakes run on a wall-clock schedule (`schedule` in `vana.config.json`, e.g.
-daily at 12:00 and 20:00), so a restart does **not** shift the next wake. Do check
+every hour on the hour), so a restart does **not** shift the next wake. Do check
 `npm run status` first, though: restarting *during* a wake kills it mid-run.
 
 ## Step 6 — Deploy surface (only if you changed the public site)
@@ -104,7 +104,8 @@ npm run verify:deploy    # curls vana.y-a-v-a.org: catalogue 200, CSP, work, jur
 
 These are load-bearing — a change must not regress them:
 - **Hard gate:** nothing reaches `workspace/published/` without human Approve.
-- **Two vendors:** generator (Anthropic) ≠ jury (OpenRouter).
+- **Separate jury:** its own session, never the generator's. Two vendors only while
+  `models.jury.provider` is `openrouter`; the owner chose `anthropic` for now.
 - **Self-contained:** works make zero external requests (regex first pass in
   `generator.ts` + CSP/sandbox at render). `jury.json` is **never** published.
 - **Untrusted ids validated:** HTTP ids pass `isValidId` before touching the FS.

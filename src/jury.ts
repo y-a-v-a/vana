@@ -1,8 +1,11 @@
+import { tmpdir } from "node:os";
+import { query, type SDKResultMessage } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
-import { loadConfig } from "./config.ts";
+import { activeJuryModel, loadConfig, type JuryConfig } from "./config.ts";
+import { getOpenRouterPricing, usageCostUsd } from "./cost.ts";
 import { loadDna } from "./dna.ts";
 import { catalogueDigest, loadCatalogue, type CatalogueEntry } from "./catalogue.ts";
-import type { GeneratedFiles } from "./generator.ts";
+import { generatorEnv, type GeneratedFiles } from "./generator.ts";
 
 // ── DNA §8.2 scoring weights (max weighted = 5×(3+3+2+1+1) = 50) ─────────────
 export const WEIGHTS = { novelty: 3, nuance: 3, narrative: 2, craft: 1, wit: 1 } as const;
@@ -258,7 +261,13 @@ export function parseJuryModelResponse(text: string): JuryModelResponse {
   return JuryModelSchema.parse(extractJson(text));
 }
 
-// ── OpenRouter call (integration) ────────────────────────────────────────────
+// ── Provider calls (integration) ─────────────────────────────────────────────
+// Both take the same two prompts and return the raw reply plus what it cost.
+interface JuryReply {
+  content: string;
+  costUsd: number;
+}
+
 export interface Usage {
   prompt_tokens: number;
   completion_tokens: number;
@@ -270,11 +279,12 @@ async function callOpenRouter(
   system: string,
   user: string,
   model: string,
-): Promise<{ content: string; usage: Usage }> {
+): Promise<JuryReply> {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) {
     throw new Error("OPENROUTER_API_KEY is required for the jury (see .env.example).");
   }
+  const pricing = await getOpenRouterPricing(model);
   const res = await fetch(OPENROUTER_URL, {
     method: "POST",
     headers: {
@@ -304,11 +314,51 @@ async function callOpenRouter(
   if (!content) throw new Error("OpenRouter returned no content");
   return {
     content,
-    usage: {
+    costUsd: usageCostUsd(pricing, {
       prompt_tokens: data.usage?.prompt_tokens ?? 0,
       completion_tokens: data.usage?.completion_tokens ?? 0,
-    },
+    }),
   };
+}
+
+/** One tool-less Claude turn on Vana's own key, isolated like the generator. */
+async function callAnthropic(
+  system: string,
+  user: string,
+  { model, effort }: JuryConfig["anthropic"],
+): Promise<JuryReply> {
+  let result: SDKResultMessage | null = null;
+  for await (const message of query({
+    prompt: user,
+    options: {
+      model,
+      effort,
+      systemPrompt: system,
+      tools: [],
+      maxTurns: 1,
+      cwd: tmpdir(),
+      env: generatorEnv(),
+      settingSources: [],
+      persistSession: false,
+    },
+  })) {
+    if (message.type === "result") result = message;
+  }
+  if (!result) throw new Error("Anthropic jury produced no result message");
+  if (result.subtype !== "success" || result.is_error) {
+    const why = "errors" in result ? result.errors.join("; ") : result.result;
+    throw new Error(`Anthropic jury failed (${result.subtype}): ${why.slice(0, 300)}`);
+  }
+  return { content: result.result, costUsd: result.total_cost_usd };
+}
+
+/**
+ * Fail before paying for a generation if the jury can't be reached. Only
+ * OpenRouter needs it: the Anthropic jury shares the generator's key and API.
+ */
+export async function juryPreflight(): Promise<void> {
+  const { jury } = loadConfig().models;
+  if (jury.provider === "openrouter") await getOpenRouterPricing(jury.openrouter.model);
 }
 
 /**
@@ -321,18 +371,20 @@ export function digestForJury(workId: string, entries: CatalogueEntry[] = loadCa
   return catalogueDigest(entries.filter((e) => e.id !== workId));
 }
 
-/** Grade a candidate. Returns the §8.4 verdict plus token usage for the fuse. */
+/** Grade a candidate with the configured jury. Returns the §8.4 verdict plus its cost for the fuse. */
 export async function juryCandidate(
   workId: string,
   files: GeneratedFiles,
-): Promise<{ verdict: JuryVerdict; usage: Usage }> {
+): Promise<{ verdict: JuryVerdict; costUsd: number }> {
   const cfg = loadConfig();
-  const { content, usage } = await callOpenRouter(
-    buildJurySystemAppend(loadDna()),
-    buildJuryTask(files, digestForJury(workId)),
-    cfg.models.jury,
-  );
+  const { jury } = cfg.models;
+  const system = buildJurySystemAppend(loadDna());
+  const task = buildJuryTask(files, digestForJury(workId));
+  const { content, costUsd } =
+    jury.provider === "anthropic"
+      ? await callAnthropic(system, task, jury.anthropic)
+      : await callOpenRouter(system, task, jury.openrouter.model);
   const model = parseJuryModelResponse(content);
-  const verdict = assembleVerdict(workId, model, cfg.models.jury, cfg.thresholds);
-  return { verdict, usage };
+  const verdict = assembleVerdict(workId, model, activeJuryModel(jury), cfg.thresholds);
+  return { verdict, costUsd };
 }

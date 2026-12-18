@@ -166,7 +166,8 @@ const STRIPPED_ENV = [
 ];
 
 /**
- * Environment for the generator's Claude Code subprocess: the inherited env
+ * Environment for Vana's Claude Code subprocesses (the generator, and the jury
+ * when its provider is "anthropic"): the inherited env
  * minus anything that could redirect it, with Vana's dedicated key as
  * ANTHROPIC_API_KEY. Pure, so the routing guarantee is unit-testable.
  */

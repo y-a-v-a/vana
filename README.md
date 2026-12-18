@@ -18,18 +18,19 @@ jury report.** The harness encodes no taste of its own — it *applies* the DNA.
 ## How it works
 
 ```
-DNA  →  generate (Claude Opus)  →  jury (independent model)  →  hard human gate  →  publish
+DNA  →  generate (Claude Opus)  →  jury (a separate model call)  →  hard human gate  →  publish
         a self-contained web work    scores it against the DNA   I approve from my   to vana.y-a-v-a.org
                                                                   phone over Tailscale
 ```
 
 - **Generator** — Claude Opus writes a single self-contained `index.html` (plus a
   motivation), in the DNA, with zero external requests.
-- **Jury** — a *different* vendor (an OpenRouter model) grades it against the DNA's
-  rubric. The harness, not the model, computes the gates and the verdict.
+- **Jury** — a separate model call grades it against the DNA's rubric: currently
+  Claude Opus 5.5 at medium effort, switchable to a different vendor via OpenRouter
+  ([how](#switching-the-jury)). The harness, not the model, computes the gates and the verdict.
 - **Hard gate** — nothing goes live without my approval. The jury's verdict stays
   private; the work, and its motivation, go public.
-- **Autonomous** — a daemon wakes twice a day, bounded by a time + dollar
+- **Autonomous** — a daemon wakes every hour, bounded by a time + dollar
   budget, and emails me when something clears the gate.
 
 The full as-built design is in **[ARCHITECTURE.md](ARCHITECTURE.md)**; the decision
@@ -52,6 +53,39 @@ notes on every run and treats them as binding direction; the jury never sees the
 
 Only rejection notes carry over to new works. Refine feedback applies to that one
 piece, and approvals teach nothing.
+
+## Switching the jury
+
+The jury runs either on Claude (Anthropic API) or on any OpenRouter model. Both are
+configured in [`vana.config.json`](vana.config.json); `provider` picks the active one:
+
+```json
+"jury": {
+  "provider": "anthropic",
+  "anthropic": { "model": "claude-opus-5-5", "effort": "medium" },
+  "openrouter": { "model": "minimax/minimax-m3" }
+}
+```
+
+**Back to OpenRouter:** set `"provider": "openrouter"`. **Back to Claude:** set it to
+`"anthropic"`. Then:
+
+```sh
+npm run test:live        # one real call to the jury you just selected
+npm run daemon:restart   # the daemon reads the config only at startup
+npm run daemon:logs      # the "up." line shows jury=openrouter:minimax/minimax-m3
+```
+
+Restart between wakes (`npm run status`), since a restart kills one in progress.
+
+- **Keys:** `anthropic` uses `VANA_ANTHROPIC_API_KEY`, the generator's key;
+  `openrouter` needs `OPENROUTER_API_KEY`.
+- **Cost:** roughly $0.23 per verdict on Opus 5.5 medium, $0.02 on MiniMax M3.
+- **Independence:** on `anthropic`, the same model makes and judges the work. The jury
+  still runs in a fresh session and never sees the generator's reasoning, but only
+  `openrouter` gives a second vendor's opinion.
+- **Scores:** the `thresholds` were tuned on MiniMax M3, so another jury may pass more
+  or fewer works. `jury_model` in each `jury.json` records who judged.
 
 ## Run it
 

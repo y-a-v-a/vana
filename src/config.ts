@@ -18,6 +18,30 @@ export const SECRETS_FILE =
   process.env.VANA_SECRETS_FILE?.trim() || resolve(homedir(), ".config/vana/secrets.env");
 loadDotenv({ path: SECRETS_FILE, override: true });
 
+const EffortSchema = z.enum(["low", "medium", "high", "xhigh", "max"]);
+
+/**
+ * Who judges. `provider` is the switch; both blocks stay filled in so flipping
+ * it is a one-word edit.
+ */
+export const JuryConfigSchema = z.object({
+  provider: z.enum(["anthropic", "openrouter"]),
+  anthropic: z.object({ model: z.string().min(1), effort: EffortSchema.optional() }),
+  openrouter: z.object({ model: z.string().min(1) }),
+});
+export type JuryConfig = z.infer<typeof JuryConfigSchema>;
+
+/** Model id of the active jury, as recorded in `jury.json`. */
+export function activeJuryModel(jury: JuryConfig): string {
+  return jury[jury.provider].model;
+}
+
+/** Human-readable active jury for the daemon log, e.g. "anthropic:claude-opus-5-5 (medium)". */
+export function describeJury(jury: JuryConfig): string {
+  const effort = jury.provider === "anthropic" ? ` (${jury.anthropic.effort ?? "default"})` : "";
+  return `${jury.provider}:${activeJuryModel(jury)}${effort}`;
+}
+
 const ConfigSchema = z.object({
   interval: z.object({ hours: z.number().positive() }),
   // Weekly wake schedule. When present it replaces `interval`, which stays as
@@ -38,8 +62,8 @@ const ConfigSchema = z.object({
     generator: z.string().min(1),
     // How hard the generator thinks. Unset = the model's own default, which
     // differs per model (Opus 5.5: medium; Opus 4.8: high).
-    generatorEffort: z.enum(["low", "medium", "high", "xhigh", "max"]).optional(),
-    jury: z.string().min(1),
+    generatorEffort: EffortSchema.optional(),
+    jury: JuryConfigSchema,
   }),
   thresholds: z.object({
     strong: z.number(),

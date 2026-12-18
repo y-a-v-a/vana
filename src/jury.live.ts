@@ -2,13 +2,16 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { juryCandidate, computeWeightedTotal, MAX_WEIGHTED, GATE_IDS } from "./jury.ts";
 import type { GeneratedFiles } from "./generator.ts";
+import { loadConfig } from "./config.ts";
 
-// TIER 1 — opt-in live contract test. Makes ONE real OpenRouter call (~$0.005)
-// to confirm the configured jury model still exists, still returns parseable
-// JSON, and that our extractJson + zod schema + verdict assembly all hold
+// TIER 1 — opt-in live contract test. Makes ONE real call to the configured
+// jury (`models.jury.provider`) to confirm its model still exists, still returns
+// parseable JSON, and that our extractJson + zod schema + verdict assembly all hold
 // against the real API. Run with `npm run test:live`. NOT part of `npm test`
 // (the filename is *.live.ts, not *.test.ts) so it never runs in CI or on a
-// normal change. Skips cleanly when OPENROUTER_API_KEY is absent.
+// normal change. Skips cleanly when that provider's key is absent.
+
+const KEY = loadConfig().models.jury.provider === "anthropic" ? "VANA_ANTHROPIC_API_KEY" : "OPENROUTER_API_KEY";
 
 const SCORE_KEYS = ["novelty", "nuance", "narrative", "craft", "wit"] as const;
 
@@ -30,10 +33,10 @@ const fixture: GeneratedFiles = {
 };
 
 test(
-  "live jury contract: a real OpenRouter call returns a usable verdict",
-  { skip: process.env.OPENROUTER_API_KEY ? false : "OPENROUTER_API_KEY not set" },
+  "live jury contract: a real call to the configured jury returns a usable verdict",
+  { skip: process.env[KEY] ? false : `${KEY} not set` },
   async () => {
-    const { verdict, usage } = await juryCandidate("2026-06-16-live-contract", fixture);
+    const { verdict, costUsd } = await juryCandidate("2026-06-16-live-contract", fixture);
 
     // gates are booleans
     for (const g of GATE_IDS) {
@@ -50,11 +53,11 @@ test(
     assert.ok(["strong", "borderline", "reject"].includes(verdict.verdict));
     assert.equal(verdict.work_id, "2026-06-16-live-contract");
     assert.ok(verdict.rationale.length > 0, "rationale present");
-    assert.ok(usage.prompt_tokens > 0 && usage.completion_tokens > 0, "usage reported");
+    assert.ok(costUsd > 0, "cost reported");
 
     console.error(
       `[test:live] ${verdict.jury_model}: ${verdict.verdict} ${verdict.weighted_total}/50 ` +
-        `(${usage.prompt_tokens}+${usage.completion_tokens} tok)`,
+        `($${costUsd.toFixed(4)})`,
     );
   },
 );

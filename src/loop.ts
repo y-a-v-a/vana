@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { loadConfig } from "./config.ts";
 import { isoDate, makeId } from "./ids.ts";
 import { generateCandidate, type GeneratedMeta, type GenerationResult } from "./generator.ts";
-import { juryCandidate, type Verdict, type JuryVerdict } from "./jury.ts";
-import { CostMeter, getOpenRouterPricing, usageCostUsd } from "./cost.ts";
+import { juryCandidate, juryPreflight, type Verdict, type JuryVerdict } from "./jury.ts";
+import { CostMeter } from "./cost.ts";
 import { upsertEntry, type CatalogueEntry } from "./catalogue.ts";
 import { commitAndPush } from "./git.ts";
 import { parkOrphan } from "./orphans.ts";
@@ -74,7 +74,7 @@ export async function runWake(opts: RunWakeOptions = {}): Promise<WakeResult> {
   const workRoot = ensureDirs(cfg);
   const today = isoDate(new Date());
   const meter = new CostMeter(join(cfg.abs.root, ".vana-state.json"), today, cfg.costFuse);
-  const juryPricing = await getOpenRouterPricing(cfg.models.jury);
+  await juryPreflight();
   const deadline = Date.now() + cfg.workBudget.minutes * 60_000;
   const push = opts.push ?? cfg.git.push;
 
@@ -102,8 +102,8 @@ export async function runWake(opts: RunWakeOptions = {}): Promise<WakeResult> {
 
       // 2. Identify + jury
       id = uniqueId(makeId(gen.files.meta.title, new Date()), (x) => lifecycleExists(cfg, x));
-      const { verdict, usage } = await juryCandidate(id, gen.files);
-      meter.add(usageCostUsd(juryPricing, usage));
+      const { verdict, costUsd: juryCostUsd } = await juryCandidate(id, gen.files);
+      meter.add(juryCostUsd);
       writeFileSync(join(stage, "jury.json"), JSON.stringify(verdict, null, 2) + "\n", "utf8");
 
       // 3. Route

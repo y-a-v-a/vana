@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { loadConfig } from "./config.ts";
+import { describeJury, loadConfig } from "./config.ts";
 import { runWake, type AcceptedContext } from "./loop.ts";
 import { sendCandidateEmail } from "./notify.ts";
 import { startDashboard } from "./dashboard.ts";
@@ -56,7 +56,7 @@ function main(): void {
   const cadence = cfg.schedule ? describeSchedule(cfg.schedule) : `every ${cfg.interval.hours}h`;
   console.log(
     `[daemon] ${ts()} up. wakes=${cadence} work-budget=${cfg.workBudget.minutes}min ` +
-      `fuse=$${cfg.costFuse.perWakeUsd}/wake $${cfg.costFuse.perDayUsd}/day generator=${cfg.models.generator} effort=${cfg.models.generatorEffort ?? "default"} jury=${cfg.models.jury}`,
+      `fuse=$${cfg.costFuse.perWakeUsd}/wake $${cfg.costFuse.perDayUsd}/day generator=${cfg.models.generator} effort=${cfg.models.generatorEffort ?? "default"} jury=${describeJury(cfg.models.jury)}`,
   );
 
   // Timers are re-armed in short ticks rather than one long setTimeout: a machine
