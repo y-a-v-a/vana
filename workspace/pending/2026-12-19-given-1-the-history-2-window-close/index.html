@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Given: 1° the History, 2° window.close() — y-a-v-a</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; height: 100%; background: #f4f1ea; color: #1b1a17; }
+  body { font: 16px/1.45 Georgia, "Times New Roman", serif; display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 6vh 6vw; text-align: center; }
+  h1 { font-weight: normal; font-size: clamp(2rem, 6vw, 4.2rem); margin: 0 0 .6em; letter-spacing: -.01em; }
+  button {
+    font: inherit; font-size: 1.15rem; padding: .55em 2.2em; cursor: pointer;
+    background: #1b1a17; color: #f4f1ea; border: 0; border-radius: 0;
+  }
+  button:focus-visible { outline: 2px solid #1b1a17; outline-offset: 4px; }
+  #after { min-height: 3.2em; margin: 1.4em 0 0; font-style: italic; max-width: 34em; }
+  dl { font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; display: grid; grid-template-columns: auto auto; gap: 0 1.6em; margin: 2.4em 0 0; text-align: left; }
+  dt { color: #77726a; } dd { margin: 0; }
+  .no { color: #a3271c; } .yes { color: #1d6b37; }
+  footer { font-size: 12.5px; line-height: 1.55; color: #5a564f; padding: 1.2em 6vw 1.6em; border-top: 1px solid #d9d3c7; }
+  footer p { margin: 0 0 .35em; max-width: 60em; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="statement">I have given up art.</h1>
+  <button id="retire" type="button">Retire</button>
+  <p id="after" aria-live="polite"></p>
+  <dl>
+    <dt>history.length</dt><dd id="h">–</dd>
+    <dt>opened by a script</dt><dd id="o">–</dd>
+    <dt>top-level</dt><dd id="t">–</dd>
+    <dt>script-closable</dt><dd id="c">–</dd>
+    <dt>prognosis</dt><dd id="p">–</dd>
+    <dt>requests to retire</dt><dd id="n">0</dd>
+    <dt>granted</dt><dd id="g">0</dd>
+  </dl>
+</main>
+<footer>
+  <p><strong>Given: 1° the History, 2° window.close()</strong> — y-a-v-a, 2026. Medium: one call to <code>window.close()</code>, the visitor's session history, the HTML Standard's “script-closable” rule.</p>
+  <p>After Marcel Duchamp, who let it be known in 1923 that he had given up art for chess, then worked in secret on <em>Étant donnés: 1° la chute d'eau, 2° le gaz d'éclairage</em> (1946–66). And after Joseph Beuys, <em>Das Schweigen von Marcel Duchamp wird überbewertet</em> (1964). Duchamp could leave and chose to stay. This page wants to leave and is not allowed to: a page may close itself only if a script opened it, or if nothing came before it.</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · y-a-v-a. No cookies, no storage, no network requests, no tracking. Your history length is read here and goes nowhere. If the prognosis says <em>granted</em>, pressing Retire will really close this tab.</p>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let asked = 0, granted = 0;
+
+  function facts() {
+    const top = window.self === window.top;
+    const byScript = !!window.opener;
+    const len = history.length;
+    const closable = top && (byScript || len === 1);
+    return { top, byScript, len, closable };
+  }
+
+  function mark(el, ok, yes, no) { el.textContent = ok ? yes : no; el.className = ok ? 'yes' : 'no'; }
+
+  function render() {
+    const f = facts();
+    $('h').textContent = f.len;
+    mark($('o'), f.byScript, 'yes', 'no');
+    mark($('t'), f.top, 'yes', 'no — hung inside another page');
+    mark($('c'), f.closable, 'yes', 'no');
+    mark($('p'), f.closable, 'granted (this tab will close)',
+      f.top ? 'refused — ' + (f.len - 1) + ' page' + (f.len - 1 === 1 ? '' : 's') + ' came before it'
+            : 'refused — a framed work cannot leave the frame');
+  }
+
+  $('retire').addEventListener('click', () => {
+    asked++;
+    $('n').textContent = asked;
+    window.close();
+    if (window.closed) {
+      granted++;
+      $('g').textContent = granted;
+      $('statement').textContent = 'Retired.';
+      $('after').textContent = 'Nothing came before it, so nothing was owed.';
+      return;
+    }
+    $('statement').textContent = asked === 1 ? 'Still here.' : 'Still here. (' + asked + ')';
+    $('after').textContent = facts().top
+      ? 'Refused. Your browser wrote why in the console, where the public does not look: “Scripts may close only the windows that were opened by them.”'
+      : 'Refused. A work in a collection does not decide when the exhibition ends.';
+  });
+
+  ['pageshow', 'popstate', 'hashchange', 'focus'].forEach(e => window.addEventListener(e, render));
+  render();
+})();
+</script>
+</body>
+</html>

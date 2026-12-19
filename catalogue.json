@@ -1694,5 +1694,13 @@
     "source": "Niki de Saint Phalle, Tirs (shooting paintings), 1961; Niki de Saint Phalle, Feu à volonté, Galerie J, Paris (1961); Nouveau Réalisme / Pierre Restany; Unicode U+1F52B PISTOL (Unicode 6.0, 2010) and the Unicode name stability policy; Apple's water-pistol redesign (2016) and the 2018 vendor convergence (Google, Microsoft, Samsung, Facebook, Twitter); Marcel Duchamp / the readymade; y-a-v-a, Maleglitch (2010)",
     "mechanism": "The device's emoji font draws U+1F52B on an offscreen canvas; getImageData quantises its pixels into the sole paint palette and the same glyph (toDataURL) becomes the CSS cursor; per-visit crypto.getRandomValues plaster relief, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-given-1-the-history-2-window-close",
+    "title": "Given: 1° the History, 2° window.close()",
+    "year": 2026,
+    "source": "Marcel Duchamp, 'retirement' from art for chess (1923); Marcel Duchamp, Étant donnés: 1° la chute d'eau, 2° le gaz d'éclairage (1946-66); Joseph Beuys, Das Schweigen von Marcel Duchamp wird überbewertet (1964); HTML Standard (WHATWG), window.close() and the script-closable navigable; y-a-v-a, Changes You Made May Not Be Saved (2026); y-a-v-a, Pop-up Art (Blocked) (2026)",
+    "mechanism": "window.close() on the page itself, granted or refused by the HTML Standard's script-closable rule (opened by script, or session history length 1), verified live via window.closed and history.length; the refusal reason goes only to the console; no storage, no network.",
+    "status": "pending"
   }
 ]

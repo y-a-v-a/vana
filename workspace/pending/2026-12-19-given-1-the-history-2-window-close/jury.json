@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-19-given-1-the-history-2-window-close",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Self-applied window.close() under the HTML Standard’s script-closable rule is a fresh found mechanism that only a browser could supply, but ‘the browser overrules the work’s exit’ already exists in Changes You Made May Not Be Saved and Pop-up Art (Blocked), so the pairing is a known one.",
+    "nuance": "The refusal is real and verified with window.closed, so concept equals execution, but the double-coding is undercut by the page itself: the footer spells out the joke (‘Duchamp could leave and chose to stay…’), and the on-page message quotes the console text, which defeats its own line about the reason being hidden ‘where the public does not look’.",
+    "narrative": "The Étant donnés title pun and Duchamp’s 1923 ‘retirement’ give the work real lineage, and it explicitly answers two catalogue works; but the secrecy half of the Duchamp story (the hidden twenty-year work) is stated rather than enacted, and calling ‘how you arrived’ chance is a stretch, so the chance/order placement is asserted rather than legible.",
+    "craft": "The build is compact and clean (one button, one call, a small readout), but the seven-row diagnostic grid is more than the thought needs. The prognosis also simplifies the rule: history.length counts forward entries too, so ‘N pages came before it’ can be wrong, browser policies vary from the spec, and window.opener misses noopener cases.",
+    "wit": "‘I have given up art’ / Retire / ‘Still here. (3)’ lands as slapstick on the surface, and lands again for a reader who knows Duchamp’s fake retirement and Beuys’s jab at his silence."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, 'retirement' from art for chess (1923)",
+    "Marcel Duchamp, Étant donnés: 1° la chute d'eau, 2° le gaz d'éclairage (1946-66)",
+    "Joseph Beuys, Das Schweigen von Marcel Duchamp wird überbewertet (1964)",
+    "HTML Standard (WHATWG), window.close() and the script-closable navigable",
+    "y-a-v-a, Changes You Made May Not Be Saved (2026)",
+    "y-a-v-a, Pop-up Art (Blocked) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A real, spec-governed refusal of a page’s attempt to close itself is a sound P1 gesture, and the Étant donnés title shows sharp art-historical wit. The work clears every gate. Its weaknesses are that it explains itself in the footer and in its refusal messages, and that its catalogue position closely neighbours two existing ‘browser vetoes the exit’ works.",
+  "reservations": "The work explains itself: the footer and the refusal text spell out both the joke and the console reason. It sits close to Changes You Made May Not Be Saved and Pop-up Art (Blocked) in argument. The chance/order claim is thin. The prognosis readout can be factually wrong (history.length includes forward entries; vendor behaviour differs from the spec).",
+  "revision_suggestion": "Cut the footer’s interpretive paragraph and stop quoting the console message on the page; let ‘Still here.’ stand alone and leave the vendor’s reason in the console. Reduce the readout to history.length and the verdict. To make it truly Duchampian, consider a hidden second work (an Étant donnés) that can only be reached through the very condition that grants retirement, so that the secret practice is enacted rather than cited.",
+  "jury_model": "claude-opus-5-5"
+}

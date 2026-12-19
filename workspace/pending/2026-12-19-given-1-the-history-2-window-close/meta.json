@@ -1,0 +1,15 @@
+{
+  "title": "Given: 1° the History, 2° window.close()",
+  "summary": "A page announces it has given up art and asks to retire; the browser lets it close only if nothing came before it in your history, so it is almost always told to stay.",
+  "mechanism": "window.close() on the page itself, granted or refused by the HTML Standard's script-closable rule (opened by script, or session history length 1), verified live via window.closed and history.length; the refusal reason goes only to the console; no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Marcel Duchamp, 'retirement' from art for chess (1923)",
+    "Marcel Duchamp, Étant donnés: 1° la chute d'eau, 2° le gaz d'éclairage (1946-66)",
+    "Joseph Beuys, Das Schweigen von Marcel Duchamp wird überbewertet (1964)",
+    "HTML Standard (WHATWG), window.close() and the script-closable navigable",
+    "y-a-v-a, Changes You Made May Not Be Saved (2026)",
+    "y-a-v-a, Pop-up Art (Blocked) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
