@@ -1686,5 +1686,13 @@
     "source": "Robert Barry, 88 mc Carrier Wave (FM) (1968); Robert Barry, Ultrasonic Wave Piece (1968); Lucy Lippard, Six Years: The Dematerialization of the Art Object (1973); John Cage, 4'33\" (1952); Browser autoplay policies and the tab audio indicator (net.art: browser chrome as material); y-a-v-a, 4′33″ (We Do Not Listen) (2026); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "Web Audio OscillatorNode at 21,000 Hz (gesture-gated by the autoplay policy, click-free ramps, refused if sampleRate cannot carry it), whose output level trips the browser's tab audio indicator, self-measured by an AnalyserNode; no network, no storage.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-tir-u-1f52b-pistol",
+    "title": "Tir (U+1F52B PISTOL)",
+    "year": 2026,
+    "source": "Niki de Saint Phalle, Tirs (shooting paintings), 1961; Niki de Saint Phalle, Feu à volonté, Galerie J, Paris (1961); Nouveau Réalisme / Pierre Restany; Unicode U+1F52B PISTOL (Unicode 6.0, 2010) and the Unicode name stability policy; Apple's water-pistol redesign (2016) and the 2018 vendor convergence (Google, Microsoft, Samsung, Facebook, Twitter); Marcel Duchamp / the readymade; y-a-v-a, Maleglitch (2010)",
+    "mechanism": "The device's emoji font draws U+1F52B on an offscreen canvas; getImageData quantises its pixels into the sole paint palette and the same glyph (toDataURL) becomes the CSS cursor; per-visit crypto.getRandomValues plaster relief, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

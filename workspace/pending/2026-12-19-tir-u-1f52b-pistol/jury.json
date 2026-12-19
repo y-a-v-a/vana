@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-19-tir-u-1f52b-pistol",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 2,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using the vendor-drawn emoji glyph as the paint source is a fresh found object. The mechanism is familiar, though: canvas fillText plus getImageData readback is already in the catalogue (Book from the Sky, Autographic, No. 5), so this is a fresh found object on a seen mechanism.",
+    "nuance": "Concept and execution are largely one object: the paint really is the vendor's pixels, and the cursor really is the glyph. But the cartel note spells out the whole argument (‘This page contains no paint and no picture of a gun: only the code point’), and the surface gag of shooting with a water pistol leans on that text to land. The result is a competent single-plus reading, not restraint.",
+    "narrative": "It names Maleglitch and the browser-chrome works as the prior works it answers, and the move from detecting what the vendor draws to painting with it is real. The chance/order placement (random shot, fixed platform palette) is stated rather than staged. Saint Phalle's own charge, aggression against patriarchal and art-world authority, is only gestured at through ‘Wounded 0’.",
+    "craft": "The page works and the muzzle-hotspot detection is a nice touch, but much of the build is mimetic decoration: 9,000 plaster specks, drop-shadowed gradients and chip highlights. The advertised no-glyph fallback is also dubious, because a missing emoji usually renders as an opaque tofu box, which would still yield a black palette rather than ‘no ammunition’.",
+    "wit": "The jokes land twice. On the surface, a water pistol makes a painting bleed lime and orange. On re-reading, the permanent ‘Wounded 0’ and ‘Edition: one per vendor’ carry the sanitisation and market jokes dryly."
+  },
+  "weighted_total": 30,
+  "verdict": "borderline",
+  "references_named": [
+    "Niki de Saint Phalle, Tirs (shooting paintings), 1961",
+    "Niki de Saint Phalle, Feu à volonté, Galerie J, Paris (1961)",
+    "Nouveau Réalisme / Pierre Restany",
+    "Unicode U+1F52B PISTOL (Unicode 6.0, 2010) and the Unicode name stability policy",
+    "Apple's water-pistol redesign (2016) and the 2018 vendor convergence",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A clean, ethically sound restaging of the Tirs in which the device's emoji font supplies both weapon and pigment. Its core insight is sharp: the character's name is immutable while its glyph was corporately disarmed. It is held back by a familiar canvas-readback mechanism and by a cartel note that explains the joke in full. The build also invests heavily in decorative plaster rendering.",
+  "reservations": "The cartel note does the conceptual work the mechanism should do alone (P7). The plaster texture, shadows and chips are illustrative decoration rather than argument. The ‘no glyph, no bleed’ claim is likely false in practice, since tofu or .notdef boxes render opaque and would yield ink-black paint. Saint Phalle's anti-patriarchal violence is flattened into a corporate-design gag.",
+  "revision_suggestion": "Cut the explanatory note down to the immutable-name line and let the swatches and ‘Wounded 0’ carry the reading. Strip the plaster down to flat white pockets. Detect the missing glyph honestly by comparing against a .notdef reference, as Book from the Sky does. Consider putting the Unicode name and the vendor's glyph in visible tension on the page itself, for example the word PISTOL bleeding toy-coloured paint, so the disarmament is enacted rather than narrated.",
+  "jury_model": "claude-opus-5-5"
+}
