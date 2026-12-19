@@ -1,0 +1,14 @@
+{
+  "title": "Skied",
+  "summary": "Your monitor is the Royal Academy wall and your browser window the picture: drag it on the line and it sells, leave it high and it is skied.",
+  "mechanism": "window.screenY + (outerHeight - innerHeight) + getBoundingClientRect against screen.availTop/availHeight, polled every 250 ms (windows fire no move event), sets the painting's hang height, verdict, price and red sold dot; per-visit canvas held in RAM only, no storage, no network.",
+  "principles": ["P1", "P4", "P5", "P6", "P7", "P3", "P8"],
+  "references": [
+    "Royal Academy Summer Exhibition (1769– ): 'on the line' and 'skied'",
+    "Pietro Antonio Martini after Johann Heinrich Ramberg, The Exhibition of the Royal Academy, 1787",
+    "Brian O'Doherty, Inside the White Cube: The Ideology of the Gallery Space (1976)",
+    "y-a-v-a, Hierarchy of Genres (2026)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skied</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    background: #5b1d1f;
+    color: #1b1b1b;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+    flex-wrap: wrap;
+  }
+  .frame {
+    padding: 14px;
+    background: linear-gradient(135deg, #8a6a1f, #e2c56b 30%, #9b7a26 55%, #f0d98a 75%, #7d5f19);
+    box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 0 0 3px #5e4510;
+  }
+  canvas { display: block; width: 240px; height: 180px; box-shadow: inset 0 0 0 1px #000; }
+  .label {
+    background: #f6f2e8; padding: 12px 14px; width: 230px;
+    font-size: 12px; line-height: 1.45; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  }
+  .label b { font-size: 13px; }
+  .hang { margin-top: 8px; padding-top: 8px; border-top: 1px solid #c9c0aa; }
+  #verdict { font-variant: small-caps; letter-spacing: .06em; font-size: 15px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+         background: #c8102e; vertical-align: -1px; margin-left: 4px; visibility: hidden; }
+  .hint { color: #6b6455; font-style: italic; }
+  footer {
+    position: fixed; left: 0; right: 0; bottom: 8px; text-align: center;
+    color: #d9b9b0; font-size: 11px; opacity: .8;
+  }
+</style>
+</head>
+<body>
+  <div class="frame"><canvas id="c" width="480" height="360" aria-label="A landscape, oil on pixels"></canvas></div>
+  <div class="label">
+    <b>Landscape</b><br>
+    <span id="cat"></span>, Summer Exhibition<br>
+    y-a-v-a, 2026<br>
+    Pixels on screen<br>
+    Hung by: your window manager
+    <div class="hang">
+      <span id="verdict">—</span><span class="dot" id="dot" title="sold"></span><br>
+      <span id="height"></span><br>
+      <span id="price"></span><br>
+      <span class="hint">To rehang, move the window.</span>
+    </div>
+  </div>
+  <footer>
+    <i>Skied</i> — y-a-v-a, 2026. After the Royal Academy Summer Exhibition hang (est. 1769) and P. A. Martini after J. H. Ramberg,
+    <i>The Exhibition of the Royal Academy, 1787</i>. CC BY-SA 4.0. No cookies, no storage, no network.
+  </footer>
+<script>
+(() => {
+  // The painting: an anonymous entry, painted per visit and kept only in RAM.
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  const r = Math.random, W = c.width, H = c.height, hz = H * (0.55 + r() * 0.15);
+  const sky = x.createLinearGradient(0, 0, 0, hz);
+  sky.addColorStop(0, `hsl(${205 + r()*15},40%,${45 + r()*10}%)`);
+  sky.addColorStop(1, `hsl(${35 + r()*15},45%,80%)`);
+  x.fillStyle = sky; x.fillRect(0, 0, W, hz);
+  for (let i = 0; i < 90; i++) {           // clouds, after nobody in particular
+    x.fillStyle = `rgba(250,246,236,${0.05 + r()*0.12})`;
+    x.beginPath(); x.ellipse(r()*W, r()*hz*0.7, 20 + r()*50, 8 + r()*18, 0, 0, 7); x.fill();
+  }
+  x.fillStyle = `hsl(${85 + r()*30},30%,${22 + r()*8}%)`; x.fillRect(0, hz, W, H - hz);
+  for (let i = 0; i < 160; i++) {          // grass, in the manner of the Academy
+    x.fillStyle = `hsla(${70 + r()*40},35%,${15 + r()*25}%,.5)`;
+    x.fillRect(r()*W, hz + r()*(H - hz), 2 + r()*14, 2 + r()*3);
+  }
+  x.fillStyle = 'rgba(30,28,20,.75)';
+  for (let i = 0, n = 1 + (r()*3|0); i < n; i++) {   // cattle, optional
+    const cx = r()*W, cy = hz + 10 + r()*(H - hz - 30);
+    x.fillRect(cx, cy, 18, 8); x.fillRect(cx + 16, cy - 3, 6, 6);
+    x.fillRect(cx + 2, cy + 8, 2, 5); x.fillRect(cx + 13, cy + 8, 2, 5);
+  }
+
+  const catNo = 1 + (r() * 1500 | 0), guineas = [50, 80, 120, 150, 200][r()*5|0];
+  document.getElementById('cat').textContent = 'No. ' + catNo.toLocaleString('en-GB');
+  const $ = id => document.getElementById(id);
+
+  // The hang: where the canvas actually sits on the wall that is your screen.
+  let last = '';
+  function hang() {
+    const rect = c.getBoundingClientRect();
+    const chrome = Math.max(0, window.outerHeight - window.innerHeight);
+    const top = screen.availTop || 0, wall = screen.availHeight || screen.height;
+    const centre = window.screenY + chrome + rect.top + rect.height / 2;
+    const up = 1 - (centre - top) / wall;          // 0 = skirting board, 1 = ceiling
+    const key = up.toFixed(3);
+    if (key === last) return; last = key;
+
+    let verdict, price, sold = false;
+    if (up > 1 || up < 0) {
+      verdict = 'Not hung';
+      price = 'In another room (another monitor).';
+    } else if (up > 0.62) {
+      verdict = 'Skied';
+      price = guineas + ' guineas. Unsold: not visible from the floor.';
+    } else if (up < 0.38) {
+      verdict = 'Floored';
+      price = guineas + ' guineas. Unsold: seen mostly by shoes.';
+    } else {
+      verdict = 'On the line';
+      price = guineas + ' guineas. Sold.';
+      sold = true;
+    }
+    $('verdict').textContent = verdict;
+    $('height').textContent = Math.round(up * 100) + '% up the wall';
+    $('price').textContent = price;
+    $('dot').style.visibility = sold ? 'visible' : 'hidden';
+    document.title = verdict === 'Skied' ? 'Skied' : 'Skied (' + verdict.toLowerCase() + ')';
+  }
+  // Windows have no 'move' event; the committee checks the wall four times a second.
+  hang(); setInterval(hang, 250); addEventListener('resize', hang);
+})();
+</script>
+</body>
+</html>

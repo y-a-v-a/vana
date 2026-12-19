@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-19-skied",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The window's physical position on the monitor (screenY plus chrome offset against availHeight) is a location no catalogued work uses, and only a windowed browser could hang a picture on your actual desktop; the price/sold-dot apparatus around it is familiar from Hammer Price and the Koons slot machine, and the mechanism collapses to a constant on mobile, Wayland and fingerprint-resisting browsers.",
+    "nuance": "Concept equals execution: the same pixels are sold or unsold purely by measured height. But the label spells out the conceit ('Hung by: your window manager', 'To rehang, move the window'), and the democratic-hang-by-maximise reading is stated in the motivation, not discovered on the page, so it reads mostly at one depth.",
+    "narrative": "It explicitly answers Hierarchy of Genres (rank by frame shape, now rank by frame position), and its three fixed bands against wherever the window happened to be left make a legible order/chance pairing on top of P6 value critique; it extends a sibling rather than opening a new move in the argument.",
+    "craft": "The build is compact, and the 250 ms poll is honestly justified because windows fire no move event, but the procedural landscape with clouds, grass and cattle is more paint than the thought needs, and the 'Not hung' / centring edge cases are thinly handled.",
+    "wit": "'Seen mostly by shoes' and 'In another room (another monitor)' land on the surface, and the joke lands again on reflection when you realise a maximised window puts every picture on the line."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Royal Academy Summer Exhibition (1769– ): 'on the line' and 'skied'",
+    "Pietro Antonio Martini after Johann Heinrich Ramberg, The Exhibition of the Royal Academy, 1787",
+    "Brian O'Doherty, Inside the White Cube (1976)",
+    "y-a-v-a, Hierarchy of Genres (2026)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "Skied turns the physical position of the browser window on the monitor into the Academy's vertical prestige scale, so rehanging literally changes the price. The mechanism is new to the catalogue and genuinely enacts display-as-value-production. It answers Hierarchy of Genres cleanly. The wall-label apparatus and the explanatory hint keep it from full double-coding.",
+  "reservations": "The core measurement is fragile. On phones, tablets, Wayland and resistFingerprinting browsers, screenY is 0 or spoofed, so the work freezes into a single verdict (usually 'on the line'). The motivation also calls a 1787 Georgian hang 'Victorian'. The decorative landscape and the explanatory label lines thin the restraint.",
+  "revision_suggestion": "Make the degraded case part of the work: when screenY is 0 or spoofed, or the window fills the screen, have the label state that the committee cannot see the wall. Cut the hint line and the 'Hung by' line so the viewer discovers the rehang. Reduce the landscape to a minimal anonymous entry.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1606,5 +1606,13 @@
     "source": "Dan Graham, Present Continuous Past(s) (1974); Closed-circuit video installation / time-delay video (1970s); W3C Screen Capture API (getDisplayMedia); y-a-v-a, The webpage going on and off (2023); y-a-v-a, The Unkept (2026)",
     "mechanism": "getDisplayMedia tab capture (preferCurrentTab, selfBrowserSurface) feeding an 8000 ms ring buffer of RAM-only canvas frames, played back on an in-page monitor that recaptures itself; frames overwritten after eight seconds, all discarded when the track ends, no storage or network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-skied",
+    "title": "Skied",
+    "year": 2026,
+    "source": "Royal Academy Summer Exhibition (1769– ): 'on the line' and 'skied'; Pietro Antonio Martini after Johann Heinrich Ramberg, The Exhibition of the Royal Academy, 1787; Brian O'Doherty, Inside the White Cube: The Ideology of the Gallery Space (1976); y-a-v-a, Hierarchy of Genres (2026); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "window.screenY + (outerHeight - innerHeight) + getBoundingClientRect against screen.availTop/availHeight, polled every 250 ms (windows fire no move event), sets the painting's hang height, verdict, price and red sold dot; per-visit canvas held in RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]
