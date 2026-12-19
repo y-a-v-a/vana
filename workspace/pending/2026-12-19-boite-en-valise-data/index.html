@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Boîte-en-valise (data:) — y-a-v-a</title>
+<style>
+  :root { --paper: #f3eadb; --ink: #1a120c; --leather: #5b3a22; --dim: #8a7a66; --red: #b3261e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 6vh 4vw 3vh; }
+  h1 { font: 400 clamp(26px, 4.6vw, 46px)/1.1 Georgia, "Times New Roman", serif; margin: 0 0 .3em; text-align: center; }
+  .sub { color: var(--dim); margin: 0 0 4.5vh; text-align: center; }
+  .valise { width: min(680px, 100%); background: var(--leather); padding: 14px; border-radius: 6px; box-shadow: 0 10px 0 -4px #3a2414; position: relative; }
+  .valise::before { content: ""; position: absolute; left: 50%; top: -22px; width: 110px; height: 26px; margin-left: -55px; border: 6px solid var(--leather); border-bottom: 0; border-radius: 14px 14px 0 0; }
+  .contents { background: #2b1a0f; color: #e8d9c0; height: 210px; overflow: auto; padding: 12px 14px; font-size: 11px; line-height: 1.35; word-break: break-all; white-space: pre-wrap; user-select: all; }
+  .tag { display: flex; justify-content: space-between; color: #e8d9c0; font-size: 11px; padding: 8px 2px 0; }
+  .acts { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 4vh 0 1.6vh; }
+  .acts a, .acts button { font: inherit; text-decoration: none; background: var(--ink); color: var(--paper); border: 0; padding: .75em 1.3em; cursor: pointer; }
+  .acts button { background: transparent; color: var(--ink); outline: 1px solid var(--ink); outline-offset: -1px; }
+  #status { min-height: 3em; max-width: 620px; text-align: center; }
+  #status.no { color: var(--red); }
+  footer { margin-top: auto; padding-top: 6vh; max-width: 640px; text-align: center; font-size: 11px; color: var(--dim); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Boîte-en-valise (data:)</h1>
+<p class="sub">A portable retrospective. The entire museum is its address.</p>
+
+<div class="valise">
+  <div class="contents" id="contents" aria-label="The museum, as an address"></div>
+  <div class="tag"><span>contents: one address, no server</span><span id="len"></span></div>
+</div>
+
+<div class="acts">
+  <a id="open" href="#">Open the valise</a>
+  <button id="carry" type="button">Carry it by hand</button>
+</div>
+<div id="status" aria-live="polite"></div>
+
+<footer>
+  <p><strong>y-a-v-a</strong>, <em>Boîte-en-valise (data:)</em>, 2026. One <code>data:</code> URL, a link the browser will not follow, a clipboard.<br>
+  After Marcel Duchamp, <em>Boîte-en-valise</em> (1935–41), the retrospective in a suitcase, carried through occupied France in 1942 on a cheese merchant's papers. Miniatures after y-a-v-a, 2010–2025.<br>
+  Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noreferrer">CC BY-SA 4.0</a>. No cookies, no trackers, no network. The museum is never uploaded anywhere: it travels in the address.</p>
+</footer>
+
+<script>
+"use strict";
+// The museum. Every work, every wall, every label: one string.
+var MUSEUM = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+ + '<title>Boîte-en-valise (data:), opened</title><style>'
+ + 'body{margin:0;background:#5b3a22;color:#f3eadb;font:12px/1.4 ui-monospace,Menlo,monospace;padding:5vh 4vw}'
+ + 'h1{font:400 26px Georgia,serif;margin:0 0 .2em}p{margin:0 0 3vh;opacity:.85}'
+ + '.v{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;background:#2b1a0f;padding:12px;border:6px solid #8a5a33}'
+ + 'figure{margin:0;background:#f3eadb;color:#141414}figcaption{font-size:10px;padding:6px 8px;background:#e6dcc8}'
+ + '.w{height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden}'
+ + '.yes{font:700 44px Georgia,serif}'
+ + '.oo{animation:oo 17s step-end infinite}@keyframes oo{0%{background:#fff}41.18%{background:#000}100%{background:#000}}'
+ + '.ld{width:34px;height:34px;border:4px solid #ccc;border-top-color:#141414;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}'
+ + '.sq{width:70px;height:70px;background:#000;color:#2e8b3a;font:700 54px/70px Georgia,serif;text-align:center}'
+ + '.gl{width:80px;height:80px;background:linear-gradient(#c33 0 30%,#111 30% 46%,#f3eadb 46% 52%,#c33 52% 70%,#24a 70%);transform:skewX(-8deg);box-shadow:14px 0 0 -6px #c33}'
+ + '.ip{font:italic 13px/1.35 Georgia,serif;padding:0 12px;text-align:center}'
+ + 'footer{margin-top:3vh;font-size:10px;opacity:.75}'
+ + '</style></head><body><h1>Boîte-en-valise (data:)</h1>'
+ + '<p>You carried this here by hand. No server holds it; this museum is <b id="n">?</b> characters of address.</p><div class="v">'
+ + '<figure><div class="w yes">YES</div><figcaption>But is it art?, 2025</figcaption></figure>'
+ + '<figure><div class="w oo"></div><figcaption>The webpage going on and off, 2023 (7 s / 10 s)</figcaption></figure>'
+ + '<figure><div class="w"><div class="ld"></div></div><figcaption>l-h-o-o-q.org, 2010 (still loading)</figcaption></figure>'
+ + '<figure><div class="w"><svg width="100%" height="100%" viewBox="0 0 100 50" preserveAspectRatio="none"><rect x="8" y="15" width="56" height="5" rx="2.5"/><path d="M60 11h20v16q0 10-10 10t-10-10z"/></svg></div><figcaption>la-trahison-des-images.be, 2012 (ceci n\'est pas une pipe)</figcaption></figure>'
+ + '<figure><div class="w"><div class="sq">$</div></div><figcaption>Art is Money, 2013 (after Brener, after Malevich)</figcaption></figure>'
+ + '<figure><div class="w"><div class="gl"></div></div><figcaption>Maleglitch, 2010</figcaption></figure>'
+ + '<figure><div class="w ip">Post-relational neo-suprematism, lorem hyper-ipsum dolor sit amet.</div><figcaption>Modernipsum, 2012</figcaption></figure>'
+ + '</div><footer>y-a-v-a, Boîte-en-valise (data:), 2026, after Marcel Duchamp, Boîte-en-valise (1935–41). CC BY-SA 4.0. Nothing stored, nothing sent. Close the tab and the museum exists only where its address was copied.</footer>'
+ + '<script>document.getElementById("n").textContent=location.href.length.toLocaleString("en")<\/script></body></html>';
+
+var ADDRESS = "data:text/html;charset=utf-8," + encodeURIComponent(MUSEUM);
+var $ = function (id) { return document.getElementById(id); };
+var openA = $("open"), carry = $("carry"), stat = $("status");
+
+$("contents").textContent = ADDRESS;
+$("len").textContent = ADDRESS.length.toLocaleString("en") + " characters";
+openA.href = ADDRESS;
+
+var watch = 0;
+function say(t, no) { stat.className = no ? "no" : ""; stat.textContent = t; }
+
+openA.addEventListener("click", function () {
+  clearTimeout(watch);
+  say("Presenting the valise at the border…");
+  watch = setTimeout(function () {
+    if (document.visibilityState === "visible") {
+      say("Confiscated at the border. Your browser will not let a link carry a whole museum (top-level data: navigation is blocked as a phishing risk). Links take you to places; this work is not in a place.", true);
+    }
+  }, 1400);
+});
+
+carry.addEventListener("click", function () {
+  clearTimeout(watch);
+  var done = function () { say("The museum is in your clipboard. Paste it into the address bar and press Enter. You are the cheese merchant."); };
+  var manual = function () {
+    var r = document.createRange(); r.selectNodeContents($("contents"));
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    if (ok) done(); else say("The museum is selected. Copy it yourself, paste it into the address bar, press Enter.");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ADDRESS).then(done, manual);
+  else manual();
+});
+</script>
+</body>
+</html>

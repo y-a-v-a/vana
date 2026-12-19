@@ -1646,5 +1646,13 @@
     "source": "Marcel Duchamp, Tzanck Check (1919); Marcel Duchamp / the readymade; HTML Standard (WHATWG), structured clone with transfer / detached ArrayBuffer; The NFT / blockchain double-spend discourse; y-a-v-a, Art is Money (2013); y-a-v-a, The Original (2026); y-a-v-a, Hammer Price (2026)",
     "mechanism": "MessageChannel postMessage with a transfer list moves the cheque's only pixel buffer between two parties, detaching the sender's copy (byteLength 0); re-spending the detached stub throws a vendor-worded DataCloneError; canvases render only from attached bytes, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-boite-en-valise-data",
+    "title": "Boîte-en-valise (data:)",
+    "year": 2026,
+    "source": "Marcel Duchamp, Boîte-en-valise (1935–41); Marcel Duchamp, crossing occupied France as a cheese merchant (1942); Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Browser blocking of top-level data: URL navigation (Chrome 60, Firefox 59, 2017–18); y-a-v-a, But is it art? (2025); y-a-v-a, The webpage going on and off (2023); y-a-v-a, l-h-o-o-q.org (2010); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Art is Money (2013); y-a-v-a, Maleglitch (2010); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "A self-contained museum encoded as a data:text/html URL; browsers block top-level link navigation to data: HTML (anti-phishing policy), leaving the clipboard and a manual address-bar paste as the only route in; no server, no storage, no network.",
+    "status": "pending"
   }
 ]

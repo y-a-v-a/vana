@@ -1,0 +1,52 @@
+{
+  "work_id": "2026-12-19-boite-en-valise-data",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The work finds a new web-native found object the catalogue lacks: the 2017–18 browser block on top-level data: navigation, turned into a customs border for a museum that exists only as an address; this is a fresh mechanism and a new ontology of ‘no location’, though the self-contained, page-as-its-own-material move echoes The Original and Print Gallery.",
+    "nuance": "Concept and execution are one object, since the refused link and the clipboard paste really are the border and the smuggling, but the red status message spells out the argument (‘Links take you to places; this work is not in a place’, ‘You are the cheese merchant’), so the page explains its own joke instead of letting it land double-coded.",
+    "narrative": "It answers Duchamp’s Boîte-en-valise and enacts rather than states it: the catalogue folds y-a-v-a’s own works (l-h-o-o-q, Creed page, Magritte stretch, Art is Money, Maleglitch) into one portable string, a self-retrospective move the twenty-year argument lacked; the order-axis placement (‘deterministic, byte-identical’) is asserted rather than staged, which holds it at 4.",
+    "craft": "The build is clean and self-contained, with a nice touch in the inner page counting its own location.href length, but the 1400 ms visibility-timeout guess at the block is a heuristic, and the hand-made CSS miniatures and execCommand fallback add slightly more than the thought requires.",
+    "wit": "‘A museum confiscated at customs’ lands on the surface, and lands again on re-reading when the opened museum reports its weight in characters of address; the punchline is partly delivered by explanatory status copy rather than the mechanism alone."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, Boîte-en-valise (1935–41)",
+    "Marcel Duchamp, crossing occupied France as a cheese merchant (1942)",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "Browser blocking of top-level data: URL navigation (Chrome 60, Firefox 59, 2017–18)",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, l-h-o-o-q.org (2010)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuinely web-native readymade: the browser’s anti-phishing refusal of data: links becomes Duchamp’s border, and the human paste into the address bar becomes the smuggling, so the mechanism enacts the idea. Folding y-a-v-a’s own catalogue into a single serverless string is a strong narrative move and fits the open-license, no-location ethic. It is held back by on-page copy that explains the conceit, and by a timing heuristic standing in for actual detection of the block.",
+  "reservations": "The status messages narrate the argument (‘this work is not in a place’, ‘You are the cheese merchant’), which weakens double-coding. The ‘Confiscated’ verdict is inferred from a 1400 ms visibility timeout, not detected, so it could fire falsely or misdescribe browsers whose policy differs. The chance/order placement is claimed rather than staged.",
+  "revision_suggestion": "Cut the explanatory clauses so the confiscation shows only as a terse customs stamp (e.g. ‘REFUSED: data:’) and let the viewer infer the rest. Drop or soften the timeout verdict in favour of a neutral border notice. Consider making the miniatures even barer, perhaps just titles, so the suitcase’s weight in characters remains the only spectacle.",
+  "jury_model": "claude-opus-5-5"
+}
