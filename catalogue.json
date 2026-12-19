@@ -1614,5 +1614,13 @@
     "source": "Royal Academy Summer Exhibition (1769– ): 'on the line' and 'skied'; Pietro Antonio Martini after Johann Heinrich Ramberg, The Exhibition of the Royal Academy, 1787; Brian O'Doherty, Inside the White Cube: The Ideology of the Gallery Space (1976); y-a-v-a, Hierarchy of Genres (2026); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "window.screenY + (outerHeight - innerHeight) + getBoundingClientRect against screen.availTop/availHeight, polled every 250 ms (windows fire no move event), sets the painting's hang height, verdict, price and red sold dot; per-visit canvas held in RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-escaping-criticism-picture-in-picture",
+    "title": "Escaping Criticism (Picture-in-Picture)",
+    "year": 2026,
+    "source": "Pere Borrell del Caso, Escaping Criticism (Huyendo de la crítica), 1874; Trompe-l'œil tradition (Zeuxis and Parrhasius, Pliny's Natural History); Peter Bürger, Theory of the Avant-Garde (1974), art returned to the praxis of life; W3C Picture-in-Picture API; HTML Standard (WHATWG), user activation: the Esc key is excluded; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Inside the White Cube (2026)",
+    "mechanism": "Canvas captureStream() into a hidden video with requestPictureInPicture(); enter/leavepictureinpicture events empty and refill the wall while a live in-canvas plaque counts time at large; Esc is refused because it is excluded from user activation; RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

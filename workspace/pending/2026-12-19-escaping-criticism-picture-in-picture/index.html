@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escaping Criticism (Picture-in-Picture) — y-a-v-a</title>
+<style>
+  :root { --wall:#d8d2c6; --ink:#2b2622; --soft:#6d655c; }
+  html, body { margin:0; background:var(--wall); color:var(--ink);
+    font:15px/1.5 Georgia, "Times New Roman", serif; }
+  main { min-height:100vh; box-sizing:border-box; padding:9vh 1.2rem 3rem;
+    display:flex; flex-direction:column; align-items:center; gap:2.4rem; }
+  .hang { position:relative; width:min(340px,76vw); aspect-ratio:4/5; }
+  .nail { position:absolute; top:-26px; left:50%; width:7px; height:7px; margin-left:-3.5px;
+    border-radius:50%; background:#6b6358; box-shadow:0 1px 1px rgba(0,0,0,.35); }
+  .ghost { position:absolute; inset:0; background:#e6e1d7;
+    box-shadow:0 0 0 1px rgba(0,0,0,.035); opacity:0; transition:opacity 1.4s; }
+  canvas#p { position:absolute; inset:0; width:100%; height:100%; cursor:pointer;
+    box-shadow:0 16px 30px rgba(0,0,0,.30), 0 2px 4px rgba(0,0,0,.25); transition:opacity .7s; }
+  body.out canvas#p { opacity:0; pointer-events:none; }
+  body.out .ghost { opacity:1; }
+  video#v { position:fixed; left:0; bottom:0; width:2px; height:2px; opacity:0; pointer-events:none; }
+  .label { width:min(340px,76vw); font-size:13px; color:var(--ink); }
+  .label h1 { font-size:15px; font-weight:normal; font-style:italic; margin:0 0 .3rem; }
+  .label p { margin:.15rem 0; }
+  .label .soft { color:var(--soft); }
+  #loc { margin-top:.6rem; min-height:2.9em; }
+  button { font:inherit; font-size:13px; margin-top:.8rem; padding:.35rem .9rem; cursor:pointer;
+    background:transparent; color:var(--ink); border:1px solid var(--ink); border-radius:0; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  #say { font-size:12px; color:var(--soft); min-height:1.5em; margin-top:.5rem; }
+  footer { font-size:11px; color:var(--soft); text-align:center; max-width:36rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hang">
+    <div class="nail" aria-hidden="true"></div>
+    <div class="ghost" aria-hidden="true"></div>
+    <canvas id="p" width="480" height="600" role="img"
+      aria-label="An empty gilt frame around a dark, cracked varnish ground. Its subject has already left."></canvas>
+  </div>
+
+  <div class="label">
+    <h1>Escaping Criticism (Picture-in-Picture), 2026</h1>
+    <p>y-a-v-a, after Pere Borrell del Caso, <i>Escaping Criticism</i> (<i>Huyendo de la crítica</i>), 1874</p>
+    <p class="soft">Canvas element, MediaStream, one always-on-top operating-system window</p>
+    <p class="soft">The boy left the frame in 1874. Now the frame is following.</p>
+    <p id="loc">Location: in the collection.</p>
+    <button id="go" type="button">Let it escape</button>
+    <div id="say" aria-live="polite"></div>
+  </div>
+
+  <footer>
+    CC BY-SA 4.0 — y-a-v-a (yet another visual artist). After Pere Borrell del Caso, <i>Escaping Criticism</i>, 1874.<br>
+    No cookies, no tracking, no network requests. Escapes are counted in memory and forgotten when the tab closes, which also recalls the painting.
+  </footer>
+</main>
+
+<video id="v" muted playsinline aria-hidden="true"></video>
+
+<script>
+(() => {
+  const c = document.getElementById('p'), x = c.getContext('2d'), W = c.width, H = c.height, F = 46;
+  const v = document.getElementById('v'), go = document.getElementById('go');
+  const loc = document.getElementById('loc'), say = document.getElementById('say');
+  let out = false, tOut = 0, escapes = 0, atLarge = 0;
+
+  // Per-visit craquelure: the varnish ages differently every time it is hung.
+  const crack = document.createElement('canvas'); crack.width = W; crack.height = H;
+  { const k = crack.getContext('2d'), r = Math.random;
+    for (let i = 0; i < 240; i++) {
+      let px = F + r() * (W - 2 * F), py = F + r() * (H - 2 * F), a = r() * 6.283;
+      k.beginPath(); k.moveTo(px, py);
+      for (let j = 0, n = 3 + (r() * 9 | 0); j < n; j++) {
+        a += (r() - .5) * 1.7; const s = 5 + r() * 13;
+        px += Math.cos(a) * s; py += Math.sin(a) * s; k.lineTo(px, py);
+      }
+      k.lineWidth = .6; k.strokeStyle = `rgba(0,0,0,${.3 + r() * .4})`; k.stroke();
+      k.save(); k.translate(.9, .9); k.strokeStyle = `rgba(255,214,150,${.025 + r() * .035})`; k.stroke(); k.restore();
+    } }
+
+  const pad = n => String(n).padStart(2, '0');
+  const hms = ms => { const s = ms / 1000 | 0; return `${pad(s / 3600 | 0)}:${pad((s / 60 | 0) % 60)}:${pad(s % 60)}`; };
+
+  function gild() {
+    const sides = [
+      [[0,0],[W,0],[W-F,F],[F,F],     '#e0bb62','#8a6420'],
+      [[W,0],[W,H],[W-F,H-F],[W-F,F], '#a37a2c','#5a3f11'],
+      [[W,H],[0,H],[F,H-F],[W-F,H-F], '#ad832f','#644514'],
+      [[0,H],[0,0],[F,F],[F,H-F],     '#cfa64e','#7a571b']
+    ];
+    for (const [p0,p1,p2,p3,a,b] of sides) {
+      const g = x.createLinearGradient((p0[0]+p1[0])/2,(p0[1]+p1[1])/2,(p2[0]+p3[0])/2,(p2[1]+p3[1])/2);
+      g.addColorStop(0, b); g.addColorStop(.22, a); g.addColorStop(.5, b);
+      g.addColorStop(.72, a); g.addColorStop(1, '#3a2808');
+      x.beginPath(); x.moveTo(...p0); x.lineTo(...p1); x.lineTo(...p2); x.lineTo(...p3); x.closePath();
+      x.fillStyle = g; x.fill();
+    }
+    x.strokeStyle = 'rgba(40,26,6,.8)'; x.lineWidth = 1.5;
+    x.strokeRect(.75, .75, W - 1.5, H - 1.5); x.strokeRect(F, F, W - 2 * F, H - 2 * F);
+    x.setLineDash([2, 3]); x.strokeStyle = 'rgba(255,230,160,.35)';
+    x.strokeRect(F - 8, F - 8, W - 2 * F + 16, H - 2 * F + 16); x.setLineDash([]);
+  }
+
+  function plaque(now) {
+    const pw = 236, ph = 32, px = (W - pw) / 2, py = H - F + (F - ph) / 2;
+    const g = x.createLinearGradient(0, py, 0, py + ph);
+    g.addColorStop(0, '#efd99a'); g.addColorStop(.5, '#b8924a'); g.addColorStop(1, '#8c6a2c');
+    x.fillStyle = g; x.fillRect(px, py, pw, ph);
+    x.strokeStyle = 'rgba(50,32,8,.7)'; x.lineWidth = 1; x.strokeRect(px + .5, py + .5, pw - 1, ph - 1);
+    x.fillStyle = '#2d1f0a'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = 'bold 10px Georgia, serif';
+    x.fillText('ESCAPING  CRITICISM', W / 2, py + 10.5);
+    x.font = '9.5px Georgia, serif';
+    const status = out ? `AT LARGE  ${hms(now - tOut)}`
+      : escapes ? `RETURNED  ·  ESCAPES ${escapes}  ·  ${hms(atLarge)} AT LARGE`
+      : 'IN  THE  COLLECTION';
+    x.fillText(status, W / 2, py + 22.5);
+  }
+
+  function draw() {
+    const now = performance.now();
+    const g = x.createRadialGradient(W * .45, H * .4, 20, W / 2, H / 2, H * .62);
+    g.addColorStop(0, '#33240f'); g.addColorStop(1, '#0c0803');
+    x.fillStyle = g; x.fillRect(F, F, W - 2 * F, H - 2 * F);
+    x.save(); x.beginPath(); x.rect(F, F, W - 2 * F, H - 2 * F); x.clip();
+    const sx = W * (.38 + .14 * Math.sin(now / 7100)), sy = H * (.32 + .1 * Math.cos(now / 9300));
+    const s = x.createRadialGradient(sx, sy, 0, sx, sy, 170);
+    s.addColorStop(0, 'rgba(255,225,170,.075)'); s.addColorStop(1, 'rgba(255,225,170,0)');
+    x.fillStyle = s; x.fillRect(F, F, W - 2 * F, H - 2 * F);
+    x.drawImage(crack, 0, 0);
+    const t = x.createLinearGradient(0, F, 0, F + 40);
+    t.addColorStop(0, 'rgba(0,0,0,.55)'); t.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = t; x.fillRect(F, F, W - 2 * F, 40);
+    x.restore();
+    gild(); plaque(now);
+  }
+  draw();
+  setInterval(draw, 200); // timers, not rAF: the escapee keeps ticking even when the tab is not looked at
+
+  const supported = 'pictureInPictureEnabled' in document && document.pictureInPictureEnabled &&
+    typeof c.captureStream === 'function' && typeof v.requestPictureInPicture === 'function';
+
+  if (!supported) {
+    go.disabled = true;
+    loc.textContent = 'Location: in the collection, permanently. This browser offers paintings no exit (no Picture-in-Picture). Here, criticism is inescapable.';
+    return;
+  }
+
+  v.srcObject = c.captureStream(15);
+  v.play().catch(() => {});
+
+  v.addEventListener('enterpictureinpicture', () => {
+    out = true; tOut = performance.now(); escapes++;
+    document.body.classList.add('out');
+    loc.textContent = 'Location: outside the browser, above all your other windows. It may leave the browser, never the tab.';
+    go.textContent = 'Recall it'; say.textContent = '';
+  });
+  v.addEventListener('leavepictureinpicture', () => {
+    if (out) atLarge += performance.now() - tOut;
+    out = false; document.body.classList.remove('out');
+    loc.textContent = `Location: returned to the collection. Escapes: ${escapes}. Total time at large: ${hms(atLarge)}.`;
+    go.textContent = 'Let it escape';
+  });
+
+  async function escape() {
+    try {
+      if (document.pictureInPictureElement) { await document.exitPictureInPicture(); return; }
+      if (v.paused) v.play().catch(() => {});
+      await v.requestPictureInPicture();
+    } catch (e) { say.textContent = `Detained by the browser: ${e.name}. ${e.message}`; }
+  }
+  go.addEventListener('click', escape);
+  c.addEventListener('click', escape);
+
+  // The Escape key is excluded from user activation by the HTML Standard. Try it.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || document.pictureInPictureElement) return;
+    v.requestPictureInPicture().catch(err => {
+      say.textContent = `You pressed Escape. It does not count (${err.name}): the HTML Standard excludes the Esc key from user activation.`;
+    });
+  });
+})();
+</script>
+</body>
+</html>

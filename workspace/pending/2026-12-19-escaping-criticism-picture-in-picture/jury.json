@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-19-escaping-criticism-picture-in-picture",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Picture-in-Picture API gives the work a location the catalogue has never used: an always-on-top OS window outside the browser chrome. Fullscreen (Inside the White Cube), iframes (Not Your Backdrop) and getDisplayMedia (Present Continuous Past(s)) all stayed in the tab, so this new found-object and mechanism earns the extra point.",
+    "nuance": "Concept and execution are one object, since the frame really does cross the browser's edge on a leash. But the wall label ('Now the frame is following'), the location line ('never the tab') and the Esc message (which cites the HTML Standard) all spell the joke out, so the double-coding is not restrained.",
+    "narrative": "It names la-trahison-des-images.be and the frame/context line (Inside the White Cube, Not Your Backdrop) and moves them out of the window. Its place on the chance/order axis is barely legible: the per-visit craquelure is decorative chance, not a staged tension.",
+    "craft": "The build is clean: one canvas, one hidden video, one API call, an honest unsupported state, and a timer choice that is justified. The drifting spotlight, the 240-stroke craquelure and the elaborate gilt gradients are decoration beyond the smallest build.",
+    "wit": "It lands on the surface, because a painting escapes onto your desktop. It lands again on re-reading, because the Escape key is literally refused as an escape and the browser's error is printed as 'Detained by the browser'. The Esc pun leans slightly toward a bolted-on gag."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Pere Borrell del Caso, Escaping Criticism (Huyendo de la crítica), 1874",
+    "Trompe-l'œil tradition (Zeuxis and Parrhasius, Pliny)",
+    "Peter Bürger, Theory of the Avant-Garde (1974)",
+    "W3C Picture-in-Picture API",
+    "HTML Standard (WHATWG), user activation / Esc exclusion",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Inside the White Cube (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "Picture-in-Picture literally delivers trompe-l'œil's wish, an image leaving its frame, but only as a vendor-granted, user-activated, tab-tethered product feature. That is a genuine P1 unity and a location the catalogue lacks. The surface gag (a painting on your desktop) and the Escape-key pun both land. The work over-explains itself in on-page text, and the Bürger reading lives only in the motivation.",
+  "reservations": "The label and status lines narrate the concept ('Now the frame is following', 'never the tab', the HTML Standard citation in the Esc message), which undercuts P7 restraint. The Esc gimmick risks being a second joke stapled onto the first. The craquelure and the spotlight drift are atmosphere rather than argument, and the chance/order axis is not really staged.",
+  "revision_suggestion": "Cut the explanatory sentence from the wall label and shorten the location and Esc messages to bare status, for example 'Escape: not a user activation.' Let the leash be discovered rather than stated. Either drop the animated spotlight or make the craquelure itself the work's chance element, for example by having it reform on each return from escape.",
+  "jury_model": "claude-opus-5-5"
+}
