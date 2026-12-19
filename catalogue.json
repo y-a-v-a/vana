@@ -1662,5 +1662,13 @@
     "source": "Robert Morris, Litanies (1963); Robert Morris, Statement of Esthetic Withdrawal (1963); Philip Johnson / MoMA (the unpaid purchase); Marcel Duchamp, The Green Box (1934), litanies of the Chariot; CSS Zen Garden (Dave Shea, 2003); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Fountain (As Manufactured) (2026)",
     "mechanism": "CSSStyleSheet.disabled = true on the page's single author stylesheet, with getComputedStyle and DOM counts attesting before/after; a hidden record is revealed by the very withdrawal; no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-priceless",
+    "title": "Priceless ($∞)",
+    "year": 2026,
+    "source": "Leonardo da Vinci (attr.), Salvator Mundi: $1,175 (New Orleans, 2005), $450,312,500 (Christie's New York, 2017); Mastercard / McCann-Erickson, 'Priceless' campaign (1997); IEEE 754 double-precision floating point (1985); y-a-v-a, Art is Money (2013); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Hammer Price (2026)",
+    "mechanism": "Live IEEE 754 double arithmetic (random crypto.getRandomValues multipliers) formatted by Intl.NumberFormat at full length, with ulp-based greying and (price + bid) > price tests, until overflow yields Infinity ('$∞') and Infinity − Infinity ('$NaN'); RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

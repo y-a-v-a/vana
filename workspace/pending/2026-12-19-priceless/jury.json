@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-19-priceless",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The overflow-to-Infinity endpoint is a distinct behaviour from the rounding residue in ‘0.30000000000000004’, but each part is already catalogued: IEEE 754 doubles as material, Intl.NumberFormat currency as value-typography (‘Narrow Symbol’), the live auction ledger (‘Hammer Price’) and engine limits as terminus (‘I Will Not Make Any More Boring Art’). This is a familiar mechanism set under a new label.",
+    "nuance": "Concept equals execution, because ‘$∞’ and ‘$NaN’ really are what the formatter returns for Infinity and Infinity − Infinity. However, the status line is hard-scripted to say ‘Priceless.’, which contradicts the motivation's claim that nothing on the page says it. The footer also explains the grey digits, so the literate reading is partly handed over as wall text rather than left to the mechanism.",
+    "narrative": "It answers ‘Hammer Price’ directly (leaving the market by arithmetic rather than by reserve) and extends the price-tag line of ‘Art is Money’ and ‘Three Ball’. It sits legibly on the chance/order axis: crypto-random appetite runs against a fixed standard, so every random path reaches the same ∞.",
+    "craft": "The build is clean and self-contained, and the ulp greying is correctly computed. The bid-audit table, the multiplier row and the explanatory footer are slightly more than the thought needs. The red dot only flickers for 90 ms and never settles into a final sold state at ∞.",
+    "wit": "The surface gag lands on its own: a price balloons into a wall of digits and collapses into ‘$∞’. It lands again on re-reading, with Mastercard's ‘Priceless’ made literal, resale profit reading ‘$NaN’, and the copy fixed at $0.00 beside an infinite price."
+  },
+  "weighted_total": 30,
+  "verdict": "borderline",
+  "references_named": [
+    "Leonardo da Vinci (attr.), Salvator Mundi (2005 / 2017 sales)",
+    "Mastercard / McCann-Erickson, ‘Priceless’ campaign (1997)",
+    "IEEE 754 double-precision floating point (1985)",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Hammer Price (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight P6 piece in which the market's promise of endless appreciation is ended by the double's overflow, and the browser's own formatter supplies ‘$∞’ and ‘$NaN’. The mechanism carries the argument, and the chance/order staging is legible. It is, however, assembled from mechanisms the catalogue has already used heavily (IEEE 754 residue, Intl currency formatting, the auction ledger), and it over-explains itself on the page.",
+  "reservations": "There is substantial overlap with ‘0.30000000000000004’, ‘Narrow Symbol’ and ‘Hammer Price’; the ‘rounds to nothing’ table is essentially the float-residue idea restaged. The scripted status text ‘Priceless.’ and the footer's gloss of the grey digits undercut the claim that the mechanism alone delivers the punchline.",
+  "revision_suggestion": "Delete the scripted ‘Priceless.’ status line and the footer sentence explaining grey digits, and let ‘$∞’ and ‘$NaN’ stand unglossed. Leave the red sold dot permanently on once the price reaches Infinity. Consider dropping the bid-audit table so the collapse from wall-of-digits to a single glyph is the whole work.",
+  "jury_model": "claude-opus-5-5"
+}

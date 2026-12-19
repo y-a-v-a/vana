@@ -1,0 +1,15 @@
+{
+  "title": "Priceless ($∞)",
+  "summary": "The page resells itself at randomly compounding hammer prices, every digit shown, until IEEE 754 overflows it to $∞, after which no bid can exceed it and resale profit is $NaN, while a copy stays $0.00 under CC.",
+  "mechanism": "Live IEEE 754 double arithmetic (random crypto.getRandomValues multipliers) formatted by Intl.NumberFormat at full length, with ulp-based greying and (price + bid) > price tests, until overflow yields Infinity ('$∞') and Infinity − Infinity ('$NaN'); RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Leonardo da Vinci (attr.), Salvator Mundi: $1,175 (New Orleans, 2005), $450,312,500 (Christie's New York, 2017)",
+    "Mastercard / McCann-Erickson, 'Priceless' campaign (1997)",
+    "IEEE 754 double-precision floating point (1985)",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Hammer Price (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priceless ($∞) — y-a-v-a</title>
+<style>
+  :root { --ink:#141414; --grey:#c9c6c0; --wall:#f6f4ef; --red:#d1121b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--wall); color:var(--ink);
+    font:15px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width:62rem; margin:0 auto; padding:2.5rem 1.25rem 3rem; }
+  .lot { display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+    border-bottom:1px solid var(--ink); padding-bottom:.5rem; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; }
+  .dot { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; background:var(--red);
+    vertical-align:-.05rem; margin-left:.4rem; opacity:0; transition:opacity .08s; }
+  .dot.on { opacity:1; }
+  #price { margin:1.6rem 0 1.2rem; font-variant-numeric:tabular-nums; font-weight:600;
+    font-size:clamp(1.3rem, 3.4vw, 2.4rem); line-height:1.12; word-break:break-all; overflow-wrap:anywhere; min-height:3.5em; }
+  #price .g { color:var(--grey); }
+  #price.inf { font-size:clamp(6rem, 26vw, 18rem); line-height:1; font-weight:500; }
+  #status { font-size:1.05rem; margin:0 0 1.6rem; min-height:1.5em; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; margin-bottom:1.6rem; }
+  td { padding:.35rem .5rem .35rem 0; border-bottom:1px solid #dedad2; vertical-align:top; }
+  td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  td.v { white-space:nowrap; }
+  .lost { color:var(--red); }
+  .caption { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; margin:0 0 .3rem; }
+  footer { font-size:.8rem; color:#555; border-top:1px solid #dedad2; padding-top:.8rem; }
+  footer p { margin:.25rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lot">
+    <span>Lot 1 · y-a-v-a, <em>Priceless ($∞)</em>, 2026 · pixels on screen, IEEE 754 double</span>
+    <span>Sale <b id="sale">0</b><i class="dot" id="dot" aria-hidden="true"></i></span>
+  </div>
+
+  <div id="price" aria-live="off"></div>
+  <p id="status">Opening at $1,175, the price <em>Salvator Mundi</em> fetched at an estate sale in 2005.</p>
+
+  <p class="caption">Does a further bid still move the price?</p>
+  <table>
+    <tbody id="bids"></tbody>
+    <tbody>
+      <tr><td>Last hammer multiplier</td><td class="n" id="mult">—</td><td class="v"></td></tr>
+      <tr><td>Profit on the next resale</td><td class="n" id="profit">—</td><td class="v"></td></tr>
+      <tr><td>Price of a copy (save this page)</td><td class="n" id="copy"></td><td class="v">CC BY-SA 4.0</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p><b>Priceless ($∞)</b>, y-a-v-a, 2026. Licensed Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0): copy, change, resell; the copy costs nothing.</p>
+    <p>After <em>Salvator Mundi</em> (attr. Leonardo da Vinci): $1,175, New Orleans, 2005; $450,312,500, Christie’s New York, 2017. And after Mastercard, “Priceless” (McCann-Erickson, 1997). Arithmetic by IEEE 754 (1985), formatting by your browser’s Intl.NumberFormat.</p>
+    <p>Grey digits are below the spacing between adjacent doubles: the price cannot hold them. The price is computed in this tab only. No cookies, no storage, no network. Reload to reopen the market.</p>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const $ = id => document.getElementById(id);
+  const priceEl = $('price'), statusEl = $('status'), saleEl = $('sale'), dot = $('dot');
+  const BIDS = [
+    [0.01, 'One cent'],
+    [1, 'One dollar'],
+    [450312500, 'All of Salvator Mundi (Christie’s, 2017)'],
+    [1.1e14, 'One year of gross world product'],
+  ];
+  const bidsEl = $('bids');
+  const bidCells = BIDS.map(([x, label]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td></td><td class="n"></td><td class="v"></td>';
+    tr.children[0].textContent = label;
+    tr.children[1].textContent = '+' + usd.format(x);
+    bidsEl.appendChild(tr);
+    return tr.children[2];
+  });
+  $('copy').textContent = usd.format(0);
+
+  const rnd = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+
+  // Render every digit; grey the ones whose place value is below one ulp of the price.
+  function paint(p) {
+    priceEl.textContent = '';
+    if (!Number.isFinite(p)) { priceEl.className = 'inf'; priceEl.textContent = usd.format(p); return; }
+    priceEl.className = '';
+    const s = usd.format(p);
+    const ulp = Math.pow(2, Math.floor(Math.log2(p)) - 52);
+    let k = s.split('.')[0].replace(/\D/g, '').length - 1, cut = s.length;
+    for (let i = 0; i < s.length; i++) {
+      if (!/\d/.test(s[i])) continue;
+      if (Math.pow(10, k--) < ulp) { cut = i; break; }
+    }
+    priceEl.appendChild(document.createTextNode(s.slice(0, cut)));
+    const g = document.createElement('span'); g.className = 'g'; g.textContent = s.slice(cut);
+    priceEl.appendChild(g);
+  }
+
+  function audit(p) {
+    BIDS.forEach(([x], i) => {
+      const moves = (p + x) > p;
+      bidCells[i].textContent = moves ? 'moves it' : 'rounds to nothing';
+      bidCells[i].className = 'v' + (moves ? '' : ' lost');
+    });
+  }
+
+  let price = 1175, sale = 0;
+  paint(price); audit(price);
+
+  function tick() {
+    const m = 1.2 + rnd() * 4.8;          // the room's appetite: chance
+    const bid = price * m;                 // the standard's arithmetic: order
+    const profit = bid - price;
+    if (!(bid > price)) {                  // no bid can exceed the price
+      $('profit').textContent = usd.format(profit);
+      $('profit').className = 'n lost';
+      statusEl.textContent = 'Priceless. No bid can exceed ' + usd.format(price) +
+        ', so the lot can never be sold again. Sales: ' + sale + '.';
+      return;
+    }
+    price = bid; sale++;
+    saleEl.textContent = sale;
+    $('mult').textContent = '×' + m.toFixed(2);
+    $('profit').textContent = usd.format(profit);
+    paint(price); audit(price);
+    dot.classList.add('on'); setTimeout(() => dot.classList.remove('on'), 90);
+    statusEl.textContent = Number.isFinite(price)
+      ? 'Sold. Relisted. The next bid must exceed the hammer.'
+      : 'Sold for ' + usd.format(price) + '.';
+    setTimeout(tick, Number.isFinite(price) ? 240 : 1800);
+  }
+  setTimeout(tick, 1600);
+})();
+</script>
+</body>
+</html>
