@@ -1,0 +1,16 @@
+{
+  "title": "Carrier Wave (Look at the Tab)",
+  "summary": "A 21 kHz sine wave broadcast into the room: inaudible to the viewer, audible to the browser, whose tab speaker icon is the work's only witness.",
+  "mechanism": "Web Audio OscillatorNode at 21,000 Hz (gesture-gated by the autoplay policy, click-free ramps, refused if sampleRate cannot carry it), whose output level trips the browser's tab audio indicator, self-measured by an AnalyserNode; no network, no storage.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Robert Barry, 88 mc Carrier Wave (FM) (1968)",
+    "Robert Barry, Ultrasonic Wave Piece (1968)",
+    "Lucy Lippard, Six Years: The Dematerialization of the Art Object (1973)",
+    "John Cage, 4'33\" (1952)",
+    "Browser autoplay policies and the tab audio indicator (net.art: browser chrome as material)",
+    "y-a-v-a, 4′33″ (We Do Not Listen) (2026)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

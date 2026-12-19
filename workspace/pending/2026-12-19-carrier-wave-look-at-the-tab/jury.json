@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-19-carrier-wave-look-at-the-tab",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The tab audio indicator as the only witness, paired with a gap between human and machine audibility at 20 kHz, is a fresh found-object; but ‘browser chrome as material’ is already one of the catalogue's most worked seams (favicon, title marquee, scrollbar, tooltip, validation bubble), and a sustained Web Audio sine already exists in To Be Held for a Long Time, so the pairing reads as a new label on a familiar move.",
+    "nuance": "Concept and execution are one object: the autoplay gesture means you must consent to hear nothing, and the level-based detector lights for a pitch no human registers; but the statement paragraph, the state lines and the ‘audible to: the browser, dogs, cats, bats’ row spell out the joke rather than leaving it to the tab, so the work does not reach unexplained double-coding.",
+    "narrative": "It answers Barry's Carrier Wave and Ultrasonic Wave Piece by enacting the substitution of the browser's detector for Barry's vouching statement, and it positions itself against 4′33″ (We Do Not Listen); but its place on the chance/order axis is not legible, and the P10 claim (a level threshold treated as machine perception) is a stretch.",
+    "craft": "One oscillator, one gain and one analyser; the click-free ramps and the sample-rate refusal are argued as part of the idea rather than polish; the up-arrow ornament, hour formatting and peak-bin readout are slightly more than needed, but nothing is broken or bloated.",
+    "wit": "‘Transmit (you will hear nothing)’, ‘Off air (for the dog)’ and the forced consent to an inaudible sound land on the surface; the autoplay-policy irony lands again on re-reading, though several quips lean on explanatory copy."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Robert Barry, 88 mc Carrier Wave (FM) (1968)",
+    "Robert Barry, Ultrasonic Wave Piece (1968)",
+    "Lucy Lippard, Six Years: The Dematerialization of the Art Object (1973)",
+    "John Cage, 4'33\" (1952)",
+    "Browser autoplay policies and the tab audio indicator",
+    "y-a-v-a, 4′33″ (We Do Not Listen) (2026)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A clean, ethically sound restaging of Barry's imperceptible-wave works, in which the browser's level-based audibility detector becomes the certifying witness and the autoplay policy forces consent to silence. The mechanism enacts the idea and the build is tight. It sits in a heavily mined ‘browser chrome as witness’ vein, though, and the on-page copy explains the gag instead of trusting the tab icon. It is competent and in the DNA, but not exceptional on the three N's.",
+  "reservations": "The claim that the wave is ‘in the room’ is unreliable: many laptop and phone speakers roll off well below 21 kHz, and cheap drivers can produce audible intermodulation, so the physical premise depends on hardware the page cannot verify. On phones the tab witness is absent by the page's own admission. The P10 framing overstates a simple level threshold as machine perception. The statement paragraph and the ‘audible to’ row pre-empt the surface joke.",
+  "revision_suggestion": "Cut the explanatory statement down to the title and the button, and let ‘Look at the Tab’ carry the gag. Optionally, have the analyser readout attest only what the page can honestly know (the signal leaving the context), and acknowledge that the speaker may refuse to carry it. Pushing the arc further, Barry's ‘present but unperceivable’ could be made a strict rule (for example, a level held exactly at the detector's threshold) to give the piece a legible order pole.",
+  "jury_model": "claude-opus-5-5"
+}

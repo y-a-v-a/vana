@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier Wave (Look at the Tab)</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; background: #fff; color: #111; }
+  body {
+    font: 15px/1.5 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8vh 6vw; }
+  .label { max-width: 30rem; }
+  h1 { font-size: 1rem; font-weight: 600; margin: 0 0 .2rem; }
+  .meta { margin: 0 0 1.6rem; color: #555; }
+  .statement { margin: 0 0 1.8rem; }
+  button {
+    font: inherit; background: none; color: #111; border: 1px solid #111;
+    padding: .45rem .9rem; cursor: pointer; border-radius: 0;
+  }
+  button:hover { background: #111; color: #fff; }
+  button[hidden] { display: none; }
+  #state { margin: 1.4rem 0 0; min-height: 3em; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .1rem 1.2rem; margin: 1.2rem 0 0; font-variant-numeric: tabular-nums; color: #333; }
+  dl[hidden] { display: none; }
+  dt { color: #888; }
+  dd { margin: 0; }
+  .up { position: fixed; top: .4rem; left: 50%; transform: translateX(-50%); font-size: 1.1rem; color: #bbb; opacity: 0; transition: opacity 2s; pointer-events: none; }
+  .on .up { opacity: 1; }
+  footer { padding: 1.2rem 6vw; font-size: 12px; color: #777; border-top: 1px solid #eee; }
+  footer p { margin: .2rem 0; }
+</style>
+</head>
+<body>
+<div class="up" aria-hidden="true">&uarr;</div>
+<main>
+  <div class="label">
+    <h1>Carrier Wave (Look at the Tab)</h1>
+    <p class="meta">y-a-v-a, 2026 &middot; after Robert Barry, <i>88 mc Carrier Wave (FM)</i> and <i>Ultrasonic Wave Piece</i>, 1968<br>
+    21,000 Hz sine wave, Web Audio API, your speakers, the room you are in. Duration: as long as the tab stays open.</p>
+
+    <p class="statement">This page broadcasts a wave above the range of human hearing.
+    You will not hear it. The browser will. The browser shows that it hears it with
+    a small speaker icon on this tab, outside the page, where I am not allowed to paint.</p>
+
+    <button id="tx" type="button">Transmit (you will hear nothing)</button>
+    <button id="off" type="button" hidden>Off air (for the dog)</button>
+
+    <p id="state" aria-live="polite">Off air. Your browser will not let a page make sound you did not ask for, including sound you cannot hear.</p>
+
+    <dl id="read" hidden>
+      <dt>carrier</dt><dd id="r-f">&ndash;</dd>
+      <dt>measured peak</dt><dd id="r-p">&ndash;</dd>
+      <dt>level</dt><dd id="r-l">&ndash;</dd>
+      <dt>sample rate</dt><dd id="r-s">&ndash;</dd>
+      <dt>on air</dt><dd id="r-t">&ndash;</dd>
+      <dt>audible to</dt><dd>the browser, dogs, cats, bats. You: no.</dd>
+    </dl>
+  </div>
+</main>
+<footer>
+  <p>&copy; y-a-v-a (Vincent Bruijn), 2026. Licensed CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike). After Robert Barry, Carrier Wave series and <i>Ultrasonic Wave Piece</i> (1968).</p>
+  <p>No cookies, no tracking, no storage, no network requests. The only thing this page emits is a sound you cannot hear. If you <em>do</em> hear a whine, your ears are younger than the work assumes. Press Off air.</p>
+  <p>On phones there is no tab to look at. The wave goes out anyway.</p>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const F = 21000;        // above the typical human ceiling (~20 kHz, falling with age)
+  const LEVEL = 0.08;     // about -22 dBFS: plenty for the browser's audibility detector
+  const $ = id => document.getElementById(id);
+  const tx = $('tx'), off = $('off'), state = $('state'), read = $('read');
+  let ctx = null, osc, gain, an, timer, t0, tBuf, fBuf;
+
+  const fmtHz = hz => Math.round(hz).toLocaleString('en') + ' Hz';
+  const mmss = s => {
+    s = Math.floor(s);
+    const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, r = s % 60;
+    return (h ? h + ':' : '') + String(m).padStart(h ? 2 : 1, '0') + ':' + String(r).padStart(2, '0');
+  };
+
+  function measure() {
+    an.getFloatTimeDomainData(tBuf);
+    let sum = 0;
+    for (let i = 0; i < tBuf.length; i++) sum += tBuf[i] * tBuf[i];
+    const rms = Math.sqrt(sum / tBuf.length);
+    const db = rms > 0 ? 20 * Math.log10(rms) : -Infinity;
+
+    an.getFloatFrequencyData(fBuf);
+    let k = 0;
+    for (let i = 1; i < fBuf.length; i++) if (fBuf[i] > fBuf[k]) k = i;
+
+    $('r-p').textContent = rms > 1e-5 ? '~' + fmtHz(k * ctx.sampleRate / an.fftSize) : 'nothing (yet)';
+    $('r-l').textContent = isFinite(db) ? db.toFixed(1) + ' dBFS, RMS ' + rms.toFixed(4) : 'silence';
+    $('r-t').textContent = mmss(ctx.currentTime - t0);
+  }
+
+  tx.addEventListener('click', async () => {
+    if (ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { state.textContent = 'This browser has no Web Audio. Nothing can be broadcast, so nothing is withheld.'; return; }
+    ctx = new AC();
+    try { await ctx.resume(); } catch (e) {}
+
+    const sr = ctx.sampleRate;
+    if (sr / 2 < F + 500) {
+      state.textContent = 'This device samples at ' + fmtHz(sr) + ', so it cannot carry a wave above human hearing. Transmission refused. The work will not make itself audible to you.';
+      ctx.close(); ctx = null; return;
+    }
+
+    osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = F;
+    gain = ctx.createGain();
+    // A hard start would click, and a click is broadband: the one audible part.
+    // So the edges are smoothed too.
+    const now = ctx.currentTime;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(LEVEL, now + 3);
+    an = ctx.createAnalyser();
+    an.fftSize = 4096;
+    an.smoothingTimeConstant = 0.6;
+    tBuf = new Float32Array(an.fftSize);
+    fBuf = new Float32Array(an.frequencyBinCount);
+
+    osc.connect(gain); gain.connect(an); an.connect(ctx.destination);
+    osc.start();
+    t0 = now;
+
+    $('r-f').textContent = fmtHz(F) + ', sine';
+    $('r-s').textContent = fmtHz(sr);
+    read.hidden = false;
+    tx.hidden = true; off.hidden = false;
+    document.body.classList.add('on');
+    state.textContent = 'On air. There is nothing to see here and nothing to hear. Look up at the tab: the speaker icon is the only witness.';
+    measure();
+    timer = setInterval(measure, 250);
+  });
+
+  off.addEventListener('click', () => {
+    if (!ctx) return;
+    const c = ctx; ctx = null;
+    const now = c.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(0, now + 1.5);
+    off.hidden = true;
+    state.textContent = 'Signing off…';
+    setTimeout(() => {
+      clearInterval(timer);
+      try { osc.stop(); } catch (e) {}
+      c.close();
+      document.body.classList.remove('on');
+      read.hidden = true;
+      tx.hidden = false;
+      state.textContent = 'Off air. The icon goes out. Nothing you could hear has changed.';
+    }, 1600);
+  });
+})();
+</script>
+</body>
+</html>
