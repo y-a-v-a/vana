@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-19-statement-of-esthetic-withdrawal-unpaid",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Disabling the author stylesheet through CSSStyleSheet.disabled is a fresh found-mechanism, and Morris's Statement is an uncatalogued source, but the payoff (the browser vendor's default look as the readymade left behind) has already been claimed by ‘Fountain (As Manufactured)’, ‘Scripting: None’ and ‘The Artist’s Reserved Rights (Unlayered)’, so the pairing has been seen.",
+    "nuance": "Concept and execution are the same object, since one line literally withdraws the esthetic quality, and the hidden record that only the withdrawal can reveal is a deft touch. But the work over-explains: the ‘history’ paragraph and the verbose post-withdrawal record (‘The statement is only half executable’, ‘Property of the vendor’) tell the literate reading instead of letting the plain-HTML collapse carry it.",
+    "narrative": "It answers Morris precisely and names its catalogue ancestors (la-trahison-des-images, Fountain (As Manufactured)), with P6 legible through the unpayable invoice, but those links are stated in the motivation rather than enacted, and the work sits nowhere on the chance/order axis.",
+    "craft": "The lavish gradient-and-mask brass construction is justified as the esthetic to be withdrawn, and the core is genuinely one line. The before/after character and element counts are tautological, though: nothing could change them, and the after-snapshot is taken before the record is filled, so the proof is staged rather than discovered.",
+    "wit": "A brass padlock and swaying keys collapsing into a Times bullet list after one ‘notarise’ click lands on the surface, and it lands again on re-reading: the page that collects nothing can never be paid, so the withdrawal is permanently justified, and the residue belongs to the vendor."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Robert Morris, Litanies (1963)",
+    "Robert Morris, Statement of Esthetic Withdrawal (1963)",
+    "Philip Johnson / MoMA (the unpaid purchase)",
+    "Marcel Duchamp, The Green Box (1934), litanies of the Chariot",
+    "CSS Zen Garden (Dave Shea, 2003)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Fountain (As Manufactured) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A literal and well-chosen execution: Morris's legal fiction becomes a one-line CSSStyleSheet.disabled, the gag lands without a label, and the no-checkout ethic doubles as the permanent non-payment trigger. It passes every gate. It is held back by a crowded neighbourhood of ‘vendor default as leftover readymade’ works in the 2026 catalogue, and by on-page text that explains what the collapse already shows.",
+  "reservations": "Heavy self-explanation in the history paragraph and the record undercuts P7 restraint. The content-count ‘measurement’ is a foregone tautology presented as evidence. There is no chance/order positioning. P4 is weak, since the work is a single irreversible toggle rather than a live behaviour.",
+  "revision_suggestion": "Cut the history paragraph and shrink the record to a terse notarial stamp: the date, the rule count and the vendor's computed font. Let the unstyled page speak for itself. Consider replacing the tautological DOM counts with something that can actually surprise, such as which user-agent defaults differ across browsers, so the ‘esthetic remaining’ is shown to vary by vendor.",
+  "jury_model": "claude-opus-5-5"
+}

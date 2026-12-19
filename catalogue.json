@@ -1654,5 +1654,13 @@
     "source": "Marcel Duchamp, Boîte-en-valise (1935–41); Marcel Duchamp, crossing occupied France as a cheese merchant (1942); Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Browser blocking of top-level data: URL navigation (Chrome 60, Firefox 59, 2017–18); y-a-v-a, But is it art? (2025); y-a-v-a, The webpage going on and off (2023); y-a-v-a, l-h-o-o-q.org (2010); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Art is Money (2013); y-a-v-a, Maleglitch (2010); y-a-v-a, Modernipsum (2012)",
     "mechanism": "A self-contained museum encoded as a data:text/html URL; browsers block top-level link navigation to data: HTML (anti-phishing policy), leaving the clipboard and a manual address-bar paste as the only route in; no server, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-statement-of-esthetic-withdrawal-unpaid",
+    "title": "Statement of Esthetic Withdrawal (Unpaid)",
+    "year": 2026,
+    "source": "Robert Morris, Litanies (1963); Robert Morris, Statement of Esthetic Withdrawal (1963); Philip Johnson / MoMA (the unpaid purchase); Marcel Duchamp, The Green Box (1934), litanies of the Chariot; CSS Zen Garden (Dave Shea, 2003); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Fountain (As Manufactured) (2026)",
+    "mechanism": "CSSStyleSheet.disabled = true on the page's single author stylesheet, with getComputedStyle and DOM counts attesting before/after; a hidden record is revealed by the very withdrawal; no storage, no network.",
+    "status": "pending"
   }
 ]

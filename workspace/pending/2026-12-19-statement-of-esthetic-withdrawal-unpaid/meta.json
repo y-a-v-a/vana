@@ -1,0 +1,16 @@
+{
+  "title": "Statement of Esthetic Withdrawal (Unpaid)",
+  "summary": "A CSS restaging of Morris's Litanies beside an unpayable invoice; notarising the statement disables the author stylesheet, withdrawing all esthetic quality but none of the content, and leaving the browser vendor's esthetic behind.",
+  "mechanism": "CSSStyleSheet.disabled = true on the page's single author stylesheet, with getComputedStyle and DOM counts attesting before/after; a hidden record is revealed by the very withdrawal; no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Robert Morris, Litanies (1963)",
+    "Robert Morris, Statement of Esthetic Withdrawal (1963)",
+    "Philip Johnson / MoMA (the unpaid purchase)",
+    "Marcel Duchamp, The Green Box (1934), litanies of the Chariot",
+    "CSS Zen Garden (Dave Shea, 2003)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Fountain (As Manufactured) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

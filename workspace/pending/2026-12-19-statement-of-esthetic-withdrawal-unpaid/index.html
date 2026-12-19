@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement of Esthetic Withdrawal (Unpaid) — y-a-v-a</title>
+<style id="esthetic">
+:root{--paper:#f4f0e4;--ink:#1f1c17;--b1:#f0d27c;--b2:#c79a3e;--b3:#7a561b;--steel:#a7adb2}
+*{box-sizing:border-box}
+html{background:#d8d5cd}
+body{margin:0;min-height:100vh;padding:6vh 6vw;display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);gap:5vw;align-items:start;font:15px/1.55 ui-serif,Georgia,"Times New Roman",serif;color:var(--ink)}
+header,footer,noscript{grid-column:1/-1}
+header h1{margin:0;font:400 clamp(22px,3.2vw,38px)/1.1 ui-serif,Georgia,serif;letter-spacing:.01em}
+header h1 small{font-size:.55em;color:#6d675c}
+header p{margin:.4em 0 0;color:#6d675c;font-style:italic}
+.after{display:none}
+
+/* Exhibit A: the construction */
+.exhibit{margin:0;position:relative;width:100%;max-width:420px;height:580px;justify-self:center}
+.plate{display:block;position:absolute;inset:0 0 44px 0;border-radius:3px;background:
+ radial-gradient(circle at 18px 18px,#9aa0a4 0 3px,#33373a 4.5px,transparent 6px),
+ radial-gradient(circle at calc(100% - 18px) 18px,#9aa0a4 0 3px,#33373a 4.5px,transparent 6px),
+ radial-gradient(circle at 18px calc(100% - 18px),#9aa0a4 0 3px,#33373a 4.5px,transparent 6px),
+ radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),#9aa0a4 0 3px,#33373a 4.5px,transparent 6px),
+ radial-gradient(120% 80% at 28% 18%,rgba(255,255,255,.16),transparent 60%),
+ repeating-linear-gradient(97deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),
+ repeating-linear-gradient(8deg,rgba(255,255,255,.03) 0 1px,transparent 1px 11px),
+ linear-gradient(170deg,#6c7175,#52575b 55%,#43474a);
+ box-shadow:0 22px 44px rgba(0,0,0,.33),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -8px 20px rgba(0,0,0,.35)}
+.plate::before{content:"";position:absolute;left:50%;top:14px;width:96px;height:30px;margin-left:-48px;border-radius:3px;background:linear-gradient(#b9bec2,#7d8286);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.lock{display:block;position:absolute;left:50%;top:58px;width:64px;height:54px;margin-left:-32px;border-radius:7px;background:linear-gradient(160deg,var(--b1),var(--b2) 55%,var(--b3));box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.lock::before{content:"";position:absolute;left:10px;top:-32px;width:44px;height:42px;border:8px solid var(--steel);border-bottom:0;border-radius:24px 24px 0 0;z-index:-1}
+.lock::after{content:"";position:absolute;left:50%;top:15px;width:10px;height:20px;margin-left:-5px;background:radial-gradient(circle at 50% 4px,#2b1e08 0 3.5px,transparent 4px),linear-gradient(#2b1e08,#2b1e08) 50% 5px/3px 13px no-repeat}
+.ring{display:block;position:absolute;left:50%;top:104px;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:5px solid var(--steel);box-shadow:0 3px 5px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.5)}
+.keys{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:139px;width:0;height:0;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.keys{animation:none}}
+.keys li{position:absolute;left:-12px;top:0;width:24px;height:240px;transform-origin:12px 0;transform:rotate(var(--a));filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.keys li::before{content:"";position:absolute;top:31px;left:-4px;width:32px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--b1),var(--b2) 60%,var(--b3));-webkit-mask:radial-gradient(circle at 50% 9px,transparent 4.5px,#000 5px);mask:radial-gradient(circle at 50% 9px,transparent 4.5px,#000 5px)}
+.keys kbd{position:absolute;top:62px;left:5px;display:block;width:14px;height:138px;padding:6px 0 0;border-radius:0 0 2px 2px;background-color:var(--b2);background-image:linear-gradient(90deg,var(--b3),var(--b1) 35%,var(--b2) 62%,var(--b3));writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;font:700 7.5px/14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,36,6,.82);text-shadow:0 1px 0 rgba(255,240,200,.55)}
+.keys li::after{content:"";position:absolute;top:160px;left:18px;width:12px;height:36px;background:linear-gradient(90deg,var(--b2),var(--b3));clip-path:polygon(0 0,100% 0,100% 22%,55% 22%,55% 38%,100% 38%,100% 62%,40% 62%,40% 78%,100% 78%,100% 100%,0 100%)}
+.keys li:nth-child(even)::after{clip-path:polygon(0 0,70% 0,70% 18%,100% 18%,100% 45%,50% 45%,50% 58%,100% 58%,100% 100%,0 100%)}
+.keys li:nth-child(1){--a:50deg}.keys li:nth-child(2){--a:43.3deg}.keys li:nth-child(3){--a:36.7deg}.keys li:nth-child(4){--a:30deg}
+.keys li:nth-child(5){--a:23.3deg}.keys li:nth-child(6){--a:16.7deg}.keys li:nth-child(7){--a:10deg}.keys li:nth-child(8){--a:3.3deg}
+.keys li:nth-child(9){--a:-3.3deg}.keys li:nth-child(10){--a:-10deg}.keys li:nth-child(11){--a:-16.7deg}.keys li:nth-child(12){--a:-23.3deg}
+.keys li:nth-child(13){--a:-30deg}.keys li:nth-child(14){--a:-36.7deg}.keys li:nth-child(15){--a:-43.3deg}.keys li:nth-child(16){--a:-50deg}
+.exhibit figcaption{position:absolute;left:0;right:0;bottom:0;font-size:13px;font-style:italic;color:#5c574d;text-align:center}
+
+/* The document */
+.doc{background:var(--paper);padding:34px 36px 30px;box-shadow:0 1px 0 #fff inset,0 14px 34px rgba(0,0,0,.18);font:14px/1.6 "Courier New",Courier,ui-monospace,monospace}
+.doc h2{font:700 13px/1.3 "Courier New",Courier,monospace;letter-spacing:.22em;text-transform:uppercase;margin:0 0 .9em;border-bottom:1px solid #cbc3ae;padding-bottom:.5em}
+.invoice{margin-bottom:30px}
+.invoice dl{display:grid;grid-template-columns:9.5em 1fr;gap:.25em 1em;margin:0}
+.invoice dt{color:#7a7262}.invoice dd{margin:0}
+.unpaid{color:#a3261b;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.statement p{margin:0 0 1em;text-align:justify}
+.sig{font:400 34px/1 "Snell Roundhand","Brush Script MT","Segoe Script",cursive;text-align:left!important;margin:.2em 0 .1em!important;color:#1c2a5a}
+.notary{border-top:1px dashed #b9b09a;padding-top:1em;margin-top:1.4em!important;display:flex;flex-wrap:wrap;gap:.8em;align-items:center}
+#notarise{font:700 12px/1 "Courier New",Courier,monospace;letter-spacing:.16em;text-transform:uppercase;padding:.9em 1.2em;border:2px solid #a3261b;color:#a3261b;background:transparent;border-radius:2px;cursor:pointer}
+#notarise:hover{background:#a3261b;color:var(--paper)}
+.history{font:italic 13px/1.5 ui-serif,Georgia,serif;color:#6d675c;margin:22px 0 0}
+footer{font-size:12px;color:#6d675c;border-top:1px solid #bdb8ad;padding-top:1em}
+@media (max-width:780px){body{grid-template-columns:1fr}.exhibit{height:540px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Statement of Esthetic Withdrawal <small>(Unpaid)</small></h1>
+  <p>y-a-v-a, 2026 — after Robert Morris, 1963</p>
+</header>
+
+<section class="after" id="record" tabindex="-1" aria-labelledby="rec">
+  <h2 id="rec">Statement executed</h2>
+  <p>Dated <span id="when"></span>. Witnessed by the notary public: you.</p>
+  <dl>
+    <dt>Esthetic quality</dt>
+    <dd>Withdrawn. <code>CSSStyleSheet.disabled = true</code> — <span id="rules"></span> author rules out of effect.</dd>
+    <dt>Key no. 1 (“Slow life”), as computed by your browser</dt>
+    <dd>Before: <code id="k0"></code><br>After: <code id="k1"></code></dd>
+    <dt>Motion</dt>
+    <dd>Before: <code id="m0"></code> · After: <code id="m1"></code></dd>
+    <dt>Content</dt>
+    <dd>Not withdrawn. Characters in the document before: <span id="c0"></span>; after: <span id="c1"></span>. Elements before: <span id="e0"></span>; after: <span id="e1"></span>. Content lives in the DOM, where a stylesheet cannot reach. The statement is only half executable.</dd>
+    <dt>Esthetic remaining</dt>
+    <dd><code id="ua"></code> — your browser's user-agent stylesheet. Property of the vendor. The undersigned has none of it to withdraw.</dd>
+    <dt>Payment</dt>
+    <dd>Still outstanding. Nothing is stored; reload to recommission the construction.</dd>
+  </dl>
+</section>
+
+<figure class="exhibit" aria-label="Exhibit A: a lead plate with a hasp, a brass padlock and a ring of sixteen brass keys, each inscribed">
+  <span class="plate" aria-hidden="true"></span>
+  <span class="lock" aria-hidden="true"></span>
+  <ul class="keys">
+    <li><kbd>Slow life</kbd></li>
+    <li><kbd>Vicious circle</kbd></li>
+    <li><kbd>Onanism</kbd></li>
+    <li><kbd>Horizontal</kbd></li>
+    <li><kbd>Buffer of life</kbd></li>
+    <li><kbd>Bachelor life</kbd></li>
+    <li><kbd>Alternating rebound</kbd></li>
+    <li><kbd>Jump in place</kbd></li>
+    <li><kbd>Junk of life</kbd></li>
+    <li><kbd>Cheap construction</kbd></li>
+    <li><kbd>Tin</kbd></li>
+    <li><kbd>Cords</kbd></li>
+    <li><kbd>Iron wire</kbd></li>
+    <li><kbd>Eccentric pulleys</kbd></li>
+    <li><kbd>Monotonous fly wheel</kbd></li>
+    <li><kbd>Beer professor</kbd></li>
+  </ul>
+  <span class="ring" aria-hidden="true"></span>
+  <figcaption>Exhibit A. Litanies (web construction), 2026. Lead, brass, cascading style sheet.</figcaption>
+</figure>
+
+<article class="doc">
+  <section class="invoice" aria-labelledby="inv">
+    <h2 id="inv">Invoice</h2>
+    <dl>
+      <dt>Work</dt><dd>Litanies (web construction)</dd>
+      <dt>Purchaser</dt><dd>The viewer</dd>
+      <dt>Amount due</dt><dd>Any</dd>
+      <dt>Payment accepted</dt><dd>None. This page has no cart, no cookie, no checkout and no way to take your money.</dd>
+      <dt>Status</dt><dd class="unpaid">Unpaid (permanently)</dd>
+    </dl>
+  </section>
+  <section class="statement" aria-labelledby="st">
+    <h2 id="st">Statement of Esthetic Withdrawal</h2>
+    <p>The undersigned, Y-A-V-A, being the maker of the web construction entitled LITANIES, described in the annexed Exhibit A, hereby withdraws from said construction all esthetic quality and content and declares that from the date hereof said construction has no such quality and content.</p>
+    <p>Dated: <span id="dated">____________________</span></p>
+    <p class="sig">y-a-v-a</p>
+    <p class="notary">Notary public: you. <button id="notarise" type="button">Witness &amp; notarise</button></p>
+  </section>
+  <p class="history">In 1963 Philip Johnson acquired Robert Morris's <i>Litanies</i> and did not pay. Morris had a notary witness a Statement of Esthetic Withdrawal. Both are now at MoMA, gift of Philip Johnson: the withdrawal turned out to be collectable too.</p>
+</article>
+
+<noscript><p>Without JavaScript the statement cannot be notarised. The construction keeps its esthetic, unpaid.</p></noscript>
+
+<footer>
+  <p><b>Statement of Esthetic Withdrawal (Unpaid)</b>, y-a-v-a, 2026. Pixels on screen, one cascading style sheet, one line of JavaScript that matters. After Robert Morris, <i>Litanies</i> and <i>Statement of Esthetic Withdrawal</i> (1963). The key inscriptions are borrowed from Marcel Duchamp's litanies of the Chariot (<i>The Green Box</i>, 1934), as Morris borrowed them.
+  Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). No cookies, no tracking, no storage, no network requests.</p>
+</footer>
+
+<script>
+(function () {
+  var sheet = document.getElementById('esthetic').sheet;
+  var btn = document.getElementById('notarise');
+  var key = document.querySelector('.keys kbd');
+  var ring = document.querySelector('.keys');
+  function $(id) { return document.getElementById(id); }
+  function snap() {
+    var k = getComputedStyle(key), r = getComputedStyle(ring), b = getComputedStyle(document.body);
+    return {
+      key: 'background-color: ' + k.backgroundColor + '; font-family: ' + k.fontFamily + '; writing-mode: ' + k.writingMode,
+      motion: 'animation-name: ' + r.animationName,
+      ua: 'font-family: ' + b.fontFamily + '; color: ' + b.color + '; background: ' + getComputedStyle(document.documentElement).backgroundColor,
+      chars: document.body.textContent.length,
+      els: document.getElementsByTagName('*').length
+    };
+  }
+  btn.addEventListener('click', function () {
+    if (sheet.disabled) return;
+    var rules = sheet.cssRules.length;
+    var before = snap();
+    sheet.disabled = true;               /* the withdrawal */
+    var after = snap();
+    var when;
+    try { when = new Intl.DateTimeFormat(undefined, { dateStyle: 'long', timeStyle: 'medium' }).format(new Date()); }
+    catch (e) { when = new Date().toString(); }
+    $('dated').textContent = when;
+    $('when').textContent = when;
+    $('rules').textContent = rules;
+    $('k0').textContent = before.key;
+    $('k1').textContent = after.key;
+    $('m0').textContent = before.motion;
+    $('m1').textContent = after.motion;
+    $('c0').textContent = before.chars;
+    $('c1').textContent = after.chars;
+    $('e0').textContent = before.els;
+    $('e1').textContent = after.els;
+    $('ua').textContent = after.ua;
+    btn.disabled = true;
+    btn.textContent = 'Notarised';
+    $('record').focus();
+  });
+})();
+</script>
+</body>
+</html>
