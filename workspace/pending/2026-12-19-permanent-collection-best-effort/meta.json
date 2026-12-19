@@ -1,0 +1,13 @@
+{
+  "title": "Permanent Collection (Best-Effort)",
+  "summary": "Each visit accessions a new seeded work into a local collection whose permanence is applied for, and granted or declined, by the browser's own storage-persistence policy — MoMA's torpedo run by an engagement heuristic.",
+  "mechanism": "navigator.storage.persist()/persisted() (StorageManager) deciding best-effort vs persistent storage for a localStorage collection of seeds and timestamps, subject to the browser's least-recently-used origin eviction; no network, no cookies.",
+  "principles": ["P1", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Alfred H. Barr Jr., the 'torpedo' diagram of the Museum of Modern Art's collection (1933)",
+    "Museum deaccessioning / the permanent collection",
+    "WHATWG Storage Standard, best-effort vs persistent buckets (navigator.storage.persist)",
+    "y-a-v-a, Le Vide (Reserved, Unused) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

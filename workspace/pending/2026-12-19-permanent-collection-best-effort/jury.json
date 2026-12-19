@@ -1,0 +1,45 @@
+{
+  "work_id": "2026-12-19-permanent-collection-best-effort",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "navigator.storage.persist() as a permanence verdict is a fresh found-object, but StorageManager was already opened by Le Vide (Reserved, Unused), and localStorage-accumulating visit ledgers appear in 1000 Hours of Staring and Time Clock Piece, so this is a fresh mechanism in a pairing the catalogue has largely seen.",
+    "nuance": "The persist() promise really is the institution's decision, so concept equals execution; but the eviction it guards against almost never happens in practice, and the footer, the ‘Acquisition committee’ row and the ‘the only criterion the committee applies’ suffix spell the joke out, which limits it to a single reading.",
+    "narrative": "Barr's torpedo and Le Vide are both named, but the browser evicts the whole origin at once rather than dropping the tail, so the torpedo is captioned rather than enacted; the chance/order position (seeded rule-based compositions) is incidental decoration rather than argued.",
+    "craft": "Works cleanly with honest fallbacks, but the user-agent sniffing for the committee label, the applications log and the Suprematist-ish thumbnail generator go beyond the smallest build, which needs only an accession counter and the persist() verdict.",
+    "wit": "‘Gift of your visit’, a red ‘best-effort’ under a ‘Permanent Collection’ title, and ‘Declined. No reasons given.’ land on the surface and again for readers who know museum deaccessioning, though the over-explaining footer dampens the second hit."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Alfred H. Barr Jr., the ‘torpedo’ diagram of MoMA's collection (1933)",
+    "Museum deaccessioning / the permanent collection",
+    "WHATWG Storage Standard, best-effort vs persistent buckets (navigator.storage.persist)",
+    "y-a-v-a, Le Vide (Reserved, Unused) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent institutional-critique piece that turns the browser's storage-persistence policy into an acquisitions committee. The persist() verdict is genuine, which satisfies P1. The surface gag (best-effort permanence) reads without the label. It stays close to Le Vide's StorageManager territory and to the catalogue's many localStorage ledgers, and it explains its own joke in the footer and status rows.",
+  "reservations": "The threatened deaccession is mostly hypothetical: best-effort eviction of a few hundred bytes practically never occurs, so the mechanism's teeth are rhetorical. Whole-origin eviction contradicts the torpedo's tail-falls-off metaphor, which the work itself admits. Explanatory copy (footer, committee row, ‘only criterion’ suffix) does the double-coding that the mechanism should do. UA-sniffed committee labels add bulk and fragility.",
+  "revision_suggestion": "Cut the footer explanation and the committee/criterion annotations down to the bare status line and the verdict. Drop the UA sniffing. Either make the torpedo literal, for example by having the work itself deaccession its own tail (oldest seeds) on a rule tied to recency, so that Barr's policy is enacted alongside the browser's whole-origin eviction, or remove Barr and let MoMA deaccessioning stand alone. That would sharpen the contrast with Le Vide rather than sit beside it.",
+  "jury_model": "claude-opus-5-5"
+}

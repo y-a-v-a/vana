@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permanent Collection (Best-Effort) — y-a-v-a</title>
+<style>
+  :root { --wall:#f6f5f1; --ink:#1b1b1b; --mute:#77756f; --red:#c8261d; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--wall); color:var(--ink);
+    font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:7vh 6vw 4vh; }
+  h1 { font-size:clamp(22px,3.4vw,34px); font-weight:600; letter-spacing:-.01em; margin:0 0 .2em; }
+  .sub { color:var(--mute); margin:0 0 3.5em; }
+  .acq { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; margin-bottom:3.5em; }
+  .acq canvas { width:240px; height:240px; box-shadow:0 1px 0 #0001, 0 10px 30px -12px #0003; }
+  .label { font-size:13px; max-width:340px; }
+  .label b { font-size:15px; display:block; }
+  .label p { margin:.25em 0; }
+  .label .m { color:var(--mute); }
+  .status { border-top:1px solid #0002; border-bottom:1px solid #0002; padding:1.1em 0; margin-bottom:2.5em; }
+  .status dl { display:grid; grid-template-columns:max-content 1fr; gap:.3em 1.4em; margin:0 0 1em; font-size:14px; }
+  .status dt { color:var(--mute); }
+  .status dd { margin:0; }
+  #mode.best { color:var(--red); }
+  button { font:inherit; font-size:14px; padding:.55em 1.1em; border:1px solid var(--ink);
+    background:transparent; color:var(--ink); cursor:pointer; }
+  button:hover { background:var(--ink); color:var(--wall); }
+  button:disabled { opacity:.35; cursor:default; background:transparent; color:var(--ink); }
+  #verdict { margin:.9em 0 0; max-width:640px; font-size:14px; min-height:1.4em; }
+  .row-caption { display:flex; justify-content:space-between; color:var(--mute); font-size:12px; margin-bottom:.6em; }
+  #collection { display:flex; flex-wrap:wrap; gap:6px; }
+  #collection canvas { width:48px; height:48px; }
+  footer { color:var(--mute); font-size:12px; margin-top:4em; max-width:680px; }
+  footer p { margin:.4em 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Permanent Collection (Best-Effort)</h1>
+  <p class="sub">y-a-v-a, 2026 — one acquisition per visit; conservation decided by your browser.</p>
+
+  <section class="acq">
+    <canvas id="latest" width="240" height="240" aria-label="Latest acquisition"></canvas>
+    <div class="label" id="latestLabel"></div>
+  </section>
+
+  <section class="status">
+    <dl>
+      <dt>Works in the collection</dt><dd id="count">—</dd>
+      <dt>Storage mode</dt><dd id="mode">—</dd>
+      <dt>Last used before today</dt><dd id="last">—</dd>
+      <dt>Acquisition committee</dt><dd id="committee">—</dd>
+      <dt>Applications for permanence</dt><dd id="apps">—</dd>
+    </dl>
+    <button id="apply">Apply for permanence</button>
+    <p id="verdict" aria-live="polite"></p>
+  </section>
+
+  <div class="row-caption"><span>nose: the ever-advancing present</span><span>tail: the ever-receding past</span></div>
+  <section id="collection" aria-label="The collection, newest first"></section>
+
+  <footer>
+    <p>Under storage pressure a browser evicts <em>best-effort</em> origins whole, least recently used first. No sale, no committee meeting, no press release. Visiting is the only conservation budget.</p>
+    <p>The collection is a list of seeds and dates held in this browser's localStorage. It never leaves your device. No cookies, no trackers, no network requests. Clearing site data deaccessions everything, and no institution can overrule you.</p>
+    <p>© y-a-v-a (Vincent Bruijn), 2026. After Alfred H. Barr Jr., the “torpedo” diagram of the Museum of Modern Art's collection (1933). Licensed <strong>CC BY-SA 4.0</strong> (creativecommons.org/licenses/by-sa/4.0).</p>
+  </footer>
+</main>
+<script>
+(() => {
+  const KEY = 'yava-permanent-collection', APPS = 'yava-permanent-collection-applications';
+  const $ = id => document.getElementById(id);
+
+  // --- accession this visit ---
+  let col = [], stored = true;
+  try { col = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { col = []; }
+  const prevVisit = col.length ? col[col.length - 1].t : null;
+  const now = Date.now();
+  col.push({ s: crypto.getRandomValues(new Uint32Array(1))[0], t: now });
+  try { localStorage.setItem(KEY, JSON.stringify(col)); } catch (e) { stored = false; }
+
+  // --- seeded rule-based composition (allographic: a seed, regenerated on sight) ---
+  function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const PAL = ['#141414', '#c8261d', '#1f3f99', '#e8b923', '#141414', '#7a7a74'];
+  function paint(cv, seed, css) {
+    const d = window.devicePixelRatio || 1, r = rng(seed);
+    cv.width = css * d; cv.height = css * d;
+    const g = cv.getContext('2d'); g.scale(d * css / 100, d * css / 100);
+    g.fillStyle = '#efece4'; g.fillRect(0, 0, 100, 100);
+    const n = 2 + Math.floor(r() * 4), tilt = (r() - .5) * 1.2;
+    for (let i = 0; i < n; i++) {
+      g.save(); g.translate(20 + r() * 60, 20 + r() * 60); g.rotate(tilt + (r() < .25 ? Math.PI / 2 : 0));
+      g.fillStyle = PAL[Math.floor(r() * PAL.length)];
+      const big = i === 0, w = big ? 22 + r() * 30 : 6 + r() * 40, h = big ? 18 + r() * 30 : 2 + r() * 7;
+      if (r() < .12) { g.beginPath(); g.arc(0, 0, w / 3, 0, Math.PI * 2); g.fill(); }
+      else g.fillRect(-w / 2, -h / 2, w, h);
+      g.restore();
+    }
+  }
+  const acc = (i, t) => new Date(t).getFullYear() + '.' + String(i + 1).padStart(4, '0');
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'long', timeStyle: 'short' });
+
+  // latest
+  const L = col.length - 1, latest = col[L];
+  paint($('latest'), latest.s, 240);
+  $('latestLabel').innerHTML =
+    '<b>Untitled</b><p>Acc. no. ' + acc(L, latest.t) + '</p>' +
+    '<p class="m">Pixels regenerated from a 32-bit seed (' + latest.s + ')</p>' +
+    '<p class="m">Acquired ' + fmt.format(latest.t) + '</p>' +
+    '<p class="m">Gift of your visit</p>' +
+    '<p class="m">' + (stored ? 'On permanent view, pending eviction' : 'Not accessioned: this browser refused storage. The work exists for this visit only.') + '</p>';
+
+  // the collection, newest first
+  const wall = $('collection');
+  for (let i = col.length - 1; i >= 0; i--) {
+    const c = document.createElement('canvas');
+    c.title = 'Untitled, acc. no. ' + acc(i, col[i].t) + ' — acquired ' + fmt.format(col[i].t);
+    paint(c, col[i].s, 48); wall.appendChild(c);
+  }
+  $('count').textContent = stored ? col.length : '0 (storage refused)';
+
+  // last used
+  if (prevVisit) {
+    const s = (prevVisit - now) / 1000, rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+    const u = [['year', 31536e3], ['month', 2592e3], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]]
+      .find(([, v]) => Math.abs(s) >= v) || ['second', 1];
+    $('last').textContent = rtf.format(Math.round(s / u[1]), u[0]) + ' — the only criterion the committee applies';
+  } else {
+    $('last').textContent = 'never. This visit is the founding acquisition.';
+  }
+
+  // --- the committee ---
+  let apps = [];
+  try { apps = JSON.parse(localStorage.getItem(APPS)) || []; } catch (e) { apps = []; }
+  const showApps = () => {
+    $('apps').textContent = apps.length
+      ? apps.length + ' (' + apps.map(a => a ? 'granted' : 'declined').join(', ') + ')'
+      : 'none submitted';
+  };
+  showApps();
+
+  const S = navigator.storage, btn = $('apply');
+  const setMode = p => {
+    $('mode').textContent = p ? 'persistent' : 'best-effort';
+    $('mode').className = p ? '' : 'best';
+  };
+  const ua = navigator.userAgent;
+  $('committee').textContent = !S || !S.persist ? 'not in session (API unavailable or insecure context)'
+    : /Firefox\//.test(ua) ? 'you (Firefox delegates the decision to a prompt)'
+    : /Chrom(e|ium)\//.test(ua) ? 'a site-engagement heuristic (Chromium decides without asking)'
+    : 'your browser vendor, by undisclosed criteria';
+
+  if (!S || !S.persisted) {
+    $('mode').textContent = 'unknown: the committee keeps no records here';
+    btn.disabled = true;
+  } else {
+    S.persisted().then(p => { setMode(p); if (p) { btn.disabled = true; $('verdict').textContent = 'Already granted. Permanence holds until someone clears browsing data.'; } });
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; $('verdict').textContent = 'The committee is deliberating…';
+      let granted = false;
+      try { granted = await S.persist(); } catch (e) { granted = false; }
+      apps.push(granted);
+      try { localStorage.setItem(APPS, JSON.stringify(apps)); } catch (e) {}
+      showApps(); setMode(granted);
+      $('verdict').textContent = granted
+        ? 'Granted. The collection will not be evicted under storage pressure. It is still one “Clear browsing data” away from nothing.'
+        : 'Declined. No reasons given. Storage mode stays best-effort: when space runs short, the whole collection goes at once, least recently used first. You may come back and apply again.';
+      if (!granted) btn.disabled = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
