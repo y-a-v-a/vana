@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>With Signature 'Mozilla/5.0' — y-a-v-a</title>
+<style>
+  :root { --paper:#f3efe6; --ink:#1c1a16; --mute:#6d675c; --rule:#cfc7b6; --red:#8f1d16; }
+  * { box-sizing:border-box; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:0 auto; max-width:46rem; padding:3rem 1.25rem 4rem;
+         font:17px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  .sc { font-variant:small-caps; letter-spacing:.06em; }
+  header { border-bottom:1px solid var(--ink); padding-bottom:.6rem; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+  header .lot { font-size:2.2rem; line-height:1; }
+  header .sale { color:var(--mute); font-size:.85rem; text-align:right; }
+  h1 { font-weight:normal; font-size:1.55rem; margin:1.4rem 0 .1rem; letter-spacing:.04em; text-transform:uppercase; }
+  .dates { color:var(--mute); }
+  h2 { font-weight:normal; font-style:italic; font-size:1.2rem; margin:.3rem 0 1.2rem; }
+  dl.facts { display:grid; grid-template-columns:8.5rem 1fr; gap:.15rem 1rem; margin:0 0 1.6rem; font-size:.95rem; }
+  dl.facts dt { color:var(--mute); }
+  dl.facts dd { margin:0; }
+  .plate { border:1px solid var(--rule); background:#fbf9f4; padding:1.2rem 1.1rem; margin:0 0 .4rem;
+           font:15px/2.1 ui-monospace,Menlo,Consolas,monospace; word-break:break-word; }
+  .plate span { border-bottom:1px solid var(--rule); transition:background .2s; }
+  .plate sup { font:10px "Iowan Old Style",Georgia,serif; color:var(--red); margin:0 .25em 0 .1em; }
+  .plate span.lit, .plate span:hover { background:#efe3c9; }
+  .caption { color:var(--mute); font-size:.8rem; margin:0 0 2rem; }
+  h3 { font-weight:normal; border-bottom:1px solid var(--rule); padding-bottom:.2rem; margin:2.2rem 0 .8rem; font-size:1rem; }
+  ol.notes { list-style:none; padding:0; margin:0; }
+  ol.notes li { display:grid; grid-template-columns:1.6rem 1fr; gap:.6rem; padding:.45rem 0; border-bottom:1px dotted var(--rule); }
+  ol.notes li .n { color:var(--red); font-size:.85rem; padding-top:.15rem; }
+  ol.notes li b { font-weight:normal; font-variant:small-caps; letter-spacing:.05em; }
+  ol.notes li code, .xr code { font:13px ui-monospace,Menlo,Consolas,monospace; background:#ebe5d8; padding:0 .25em; }
+  ol.notes li p { margin:.1rem 0 0; font-size:.92rem; color:#3b372f; }
+  ol.notes li.lit { background:#efe3c9; }
+  .grease { border-left:3px solid var(--red); padding:.2rem 0 .2rem 1rem; }
+  .xr button { font:inherit; font-size:.9rem; background:none; border:1px solid var(--ink); color:var(--ink); padding:.35rem .8rem; cursor:pointer; }
+  .xr button:hover { background:var(--ink); color:var(--paper); }
+  .xr dl { display:grid; grid-template-columns:9rem 1fr; gap:.1rem 1rem; font-size:.9rem; }
+  .xr dt { color:var(--mute); } .xr dd { margin:0; }
+  .glossary { font-size:.85rem; color:#3b372f; }
+  .glossary p { margin:.25rem 0; }
+  footer { margin-top:3rem; border-top:1px solid var(--ink); padding-top:.8rem; font-size:.78rem; color:var(--mute); }
+  footer a { color:inherit; }
+  @media (max-width:520px){ dl.facts, .xr dl { grid-template-columns:1fr; } dl.facts dt { margin-top:.4rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="lot sc" id="lot">Lot —</div>
+  <div class="sale sc">Day sale · Browsers, Engines &amp; Their Circles<br>Viewing: now, in this window only</div>
+</header>
+
+<h1 id="hand">Unknown hand</h1>
+<h2 id="title">Self-portrait</h2>
+
+<dl class="facts">
+  <dt>Medium</dt><dd>plain text, sent in the <code>User-Agent</code> header of every request this browser makes</dd>
+  <dt>Dimensions</dt><dd id="dims">—</dd>
+  <dt>Signed</dt><dd id="signed">—</dd>
+  <dt>Condition</dt><dd id="cond">—</dd>
+  <dt>Provenance</dt><dd>Netscape Communications, Mountain View (the codename <i>Mozilla</i>), 1994; Microsoft, Redmond, by assumption, c. 1996; KDE (KHTML), 1998; Apple, Cupertino (WebKit), 2001; Google, Mountain View, 2008 (Blink, 2013); the present owner.</dd>
+  <dt>Estimate</dt><dd>On request. (It is sent with every request.)</dd>
+</dl>
+
+<div class="plate" id="plate" aria-label="The user-agent string of this browser, annotated"></div>
+<p class="caption">Detail: signature, read from <code>navigator.userAgent</code> by your own browser. Nothing on this page sends it anywhere; your browser already has, every time.</p>
+
+<h3 class="sc">Catalogue note</h3>
+<ol class="notes" id="notes"></ol>
+
+<section id="greaseSec" hidden>
+  <h3 class="sc">Also in the lot</h3>
+  <div class="grease" id="grease"></div>
+</section>
+
+<section class="xr">
+  <h3 class="sc">Technical examination</h3>
+  <div id="xr"></div>
+</section>
+
+<section class="glossary">
+  <h3 class="sc">Explanation of cataloguing practice</h3>
+  <p><b>Signed</b>: the signature is, in our qualified opinion, by the hand it names.</p>
+  <p><b>With signature / with date / with inscription</b>: it appears to be by a hand other than that of the artist.</p>
+  <p><b>Attributed to</b>: probably by the artist, in our qualified opinion. <b>Studio of</b>: made in the artist's workshop. <b>Circle of</b>: of the period, showing the influence. <b>Follower of</b>: in the style, not necessarily by a pupil. <b>Manner of</b>: in the style, of a later date. <b>After</b>: a copy, of any date.</p>
+  <p>(Paraphrased from the conventions printed at the back of every Old Masters sale catalogue. The browser vendors arrived at the same system independently, by needing servers to believe them.)</p>
+</section>
+
+<footer>
+  <p><b>With Signature 'Mozilla/5.0'</b>, y-a-v-a, 2026. Pixels on screen, one string per visitor. With thanks to Netscape, KDE, Apple, Google, Mozilla and Microsoft, none of whom were asked. After Marcel Duchamp's <i>R. Mutt 1917</i> and the forger Tom Keating's lead-white "time bombs".</p>
+  <p>License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0). Copy it and sign it with someone else's name, which is what everyone else does. No cookies, no trackers, no storage, no network requests. The page reads your signature to you and then forgets it.</p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const ua = navigator.userAgent || '';
+  const uad = navigator.userAgentData || null;
+  const brands = uad && Array.isArray(uad.brands) ? uad.brands : [];
+  const $ = id => document.getElementById(id);
+  const isGrease = s => /^\W*not\W*a\W*brand/i.test(s || '');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const rich = (parent, parts) => { // parts: strings, or [text] rendered as <code>
+    parts.forEach(p => parent.appendChild(Array.isArray(p) ? el('code', null, p[0]) : document.createTextNode(p)));
+    return parent;
+  };
+
+  const isFirefox = /Firefox\//.test(ua) && /Gecko\//.test(ua) && !/Seamonkey/i.test(ua);
+  const isBlink   = /Chrome\//.test(ua);
+  const isIOS     = /iPhone|iPad|iPod/.test(ua);
+  const isSafari  = /Safari\//.test(ua) && /Version\//.test(ua) && !isBlink && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+
+  function whoseHand() {
+    const real = brands.filter(b => !isGrease(b.brand) && b.brand !== 'Chromium');
+    if (real.length) return real[0].brand;
+    if (brands.some(b => b.brand === 'Chromium')) return 'Chromium';
+    if (/Edg(A|iOS)?\//.test(ua)) return 'Microsoft Edge';
+    if (/OPR\/|OPiOS/.test(ua)) return 'Opera';
+    if (/SamsungBrowser\//.test(ua)) return 'Samsung Internet';
+    if (/FxiOS\//.test(ua)) return 'Firefox for iOS';
+    if (/CriOS\//.test(ua)) return 'Google Chrome for iOS';
+    if (isFirefox) return 'Firefox';
+    if (isBlink) return 'Google Chrome';
+    if (isSafari) return 'Safari';
+    return null;
+  }
+  const hand = whoseHand();
+  const born = { 'Google Chrome':2008, 'Chromium':2008, 'Microsoft Edge':2015, 'Firefox':2002, 'Safari':2003,
+                 'Opera':1995, 'Brave':2016, 'Samsung Internet':2012, 'Firefox for iOS':2015, 'Google Chrome for iOS':2012 };
+  const own = {
+    'Google Chrome':['Chrome'], 'Chromium':['Chrome'], 'Google Chrome for iOS':['CriOS'],
+    'Microsoft Edge':['Edg','EdgA','EdgiOS'], 'Opera':['OPR','OPiOS'], 'Samsung Internet':['SamsungBrowser'],
+    'Firefox':['Mozilla','Gecko','Firefox'], 'Firefox for iOS':['FxiOS'], 'Safari':['Safari','AppleWebKit'], 'Brave':[]
+  }[hand] || [];
+
+  // --- tokenise and catalogue -------------------------------------------------
+  const re = /\(([^)]*)\)|([^\s()]+)/g;
+  const tokens = []; let m;
+  while ((m = re.exec(ua))) tokens.push({ raw: m[0], comment: m[1], product: m[2] });
+
+  let platformDone = false;
+  function catalogue(t) {
+    if (t.comment != null) {
+      const c = t.comment;
+      if (/KHTML/.test(c) && /like Gecko/.test(c))
+        return ['Manner of Gecko', ['KHTML was KDE’s engine, the one Apple forked into WebKit. ', ['like Gecko'], ' was added so that servers checking for Mozilla’s engine would serve the page anyway. Auction catalogues have a term for this: ', 'in the manner of.']];
+      if (!platformDone) {
+        platformDone = true;
+        if (/Mac OS X 10[._]15/.test(c) && !isIOS)
+          return ['With date', ['The macOS version is frozen at 10.15 whatever the machine actually runs, and ', ['Intel'], ' is written on Apple-silicon machines too. The date is not in the artist’s hand.']];
+        if (/Windows NT 10\.0/.test(c))
+          return ['With date', ['Windows 11 also writes itself as ', ['NT 10.0'], '. The number has not changed since 2015.']];
+        if (/Android 10; K\b/.test(c))
+          return ['With inscription', ['Model and version scraped back to ', ['Android 10; K'], ', the same few characters for every reduced Android in the world.']];
+        if (/like Mac OS X/.test(c))
+          return ['Manner of Mac OS X', ['The device describes itself as ', ['like Mac OS X'], ', a comparison it still makes after many years.']];
+        if (/Linux|X11|CrOS/.test(c))
+          return ['Inscribed', ['A plain statement of where the browser lives. A rare instance of candour.']];
+        return ['Inscribed', ['The support, described by the browser itself; no opinion is given as to its truth.']];
+      }
+      if (/rv:/.test(c)) return ['Dated', ['In the artist’s hand.']];
+      return ['Inscribed', ['A further remark in the margin.']];
+    }
+    const [name, ver = ''] = t.product.split('/');
+    switch (name) {
+      case 'Mozilla':
+        return isFirefox
+          ? ['Signed', ['In this case, and only in this case, by the house it names.']]
+          : ['With signature', [['Mozilla'], ' was Netscape’s codename. Since Internet Explorer signed ', ['Mozilla/2.0 (compatible; MSIE …)'], ' in the mid-1990s so that servers would send it the good pages, nearly every browser has signed with it. Netscape itself is gone.']];
+      case 'AppleWebKit':
+        return isBlink
+          ? ['Follower of AppleWebKit', ['Google left WebKit in 2013 to make Blink, and still signs ', ['AppleWebKit/537.36'], ', the number at the moment it left.']]
+          : ['Signed', ['Apple’s engine, itself out of KDE’s KHTML (2001). The number ', [ver], ' has been held still for years.']];
+      case 'Chrome':
+        if (hand === 'Google Chrome' || hand === 'Chromium')
+          return /\.0\.0\.0$/.test(ver)
+            ? ['Signed, date partly effaced', ['The build number has been sanded down to ', ['.0.0.0'], ' (User-Agent Reduction, 2022–23).']]
+            : ['Signed', ['In the artist’s hand.']];
+        return ['Attributed to Chrome', ['The hand is ' + (hand || 'not identified') + '. It signs as Chrome in full' + (own.length ? '.' : ', and nowhere under its own name.')]];
+      case 'Safari':
+        if (isSafari) return ['Signed', ['In the artist’s hand, at the very end, after the names of three others.']];
+        if (isBlink) return ['Attributed to Safari', ['Safari’s name with Chrome’s WebKit number: a claim, not a signature.']];
+        if (isIOS) return ['Studio of Apple', ['Every browser on iOS has been required to paint with Apple’s WebKit. The name on the frame is not the hand on the canvas.']];
+        return ['Attributed to Safari', ['A claim.']];
+      case 'Version':
+        return ['Dated', ['In the artist’s hand.']];
+      case 'Mobile':
+        return ['Inscribed', ['The support, not the hand.']];
+      case 'Gecko':
+        return ver === '20100101'
+          ? ['With date ‘20100101’', ['A build date fixed at 1 January 2010, written by every desktop Firefox since.']]
+          : ['Signed', ['Mozilla’s engine.']];
+      case 'Firefox':
+        return ['Signed', ['The named hand, at last.']];
+      case 'Edg': case 'EdgA': case 'EdgiOS': case 'OPR': case 'OPiOS': case 'SamsungBrowser':
+        return ['Signed, last and abbreviated', ['The actual hand, written after every other name.']];
+      case 'CriOS': case 'FxiOS':
+        return ['Signed', ['The paint, however, is Apple’s.']];
+      default:
+        return ['Circle of ' + name, ['An unidentified hand of the period.']];
+    }
+  }
+
+  // --- render ----------------------------------------------------------------
+  const plate = $('plate'), notes = $('notes');
+  if (!tokens.length) {
+    plate.textContent = '(blank)';
+    const li = el('li'); li.appendChild(el('span', 'n', '—'));
+    const d = el('div'); d.appendChild(el('b', null, 'Unsigned'));
+    d.appendChild(el('p', null, 'Attributed to no one. Your browser sends nothing, so as far as this catalogue is concerned it is the only honest one.'));
+    li.appendChild(d); notes.appendChild(li);
+  }
+  tokens.forEach((t, i) => {
+    const n = i + 1;
+    const [qual, body] = catalogue(t);
+    const span = el('span', null, t.raw); span.dataset.n = n;
+    plate.appendChild(span); plate.appendChild(el('sup', null, String(n))); plate.appendChild(document.createTextNode(' '));
+    const li = el('li'); li.dataset.n = n; li.tabIndex = 0;
+    li.appendChild(el('span', 'n', String(n)));
+    const d = el('div'); d.appendChild(el('b', null, qual)); d.appendChild(document.createTextNode(' · ')); d.appendChild(el('code', null, t.raw));
+    d.appendChild(rich(el('p'), body)); li.appendChild(d); notes.appendChild(li);
+    const on = v => { span.classList.toggle('lit', v); li.classList.toggle('lit', v); };
+    [li, span].forEach(x => { x.addEventListener('mouseenter', () => on(true)); x.addEventListener('mouseleave', () => on(false)); });
+    li.addEventListener('focus', () => on(true)); li.addEventListener('blur', () => on(false));
+  });
+
+  // names on the canvas vs. the hand that applied them
+  const names = [];
+  tokens.forEach(t => {
+    if (t.product) { const nm = t.product.split('/')[0]; if (!/^(Version|Mobile|\d)/.test(nm) && !names.includes(nm)) names.push(nm); }
+    else if (/KHTML/.test(t.comment)) { ['KHTML', 'Gecko'].forEach(x => names.includes(x) || names.push(x)); }
+  });
+  const borrowed = names.filter(x => !own.includes(x));
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+  const moz = /^Mozilla\/(\S+)/.exec(ua);
+  $('lot').textContent = 'Lot ' + (moz ? moz[1] : '—');
+  $('hand').textContent = hand || 'Unknown hand';
+  $('hand').appendChild(el('span', 'dates', hand && born[hand] ? '  (b. ' + born[hand] + ')' : '  (dates unknown)'));
+  $('title').textContent = borrowed.length ? 'Self-portrait, with signatures of ' + list(borrowed) : 'Self-portrait';
+  $('dims').textContent = ua.length + ' characters, ' + tokens.length + ' marks';
+  $('signed').textContent = names.length + (names.length === 1 ? ' name' : ' names') + ' on the canvas; ' + (tokens.length ? '1 hand applied them' : 'no hand applied them') + '.';
+  const effaced = [/10[._]15[._]?7?/.test(ua) && 'OS version frozen', /\.0\.0\.0/.test(ua) && 'build number effaced', /20100101/.test(ua) && 'build date fixed', /Android 10; K/.test(ua) && 'model scraped back'].filter(Boolean);
+  $('cond').textContent = effaced.length ? 'Good overall. Retouched in places: ' + effaced.join('; ') + '.' : 'Good overall. Retouching, if any, not visible to the naked eye.';
+
+  // GREASE: the brand that does not exist
+  const g = brands.find(b => isGrease(b.brand));
+  if (g) {
+    $('greaseSec').hidden = false;
+    rich($('grease'), ['A further brand, catalogued in ', ['navigator.userAgentData.brands'], ': ', ['“' + g.brand + '”, version ' + g.version], '. No such browser exists. The browser adds this fake itself, with different punctuation from release to release, so that no server can come to trust the list. The forger Tom Keating wrote in lead white on his canvases before painting, for a future X-ray to find. Chromium plants its forgery in plain text, every time it asks for a page.']);
+  }
+
+  // technical examination: the true date beneath the inscription
+  const xr = $('xr');
+  if (uad && typeof uad.getHighEntropyValues === 'function') {
+    rich(xr, ['The owner keeps a second, truer reading and hands it over when asked. Asking happens here, between your browser and itself. ']);
+    const b = el('button', null, 'Request X-ray'); xr.appendChild(b);
+    b.addEventListener('click', () => {
+      b.disabled = true;
+      uad.getHighEntropyValues(['platform', 'platformVersion', 'architecture', 'model', 'fullVersionList']).then(v => {
+        b.remove();
+        const dl = el('dl');
+        const row = (k, val) => { if (val) { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, val)); } };
+        row('platform', v.platform); row('platformVersion', v.platformVersion); row('architecture', v.architecture); row('model', v.model);
+        row('fullVersionList', (v.fullVersionList || []).map(x => x.brand + ' ' + x.version).join(' · '));
+        xr.appendChild(dl);
+        const f = [];
+        if (/10[._]15/.test(ua) && v.platform === 'macOS') f.push('Beneath “10_15_7”: macOS ' + v.platformVersion + '.');
+        if (/Intel Mac/.test(ua) && v.architecture === 'arm') f.push('Beneath “Intel”: arm.');
+        if (/Windows NT 10\.0/.test(ua) && v.platform === 'Windows') f.push('Beneath “NT 10.0”: platform version ' + v.platformVersion + (parseInt(v.platformVersion, 10) >= 13 ? ', i.e. Windows 11.' : '.'));
+        const real = (v.fullVersionList || []).find(x => !isGrease(x.brand) && x.brand !== 'Chromium');
+        if (/\.0\.0\.0/.test(ua) && real) f.push('Beneath “.0.0.0”: ' + real.version + '.');
+        xr.appendChild(el('p', null, f.length ? 'Findings: ' + f.join(' ') + ' The true dates were here all along. They are simply not what the signature says.' : 'Findings: the second reading agrees with the first, or says too little to contradict it.'));
+      }).catch(() => { b.remove(); xr.appendChild(el('p', null, 'The owner declined the examination.')); });
+    });
+  } else {
+    rich(xr, ['Refused. This browser offers no second reading (', ['navigator.userAgentData'], ' is absent). The signature has to be taken at its word, as signatures usually are.']);
+  }
+})();
+</script>
+</body>
+</html>

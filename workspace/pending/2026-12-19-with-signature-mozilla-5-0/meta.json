@@ -1,0 +1,15 @@
+{
+  "title": "With Signature 'Mozilla/5.0'",
+  "summary": "The visitor's own User-Agent string catalogued as an auction lot, every token graded by the auction house's scale of doubt: a signature in which nearly every browser signs as someone else.",
+  "mechanism": "navigator.userAgent tokenised client-side and graded with Old Masters attribution qualifiers, plus navigator.userAgentData.brands (catalogues the deliberate GREASE fake brand) and an opt-in getHighEntropyValues 'X-ray' revealing the frozen dates' true values; nothing stored or sent.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Marcel Duchamp, Fountain (1917), the 'R. Mutt 1917' signature",
+    "Old Masters auction-catalogue attribution conventions (Signed / With signature / Attributed to / Manner of / After)",
+    "Tom Keating, lead-white 'time bombs' planted in his forgeries",
+    "Netscape 'Mozilla' codename and the User-Agent sniffing history (MSIE 'Mozilla/2.0 (compatible)', KHTML 'like Gecko')",
+    "Chromium User-Agent Client Hints GREASE brands and User-Agent Reduction (2022-23)",
+    "y-a-v-a, Autographic (In the Hand of Your Machine) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

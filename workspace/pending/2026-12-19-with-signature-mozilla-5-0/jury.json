@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-19-with-signature-mozilla-5-0",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The UA string is not a new found-object here: Fountain (As Manufactured) already names the manufacturer from it, and ‘live navigator property dressed in art-world apparatus’ is a heavily worked catalogue pattern. The genuinely fresh elements are reading the string as impersonation and cataloguing the GREASE fake brand, which puts this at a fresh angle on a seen pairing.",
+    "nuance": "Concept equals execution: the plate is the browser’s real forged signature, and ‘like Gecko’ really is ‘manner of’. But the surface gag is delivered almost entirely through dense catalogue prose plus an explanatory glossary, so the joke is narrated rather than left to land in restraint.",
+    "narrative": "It explicitly answers Duchamp’s R. Mutt signature and Autographic (involuntary versus voluntary machine signature), and it extends the P6 market-apparatus line. Its place on the chance/order axis is asserted in the motivation (sniffing accidents bending token grammar) rather than legible on the page.",
+    "craft": "The build is clean, safe DOM construction with no network or storage, but it carries more than the thought needs: a large sniffing decision tree, a birth-year table, the X-ray section, the GREASE section and a glossary.",
+    "wit": "The humour lands on the surface (your browser signs as five others) and again on re-reading (‘Estimate: on request. It is sent with every request’, ‘Manner of Gecko’, Keating’s time bombs shipped as a web standard), because the UA grammar and auction grammar genuinely coincide."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, Fountain (1917), R. Mutt signature",
+    "Old Masters auction attribution conventions",
+    "Tom Keating, lead-white time bombs",
+    "Netscape Mozilla / UA sniffing history",
+    "Chromium UA Client Hints GREASE and UA Reduction",
+    "y-a-v-a, Autographic (In the Hand of Your Machine) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A sharp coincidence of two grammars: the auction house’s scale of doubt and the User-Agent string’s accreted impersonations. The mechanism is the argument, since the plate is the actual signature the browser sends, and the GREASE/Keating parallel is the work’s best find. It clears every gate but sits in a crowded lineage of navigator-reading pieces, and it leans on explanatory prose to land.",
+  "reservations": "The page overlaps with Fountain (As Manufactured) in using the UA string as material. The surface joke depends on reading long catalogue notes and a glossary that explains the practice, which strains P7. The chance/order position is claimed, not enacted. The build is heavier than P3 prefers.",
+  "revision_suggestion": "Strip the work to the plate, the superscript qualifiers and a three-line cartel, so the qualifiers alone (‘With signature’, ‘Manner of Gecko’, ‘Attributed to Safari’) carry the gag without notes or glossary. Keep GREASE as the single expanded note, since it is the move the catalogue has never had.",
+  "jury_model": "claude-opus-5-5"
+}

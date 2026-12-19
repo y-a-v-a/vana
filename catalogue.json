@@ -1630,5 +1630,13 @@
     "source": "Nelson Goodman, Languages of Art (1968): autographic vs. allographic; Marcel Duchamp, Fountain (1917), the R. Mutt signature; Canvas fingerprinting (Mowery & Shacham, Pixel Perfect, 2012); y-a-v-a, Certificate of Authenticity (2026); y-a-v-a, Maleglitch (2010)",
     "mechanism": "Canvas fingerprinting turned connoisseurship: a fixed canvas drawing (generic 'cursive' font + bezier) is read back via getImageData, colour-counted and hashed client-side, compared with a digest rendered once on the artist's laptop; a re-sign exposes anti-fingerprinting noise. No storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-with-signature-mozilla-5-0",
+    "title": "With Signature 'Mozilla/5.0'",
+    "year": 2026,
+    "source": "Marcel Duchamp, Fountain (1917), the 'R. Mutt 1917' signature; Old Masters auction-catalogue attribution conventions (Signed / With signature / Attributed to / Manner of / After); Tom Keating, lead-white 'time bombs' planted in his forgeries; Netscape 'Mozilla' codename and the User-Agent sniffing history (MSIE 'Mozilla/2.0 (compatible)', KHTML 'like Gecko'); Chromium User-Agent Client Hints GREASE brands and User-Agent Reduction (2022-23); y-a-v-a, Autographic (In the Hand of Your Machine) (2026)",
+    "mechanism": "navigator.userAgent tokenised client-side and graded with Old Masters attribution qualifiers, plus navigator.userAgentData.brands (catalogues the deliberate GREASE fake brand) and an opt-in getHighEntropyValues 'X-ray' revealing the frozen dates' true values; nothing stored or sent.",
+    "status": "pending"
   }
 ]
