@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-19-the-artworld-web-art",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "navigator.registerProtocolHandler and a custom web+art: scheme are new to the catalogue, and the work genuinely lives outside the page, in the browser’s routing table and in links anyone plants anywhere, which only the web could do; URL-as-nomination already appears in If I Say So (location.hash), so it falls short of an untouched ontology.",
+    "nuance": "The browser’s own consent prompt as the act of appointing an institution is real concept-equals-execution, but the intro paragraphs spell out Danto and Dickie and ‘your consent is the appointment’, so the page explains its own joke. The verdict page also renders identically whether reached through the appointed handler or a hand-typed ?u=, which leaves the institution invisible at the very moment it confers status. Competent, single reading.",
+    "narrative": "It answers But is it art? (2025) with a genuine move, from giving the YES to asking who may give it, but the claimed place at the order end of the chance↔order axis is asserted in the motivation rather than legible in the work.",
+    "craft": "Clean, small single page with no storage or network; a little extra in the verbose status strings and cartel rows, a double-decode path, and an apologetic fallback for Safari and mobile, where the core mechanism simply does not exist.",
+    "wit": "‘Deaccession is one click’, ‘then you are the art world. It was always that easy’, web+art:this link, and links that ‘go nowhere, which is how it has always worked’ land on the surface and again once the institutional theory registers."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Arthur Danto, The Artworld (1964)",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp, the readymade / Fountain (1917)",
+    "y-a-v-a, But is it art? (2025)",
+    "HTML Standard (WHATWG), registerProtocolHandler"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "Appointing a page as the browser’s handler for a custom scheme, through the browser’s own consent prompt, is a fresh and properly web-native enactment of Dickie’s institutional theory, and it extends the work out into links across the web. The ethics are sound: CC BY-SA, no storage or network, and the only persistent state is user-granted and revocable. The weak points are explanatory intro text, an unconditional verdict that is identical with or without the appointment, and a mechanism unavailable on Safari and most phones.",
+  "reservations": "The verdict page cannot tell whether it was reached via the appointed handler or a typed URL, so the institution’s conferral is not visible in the output. The page admits this loophole rather than making it load-bearing. Nomination-by-URL overlaps If I Say So. The intro explains the theory the mechanism should carry, and much of the audience (Safari, mobile) only ever sees the refusal message.",
+  "revision_suggestion": "Cut the Danto/Dickie exposition to the cartel. Make the appointment itself the visible difference, for example by having the institution page itself carry a web+art: link that only resolves where the handler is installed, so the work shows art versus nothing by browser rather than describing it. Consider turning the unsupported-browser state into the work’s second, equal reading instead of an apology.",
+  "jury_model": "claude-opus-5-5"
+}

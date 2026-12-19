@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Artworld (web+art:) — y-a-v-a</title>
+<meta name="description" content="Appoint this page as your browser's art world. Every web+art: link, anywhere, is then art.">
+<style>
+  :root { --wall:#f4f2ee; --ink:#151413; --mute:#7a756e; --dot:#c4271b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--wall); color:var(--ink); }
+  body { font:17px/1.5 ui-serif, Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:3.5rem 1.25rem 2rem; }
+  h1 { font-weight:normal; font-size:2rem; line-height:1.15; margin:0 0 1rem; }
+  h1 code { font-size:.8em; }
+  code, .mono { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.88em; }
+  p { margin:0 0 1rem; max-width:38rem; }
+  .mute { color:var(--mute); }
+  button { font:inherit; background:var(--ink); color:var(--wall); border:0; padding:.7rem 1.4rem; cursor:pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid var(--dot); outline-offset:3px; }
+  #status { min-height:1.5em; margin:1rem 0 2.5rem; font-size:.95rem; }
+  h2 { font-weight:normal; font-size:.8rem; text-transform:uppercase; letter-spacing:.14em; color:var(--mute); margin:2.5rem 0 .8rem; }
+  ul.noms { list-style:none; padding:0; margin:0 0 1.25rem; }
+  ul.noms li { margin:.3rem 0; }
+  a { color:inherit; }
+  .field { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.5rem 0; }
+  input[type=text] { font:inherit; padding:.55rem .7rem; border:1px solid #cfc9bf; background:#fff; color:var(--ink); flex:1; min-width:12rem; }
+  #mine { word-break:break-all; }
+
+  /* verdict mode */
+  .verdict { min-height:62vh; display:flex; flex-direction:column; justify-content:center; }
+  .thing { font-size:clamp(2.2rem, 8vw, 5rem); line-height:1.05; margin:0 0 .4em; word-break:break-word; }
+  .is { font-size:clamp(1.2rem, 3.5vw, 1.8rem); margin:0 0 2.5rem; }
+  .cartel { border-top:1px solid #d6d0c5; padding-top:.9rem; font-size:.86rem; display:grid; grid-template-columns:auto 1fr; gap:.15rem 1.2rem; max-width:34rem; }
+  .cartel dt { color:var(--mute); }
+  .cartel dd { margin:0; word-break:break-word; }
+  .cartel .sold::before { content:""; display:inline-block; width:.7em; height:.7em; border-radius:50%; background:var(--dot); margin-right:.45em; vertical-align:-.05em; }
+
+  .label { margin-top:3.5rem; padding-top:1rem; border-top:1px solid #d6d0c5; font-size:.82rem; color:var(--mute); }
+  .label p { margin:.25rem 0; }
+  .label strong { color:var(--ink); font-weight:normal; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+
+  <section id="verdict" class="verdict" hidden>
+    <p class="thing" id="thing"></p>
+    <p class="is">is art.</p>
+    <dl class="cartel">
+      <dt>Nominated as</dt><dd class="mono" id="addr"></dd>
+      <dt>Medium</dt><dd>whatever it is</dd>
+      <dt>Status</dt><dd class="sold">conferred</dd>
+      <dt>Conferred by</dt><dd>the art world your browser appointed with <code>navigator.registerProtocolHandler</code></dd>
+      <dt>Revocable</dt><dd>yes, in your browser's settings under protocol handlers (Chrome) or Applications (Firefox). Deaccession is one click.</dd>
+    </dl>
+    <p class="mute" style="margin-top:1.5rem;font-size:.86rem">If you typed this address yourself instead of following a <code>web+art:</code> link, then you are the art world. It was always that easy.</p>
+    <p style="font-size:.86rem"><a href="?">Back to the institution</a></p>
+  </section>
+
+  <section id="institution">
+    <h1>The Artworld <code>(web+art:)</code></h1>
+    <p>Arthur Danto said that seeing something as art takes "an atmosphere of artistic theory": an artworld. George Dickie went further: something is art when a person acting on behalf of the artworld confers that status on it.</p>
+    <p>Your browser has an empty seat for this. Appoint this page as the handler for every <code>web+art:</code> link on the web. Your browser will ask whether you agree. Your consent is the appointment.</p>
+    <button id="appoint" type="button">Appoint an art world</button>
+    <p id="status" class="mute" aria-live="polite"></p>
+
+    <h2>Then nominate</h2>
+    <ul class="noms">
+      <li><a href="web+art:a%20urinal">web+art:a urinal</a></li>
+      <li><a href="web+art:a%20banana%2C%20duct%20tape">web+art:a banana, duct tape</a></li>
+      <li><a href="web+art:the%20lights%20going%20on%20and%20off">web+art:the lights going on and off</a></li>
+      <li><a href="web+art:this%20link">web+art:this link</a></li>
+    </ul>
+    <div class="field">
+      <input type="text" id="nom" placeholder="anything" maxlength="140" aria-label="Nominate anything" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="mono" id="mine"></p>
+    <p class="mute">Put <code>web+art:</code> links anywhere: a mail, a note, your own site. They become art only in browsers that have appointed an art world. In every other browser they go nowhere, which is how it has always worked.</p>
+  </section>
+
+  <footer class="label">
+    <p><strong>y-a-v-a — The Artworld (web+art:), 2026.</strong></p>
+    <p>navigator.registerProtocolHandler, a custom URL scheme, the viewer's consent; pixels on screen. Edition: one per appointing browser.</p>
+    <p>After Arthur Danto, "The Artworld" (1964); George Dickie, <em>Art and the Aesthetic: An Institutional Analysis</em> (1974); Marcel Duchamp, the readymade; y-a-v-a, <em>But is it art?</em> (2025).</p>
+    <p>Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. No cookies, no tracking, no network requests. The only thing that persists is the appointment you grant, and it stays in your browser's own settings, not with us.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SCHEME = "web+art";
+
+// Verdict mode: the handler was invoked as ?u=<percent-encoded web+art: URL>
+const m = /[?&]u=([^&]*)/.exec(location.search);
+if (m) {
+  let raw = m[1];
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  let name = raw.replace(/^web\+art:\/{0,2}/i, "");
+  try { name = decodeURIComponent(name); } catch (e) {}
+  name = name.trim().slice(0, 200) || "Nothing";
+  $("thing").textContent = name;
+  $("addr").textContent = raw.slice(0, 260);
+  document.title = name + " is art — The Artworld (web+art:)";
+  $("verdict").hidden = false;
+  $("institution").hidden = true;
+}
+
+$("appoint").addEventListener("click", () => {
+  const st = $("status");
+  if (!("registerProtocolHandler" in navigator)) {
+    st.textContent = "This browser has no seat for an art world (Safari and most phones leave it out). Nothing here can be made art. Everything is still allowed.";
+    return;
+  }
+  try {
+    navigator.registerProtocolHandler(SCHEME, location.origin + location.pathname + "?u=%s");
+    st.textContent = "Requested. Your browser is now asking you, in its own words and somewhere in its own chrome, whether this page may open all web+art: links. If you accept, it is appointed. This page will never be told.";
+  } catch (e) {
+    st.textContent = "Refused before you were asked: " + e.name + ". " + (location.protocol === "https:" ? e.message : "An art world can only be appointed over https, and this copy is served from " + location.protocol);
+  }
+});
+
+$("nom").addEventListener("input", e => {
+  const v = e.target.value.trim(), out = $("mine");
+  out.textContent = "";
+  if (!v) return;
+  const a = document.createElement("a");
+  a.href = SCHEME + ":" + encodeURIComponent(v);
+  a.textContent = SCHEME + ":" + v;
+  out.appendChild(a);
+});
+</script>
+</body>
+</html>
