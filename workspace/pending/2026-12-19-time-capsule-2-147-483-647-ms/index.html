@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Capsule (2,147,483,647 ms) — y-a-v-a</title>
+<style>
+  :root { --ink:#1b1a17; --paper:#f3f0e8; --card:#b98b55; --card2:#a87a46; --tape:#d9c9a3; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--paper); color:var(--ink);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 6vh 1.25rem 4rem; }
+  h1 { font-size: 1rem; font-weight: 600; margin: 0 0 2rem; letter-spacing: .01em; }
+  .box { position: relative; width: min(22rem, 100%); aspect-ratio: 3 / 2; margin: 0 auto 1.75rem;
+    background: linear-gradient(180deg, var(--card) 0 100%); border-radius: 2px;
+    box-shadow: 0 1px 0 #0002, 0 14px 30px -18px #0007; overflow: hidden; }
+  .box::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#0003; }
+  .tape { position:absolute; left:-2%; right:-2%; top:calc(50% - .9rem); height:1.8rem;
+    background: var(--tape); opacity:.85; transition: transform .5s ease, opacity .5s ease; }
+  .label { position:absolute; left:8%; top:9%; width:58%; padding:.45rem .6rem; background:#fbf8f0;
+    font: 600 .78rem/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; transform: rotate(-1.2deg); }
+  .label b { display:block; font-size: .95rem; }
+  .inside { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    padding: 1.2rem; text-align:center; background: var(--card2); color:#fbf8f0;
+    font: .85rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    opacity:0; transition: opacity .6s ease .15s; }
+  .box.open .tape { transform: translateY(-140%) rotate(-4deg); opacity:0; }
+  .box.open .inside { opacity:1; }
+  #status { min-height: 3em; margin: 0 0 1.25rem; font-size: 1.05rem; }
+  dl { display:grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0 0 1.75rem;
+    font: .82rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  dt { color:#0009; } dd { margin:0; word-break: break-word; }
+  .seal { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-bottom: 2.5rem; }
+  .seal span { font-size:.85rem; margin-right:.25rem; }
+  button { font: inherit; font-size:.85rem; padding:.3rem .65rem; border:1px solid var(--ink);
+    background:transparent; color:var(--ink); border-radius:2px; cursor:pointer; }
+  button:hover, button:focus-visible { background: var(--ink); color: var(--paper); }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  footer { font-size:.8rem; color:#000a; border-top:1px solid #0002; padding-top:1rem; }
+  footer p { margin: 0 0 .6rem; }
+  @media (prefers-reduced-motion: reduce) { .tape, .inside { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Time Capsule (2,147,483,647 ms)</h1>
+
+  <div class="box" id="box" aria-live="polite">
+    <div class="inside" id="inside"></div>
+    <div class="tape"></div>
+    <div class="label" id="label"><b>TC-1</b>sealed —<br>do not open until —</div>
+  </div>
+
+  <p id="status">Sealing…</p>
+
+  <dl>
+    <dt>Requested</dt><dd id="req">—</dd>
+    <dt>Browser’s reading</dt><dd id="read">—</dd>
+    <dt>Will open</dt><dd id="when">—</dd>
+    <dt>Actually waited</dt><dd id="waited">—</dd>
+  </dl>
+
+  <div class="seal" id="seal"><span>Seal a new capsule for:</span></div>
+
+  <footer>
+    <p><strong>Time Capsule (2,147,483,647 ms)</strong>, y-a-v-a, 2026. JavaScript, <code>setTimeout</code>, one present moment.
+       After Andy Warhol, <em>Time Capsules</em> (1974–1987): 610 cardboard boxes, sealed and sent ahead into the future.</p>
+    <p>The page hands the real delay to <code>setTimeout</code>. The browser stores it as a WebIDL <code>long</code>,
+       which is 32 bits and signed, so its patience ends at 2,147,483,647 ms (about 24.8 days). Ask for longer and the number wraps around.
+       Nothing is stored, so closing the tab loses the capsule.</p>
+    <p>Licensed <strong>CC BY-SA 4.0</strong> (creativecommons.org/licenses/by-sa/4.0). No cookies, no tracking, no network requests.
+       AI-generated and DNA-validated for y-a-v-a.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const n = x => Math.round(x).toLocaleString('en');
+  const addDays = (d, k) => { const t = new Date(d); t.setDate(t.getDate() + k); return t; };
+  const addYears = (d, k) => { const t = new Date(d); t.setFullYear(t.getFullYear() + k); return t; };
+  const DUR = [
+    ['1 minute',    d => new Date(+d + 60000)],
+    ['24 days',     d => addDays(d, 24)],
+    ['25 days',     d => addDays(d, 25)],
+    ['1 year',      d => addYears(d, 1)],
+    ['25 years',    d => addYears(d, 25)],
+    ['100 years',   d => addYears(d, 100)],
+    ['1,000 years', d => addYears(d, 1000)]
+  ];
+  const fmtDate = d => d.toLocaleString(undefined, { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+  const fmtTime = d => d.toLocaleTimeString('en-GB', { hour12:false }) + '.' + String(d.getMilliseconds()).padStart(3, '0');
+  const span = ms => {
+    if (ms < 1000) return n(ms) + ' ms';
+    let s = Math.floor(ms / 1000);
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600);  s -= h * 3600;
+    const m = Math.floor(s / 60);    s -= m * 60;
+    return [d && d + ' d', (d || h) && h + ' h', (d || h || m) && m + ' min', s + ' s'].filter(Boolean).join(' ');
+  };
+
+  let timer = null, tick = null, serial = 0;
+  const buttons = [];
+
+  function seal(i) {
+    clearTimeout(timer); clearInterval(tick);
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    serial++;
+    const [name, f] = DUR[i];
+    const sealedAt = new Date();
+    const t0 = performance.now();
+    const until = f(sealedAt);
+    const ms = until - sealedAt;              // the honest delay
+    const asLong = ms | 0;                    // WebIDL long: ToInt32 (mod 2^32, signed)
+    const read = Math.max(0, asLong);         // HTML: negative timeouts become 0
+    const opensAt = new Date(+sealedAt + read);
+
+    $('box').classList.remove('open');
+    $('inside').textContent = '';
+    $('label').innerHTML = '<b>TC-' + serial + '</b>sealed ' + fmtTime(sealedAt) +
+      '<br>do not open until<br>' + fmtDate(until);
+    $('req').textContent = name + ', ' + n(ms) + ' ms';
+    $('read').textContent = (asLong === ms ? n(asLong) + ' ms, read as given'
+      : n(asLong) + ' ms' + (asLong < 0 ? ', which becomes 0 ms' : '') + ' (32-bit signed overflow)');
+    $('when').textContent = read === 0 ? 'now' : 'in ' + span(read) + ' (' + fmtDate(opensAt) + ')';
+    $('waited').textContent = '…';
+
+    if (read === ms) {
+      $('status').textContent = 'Sealed for ' + name + '. Patience under 24.8 days is honoured. Keep this tab open: nothing is stored.';
+    } else if (read > 0) {
+      $('status').textContent = 'Sealed for ' + name + '. The browser has wrapped the number and will open it in ' + span(read) +
+        '. Keep this tab open: nothing is stored.';
+    } else {
+      $('status').textContent = 'Sealed for ' + name + '.';
+    }
+
+    if (read > 1000) {
+      tick = setInterval(() => {
+        $('waited').textContent = span(performance.now() - t0) + ' so far, ' + span(Math.max(0, +opensAt - Date.now())) + ' to go';
+      }, 1000);
+    }
+
+    // The real, unwrapped number goes in. The browser does the rest.
+    timer = setTimeout(() => {
+      clearInterval(tick);
+      const waited = performance.now() - t0;
+      const openedAt = new Date();
+      const w = waited < 1000 ? waited.toFixed(1) + ' ms' : span(waited);
+      $('waited').textContent = w;
+      $('inside').innerHTML = 'Contents: one present moment,<br>sealed ' + fmtTime(sealedAt) +
+        '.<br>Opened ' + fmtTime(openedAt) + '.<br>Condition: unaged.';
+      $('box').classList.add('open');
+      $('status').textContent = (waited < ms / 2)
+        ? 'Sealed for ' + name + '. Opened after ' + w + '. The web does not do later.'
+        : 'Sealed for ' + name + '. Opened after ' + w + ', as requested.';
+    }, ms);
+  }
+
+  DUR.forEach(([name], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => seal(i));
+    $('seal').appendChild(b); buttons.push(b);
+  });
+
+  seal(4); // until the year 2051, more or less
+})();
+</script>
+</body>
+</html>

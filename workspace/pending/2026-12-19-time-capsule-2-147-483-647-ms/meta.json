@@ -1,0 +1,15 @@
+{
+  "title": "Time Capsule (2,147,483,647 ms)",
+  "summary": "A capsule sealed until 2051 is handed to setTimeout with its honest delay; the browser's 32-bit timer overflows and opens it after a few milliseconds.",
+  "mechanism": "setTimeout receives the real unwrapped delay; WebIDL long conversion (ToInt32, mod 2^32) plus the HTML negative-to-zero rule decides the actual opening, measured live with performance.now(); RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Andy Warhol, Time Capsules (1974-1987)",
+    "Marcel Duchamp, 'use delay instead of picture' (The Green Box notes)",
+    "WebIDL long / ToInt32 and the HTML timer initialization steps (WHATWG)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, Not to Be Shown (2026)",
+    "y-a-v-a, As Slow As Possible (±8.64e15 ms) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

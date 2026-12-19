@@ -1670,5 +1670,13 @@
     "source": "Leonardo da Vinci (attr.), Salvator Mundi: $1,175 (New Orleans, 2005), $450,312,500 (Christie's New York, 2017); Mastercard / McCann-Erickson, 'Priceless' campaign (1997); IEEE 754 double-precision floating point (1985); y-a-v-a, Art is Money (2013); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Hammer Price (2026)",
     "mechanism": "Live IEEE 754 double arithmetic (random crypto.getRandomValues multipliers) formatted by Intl.NumberFormat at full length, with ulp-based greying and (price + bid) > price tests, until overflow yields Infinity ('$∞') and Infinity − Infinity ('$NaN'); RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-time-capsule-2-147-483-647-ms",
+    "title": "Time Capsule (2,147,483,647 ms)",
+    "year": 2026,
+    "source": "Andy Warhol, Time Capsules (1974-1987); Marcel Duchamp, 'use delay instead of picture' (The Green Box notes); WebIDL long / ToInt32 and the HTML timer initialization steps (WHATWG); y-a-v-a, The webpage going on and off (2023); y-a-v-a, Not to Be Shown (2026); y-a-v-a, As Slow As Possible (±8.64e15 ms) (2026)",
+    "mechanism": "setTimeout receives the real unwrapped delay; WebIDL long conversion (ToInt32, mod 2^32) plus the HTML negative-to-zero rule decides the actual opening, measured live with performance.now(); RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

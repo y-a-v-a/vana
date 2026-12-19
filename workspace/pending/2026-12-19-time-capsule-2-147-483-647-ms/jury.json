@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-19-time-capsule-2-147-483-647-ms",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The setTimeout ToInt32 wrap is a fresh found mechanism the catalogue lacks, but the move of exhibiting a spec's numeric ceiling as a readymade is already well worn here (0.30000000000000004, I Will Not Make Any More Boring Art (RangeError), Priceless ($∞), As Slow As Possible). That makes this a fresh mechanism in a familiar pairing.",
+    "nuance": "Concept equals execution: the unwrapped delay goes into setTimeout and the browser's own integer conversion opens the box, confirmed by performance.now(). The 'do not open until 2051' label over an already-open box is a clean surface gag, but the footer, the status line and the '32-bit signed overflow' readout spell out the joke on the page, so the double-coding is not restrained.",
+    "narrative": "It names and answers The webpage going on and off, Not to Be Shown and As Slow As Possible, with Duchamp's 'delay' note as a real anchor. However, the Warhol Time Capsules link concerns sealed accumulation more than delay, and the chance/order claim (ToInt32 outcomes 'experienced as luck') is stated rather than felt. The lineage is stated rather than enacted.",
+    "craft": "The build is clean and honest, measuring the real wait rather than faking it, but it carries a bit more than the thought needs. The seven-duration menu, a live countdown interval for openings 17 days away that nobody will attend, and a JS re-computation of the browser's own ToInt32 make it slightly more than the smallest build.",
+    "wit": "The joke lands on the surface (a 2051 capsule opens in milliseconds, 'Condition: unaged'). It lands again on re-reading when '1 year' is quietly rewritten as about 17 days while '25 days' and a century open at once, so the platform's arithmetic becomes a deadpan curator."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Andy Warhol, Time Capsules (1974-1987)",
+    "Marcel Duchamp, 'use delay instead of picture' (The Green Box notes)",
+    "WebIDL long / ToInt32 and the HTML timer initialization steps (WHATWG)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, Not to Be Shown (2026)",
+    "y-a-v-a, As Slow As Possible (±8.64e15 ms) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work genuinely lets a browser mechanism enact the concept: setTimeout's 32-bit conversion turns 'later' into 'now', and the measured wait makes the verdict the browser's own. The surface gag and the 'web cannot delay' argument are both present, and the ethics are clean. It is, though, another entry in a now-crowded strand of spec-limit readymades, and the page explains its own punchline.",
+  "reservations": "The integer-ceiling-as-readymade move is saturating the catalogue (0.30000000000000004, RangeError, Priceless, As Slow As Possible), so novelty is incremental. The footer and status text explain the overflow, undercutting P7's 'no wall text' restraint. The Warhol Time Capsules reference is loosely fitted, since Warhol's capsules were about accumulation rather than the medium's capacity to wait. Actual browser behaviour for over-limit delays may vary (some engines document 'fires immediately' rather than wrapping); the live measurement mitigates this, but the predicted 'Browser's reading' line could then contradict the result.",
+  "revision_suggestion": "Cut the explanatory footer paragraph and the '32-bit signed overflow' gloss, and let the label, the open box and the measured wait carry the joke. Consider reducing the menu to the single 2051 seal plus one '1 year' button, so the arbitrary 17-day rewrite is discovered rather than staged. Drop the countdown interval, and either tighten the Warhol link (e.g. present the contents as a Warhol-style inventory of the sealed moment) or lead with Duchamp's delay.",
+  "jury_model": "claude-opus-5-5"
+}
