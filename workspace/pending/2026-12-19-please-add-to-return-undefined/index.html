@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Please Add to &amp; Return (undefined) — y-a-v-a</title>
+<style>
+  :root { --ink:#1b1b1b; --paper:#f3efe6; --red:#c2261f; --mute:#77736b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.45 "Courier New", Courier, monospace; padding:6vh 5vw 4vh; }
+  main { max-width:40rem; margin:0 auto; }
+  .card { position:relative; border:2px dashed var(--ink); padding:1.6rem 1.4rem 1.2rem; background:#fbf8f1; }
+  .stamp { position:absolute; top:.9rem; right:.9rem; width:6.2rem; border:2px solid var(--red); color:var(--red);
+           font-size:.62rem; line-height:1.25; text-align:center; padding:.35rem .2rem; transform:rotate(4deg); text-transform:uppercase; }
+  h1 { font-size:1.35rem; letter-spacing:.06em; margin:0 7rem 1rem 0; text-transform:uppercase; }
+  ol { margin:0 0 1.2rem; padding-left:2.2rem; }
+  li { margin:.15rem 0; word-break:break-word; }
+  li.origin { color:var(--mute); }
+  label { display:block; font-size:.8rem; color:var(--mute); margin-bottom:.3rem; }
+  .row { display:flex; gap:.5rem; flex-wrap:wrap; }
+  input[type=text] { flex:1 1 14rem; font:inherit; padding:.45rem .5rem; border:1px solid var(--ink); background:#fff; color:var(--ink); }
+  button { font:inherit; padding:.45rem .9rem; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+  table { width:100%; border-collapse:collapse; margin:1.6rem 0 .4rem; font-size:.86rem; }
+  td { padding:.28rem 0; border-bottom:1px dotted #bdb7aa; vertical-align:top; }
+  td:last-child { text-align:right; padding-left:1rem; }
+  .ret td { border-bottom:2px solid var(--ink); font-weight:bold; }
+  .undef { color:var(--red); }
+  #status { min-height:1.4em; font-size:.82rem; color:var(--mute); margin:.6rem 0 0; }
+  footer { margin-top:2.2rem; font-size:.74rem; color:var(--mute); }
+  footer p { margin:.35rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="stamp">No postage<br>No return<br>address</div>
+    <h1>Please add to &amp; return</h1>
+    <ol id="chain"></ol>
+    <label for="add">Add one line (80 characters). Then send it on to anyone.</label>
+    <div class="row">
+      <input id="add" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="your line">
+      <button id="send" type="button">Add &amp; send on</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+  </div>
+
+  <table aria-label="Ledger">
+    <tr><td>Links in this chain</td><td id="l-links">1</td></tr>
+    <tr><td>Sent on from this tab</td><td id="l-sent">0</td></tr>
+    <tr><td>Recipient, as disclosed by the browser</td><td>—</td></tr>
+    <tr><td>App used, as disclosed by the browser</td><td>—</td></tr>
+    <tr><td>Kept on this page after sending</td><td>0 lines</td></tr>
+    <tr><td>Returned to y-a-v-a</td><td>0 <span title="Everything after # is never sent to any server (RFC 3986 §3.5).">bytes</span></td></tr>
+    <tr class="ret"><td><code>return await navigator.share(…)</code></td><td id="l-ret">— not yet called</td></tr>
+  </table>
+
+  <footer>
+    <p><b>Please Add to &amp; Return (undefined)</b>, y-a-v-a, 2026. After Ray Johnson, New York Correspondence School (c. 1962–1995), and Robert Filliou, <i>The Eternal Network</i> (1968).</p>
+    <p>Medium: <code>navigator.share()</code>, the URL fragment, other people. The chain travels only in the part of the link after&nbsp;#, which browsers never send to a server. y-a-v-a will never read it. Where the Share API is missing, the work falls back to <code>mailto:</code>, the original channel.</p>
+    <p>License: <span rel="license">Creative Commons CC BY-SA 4.0</span>. That is “please add to” (adapt) &amp; “send on” (share alike) in legal form. No cookies, no storage, no analytics, no requests.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const ORIGIN = 'y-a-v-a: please add to & return.';
+  const MAX_LINES = 23, MAX_LEN = 80;
+  const $ = id => document.getElementById(id);
+  let sent = 0;
+
+  const clean = s => String(s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_LEN);
+
+  function readChain() {
+    const h = location.hash.slice(1);
+    if (!h) return [];
+    return h.split('/').map(p => { try { return clean(decodeURIComponent(p)); } catch (e) { return ''; } })
+            .filter(Boolean).slice(-MAX_LINES);
+  }
+
+  function render() {
+    const chain = readChain();
+    const ol = $('chain');
+    ol.textContent = '';
+    const o = document.createElement('li');
+    o.className = 'origin'; o.textContent = ORIGIN; ol.appendChild(o);
+    for (const line of chain) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); }
+    $('l-links').textContent = String(chain.length + 1);
+  }
+
+  function letter(chain) {
+    const base = location.href.split('#')[0].split('?')[0];
+    const url = base + (chain.length ? '#' + chain.map(encodeURIComponent).join('/') : '');
+    const lines = [ORIGIN].concat(chain).map((l, i) => (i + 1) + '. ' + l);
+    const text = 'PLEASE ADD TO & RETURN\n' + lines.join('\n') +
+      '\n\nOpen the link, add one line, send it on. Nothing comes back. CC BY-SA 4.0';
+    return { title: 'Please Add to & Return', text, url };
+  }
+
+  $('send').addEventListener('click', async () => {
+    const input = $('add');
+    const add = clean(input.value);
+    const chain = readChain();
+    if (add) chain.push(add);
+    const data = letter(chain.slice(-MAX_LINES));
+
+    if (navigator.share) {
+      try {
+        const r = await navigator.share(data);
+        sent++;
+        $('l-sent').textContent = String(sent);
+        $('l-ret').innerHTML = '<span class="undef"></span>';
+        $('l-ret').firstChild.textContent = String(r);
+        $('status').textContent = 'Sent. Somewhere. To someone. Your line has left this page.';
+        input.value = '';
+      } catch (e) {
+        $('status').textContent = e && e.name === 'AbortError'
+          ? 'Not sent. (That you cancelled is the one thing the browser will tell us.)'
+          : 'Not sent: ' + (e && e.name ? e.name : 'refused') + '.';
+      }
+    } else {
+      sent++;
+      $('l-sent').textContent = String(sent) + ' (perhaps)';
+      $('l-ret').textContent = 'n/a — mailto: does not even return';
+      $('status').textContent = 'No Share API here; handing the letter to your mail client instead. Your line has left this page.';
+      input.value = '';
+      location.href = 'mailto:?subject=' + encodeURIComponent(data.title) +
+                      '&body=' + encodeURIComponent(data.text + '\n\n' + data.url);
+    }
+  });
+
+  $('add').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').click(); });
+  addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>

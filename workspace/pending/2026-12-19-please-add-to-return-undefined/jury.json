@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-19-please-add-to-return-undefined",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Web Share API and its spec-mandated, privacy-preserving empty promise are a found-object the catalogue lacks, and pairing them with mail art's peer-to-peer circulation in the URL fragment is new; but the fragment-as-carrier is already well trodden (If I Say So, Copy Link to Highlight), so it opens no new ontology.",
+    "nuance": "Concept equals execution: the instruction ‘return’ meets JavaScript's return, the share sheet withholds the recipient, and the fragment never reaches the host. Yet the footer and the bytes tooltip spell out the RFC 3986 argument, and the ledger rows narrate the blindness rather than letting it be found, so the double reading is partly explained.",
+    "narrative": "Ray Johnson and Filliou are named and enacted, and the work explicitly answers the manifesto's ‘we give back to the web’ and Untitled (Copy). Its claimed place on the chance side of the axis is asserted rather than legible on the page, where the chain shows as a tidy ordered list capped at 23 lines.",
+    "craft": "The build is small and clean, with sanitised fragment parsing, no network and a sensible cap, but the mailto fallback with ‘(perhaps)’ and the explanatory footer apologise and add slightly more than the thought needs.",
+    "wit": "The red ‘undefined’ beside ‘return await navigator.share(…)’ lands on the surface, and the status lines (‘Sent. Somewhere. To someone.’, ‘That you cancelled is the one thing the browser will tell us’) land again on re-reading, so the humour carries the privacy argument."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Ray Johnson, New York Correspondence School / mail art, ‘please add to & return’",
+    "Robert Filliou, The Eternal Network (1968)",
+    "W3C Web Share API",
+    "RFC 3986 fragment identifier",
+    "y-a-v-a manifesto",
+    "y-a-v-a, Untitled (Copy) (2026)",
+    "y-a-v-a, ‘Untitled’ (dropEffect: copy) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuinely fresh found-object: the Web Share API's promise resolves to undefined by design, and the work turns that spec fact into Johnson's missing return address. The chain lives only in the fragment, so P8 becomes material rather than a footer claim. However, the page over-explains its own mechanism, and the chance side of P5 is claimed but not visible.",
+  "reservations": "The footer and tooltip explain the fragment/RFC argument that the work should let the viewer discover. The ‘chance’ positioning is rhetorical. The work's richest life, circulation among strangers, is invisible by design, so in a single visit it reads mostly as a form with a ledger. The mailto fallback ‘(perhaps)’ hedges.",
+  "revision_suggestion": "Cut the footer's technical explanation and the bytes tooltip, and let the ledger's dashes and the red ‘undefined’ carry the argument alone. Consider making the chain's chance legible, for example by showing truncation of the oldest lines as postal decay, so the chance side of P5 is enacted rather than claimed.",
+  "jury_model": "claude-opus-5-5"
+}

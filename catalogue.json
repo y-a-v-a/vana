@@ -1590,5 +1590,13 @@
     "source": "John Baldessari, I Will Not Make Any More Boring Art (1971, Nova Scotia College of Art and Design); Conceptual art / delegated execution by instruction; ECMA-262 maximum string length (2^53-1) and engine-imposed limits (V8, SpiderMonkey, JavaScriptCore); y-a-v-a, Modernipsum (2012); y-a-v-a, But is it art? (2025); y-a-v-a, 0.30000000000000004 (2026)",
     "mechanism": "A string is doubled, then greedily filled, by concatenation until the engine's maximum string length throws (V8: RangeError: Invalid string length at 536,870,888 chars); the per-vendor line count and verbatim error are shown live, nothing stored or sent.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-please-add-to-return-undefined",
+    "title": "Please Add to & Return (undefined)",
+    "year": 2026,
+    "source": "Ray Johnson, New York Correspondence School / mail art (c. 1962-1995), 'please add to & return'; Robert Filliou, The Eternal Network / La Fête Permanente (1968); W3C Web Share API (navigator.share); RFC 3986, URI fragment identifier (never sent to the server); Creative Commons BY-SA (adapt & share alike); y-a-v-a manifesto: 'The web gives to us, we give back to the web' / 'We do not search, we serve'",
+    "mechanism": "navigator.share() (Web Share API, mailto: fallback) sends a chain of additions encoded in the URL fragment, which never reaches a server; the promise's undefined return value is displayed as the ledger's verdict, nothing stored or sent.",
+    "status": "pending"
   }
 ]

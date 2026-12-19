@@ -1,0 +1,15 @@
+{
+  "title": "Please Add to & Return (undefined)",
+  "summary": "A Ray Johnson mail-art chain letter that circulates through the viewer's own share sheet and URL fragments; all that ever returns to the artist is undefined.",
+  "mechanism": "navigator.share() (Web Share API, mailto: fallback) sends a chain of additions encoded in the URL fragment, which never reaches a server; the promise's undefined return value is displayed as the ledger's verdict, nothing stored or sent.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Ray Johnson, New York Correspondence School / mail art (c. 1962-1995), 'please add to & return'",
+    "Robert Filliou, The Eternal Network / La Fête Permanente (1968)",
+    "W3C Web Share API (navigator.share)",
+    "RFC 3986, URI fragment identifier (never sent to the server)",
+    "Creative Commons BY-SA (adapt & share alike)",
+    "y-a-v-a manifesto: 'The web gives to us, we give back to the web' / 'We do not search, we serve'"
+  ],
+  "license": "CC BY-SA 4.0"
+}
