@@ -1,0 +1,14 @@
+{
+  "title": "Present Continuous Past(s) (This Tab)",
+  "summary": "The page films itself and plays itself back eight seconds late on a monitor inside itself, an endless regress of its own recent past that is never kept.",
+  "mechanism": "getDisplayMedia tab capture (preferCurrentTab, selfBrowserSurface) feeding an 8000 ms ring buffer of RAM-only canvas frames, played back on an in-page monitor that recaptures itself; frames overwritten after eight seconds, all discarded when the track ends, no storage or network.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Dan Graham, Present Continuous Past(s) (1974)",
+    "Closed-circuit video installation / time-delay video (1970s)",
+    "W3C Screen Capture API (getDisplayMedia)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, The Unkept (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

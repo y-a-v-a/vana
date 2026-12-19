@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-19-present-continuous-past-s-this-tab",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "getDisplayMedia self-capture is a fresh found-object for the catalogue, and the 8-second RAM delay line is new, but the page-recursing-into-itself regress has already been staged in ‘Print Gallery’ (iframe srcdoc Droste), so the pairing is partly seen.",
+    "nuance": "Concept equals execution, since the capture pipeline feeding its own output really produces the regress, and the vendor-drawn red sharing light is a good second reading; but the lede spells out the joke (‘That monitor shows it sixteen seconds ago. And so on, down.’) and the label explains the archive ethic, so the double-coding is narrated rather than left to land.",
+    "narrative": "Graham is restaged faithfully and ‘The Unkept’ and ‘The webpage going on and off’ are named, but the dialogue with them is stated in the motivation rather than enacted, and the order/chance claim (fixed 8000 ms, 12 fps, filled by whatever the visitor does) is legible but thin.",
+    "craft": "Clean and functional: a ring buffer of offscreen canvases, honest discard on track end, and no network or storage; it carries more than the thought needs, with three surface-specific status variants, a fill-progress overlay and a chatty consent fallback, and the regress only appears if the viewer picks this tab rather than another surface.",
+    "wit": "Waving and receiving your own wave eight seconds later, nested inside itself, lands on the surface; the joke lands again on re-reading as ‘surveillance with a short memory’ built from proctoring/meeting APIs, and lines such as ‘the past has not happened yet’ carry the idea."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Dan Graham, Present Continuous Past(s) (1974)",
+    "Closed-circuit video installation / time-delay video (1970s)",
+    "W3C Screen Capture API (getDisplayMedia)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, The Unkept (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, gate-clean web-native restaging of Graham's time-delay closed circuit. The screen-capture API genuinely produces the delayed self-regress, so mechanism and idea coincide, and the consent dialog and vendor red light fold the P8 ethic into the work. It remains a largely reverent translation: the twist (an archive capped at eight seconds) is modest, and self-nesting has precedent in the catalogue's ‘Print Gallery’.",
+  "reservations": "Close in spirit to ‘Print Gallery (The Part It Cannot Draw)’ (the page recursing into itself), so its distinctness rests mainly on the time delay. The lede and label pre-explain the regress, weakening P7. The work depends on the viewer choosing this tab in the picker and fails silently into a non-recursive feed otherwise. Mobile browsers largely lack getDisplayMedia, so many visitors get only the fallback text.",
+  "revision_suggestion": "Cut the explanatory lede and let the nested timestamps carry the regress unaided. Make the twist sharper and specific to the web, for instance by letting the delay or buffer length be set by something the browser imposes (memory pressure, frame drops, capture throttling when the tab is hidden), so the API's own limits, not a hard-coded 8000 ms, decide how much past survives.",
+  "jury_model": "claude-opus-5-5"
+}

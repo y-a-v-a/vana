@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Present Continuous Past(s) (This Tab)</title>
+<style>
+  :root { --wall:#f1f0eb; --ink:#141414; --mute:#6d6c67; }
+  html, body { margin:0; background:var(--wall); color:var(--ink);
+    font:15px/1.45 -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; }
+  main { min-height:100vh; box-sizing:border-box; padding:6vh 5vw;
+    display:grid; grid-template-columns:minmax(260px,1fr) minmax(300px,1.35fr);
+    gap:4vw; align-items:center; }
+  @media (max-width:760px) { main { grid-template-columns:1fr; } }
+  h1 { font-size:15px; font-weight:600; margin:0 0 2.2em; }
+  h1 em { font-weight:400; color:var(--mute); font-style:normal; }
+  .clock { font:600 clamp(40px,7.5vw,92px)/1 ui-monospace, Menlo, Consolas, monospace;
+    font-variant-numeric:tabular-nums; letter-spacing:-.03em; margin:0 0 .35em; }
+  .lede { margin:0 0 1.6em; max-width:30em; }
+  button { font:inherit; font-weight:600; background:var(--ink); color:var(--wall);
+    border:0; border-radius:3px; padding:.7em 1.1em; cursor:pointer; }
+  button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  #status { color:var(--mute); min-height:2.9em; margin:.9em 0 0; max-width:30em; }
+  .label { margin-top:2.4em; padding-top:1em; border-top:1px solid #cfcdc6;
+    font-size:12.5px; color:var(--mute); max-width:32em; }
+  .label b { color:var(--ink); font-weight:600; }
+  .label p { margin:0 0 .55em; }
+  .monitor { background:#0c0c0c; border-radius:16px; padding:14px 14px 10px;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,.55); }
+  .screen { position:relative; background:#000; border-radius:6px; overflow:hidden; }
+  canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+  .overlay { position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+    color:#bdbdbd; font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; padding:1em; white-space:pre-line; }
+  .overlay[hidden] { display:none; }
+  .caption { color:#9a9a9a; font:12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    display:flex; justify-content:space-between; gap:1em; padding:8px 2px 0;
+    font-variant-numeric:tabular-nums; }
+  video { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:0; top:0; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Present Continuous Past(s) <em>(This Tab)</em></h1>
+    <div class="clock" id="clock" aria-live="off">00:00:00.0</div>
+    <p class="lede">The monitor shows this page as it was eight seconds ago, monitor included.
+      That monitor shows it sixteen seconds ago. And so on, down.</p>
+    <button id="cam" type="button">Install camera (share this tab)</button>
+    <p id="status">No camera installed. The present is unobserved.</p>
+
+    <div class="label">
+      <p><b>y-a-v-a</b>, <i>Present Continuous Past(s) (This Tab)</i>, 2026<br>
+        after Dan Graham, <i>Present Continuous Past(s)</i>, 1974 (mirrors, video camera, monitor, 8-second delay)</p>
+      <p>Medium: getDisplayMedia, a ring buffer of <span id="nslots">102</span> frames, eight seconds of RAM.</p>
+      <p>Archive: none. Each frame lives eight seconds and is then overwritten. Stop sharing and every frame is discarded.
+        Nothing is stored or sent. No cookies, no trackers. The red light in your browser chrome is the only recording sign,
+        and it is drawn by the vendor, not by us.</p>
+      <p>License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="monitor">
+      <div class="screen">
+        <canvas id="tv" width="480" height="270"></canvas>
+        <div class="overlay" id="overlay">NO SIGNAL</div>
+      </div>
+      <div class="caption">
+        <span id="shot">frame captured --:--:--.-</span>
+        <span>&minus;8.0 s</span>
+      </div>
+    </div>
+  </section>
+</main>
+<video id="v" muted playsinline></video>
+
+<script>
+(() => {
+  'use strict';
+  const DELAY = 8000;            // Graham's delay, in milliseconds
+  const FPS = 12;
+  const STEP = 1000 / FPS;
+  const N = Math.ceil(DELAY / STEP) + 6;
+  const W = 480;
+
+  const $ = id => document.getElementById(id);
+  const clock = $('clock'), btn = $('cam'), status = $('status');
+  const tv = $('tv'), tctx = tv.getContext('2d'), overlay = $('overlay'), shot = $('shot');
+  const video = $('v');
+  $('nslots').textContent = N;
+
+  let stream = null, slots = [], head = 0, lastCap = -Infinity, startedAt = 0;
+
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = ms => { const d = new Date(ms);
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '.' + Math.floor(d.getMilliseconds() / 100); };
+
+  function allocate(vw, vh) {
+    const H = Math.max(2, Math.round(W * vh / vw));
+    tv.width = W; tv.height = H; tv.style.aspectRatio = W + '/' + H;
+    slots = Array.from({ length: N }, () => {
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      return { c, x: c.getContext('2d'), t: -Infinity, wall: 0 };
+    });
+    head = 0;
+  }
+
+  function blank(msg) {
+    tctx.fillStyle = '#000'; tctx.fillRect(0, 0, tv.width, tv.height);
+    overlay.textContent = msg; overlay.hidden = false;
+  }
+
+  function loop(now) {
+    clock.textContent = fmt(Date.now());
+
+    if (stream && video.readyState >= 2 && video.videoWidth) {
+      if (!slots.length) allocate(video.videoWidth, video.videoHeight);
+
+      // record: the camera
+      if (now - lastCap >= STEP) {
+        const s = slots[head];
+        s.x.drawImage(video, 0, 0, s.c.width, s.c.height);
+        s.t = now; s.wall = Date.now();
+        head = (head + 1) % N; lastCap = now;
+      }
+
+      // play back: the monitor, eight seconds late
+      const target = now - DELAY;
+      let best = null;
+      for (const s of slots) if (s.t <= target && (!best || s.t > best.t)) best = s;
+      if (best) {
+        tctx.drawImage(best.c, 0, 0);
+        shot.textContent = 'frame captured ' + fmt(best.wall);
+        overlay.hidden = true;
+      } else {
+        const filled = Math.min(DELAY, now - startedAt) / 1000;
+        blank('the past has not happened yet\n' + filled.toFixed(1) + ' s / 8.0 s');
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function discard(msg) {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; video.srcObject = null;
+    for (const s of slots) { s.c.width = 0; s.c.height = 0; }
+    slots = []; lastCap = -Infinity;
+    shot.textContent = 'frame captured --:--:--.-';
+    blank(msg);
+    btn.textContent = 'Install camera again';
+  }
+
+  async function install() {
+    if (stream) { discard('NO SIGNAL'); status.textContent = 'Camera removed. Every frame discarded. All ' + N + ' of them.'; return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      status.textContent = 'This browser lends no camera to look at itself. The past stays where it was: nowhere.';
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: FPS, displaySurface: 'browser' },
+        audio: false,
+        preferCurrentTab: true,
+        selfBrowserSurface: 'include',
+        surfaceSwitching: 'exclude'
+      });
+    } catch (e) {
+      stream = null;
+      status.textContent = 'Declined. Nothing was recorded. Graham would call that a closed circuit with the camera unplugged.';
+      return;
+    }
+    const track = stream.getVideoTracks()[0];
+    track.addEventListener('ended', () => {
+      discard('The past has been discarded.');
+      status.textContent = 'You stopped sharing. The archive was eight seconds long and now it is empty.';
+    });
+    const surf = (track.getSettings && track.getSettings().displaySurface) || '';
+    status.textContent = ({
+      browser: 'Camera pointed at a tab. If it is this one, wave and wait eight seconds.',
+      window:  'Camera pointed at a window. Close enough: this tab is somewhere in the room.',
+      monitor: 'Camera pointed at the entire screen. More room than Graham had.'
+    })[surf] || 'Camera installed. Pointed at whatever you chose.';
+    video.srcObject = stream;
+    try { await video.play(); } catch (e) {}
+    startedAt = performance.now();
+    btn.textContent = 'Remove camera';
+  }
+
+  btn.addEventListener('click', install);
+  blank('NO SIGNAL');
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
