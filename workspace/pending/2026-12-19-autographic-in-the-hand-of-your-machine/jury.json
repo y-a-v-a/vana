@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-19-autographic-in-the-hand-of-your-machine",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using canvas fingerprinting as connoisseurship, framed through Goodman's autographic/allographic split, is a fresh found-object for the catalogue, but the mechanism is close to existing works: Book from the Sky already rasterises and compares canvas bitmaps to read the device, Certificate of Authenticity already self-hashes, and Vanitas and Private Viewing Room already work the fingerprinting/surveillance theme, so it falls short of a 4.",
+    "nuance": "Concept equals execution, because the hash is the attribution and the colour count is the hand, and there is a real double reading (your computer has handwriting / every allographic work returns autographic); but the verdict and re-sign texts explain the joke on the page ('Trackers call this a fingerprint…', 'forging itself to defend you'), which spends the restraint a 4 requires.",
+    "narrative": "It explicitly answers Certificate of Authenticity (source hash becomes render hash, where the aura actually lives) and Maleglitch (format artefacts become signature), and it places itself on the chance/order axis with a precise third term: deterministic per device, unrepeatable across devices.",
+    "craft": "The build is small and legible, and showing the score via perform.toString() is a good self-attesting touch; but it writes the fingerprint to documentElement.dataset for no reason, the 'artist's original' digest dated today cannot be verified and its match branch is effectively unreachable, and the claim that hardened browsers change between two readbacks is wrong for Brave (per-session farbling stays stable), which would show the 'steady hand' text instead.",
+    "wit": "'Score specifies 2 colours. Your machine painted 257' lands on sight, and it lands again on re-reading when the privacy browser turns out to be the forger, so the gag pays out twice."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Nelson Goodman, Languages of Art (1968): autographic vs. allographic",
+    "Marcel Duchamp, Fountain (1917), the R. Mutt signature",
+    "Canvas fingerprinting (Mowery & Shacham, Pixel Perfect, 2012)",
+    "y-a-v-a, Certificate of Authenticity (2026)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "A coherent, P1-sound piece: a fixed JS score is performed by the device's rasteriser, read back and hashed, so attribution and fingerprinting become one act, and the Goodman framing gives it a genuine literate layer. It passes every gate, including ethics, since the tracking technique is run openly with nothing stored or sent. It sits close to the catalogue's existing canvas-readback and self-hashing works, and it leans on explanatory verdict copy where the colour count alone would carry the joke.",
+  "reservations": "Novelty overlaps with Book from the Sky (canvas bitmap comparison as device readout) and Certificate of Authenticity (self-hash). The 'original' digest is asserted rather than demonstrably produced, and the match branch is near-unreachable. The anti-fingerprinting 'browser forges itself' claim is inaccurate for Brave and only partly true elsewhere. Exposing the digest on documentElement.dataset is unnecessary for a work that claims to forget it. The P10 claim is a stretch: no AI model is interrogated.",
+  "revision_suggestion": "Drop the dataset write and trim the verdict copy to the bare attribution so the colour count carries the joke. Make the 'original' honest, for example by showing the artist's render as provenance or admitting it as an unverifiable claim. Detect noise by comparing repeated readbacks within one call, or soften the hardened-browser claim so it matches actual Brave, Firefox and Safari behaviour.",
+  "jury_model": "claude-opus-5-5"
+}

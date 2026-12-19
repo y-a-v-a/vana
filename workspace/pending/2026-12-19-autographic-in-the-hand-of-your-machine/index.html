@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autographic (In the Hand of Your Machine) — y-a-v-a</title>
+<style>
+  :root { --ink:#14213d; --paper:#fbfaf6; --mute:#6b6b6b; --red:#c1121f; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#ecebe6; color:var(--ink);
+    font:15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  main { max-width:760px; margin:0 auto; padding:5vh 20px 8vh; }
+  figure { margin:0; background:var(--paper); box-shadow:0 1px 0 #0001, 0 18px 40px -24px #0004; }
+  canvas { display:block; width:100%; height:auto; }
+  .row { display:grid; grid-template-columns:11em 1fr; gap:.2em 1em; margin:1.4em 0 0; }
+  .row dt { color:var(--mute); }
+  .row dd { margin:0; word-break:break-all; }
+  .verdict { margin:1.6em 0 0; font-size:1.15em; }
+  .verdict b { color:var(--red); font-weight:normal; }
+  pre { margin:.4em 0 0; padding:.8em 1em; background:#fff8; font-size:12px; overflow:auto; white-space:pre-wrap; }
+  button { font:inherit; color:var(--ink); background:none; border:1px solid var(--ink);
+    padding:.35em .9em; margin-top:1.2em; cursor:pointer; }
+  button:hover { background:var(--ink); color:var(--paper); }
+  #again { min-height:3em; color:var(--mute); margin:.6em 0 0; }
+  footer { margin-top:3em; font-size:12px; color:var(--mute); border-top:1px solid #0002; padding-top:1em; }
+  footer p { margin:.3em 0; }
+  details summary { cursor:pointer; color:var(--mute); margin-top:1.6em; }
+</style>
+</head>
+<body>
+<main>
+  <figure><canvas id="c" width="640" height="240" aria-label="A signature, rendered by your machine"></canvas></figure>
+
+  <dl class="row">
+    <dt>Score specifies</dt><dd><span id="spec">2</span> colours</dd>
+    <dt>Your machine painted</dt><dd><span id="made">…</span> colours</dd>
+    <dt>Original (artist)</dt><dd id="orig"></dd>
+    <dt>This performance</dt><dd id="mine">…</dd>
+  </dl>
+
+  <p class="verdict" id="verdict">Attributing…</p>
+
+  <button id="sign" type="button">Sign again</button>
+  <p id="again"></p>
+
+  <details>
+    <summary>The score (allographic: identical in every browser)</summary>
+    <pre id="score"></pre>
+  </details>
+
+  <footer>
+    <p><i>Autographic (In the Hand of Your Machine)</i>, y-a-v-a, 2026. A score in JavaScript; performance by your hardware, fonts and rasteriser. Edition: one per device.</p>
+    <p>After Nelson Goodman, <i>Languages of Art</i> (1968): autographic vs. allographic. With Marcel Duchamp's readymade signature (R. Mutt, 1917). The mechanism is canvas fingerprinting, the tracking technique.</p>
+    <p>The digest is computed here and shown only to you. No cookies, no storage, no network. Nothing leaves this page. Reload and it is forgotten.</p>
+    <p>License: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — y-a-v-a.</p>
+  </footer>
+</main>
+<script>
+"use strict";
+(function () {
+  // The original: this exact score, performed once on the artist's own laptop.
+  var ORIGINAL = { digest: "09ec5b39fa9d7a07b2b398534c99", where: "Chrome (headless), macOS, the artist's laptop, 19 Dec 2026" };
+
+  // ---- the score ----------------------------------------------------------
+  function perform(canvas) {
+    var x = canvas.getContext("2d", { willReadFrequently: true });
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.fillStyle = "#fbfaf6"; x.fillRect(0, 0, 640, 240);
+    x.translate(0.37, 0.61); x.rotate(-0.043);
+    x.fillStyle = "#14213d"; x.font = "italic 84px cursive";
+    x.fillText("y-a-v-a", 78, 152);
+    x.strokeStyle = "#14213d"; x.lineWidth = 2.3; x.beginPath();
+    x.moveTo(64, 182); x.bezierCurveTo(220, 218, 360, 142, 566, 190); x.stroke();
+  }
+  // -------------------------------------------------------------------------
+
+  function cyrb53(bytes, seed) {
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0; i < bytes.length; i++) {
+      h1 = Math.imul(h1 ^ bytes[i], 2654435761);
+      h2 = Math.imul(h2 ^ bytes[i], 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, "0");
+  }
+
+  var canvas = document.getElementById("c");
+  function sign() {
+    perform(canvas);
+    var d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    var seen = new Set();
+    for (var i = 0; i < d.length; i += 4) seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+    return { digest: cyrb53(d, 1917) + cyrb53(d, 1968), colours: seen.size };
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  $("score").textContent = perform.toString().replace(/^ {2}/gm, "");
+  $("orig").textContent = ORIGINAL.digest + " — " + ORIGINAL.where;
+
+  var first = sign(), n = 1;
+  $("made").textContent = first.colours.toLocaleString();
+  $("mine").textContent = first.digest + " — this machine, now";
+  document.documentElement.dataset.digest = first.digest;
+
+  $("verdict").innerHTML = first.digest === ORIGINAL.digest
+    ? "Attribution: <b>indistinguishable from the original.</b> Goodman: then nothing here can be forged. The market: then nothing here is worth anything."
+    : "Attribution: <b>not the original.</b> Same score, different hand. Executed by this machine, which signed it in " + first.colours.toLocaleString() + " colours nobody wrote.";
+
+  $("sign").addEventListener("click", function () {
+    var again = sign(); n++;
+    $("again").textContent = again.digest === first.digest
+      ? "Signature " + n + ": identical. A steady hand. Trackers call this a fingerprint and use it to follow you. This one was computed here, shown to you, and will be forgotten."
+      : "Signature " + n + ": " + again.digest + ". Your browser changed its own handwriting between two signatures. It is forging itself to defend you against exactly this page.";
+  });
+})();
+</script>
+</body>
+</html>

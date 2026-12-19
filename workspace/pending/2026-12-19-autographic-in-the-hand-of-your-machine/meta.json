@@ -1,0 +1,14 @@
+{
+  "title": "Autographic (In the Hand of Your Machine)",
+  "summary": "An identical JavaScript score draws a two-colour signature; your device's rasteriser signs it in hundreds of colours nobody wrote, and canvas fingerprinting attributes the result against the artist's original render.",
+  "mechanism": "Canvas fingerprinting turned connoisseurship: a fixed canvas drawing (generic 'cursive' font + bezier) is read back via getImageData, colour-counted and hashed client-side, compared with a digest rendered once on the artist's laptop; a re-sign exposes anti-fingerprinting noise. No storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P10"],
+  "references": [
+    "Nelson Goodman, Languages of Art (1968): autographic vs. allographic",
+    "Marcel Duchamp, Fountain (1917), the R. Mutt signature",
+    "Canvas fingerprinting (Mowery & Shacham, Pixel Perfect, 2012)",
+    "y-a-v-a, Certificate of Authenticity (2026)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

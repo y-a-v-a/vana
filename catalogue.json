@@ -1622,5 +1622,13 @@
     "source": "Pere Borrell del Caso, Escaping Criticism (Huyendo de la crítica), 1874; Trompe-l'œil tradition (Zeuxis and Parrhasius, Pliny's Natural History); Peter Bürger, Theory of the Avant-Garde (1974), art returned to the praxis of life; W3C Picture-in-Picture API; HTML Standard (WHATWG), user activation: the Esc key is excluded; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Inside the White Cube (2026)",
     "mechanism": "Canvas captureStream() into a hidden video with requestPictureInPicture(); enter/leavepictureinpicture events empty and refill the wall while a live in-canvas plaque counts time at large; Esc is refused because it is excluded from user activation; RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-19-autographic-in-the-hand-of-your-machine",
+    "title": "Autographic (In the Hand of Your Machine)",
+    "year": 2026,
+    "source": "Nelson Goodman, Languages of Art (1968): autographic vs. allographic; Marcel Duchamp, Fountain (1917), the R. Mutt signature; Canvas fingerprinting (Mowery & Shacham, Pixel Perfect, 2012); y-a-v-a, Certificate of Authenticity (2026); y-a-v-a, Maleglitch (2010)",
+    "mechanism": "Canvas fingerprinting turned connoisseurship: a fixed canvas drawing (generic 'cursive' font + bezier) is read back via getImageData, colour-counted and hashed client-side, compared with a digest rendered once on the artist's laptop; a re-sign exposes anti-fingerprinting noise. No storage, no network.",
+    "status": "pending"
   }
 ]
