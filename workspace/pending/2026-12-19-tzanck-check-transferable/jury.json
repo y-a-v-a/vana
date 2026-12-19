@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-19-tzanck-check-transferable",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Transferable ArrayBuffer detachment, where postMessage moves bytes and leaves a byteLength-0 stub, is a mechanism the catalogue lacks, and the Tzanck Check is a new found object; together they find the one non-copying primitive only the web engine provides, even though web scarcity is already a crowded theme.",
+    "nuance": "Concept equals execution: the transfer is the payment and the vendor's DataCloneError is the bounce. But the subtitle and the third label paragraph explain the joke outright, the hard-coded 'copies: 0' is asserted rather than computed, and the canvas rendering is itself a screenshot-able copy, which undercuts 'never copied' unless the viewer supplies that irony.",
+    "narrative": "It explicitly answers The Original by inverting its scarcity-is-fiction claim, extends Art is Money and Hammer Price along the value line, and sits legibly on the order pole as a conservation law policed by the engine.",
+    "craft": "The core is tight and correct: mint, destroy the plate, transfer, and the detached re-send throws. It still carries more than the thought needs, including the guilloche decoration, a 40-item ledger cap, an authored pseudo-bounce message for the empty dentist, and a static 'copies: 0' counter.",
+    "wit": "'The Bytes' Loan & Trust Company', 'payable at 127.0.0.1 only' and 'accepts art in lieu of fees' land on the surface, and the second reading also lands: a bounced cheque worded by the browser vendor, and real scarcity buying only a dental appointment."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, Tzanck Check (1919)",
+    "Marcel Duchamp / the readymade",
+    "HTML Standard (WHATWG), structured clone with transfer / detached ArrayBuffer",
+    "The NFT / blockchain double-spend discourse",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Hammer Price (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuine mechanism-as-message find: postMessage transfer semantics really do make a buffer unspendable twice, and the engine's own DataCloneError serves as the bounced cheque, so ownership is enacted rather than illustrated. The Duchamp cheque fits the value arc precisely and inverts The Original. The work is held back by over-explanation on the page and by a few asserted rather than derived readouts.",
+  "reservations": "The label and subtitle spell out the joke, which weakens double-coding (P7). The 'copies: 0' figure is hard-coded, which sits awkwardly beside the claim that the census is computed. The visible canvas is a putImageData copy of the bytes, so the 'never copied' claim only holds at the ArrayBuffer level, and the page does not acknowledge this. Both parties live in one realm, which makes the transfer partly theatrical. The theme of web scarcity is already heavily worked in the catalogue (The Original, Je signe, Zone, Certificate of Authenticity).",
+  "revision_suggestion": "Cut the subtitle and the explanatory label paragraph, and let the PAID/BOUNCED stamps and the vendor error carry it. Compute 'copies' honestly, or stage the irony explicitly, for example by counting the canvas bitmap as the copy the engine cannot police. Drop the guilloche and the authored 'not paid yet' pseudo-bounce so that every refusal comes from the engine.",
+  "jury_model": "claude-opus-5-5"
+}

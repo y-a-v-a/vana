@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tzanck Check (Transferable) — y-a-v-a</title>
+<style>
+:root{--ink:#1b1a17;--paper:#f6f3ec;--red:#b3261e;--mute:#6b675e;--mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 48px}
+h1{font-weight:normal;font-size:clamp(22px,3.2vw,34px);margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 26px;font-style:italic}
+.accounts{display:flex;flex-wrap:wrap;gap:28px}
+.acct{flex:1 1 440px;min-width:0}
+.acct h2{font:13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.slot{position:relative;aspect-ratio:900/380;border:1px dashed #b9b3a5;background:#ebe6da}
+.slot canvas{display:block;width:100%;height:100%}
+.stamp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;pointer-events:none}
+.stamp b{color:var(--red);border:3px solid var(--red);padding:2px 14px;font:bold clamp(18px,3.4vw,32px)/1.2 var(--mono);letter-spacing:.18em;transform:rotate(-7deg)}
+.stamp small{margin-top:16px;font:12px/1.4 var(--mono);color:var(--red);max-width:92%}
+.stamp.idle b{color:var(--mute);border-color:var(--mute);font-weight:normal;transform:none}
+.stamp.idle small{color:var(--mute)}
+.bytes{font:13px/1.4 var(--mono);margin:9px 0 10px}
+button{font:inherit;font-size:14px;padding:8px 15px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover,button:focus-visible{background:var(--ink);color:var(--paper)}
+.census{margin:30px 0 0;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:13px/1.6 var(--mono)}
+.census span{white-space:nowrap;margin-right:22px}
+ol{font:12.5px/1.6 var(--mono);color:#34322c;padding-left:2.2em;margin:14px 0 0;max-height:13em;overflow:auto}
+ol li.x{color:var(--red)}
+.label{margin-top:30px;font-size:13px;color:#3a3832;max-width:62em}
+.label p{margin:0 0 6px}
+.label i{color:var(--ink)}
+.lic{color:var(--mute)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tzanck Check (Transferable)</h1>
+  <p class="sub">The internet copies everything. Except this, apparently.</p>
+
+  <div class="accounts">
+    <section class="acct" id="duchamp">
+      <h2>Held by M. Duchamp, artist</h2>
+      <div class="slot"><canvas width="900" height="380" role="img"></canvas><div class="stamp"></div></div>
+      <div class="bytes"></div>
+      <button type="button">Pay the dentist</button>
+    </section>
+    <section class="acct" id="tzanck">
+      <h2>Held by Dr D. Tzanck, dentist</h2>
+      <div class="slot"><canvas width="900" height="380" role="img"></canvas><div class="stamp"></div></div>
+      <div class="bytes"></div>
+      <button type="button">Sell it back to the artist</button>
+    </section>
+  </div>
+
+  <div class="census" aria-live="polite">
+    <span>originals in existence: <b id="n-orig">1</b></span>
+    <span>in the post: <b id="n-post">0</b></span>
+    <span>copies: <b>0</b></span>
+    <span>changed hands: <b id="n-hands">0</b></span>
+    <span>bounced: <b id="n-bounce">0</b></span>
+  </div>
+  <ol id="ledger" reversed></ol>
+
+  <div class="label">
+    <p><i>Tzanck Check (Transferable)</i>, 2026. y-a-v-a, after Marcel Duchamp, <i>Tzanck Check</i> (1919).</p>
+    <p>Medium: one ArrayBuffer of pixels, moved by <code>postMessage</code> with a transfer list. Edition: 1, enforced by the JavaScript engine. Price: $115.00 face value, plus whatever the artist pays to get it back.</p>
+    <p>The cheque is drawn once on a canvas that is then destroyed, so its bytes are the only original. Paying moves those bytes. The payer keeps only a detached stub (byteLength 0), and trying to spend it again makes the engine refuse. The error text is the browser vendor's own. Reloading mints a new original, and the old one ceases to exist.</p>
+    <p class="lic">Licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), y-a-v-a. No cookies, no tracking, no storage, no network. Everything stays in RAM on 127.0.0.1.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const W = 900, H = 380, FACE = '$115.00';
+  const fmt = n => n.toLocaleString('en-US');
+  const attached = b => !!b && b.byteLength > 0;
+
+  // Mint: draw once, lift the bytes, destroy the plate.
+  function mint() {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const serif = 'Georgia, "Times New Roman", serif';
+    g.fillStyle = '#efe5cc'; g.fillRect(0, 0, W, H);
+    // guilloche band: order, ruled by sine
+    g.lineWidth = 0.7;
+    for (let k = 0; k < 14; k++) {
+      g.strokeStyle = k % 2 ? 'rgba(70,110,95,.28)' : 'rgba(150,120,70,.25)';
+      g.beginPath();
+      for (let x = 22; x <= W - 22; x += 3) {
+        const y = 300 + 26 * Math.sin(x / 31 + k * 0.45) * Math.sin(x / 173 + k * 0.2);
+        x === 22 ? g.moveTo(x, y) : g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    g.strokeStyle = '#3b3a33'; g.lineWidth = 2; g.strokeRect(14, 14, W - 28, H - 28);
+    g.lineWidth = 0.8; g.strokeRect(20, 20, W - 40, H - 40);
+    g.fillStyle = '#1f1e1a';
+    g.font = `bold 24px ${serif}`; g.fillText("THE BYTES' LOAN & TRUST COMPANY,", 40, 62);
+    g.font = `bold 17px ${serif}`; g.fillText('CONSOLIDATED.', 40, 86);
+    g.font = `italic 14px ${serif}`; g.fillText('Payable at 127.0.0.1 only · not negotiable elsewhere', 40, 108);
+    g.textAlign = 'right';
+    g.font = `13px ${serif}`; g.fillText('No. 1 of 1', W - 40, 56);
+    g.font = `italic 20px ${serif}`; g.fillText('Paris, December 3, 1919', W - 40, 92);
+    g.textAlign = 'left';
+    g.font = `12px ${serif}`; g.fillText('PAY TO THE', 40, 150); g.fillText('ORDER OF', 40, 166);
+    g.font = `italic 32px ${serif}`; g.fillText('Daniel Tzanck', 140, 164);
+    g.beginPath(); g.moveTo(130, 172); g.lineTo(650, 172); g.lineWidth = 0.8; g.stroke();
+    g.lineWidth = 1.4; g.strokeRect(680, 132, 180, 48);
+    g.font = `bold 28px ${serif}`; g.fillText(FACE, 700, 167);
+    g.font = `italic 22px ${serif}`; g.fillText('One hundred fifteen and 00/100', 40, 222);
+    g.font = `13px ${serif}`; g.fillText('— — — — — — — — — — DOLLARS', 420, 222);
+    g.beginPath(); g.moveTo(36, 230); g.lineTo(860, 230); g.lineWidth = 0.8; g.stroke();
+    g.font = `12px ${serif}`; g.fillText('MEMO', 40, 268);
+    g.font = `italic 16px ${serif}`; g.fillText('dental work', 90, 268);
+    g.font = `11px ${serif}`;
+    g.fillText(`This cheque is ${fmt(W * H * 4)} bytes and exists once.`, 40, 290);
+    g.beginPath(); g.moveTo(560, 270); g.lineTo(860, 270); g.stroke();
+    g.font = `italic 24px ${serif}`; g.fillText('after Marcel Duchamp', 575, 262);
+    g.font = `11px ${serif}`; g.fillText('y-a-v-a, 2026', 575, 288);
+    g.font = '15px ui-monospace, Menlo, Consolas, monospace';
+    g.fillText(`0000115 · ${W * H * 4} · 0001`, 40, 345);
+    const buf = g.getImageData(0, 0, W, H).data.buffer;
+    c.width = 0; c.height = 0; // the plate is destroyed
+    return buf;
+  }
+
+  const ch = new MessageChannel();
+  const mk = (id, port, name) => {
+    const el = document.getElementById(id);
+    const cv = el.querySelector('canvas');
+    return { id, port, name, held: null, bounce: null,
+      ctx: cv.getContext('2d'), cv, stamp: el.querySelector('.stamp'),
+      bytes: el.querySelector('.bytes'), btn: el.querySelector('button') };
+  };
+  const D = mk('duchamp', ch.port1, 'M. Duchamp');
+  const T = mk('tzanck', ch.port2, 'Dr D. Tzanck');
+  D.held = mint();
+
+  let post = 0, hands = 0, bounced = 0;
+  const ledger = document.getElementById('ledger');
+  function log(text, bad) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    if (bad) li.className = 'x';
+    ledger.prepend(li);
+    while (ledger.children.length > 40) ledger.lastChild.remove();
+  }
+
+  function pay(from, to) {
+    if (!from.held) {
+      from.bounce = 'Dr Tzanck has not been paid yet. There is nothing to sell.';
+      render(); return;
+    }
+    try {
+      from.port.postMessage(from.held, [from.held]); // the sender's copy is detached here
+      from.bounce = null;
+      post++;
+      hands++;
+      log(from === D
+        ? `${D.name} → ${T.name} · ${FACE}, dental work · sender's copy now 0 bytes`
+        : `${T.name} → ${D.name} · price undisclosed, above face value · sender's copy now 0 bytes`);
+    } catch (e) {
+      bounced++;
+      from.bounce = `${e.name}: ${e.message}`;
+      log(`${from.name} tried to spend it again · BOUNCED · ${e.name}: ${e.message}`, true);
+    }
+    render();
+  }
+
+  for (const a of [D, T]) {
+    a.port.onmessage = e => { post--; a.held = e.data; a.bounce = null; render(); };
+  }
+  D.btn.addEventListener('click', () => pay(D, T));
+  T.btn.addEventListener('click', () => pay(T, D));
+
+  function render() {
+    let orig = 0;
+    for (const a of [D, T]) {
+      a.ctx.clearRect(0, 0, W, H);
+      const has = attached(a.held);
+      if (has) {
+        orig++;
+        // the screen is only a view of the bytes this party holds
+        a.ctx.putImageData(new ImageData(new Uint8ClampedArray(a.held), W, H), 0, 0);
+        a.bytes.textContent = `${fmt(a.held.byteLength)} bytes · held · ArrayBuffer attached`;
+        a.cv.setAttribute('aria-label', `The cheque, ${fmt(a.held.byteLength)} bytes, held by ${a.name}`);
+      } else if (a.held) {
+        a.bytes.textContent = '0 bytes · ArrayBuffer detached (spent)';
+        a.cv.setAttribute('aria-label', `Empty. ${a.name}'s cheque has been spent.`);
+      } else {
+        a.bytes.textContent = '0 bytes · nothing held';
+        a.cv.setAttribute('aria-label', `Empty. ${a.name} holds nothing.`);
+      }
+      a.stamp.className = 'stamp';
+      if (a.bounce) {
+        a.stamp.innerHTML = '<b>BOUNCED</b><small></small>';
+        a.stamp.querySelector('small').textContent = a.bounce;
+      } else if (!has && a.held) {
+        a.stamp.innerHTML = '<b>PAID</b><small>byteLength 0 · the original has left</small>';
+      } else if (!has) {
+        a.stamp.className = 'stamp idle';
+        a.stamp.innerHTML = '<b>awaiting payment</b><small>accepts art in lieu of fees</small>';
+      } else {
+        a.stamp.innerHTML = '';
+      }
+    }
+    document.getElementById('n-orig').textContent = orig + post;
+    document.getElementById('n-post').textContent = post;
+    document.getElementById('n-hands').textContent = hands;
+    document.getElementById('n-bounce').textContent = bounced;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

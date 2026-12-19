@@ -1,0 +1,16 @@
+{
+  "title": "Tzanck Check (Transferable)",
+  "summary": "Duchamp's hand-drawn cheque re-issued as a single ArrayBuffer that can be paid but never copied; spending it twice bounces with the engine's own error.",
+  "mechanism": "MessageChannel postMessage with a transfer list moves the cheque's only pixel buffer between two parties, detaching the sender's copy (byteLength 0); re-spending the detached stub throws a vendor-worded DataCloneError; canvases render only from attached bytes, RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Marcel Duchamp, Tzanck Check (1919)",
+    "Marcel Duchamp / the readymade",
+    "HTML Standard (WHATWG), structured clone with transfer / detached ArrayBuffer",
+    "The NFT / blockchain double-spend discourse",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Hammer Price (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
