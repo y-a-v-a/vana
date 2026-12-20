@@ -589,7 +589,7 @@
     "year": 2026,
     "source": "Marcel Duchamp, 3 Standard Stoppages (1913-14); the CSS reference pixel (1in = 96px, CSS Values); Mel Bochner, Measurement series",
     "mechanism": "Per-visit Math.random drops three threads of true arc-length 96px (the CSS reference inch); each crumpled chord is adopted as a unit and divides window.innerWidth live on resize, so one exact pixel width yields three quarrelling measurements.",
-    "status": "pending"
+    "status": "published"
   },
   {
     "id": "2026-06-28-not-your-backdrop",
