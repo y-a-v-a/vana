@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Le Plein (QuotaExceededError) — y-a-v-a</title>
+<style>
+  :root { --ink:#1a1a1a; --paper:#f4f2ec; --glass:#fbfbf8; --red:#c4161c; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink);
+    font:15px/1.45 ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:28px 20px 40px; }
+  h1 { font-size:22px; font-weight:600; margin:0 0 2px; letter-spacing:.01em; }
+  .sub { margin:0 0 22px; color:#555; }
+  .front { display:grid; grid-template-columns: 1fr 150px; gap:0; border:10px solid #2b2b2b;
+    background:#2b2b2b; height:min(62vh,520px); }
+  .window { position:relative; background:var(--glass); overflow:hidden; }
+  .window::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,.35) 70%, rgba(255,255,255,0) 78%); }
+  #heap { margin:0; padding:6px; height:100%; overflow:hidden; white-space:pre-wrap; word-break:break-all;
+    font:11px/1.12 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:#3a3a3a; }
+  .gallery-name { position:absolute; left:14px; bottom:10px; z-index:2; font-size:12px; letter-spacing:.3em;
+    text-transform:uppercase; color:#999; background:var(--glass); padding:2px 6px; }
+  .door { position:relative; background:#3a3a3a; border-left:10px solid #2b2b2b; display:flex;
+    align-items:center; justify-content:center; flex-direction:column; gap:12px; padding:10px; }
+  .door .knob { position:absolute; right:14px; top:52%; width:10px; height:10px; border-radius:50%; background:#b9a46a; }
+  #sign { background:#fff; color:var(--ink); font-weight:700; font-size:13px; letter-spacing:.12em; text-align:center;
+    padding:8px 6px; width:100%; border:2px solid var(--ink); text-transform:uppercase; }
+  #sign.full { background:var(--red); color:#fff; border-color:#7a0c10; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 8px; }
+  button { font:inherit; padding:8px 14px; border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  button.primary { background:var(--ink); color:#fff; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:14px 0 0; font-size:14px; }
+  dt { color:#666; }
+  dd { margin:0; font-variant-numeric:tabular-nums; }
+  #refusal { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12.5px; color:var(--red); word-break:break-word; }
+  .label { margin-top:26px; padding:12px 14px; background:#fff; border-left:3px solid var(--ink); font-size:13.5px; max-width:560px; }
+  .label b { font-weight:600; }
+  footer { margin-top:28px; font-size:12px; color:#666; max-width:760px; }
+  footer p { margin:4px 0; }
+  @media (max-width:620px) { .front { grid-template-columns:1fr 88px; } #sign { font-size:10px; letter-spacing:.06em; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Le Plein (QuotaExceededError)</h1>
+  <p class="sub">The gallery is your browser's storage for this site. Fill it until the browser says no.</p>
+
+  <div class="front" aria-label="Gallery shopfront">
+    <div class="window">
+      <pre id="heap" aria-label="Rubbish visible through the shop window, read back from localStorage"></pre>
+      <span class="gallery-name">Galerie localStorage</span>
+    </div>
+    <div class="door">
+      <div id="sign">Open</div>
+      <span class="knob"></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="fill" class="primary">Bring in the rubbish</button>
+    <button id="clear">Call the cleaners</button>
+  </div>
+
+  <dl>
+    <dt>Rubbish stored</dt><dd id="chars">0 characters</dd>
+    <dt>Approx. weight</dt><dd id="bytes">0 bytes (UTF-16)</dd>
+    <dt>Loads (keys)</dt><dd id="loads">0</dd>
+    <dt>Floor plan by</dt><dd id="vendor">—</dd>
+    <dt>Notice on the door</dt><dd id="refusal">—</dd>
+  </dl>
+
+  <div class="label">
+    <b>y-a-v-a</b>, after <b>Arman</b><br>
+    <i>Le Plein (QuotaExceededError)</i>, 2026<br>
+    Web rubbish in <code>localStorage</code>; dimensions set by your browser vendor<br>
+    Dimensions: <span id="dims">not yet filled</span>
+  </div>
+
+  <footer>
+    <p>After Arman, <i>Le Plein</i>, Galerie Iris Clert, Paris, October 1960, which filled the room that Yves Klein had emptied for <i>Le Vide</i> (1958). Visitors could only look in through the window. This work also answers y-a-v-a, <i>Le Vide (Reserved, Unused)</i>, 2026.</p>
+    <p>No cookies, no trackers, no network requests. The rubbish is made in your browser, stays in this site's localStorage on your machine, and is never read by anyone but this page. It stays until you click "Call the cleaners" or clear the site data.</p>
+    <p>© 2026 y-a-v-a (yet another visual artist). Licensed Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0): copy it, change it, share it alike.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const P = 'le-plein:';
+  const JUNK = [
+    '<blink>', '</blink>', '<marquee>', '<font face="Comic Sans MS">', '<center>', 'spacer.gif', 'under_construction.gif',
+    'Best viewed in Netscape Navigator 4.0 at 800x600', 'You are visitor no. 000137', 'Sign my guestbook!',
+    'Click here!', 'Skip ad in 5', 'Accept all cookies', 'Manage preferences', '404 Not Found', '500 Internal Server Error',
+    '[object Object]', 'undefined', 'NaN', 'null', 'Uncaught TypeError', 'lorem ipsum dolor sit amet', 'Sent from my iPhone',
+    'unsubscribe', 'Loading…', 'This site uses cookies', 'Subscribe to our newsletter', 'Limited edition 1/1',
+    'mint now', 'floor price', 'rug pulled', 'webring ← prev | next →', 'Y2K compliant', 'ActiveX control',
+    'Please install Flash Player', 'Your session has expired', 'Are you a robot?', '¯\\_(ツ)_/¯', '🔥🔥🔥', '💯',
+    'Copyright © 1999–2026 All Rights Reserved', 'Optimized for Internet Explorer', 'RE: RE: FWD: FWD:', 'Thumbs.db',
+    '.DS_Store', 'node_modules', 'TODO: remove', 'deprecated', 'http://', 'mailto:', 'readme.txt', 'final_FINAL_v3.psd',
+    'Ceci n\'est pas un déchet', 'as seen on TV', 'trending', 'Share!', 'Like & subscribe', 'enshittification'
+  ];
+  const SEP = [' ', ' ', ' ', '  ', ' · ', '\n', ' / ', ', '];
+  const $ = id => document.getElementById(id);
+  const heap = $('heap'), sign = $('sign'), btnFill = $('fill'), btnClear = $('clear');
+  const nf = new Intl.NumberFormat();
+  const r = n => (Math.random() * n) | 0;
+
+  let ls = null, noStorage = null;
+  try { ls = window.localStorage; void ls.length; } catch (e) { ls = null; noStorage = e; }
+
+  const keys = () => {
+    const k = [];
+    for (let i = 0; i < ls.length; i++) { const n = ls.key(i); if (n && n.startsWith(P)) k.push(n); }
+    return k.sort();
+  };
+  const tally = () => { let c = 0; for (const k of keys()) c += k.length + (ls.getItem(k) || '').length; return c; };
+  const pad = i => String(i).padStart(5, '0');
+
+  function pile(n) {
+    const parts = []; let len = 0;
+    while (len < n) { const s = JUNK[r(JUNK.length)] + SEP[r(SEP.length)]; parts.push(s); len += s.length; }
+    return parts.join('').slice(0, n);
+  }
+
+  function capacity() {
+    const probe = document.createElement('span'); probe.textContent = 'MMMMMMMMMM';
+    heap.appendChild(probe);
+    const cw = probe.getBoundingClientRect().width / 10 || 6.6;
+    const lh = parseFloat(getComputedStyle(heap).lineHeight) || 12.3;
+    probe.remove();
+    return Math.ceil((heap.clientWidth / cw) * (heap.clientHeight / lh) * 1.25);
+  }
+
+  // What you see through the glass is read back from storage, never invented for display.
+  function readBack(limit) {
+    const k = keys(); let out = '';
+    for (let i = 0; i < k.length && out.length < limit; i++) {
+      const v = ls.getItem(k[i]) || '';
+      const take = Math.min(v.length, Math.ceil(limit / Math.max(1, k.length)) + 200, limit - out.length);
+      const at = v.length > take ? r(v.length - take) : 0;
+      out += v.slice(at, at + take) + SEP[r(SEP.length)];
+    }
+    return out;
+  }
+
+  function ledger(chars) {
+    $('chars').textContent = nf.format(chars) + ' characters';
+    $('bytes').textContent = '≈ ' + nf.format(chars * 2) + ' bytes (UTF-16)';
+    $('loads').textContent = nf.format(keys().length);
+  }
+
+  function vendorName() {
+    const ua = navigator.userAgent;
+    if (/Firefox\//.test(ua)) return 'Mozilla (Gecko)';
+    if (/Edg\//.test(ua)) return 'Microsoft (Chromium)';
+    if (/Chrome\//.test(ua)) return 'Google (Chromium)';
+    if (/Safari\//.test(ua)) return 'Apple (WebKit)';
+    return 'your browser vendor';
+  }
+
+  function setState(state, refusal) {
+    const chars = ls ? tally() : 0;
+    ledger(chars);
+    if (state === 'nogallery') {
+      sign.textContent = 'No premises'; sign.className = 'full';
+      btnFill.disabled = btnClear.disabled = true;
+      $('refusal').textContent = noStorage ? (noStorage.name + ': ' + noStorage.message) : 'storage unavailable';
+      heap.textContent = '';
+      $('dims').textContent = 'no floor space at all';
+      return;
+    }
+    if (state === 'empty') {
+      sign.textContent = 'Open'; sign.className = '';
+      btnFill.disabled = false; btnClear.disabled = true;
+      heap.textContent = '';
+      $('refusal').textContent = '—';
+      $('dims').textContent = 'not yet filled';
+      return;
+    }
+    if (state === 'partial') {
+      sign.textContent = 'Open'; sign.className = '';
+      btnFill.disabled = false; btnClear.disabled = false;
+      heap.textContent = readBack(Math.floor(capacity() * 0.4));
+      $('refusal').textContent = 'room left: someone took some rubbish out';
+      $('dims').textContent = nf.format(chars) + ' characters and counting';
+      return;
+    }
+    if (state === 'full') {
+      sign.textContent = 'Full · no entry'; sign.className = 'full';
+      btnFill.disabled = true; btnClear.disabled = false;
+      heap.textContent = readBack(capacity());
+      if (refusal) $('refusal').textContent = refusal;
+      else if ($('refusal').textContent === '—' || /room left/.test($('refusal').textContent))
+        $('refusal').textContent = '(refused on an earlier visit; the door is still blocked)';
+      $('dims').textContent = nf.format(chars) + ' characters (in this browser)';
+    }
+  }
+
+  function probeFull() {
+    try { ls.setItem(P + '~probe', 'x'.repeat(64)); ls.removeItem(P + '~probe'); return false; }
+    catch (e) { return true; }
+  }
+
+  function refresh() {
+    if (!ls) return setState('nogallery');
+    if (keys().length === 0) {
+      // Even an empty gallery can have zero floor space (e.g. some private modes).
+      return probeFull() ? setState('full', 'no floor space: the quota is zero') : setState('empty');
+    }
+    setState(probeFull() ? 'full' : 'partial');
+  }
+
+  let filling = false;
+  function fill() {
+    if (!ls || filling) return;
+    filling = true; btnFill.disabled = true; btnClear.disabled = true;
+    sign.textContent = 'Installing'; sign.className = '';
+    let idx = 0; const existing = keys();
+    if (existing.length) idx = parseInt(existing[existing.length - 1].slice(P.length), 10) + 1 || existing.length;
+    let chunk = 1 << 18;
+    let chars = tally();
+    const cap = capacity();
+    const step = () => {
+      const load = pile(chunk);
+      try {
+        ls.setItem(P + pad(idx), load);
+        idx++; chars += P.length + 5 + load.length;
+        ledger(chars);
+        if (heap.textContent.length < cap) heap.textContent += load.slice(0, 400 + r(400)) + '\n';
+        setTimeout(step, chunk > 4096 ? 60 : 0);
+      } catch (e) {
+        if (chunk > 8) { chunk >>= 1; setTimeout(step, 0); }
+        else {
+          filling = false;
+          setState('full', (e && e.name ? e.name : 'Error') + ': ' + (e && e.message ? e.message : String(e)));
+        }
+      }
+    };
+    step();
+  }
+
+  function clearAll() {
+    if (!ls || filling) return;
+    for (const k of keys()) ls.removeItem(k);
+    refresh();
+  }
+
+  btnFill.addEventListener('click', fill);
+  btnClear.addEventListener('click', clearAll);
+  window.addEventListener('storage', e => { if (!filling && (!e.key || e.key.startsWith(P))) refresh(); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!filling) refresh(); }, 200); });
+
+  $('vendor').textContent = vendorName();
+  refresh();
+})();
+</script>
+</body>
+</html>

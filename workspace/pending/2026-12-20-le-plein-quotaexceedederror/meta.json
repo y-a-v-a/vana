@@ -1,0 +1,15 @@
+{
+  "title": "Le Plein (QuotaExceededError)",
+  "summary": "Arman's Le Plein restaged in the visitor's localStorage: web rubbish is carted in until the browser refuses, and on every return the gallery stays full, visible only through the window.",
+  "mechanism": "Click-gated localStorage.setItem of randomly piled web rubbish in halving chunks until the vendor's QuotaExceededError, shown verbatim as the door notice; persisted state plus a probe write and storage events keep the gallery blocked across visits and tabs; window content read back from storage; one-click removal; CSP default-src 'none', no cookies, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Arman, Le Plein (Galerie Iris Clert, Paris, 1960)",
+    "Yves Klein, Le Vide (Galerie Iris Clert, Paris, 1958)",
+    "Nouveau Réalisme / Pierre Restany",
+    "Brian O'Doherty, Inside the White Cube (1976)",
+    "WHATWG HTML Standard, Web Storage: QuotaExceededError",
+    "y-a-v-a, Le Vide (Reserved, Unused) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

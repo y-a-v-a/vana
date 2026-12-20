@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-20-le-plein-quotaexceedederror",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Filling the origin quota until the vendor throws QuotaExceededError is a fresh mechanism, but the found location, per-origin storage quota as the gallery, is already in the catalogue through Le Vide (Reserved, Unused) and Permanent Collection (Best-Effort), so the pairing inverts a known move rather than opening new ground.",
+    "nuance": "Concept equals execution: the fullness is caused by the browser's refusal, the door notice is the vendor's verbatim exception, and the window is read back from storage rather than drawn. But the subtitle ‘Fill it until the browser says no’ and the drawn CSS shopfront spell out and decorate the joke instead of leaving it to the mechanism.",
+    "narrative": "It answers y-a-v-a's own Le Vide (Reserved, Unused) the way Arman answered Klein at Iris Clert, enacting the historical riposte inside the catalogue itself. Chance (random rubbish piles) meeting order (a hard vendor limit) gives it a legible place on the axis.",
+    "craft": "It works cleanly and includes a probe write, a halving-chunk fill, a cross-tab storage listener and a private-mode ‘no premises’ case, but it carries extras: UA-sniffed vendor naming, the drawn shopfront and knob, a ‘partial’ state with its own messaging, and an approximate UTF-16 weight readout.",
+    "wit": "The red ‘Full · no entry’ sign lands on the surface. It lands again on re-reading: each vendor builds a different-sized gallery, the browser's exception becomes the door notice, and a private window opens with ‘no premises’. The rubbish list, though, leans on stock web-nostalgia items."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Arman, Le Plein (Galerie Iris Clert, Paris, 1960)",
+    "Yves Klein, Le Vide (Galerie Iris Clert, Paris, 1958)",
+    "Nouveau Réalisme / Pierre Restany",
+    "Brian O'Doherty, Inside the White Cube (1976)",
+    "WHATWG HTML Standard, Web Storage: QuotaExceededError",
+    "y-a-v-a, Le Vide (Reserved, Unused) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, gate-passing restaging of Arman's riposte to Klein, in which the vendor's quota refusal really does cause the gallery to be full and the exception text really is the door notice. Its strongest asset is narrative: it answers the catalogue's own Le Vide as history did. It is less new than it looks, because storage quota as gallery is already catalogued territory, and the shopfront illustration and explanatory subtitle soften the mechanism-as-message discipline.",
+  "reservations": "Filling the per-origin quota will break any other localStorage-using works hosted on the same origin, such as Permanent Collection and Time Clock Piece, so subdomain isolation is a hard deployment requirement, not a suggestion. Writing megabytes to the visitor's device sits at the edge of the P8 ethic, though it is click-gated, disclosed and reversible. The decorative shopfront and UA sniffing exceed the smallest build.",
+  "revision_suggestion": "Drop the drawn shopfront and the UA-sniffed vendor line, and let the vendor be named only by its own exception message and the resulting dimensions. Remove the explanatory subtitle so the button and the refusal carry the joke. Make subdomain isolation explicit as a publication condition.",
+  "jury_model": "claude-opus-5-5"
+}

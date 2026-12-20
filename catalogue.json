@@ -1814,5 +1814,13 @@
     "source": "John Cage, Music of Changes (1951), composed by consulting the I Ching; I Ching (Book of Changes); Marcel Duchamp, 3 Standard Stoppages (1913-14), 'canned chance'; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Arranged According to the Laws of Chance (2026); xorshift128+ (Sebastiano Vigna, 2014) as implemented in V8, SpiderMonkey and JavaScriptCore",
     "mechanism": "Client-side GF(2) Gaussian elimination recovers the 128-bit xorshift128+ state behind Math.random() (JavaScriptCore/SpiderMonkey low-bit model; legacy V8 LIFO-cache model) and predicts future calls exactly, checked live against real throws; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-le-plein-quotaexceedederror",
+    "title": "Le Plein (QuotaExceededError)",
+    "year": 2026,
+    "source": "Arman, Le Plein (Galerie Iris Clert, Paris, 1960); Yves Klein, Le Vide (Galerie Iris Clert, Paris, 1958); Nouveau Réalisme / Pierre Restany; Brian O'Doherty, Inside the White Cube (1976); WHATWG HTML Standard, Web Storage: QuotaExceededError; y-a-v-a, Le Vide (Reserved, Unused) (2026)",
+    "mechanism": "Click-gated localStorage.setItem of randomly piled web rubbish in halving chunks until the vendor's QuotaExceededError, shown verbatim as the door notice; persisted state plus a probe write and storage events keep the gallery blocked across visits and tabs; window content read back from storage; one-click removal; CSP default-src 'none', no cookies, no network.",
+    "status": "pending"
   }
 ]
