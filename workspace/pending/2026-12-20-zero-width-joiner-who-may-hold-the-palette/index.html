@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Zero Width Joiner (Who May Hold the Palette) — y-a-v-a</title>
+<style>
+  :root { --emoji: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","Segoe UI Symbol",sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f2ee; color: #111; font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; letter-spacing: .01em; }
+  .eq { font-size: clamp(28px, 5vw, 46px); margin: 28px 0 8px; letter-spacing: .02em; }
+  .eq .e { font-family: var(--emoji); }
+  .eq code { font-size: .42em; vertical-align: middle; border: 1px solid #111; padding: 3px 7px; }
+  .lede { max-width: 640px; margin: 0 0 36px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: #111; border: 1px solid #111; }
+  .card { background: #f4f2ee; padding: 18px 16px 16px; display: flex; flex-direction: column; min-height: 300px; }
+  .card.mine { background: #fffbe6; }
+  .glyph { font-family: var(--emoji); font-size: 72px; line-height: 1.1; white-space: pre; height: 92px; }
+  .cp { font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #555; margin: 6px 0 10px; }
+  .cp b { color: #111; background: #111; color: #f4f2ee; padding: 0 3px; font-weight: 400; }
+  .name { font-weight: 600; }
+  .case { font-size: 13px; color: #333; margin: 4px 0 12px; flex: 1; }
+  .verdict { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; border-top: 1px solid #111; padding-top: 8px; }
+  .verdict strong { display: inline-block; padding: 1px 6px; margin-bottom: 4px; }
+  .ok strong { background: #111; color: #f4f2ee; }
+  .no strong { background: #c4161c; color: #fff; }
+  .tally { margin: 22px 0 36px; font-size: 17px; }
+  form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 18px; }
+  input { font: 22px var(--emoji); width: 5.5em; padding: 4px 8px; border: 1px solid #111; background: #fff; }
+  button { font: inherit; border: 1px solid #111; background: #111; color: #f4f2ee; padding: 7px 14px; cursor: pointer; }
+  .label { margin-top: 56px; max-width: 560px; font-size: 13px; border-left: 3px solid #111; padding-left: 14px; }
+  .label p { margin: 0 0 6px; }
+  #probe { position: absolute; left: -9999px; top: 0; font-family: var(--emoji); font-size: 72px; white-space: pre; visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Zero Width Joiner (Who May Hold the Palette)</h1>
+  <div>y-a-v-a, 2026</div>
+
+  <div class="eq"><span class="e">🧑</span> + <code>U+200D</code> + <span class="e">🎨</span> = <span class="e">🧑‍🎨</span></div>
+  <p class="lede">An artist is a person, an invisible character, and a palette. The character has zero width and gives no reason. Your font joins the three into one glyph only if the Unicode Consortium has listed the sequence as <em>Recommended for General Interchange</em>. Before 2016 nobody was an artist. There was only a palette (Unicode 6.0, 2010).</p>
+
+  <form id="apply" autocomplete="off">
+    <label for="who">Nominate an applicant:</label>
+    <input id="who" maxlength="16" placeholder="🦊" aria-label="one emoji">
+    <button type="submit">Hand it the palette</button>
+  </form>
+
+  <div class="grid" id="grid"></div>
+  <p class="tally" id="tally">Measuring…</p>
+
+  <div class="label">
+    <p><strong>Zero Width Joiner (Who May Hold the Palette)</strong>, 2026</p>
+    <p>U+200D ZERO WIDTH JOINER, your system emoji font, the Unicode RGI list. Each verdict comes from measuring the rendered width live in this browser. Nothing is stored or sent.</p>
+    <p>The joiner is in the bytes. Recognition is in the font. Copy any refused applicant and the joiner goes with it, a petition waiting for a future font.</p>
+    <p>After: Unicode Emoji 4.0 (2016) &amp; 12.1 (2019), the artist sequences; <em>Naruto v. Slater</em> (9th Cir., 2018); Komar &amp; Melamid, <em>Asian Elephant Art &amp; Conservation Project</em> (1998); Harold Cohen, AARON (1973–2016); Obvious, <em>Portrait of Edmond de Belamy</em> (Christie's, 2018); <em>Thaler v. Perlmutter</em> (2023/2025); George Dickie, the institutional theory of art (1974); Marcel Duchamp, <em>inframince</em>.</p>
+    <p>© y-a-v-a (Vincent Bruijn), 2026. Licensed <strong>CC BY-SA 4.0</strong>. No cookies, no trackers, no network requests.</p>
+  </div>
+  <span id="probe" aria-hidden="true"></span>
+</main>
+<script>
+(() => {
+  const ZWJ = '‍', PAL = '\u{1F3A8}';
+  const applicants = [
+    { b: '\u{1F469}', name: 'Woman', note: 'Woman artist, Emoji 4.0 (2016). Admitted in the first intake.' },
+    { b: '\u{1F468}', name: 'Man', note: 'Man artist, Emoji 4.0 (2016). Admitted at the same sitting, as usual.' },
+    { b: '\u{1F9D1}', name: 'Person', note: 'Gender-neutral artist, Emoji 12.1 (2019). Admitted three years after the man and the woman.' },
+    { b: '\u{1F412}', name: 'Monkey', note: 'Naruto, crested macaque, self-portrait (2011). Naruto v. Slater (2018): animals have no standing to claim authorship.' },
+    { b: '\u{1F418}', name: 'Elephant', note: 'Komar & Melamid trained elephants in Thailand to paint (1998). The canvases sold. The painters were never credited as artists.' },
+    { b: '\u{1F916}', name: 'Robot', note: 'AARON (1973–2016); Edmond de Belamy, $432,500 at Christie’s (2018); Thaler v. Perlmutter: no copyright without a human author.' }
+  ];
+  const grid = document.getElementById('grid');
+  const probe = document.getElementById('probe');
+  const tally = document.getElementById('tally');
+  const cards = [];
+
+  const cps = s => Array.from(s).map(c => {
+    const h = 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+    return c === ZWJ ? '<b>' + h + '</b>' : h;
+  }).join(' ');
+  const width = s => { probe.textContent = s; return probe.getBoundingClientRect().width; };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function judge(a) {
+    const seq = a.b + ZWJ + PAL;
+    const ws = width(seq), wb = width(a.b), wp = width(PAL);
+    const unit = Math.max(1, (wb + wp) / 2);
+    const glyphs = Math.max(1, Math.round(ws / unit));
+    return { ok: ws < (wb + wp) * 0.75, ws, glyphs };
+  }
+
+  function card(a, mine) {
+    const el = document.createElement('div');
+    el.className = 'card' + (mine ? ' mine' : '');
+    el.innerHTML =
+      '<div class="glyph"></div><div class="cp"></div>' +
+      '<div class="name"></div><div class="case"></div><div class="verdict"></div>';
+    el.querySelector('.glyph').textContent = a.b + ZWJ + PAL;
+    el.querySelector('.cp').innerHTML = cps(a.b + ZWJ + PAL);
+    el.querySelector('.name').textContent = a.name;
+    el.querySelector('.case').textContent = a.note;
+    const c = { a, el, mine };
+    mine ? cards.unshift(c) : cards.push(c);
+    mine ? grid.prepend(el) : grid.append(el);
+    render(c);
+  }
+
+  function render(c) {
+    const v = judge(c.a), vd = c.el.querySelector('.verdict');
+    vd.className = 'verdict ' + (v.ok ? 'ok' : 'no');
+    vd.innerHTML = v.ok
+      ? '<strong>ADMITTED</strong><br>Rendered as 1 glyph, ' + Math.round(v.ws) + 'px: an artist.'
+      : '<strong>REFUSED</strong><br>Rendered as ' + v.glyphs + ' glyphs, ' + Math.round(v.ws) +
+        'px: an applicant next to a palette. The joiner is there. Your font ignores it.';
+    c.ok = v.ok;
+  }
+
+  function count() {
+    const n = cards.length, k = cards.filter(c => c.ok).length;
+    tally.textContent = 'Your font vendor admitted ' + k + ' of ' + n + ' applicant' + (n === 1 ? '' : 's') +
+      '. It cannot say why, and you cannot appeal.';
+  }
+
+  function all() { cards.forEach(render); count(); }
+
+  applicants.forEach(a => card(a, false));
+  count();
+
+  const first = s => {
+    if (window.Intl && Intl.Segmenter) {
+      const it = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)[Symbol.iterator]().next();
+      return it.done ? '' : it.value.segment;
+    }
+    return Array.from(s)[0] || '';
+  };
+
+  document.getElementById('apply').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = document.getElementById('who');
+    const b = first(inp.value.trim());
+    if (!b) return;
+    card({ b, name: 'Your nominee', note: 'Nominated by you, just now. The Emoji Subcommittee was not consulted.' }, true);
+    count();
+    inp.value = '';
+  });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  requestAnimationFrame(all);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(all, 150); });
+})();
+</script>
+</body>
+</html>

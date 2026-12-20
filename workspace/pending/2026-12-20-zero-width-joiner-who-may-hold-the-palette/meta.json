@@ -1,0 +1,19 @@
+{
+  "title": "Zero Width Joiner (Who May Hold the Palette)",
+  "summary": "Humans, a macaque, an elephant and a robot are each joined to 🎨 by U+200D; the system font fuses only the sequences Unicode has approved into an 'artist', and the page measures who is refused.",
+  "mechanism": "Emoji ZWJ sequences (applicant + U+200D + U+1F3A8) rendered by the system font, with fusion detected live by comparing rendered widths (getBoundingClientRect) against the separate parts; a nomination field joins any viewer-chosen emoji (Intl.Segmenter grapheme), CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Unicode Emoji 4.0 (2016) and Emoji 12.1 (2019): woman/man/person artist ZWJ sequences; RGI_Emoji_ZWJ_Sequence",
+    "Naruto v. Slater (9th Cir., 2018), the monkey selfie",
+    "Komar & Melamid, Asian Elephant Art & Conservation Project (1998)",
+    "Harold Cohen, AARON (1973-2016)",
+    "Obvious, Portrait of Edmond de Belamy (Christie's, 2018)",
+    "Thaler v. Perlmutter (D.D.C. 2023; D.C. Cir. 2025)",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp, inframince / infrathin",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, An Artist Who Cannot Speak English Is No Artist (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
