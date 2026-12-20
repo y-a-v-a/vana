@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>Mapping the Studio (Background Tab)</title>
+<style>
+  :root { color-scheme: dark; --g: #7dff8a; --d: #2a5a31; --bg: #020a04; }
+  html, body { margin: 0; background: var(--bg); color: var(--g); }
+  body { font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  main { max-width: 52rem; margin: 0 auto; padding: 6vh 1.5rem 4rem; }
+  .state { color: var(--d); letter-spacing: .08em; text-transform: uppercase; font-size: 12px; margin: 0 0 2rem; }
+  .state.rec::before { content: "● "; color: #ff5a4a; }
+  h1 { font-size: clamp(3rem, 12vw, 7rem); line-height: .9; margin: 0 0 1.5rem; font-weight: 400; }
+  .instr { max-width: 36rem; color: #b8f5bf; }
+  #tapes { margin-top: 3rem; border-top: 1px solid var(--d); padding-top: 1.5rem; }
+  #tapes h2 { font-size: 13px; font-weight: 400; color: var(--d); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 1.2rem; }
+  .cam { margin: 0 0 1.4rem; }
+  .cam b { font-weight: 400; display: block; margin-bottom: .3rem; }
+  .cam canvas { display: block; width: 100%; height: 26px; }
+  .cam small { display: block; color: #8fcf98; margin-top: .3rem; font-size: 12px; }
+  #verdict { color: #fff; max-width: 40rem; margin: 2rem 0 0; }
+  #log { color: var(--d); font-size: 12px; margin: 2rem 0 0; padding-left: 1.2rem; }
+  footer { margin-top: 5rem; border-top: 1px solid var(--d); padding-top: 1rem; font-size: 12px; color: #8fcf98; max-width: 40rem; }
+  footer p { margin: 0 0 .5rem; }
+  footer i { color: var(--g); font-style: normal; }
+</style>
+</head>
+<body>
+<main>
+  <p id="state" class="state">Lights on. Someone is in the studio. The cameras are idle.</p>
+  <h1>Leave.</h1>
+  <p class="instr">Switch to another tab or minimise this window. While nobody is looking, the studio films itself with three cameras, each asking for ten frames a second. Come back whenever you like and see what the browser let them record.</p>
+
+  <section id="tapes" hidden>
+    <h2 id="nightTitle"></h2>
+    <div id="cams"></div>
+    <p id="verdict"></p>
+    <ol id="log" reversed></ol>
+  </section>
+
+  <footer>
+    <p><i>Mapping the Studio (Background Tab)</i>, 2026, y-a-v-a.<br>
+    After Bruce Nauman, <i>Mapping the Studio (Fat Chance John Cage)</i>, 2001.</p>
+    <p>Medium: requestAnimationFrame, setInterval, a dedicated Worker, the browser's background-tab throttling policy, your absence. Duration: as long as you stay away.</p>
+    <p>Footage is kept in RAM only. Nothing is stored, nothing is sent, no cookies, no trackers. Reload and the archive is gone.</p>
+    <p>Licence: <i>CC BY-SA 4.0</i>, y-a-v-a (Creative Commons Attribution-ShareAlike 4.0 International).</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const SLOT = 100;                                  // every camera asks for one frame per 100 ms
+  const CAMS = [
+    { id: 'raf',    name: 'Camera 1: requestAnimationFrame', gap: SLOT - 8 },
+    { id: 'main',   name: 'Camera 2: setInterval (main thread)', gap: SLOT / 2 },
+    { id: 'worker', name: 'Camera 3: setInterval (dedicated Worker)', gap: SLOT / 2 }
+  ];
+  const now = () => performance.timeOrigin + performance.now();
+  const $ = id => document.getElementById(id);
+  const TITLE = document.title;
+  let night = null, latest = null, count = 0, workerOK = false;
+
+  function rec(cam, t) {
+    if (!night || t < night.t0 || (night.t1 && t > night.t1)) return;
+    const a = night[cam.id];
+    if (a.length && t - a[a.length - 1] < cam.gap) return;
+    a.push(t);
+  }
+
+  // Camera 1: films only when the browser paints. It paints for an audience.
+  (function loop() { rec(CAMS[0], now()); requestAnimationFrame(loop); })();
+  // Camera 2: the page's own timer.
+  setInterval(() => rec(CAMS[1], now()), SLOT);
+  // Camera 3: a timer in a separate thread, held to a different budget.
+  try {
+    const src = 'setInterval(()=>postMessage(performance.timeOrigin+performance.now()),' + SLOT + ')';
+    const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    w.onmessage = e => { workerOK = true; rec(CAMS[2], e.data); };
+  } catch (e) { /* no third camera installed */ }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (!night || night.t1) {
+        night = { t0: now(), t1: 0, date: new Date(), raf: [], main: [], worker: [] };
+      }
+      document.title = '● REC  ' + TITLE;
+    } else if (night && !night.t1) {
+      night.t1 = now();
+      const n = night;
+      document.title = TITLE;
+      setTimeout(() => { if (night === n) night = null; finish(n); }, 300); // let queued worker frames arrive
+    }
+  });
+
+  const fmt = ms => {
+    const s = Math.round(ms / 1000);
+    if (s < 60) return (ms / 1000).toFixed(1) + ' s';
+    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+    return (h ? h + ' h ' : '') + m + ' min ' + r + ' s';
+  };
+  const pct = x => (x >= 1 || x === 0 ? x.toFixed(0) : x.toFixed(2)) + '%';
+
+  function stats(n, id) {
+    const dur = n.t1 - n.t0, req = Math.max(1, Math.floor(dur / SLOT));
+    const a = n[id].filter(t => t <= n.t1), got = Math.min(a.length, req);
+    let gap = 0, prev = n.t0;
+    for (const t of a) { gap = Math.max(gap, t - prev); prev = t; }
+    gap = Math.max(gap, n.t1 - prev);
+    return { dur, req, got, cov: 100 * got / req, gap, ticks: a };
+  }
+
+  function finish(n) {
+    if (n.t1 - n.t0 < 250) return;
+    count++;
+    n.no = count;
+    n.s = Object.fromEntries(CAMS.map(c => [c.id, stats(n, c.id)]));
+    latest = n;
+    render();
+    const li = document.createElement('li');
+    li.textContent = 'Night ' + n.no + ': away ' + fmt(n.s.raf.dur) + '. rAF ' + pct(n.s.raf.cov) +
+      ', setInterval ' + pct(n.s.main.cov) + ', Worker ' + (workerOK ? pct(n.s.worker.cov) : 'n/a') + '.';
+    $('log').prepend(li);
+  }
+
+  function tape(canvas, s, n) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const H = canvas.height = Math.round(26 * dpr);
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#061a0a'; g.fillRect(0, 0, W, H);            // the requested tape: all of it
+    g.fillStyle = '#7dff8a';
+    const span = n.t1 - n.t0, lw = Math.max(1, Math.round(dpr));
+    for (const t of s.ticks) g.fillRect(Math.floor((t - n.t0) / span * (W - lw)), 0, lw, H);
+  }
+
+  function render() {
+    const n = latest; if (!n) return;
+    $('tapes').hidden = false;
+    $('state').textContent = 'Lights on. You are back. The cameras are idle while anyone is watching.';
+    $('nightTitle').textContent = 'Night ' + n.no + ', ' +
+      n.date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
+      '. Studio unattended for ' + fmt(n.s.raf.dur) + '. Frames requested per camera: ' + n.s.raf.req.toLocaleString() + '.';
+    const box = $('cams'); box.textContent = '';
+    for (const c of CAMS) {
+      const d = document.createElement('div'); d.className = 'cam';
+      const b = document.createElement('b'); b.textContent = c.name;
+      const cv = document.createElement('canvas');
+      const sm = document.createElement('small');
+      d.append(b, cv, sm); box.append(d);
+      const s = n.s[c.id];
+      if (c.id === 'worker' && !workerOK) { sm.textContent = 'No camera installed (this browser refused the worker).'; continue; }
+      tape(cv, s, n);
+      sm.textContent = s.got.toLocaleString() + ' of ' + s.req.toLocaleString() + ' frames · ' +
+        pct(s.cov) + ' of your absence · longest blackout ' + fmt(s.gap);
+    }
+    const m = n.s.main, r = n.s.raf, w = n.s.worker;
+    let v = 'Fat chance. ';
+    v += r.got === 0 ? 'requestAnimationFrame, which paints only for an audience, saw nothing. '
+                     : 'requestAnimationFrame caught ' + r.got + ' frame' + (r.got === 1 ? '' : 's') + ' on the way out the door. ';
+    v += 'The page’s own timer was granted ' + pct(m.cov) + ' of the night';
+    v += m.cov < 95 ? '. The browser went to sleep too. ' : '. The browser did not get round to throttling it this time. Stay away longer. ';
+    if (workerOK) v += Math.abs(w.cov - m.cov) > 5
+      ? 'The worker, held to another budget, saw ' + pct(w.cov) + ': same request, different rationing, so the blackout is a policy, not a law of physics.'
+      : 'The worker saw ' + pct(w.cov) + '.';
+    $('verdict').textContent = v;
+  }
+
+  addEventListener('resize', render);
+})();
+</script>
+</body>
+</html>

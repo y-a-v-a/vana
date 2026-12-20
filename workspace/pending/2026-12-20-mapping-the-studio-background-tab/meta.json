@@ -1,0 +1,15 @@
+{
+  "title": "Mapping the Studio (Background Tab)",
+  "summary": "Three in-page cameras film the empty studio only while you are away. On your return the tapes show how little of your absence the browser's background-tab throttling allowed them to record.",
+  "mechanism": "visibilitychange opens a 'night' in which requestAnimationFrame, a main-thread setInterval and a Blob Worker setInterval each request a frame every 100 ms. The granted ticks are drawn as canvas tapes with coverage and longest-blackout stats, so the vendor's timer throttling becomes the footage. RAM only, CSP default-src 'none', no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Bruce Nauman, Mapping the Studio (Fat Chance John Cage), 2001",
+    "John Cage, chance operations",
+    "Browser background-tab timer throttling (Chromium intensive throttling, 2021)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, The Unkept (2026)",
+    "y-a-v-a, Esse Est Percipi (Rendered on Sight) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

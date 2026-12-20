@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-20-mapping-the-studio-background-tab",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Background-tab timer throttling is a found object the catalogue lacks, and the rAF / main-thread / Worker comparison shows rationing as policy; but the location, the unwatched tab gated by visibilitychange, is already heavily mined by The Unkept, 1000 Hours of Staring, Sleep, Esse Est Percipi and The Artist Is Present, so the pairing feels familiar.",
+    "nuance": "Concept equals execution: the tapes are the browser's sleep schedule, and the 'you were gone ten minutes, it filmed 1%' gag sits over a reading about unobserved time; the generated verdict paragraph then spells out the argument ('the blackout is a policy, not a law of physics'), so the page explains its own joke.",
+    "narrative": "It answers Nauman's Mapping the Studio, and enacts rather than just states its Cage subtitle: the requested 100 ms grid (order) and the vendor-granted ticks (chance) share one strip; it also explicitly answers The webpage going on and off by having the browser, not the artist, switch the render loop off.",
+    "craft": "The build is clean, self-contained and CSP-locked with RAM-only state, but it carries hedging copy ('did not get round to throttling it this time. Stay away longer', the 'no camera installed' fallback) and per-camera dedupe thresholds that add more than the thought needs.",
+    "wit": "The single-word imperative 'Leave.', the '● REC' tab title that only appears when nobody can see it, and 'Fat chance.' as a verdict that re-reads as Nauman's subtitle make the joke land on the surface and again on reflection."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Bruce Nauman, Mapping the Studio (Fat Chance John Cage), 2001",
+    "John Cage, chance operations",
+    "Browser background-tab timer throttling (Chromium intensive throttling, 2021)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, The Unkept (2026)",
+    "y-a-v-a, Esse Est Percipi (Rendered on Sight) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work turns a vendor power-management policy into footage of the unwatched studio, a real P1 move: the tape is the throttling schedule. The Nauman/Cage pairing gives it a strong chance/order narrative. It is held back by a crowded visibility-gated territory in the recent catalogue and by a verdict paragraph that narrates the argument instead of trusting the strips.",
+  "reservations": "Close neighbour to The Unkept, 1000 Hours of Staring, Sleep and Esse Est Percipi (all visibility-as-material). The on-page verdict works as wall text that explains the double reading. The results vary a lot by browser and platform (mobile freeze, Safari policies), so the 'policy vs physics' contrast between Worker and main thread may often fail to appear.",
+  "revision_suggestion": "Cut the explanatory verdict down to 'Fat chance.' plus the bare numbers, and let the three strips carry the argument. Consider drawing the requested 100 ms grid as faint ticks under the granted ones, so the order/chance contrast is visible rather than described.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1758,5 +1758,13 @@
     "source": "Marcel Duchamp, Wanted: $2,000 Reward (1923); Marcel Duchamp / Rrose Sélavy (alias); Marcel Duchamp / the readymade; WHATWG HTML Standard, autofill field names (autocomplete tokens incl. 'photo'); WHATWG HTML Standard, form method=dialog; y-a-v-a, The Agreeing Internet (2009)",
     "mechanism": "Standard autocomplete tokens (name, organization, street-address, email, tel) invite the browser's autofill; zero-JS CSS :autofill/:has() and counters stamp and tally what the browser volunteered, autocomplete=\"photo\" stays empty in every browser, and method=\"dialog\" plus CSP form-action 'none' send the reward claim nowhere.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-mapping-the-studio-background-tab",
+    "title": "Mapping the Studio (Background Tab)",
+    "year": 2026,
+    "source": "Bruce Nauman, Mapping the Studio (Fat Chance John Cage), 2001; John Cage, chance operations; Browser background-tab timer throttling (Chromium intensive throttling, 2021); y-a-v-a, The webpage going on and off (2023); y-a-v-a, The Unkept (2026); y-a-v-a, Esse Est Percipi (Rendered on Sight) (2026)",
+    "mechanism": "visibilitychange opens a 'night' in which requestAnimationFrame, a main-thread setInterval and a Blob Worker setInterval each request a frame every 100 ms. The granted ticks are drawn as canvas tapes with coverage and longest-blackout stats, so the vendor's timer throttling becomes the footage. RAM only, CSP default-src 'none', no network.",
+    "status": "pending"
   }
 ]
