@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-20-the-agreeing-model-enum-yes",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using the Prompt API's responseConstraint and omitResponseConstraintInput to turn constrained decoding into material is a fresh mechanism with no catalogue precedent, but the built-in on-device model was already used as found-object in Karawane, and the outcome (a machine that can only say YES) is the pairing already seen in The Agreeing Internet and But is it art?; most visitors also land on the keystroke-masking fallback, a beforeinput/input rewrite close to La Disparition and Les Champs magnétiques.",
+    "nuance": "The side-by-side ‘What it would say / What it is permitted to say’ makes concept equal execution, with agreement happening inside the sampler; however, the system prompt nudges the free answer toward a ‘NO / IT DEPENDS’ foil, the catch block hard-codes ‘YES’ when decoding fails (illustrating rather than enacting), and the footer and caption spell out the Dickie reading, so the work is a clean single reading rather than restrained double-coding.",
+    "narrative": "It explicitly answers The Agreeing Internet (2009) and But is it art? (2025), moving agreement from script to fixed word to vendor-shipped decoding grammar, and it sits legibly on the order side of P5 with Dickie and Danto as its argument; that is enacted rather than name-dropped, but it is the third restatement of the same YES rather than a new move.",
+    "craft": "The build is compact, CSP-locked and does not download a model, but it carries a fallback that fakes the constrained YES on error, an opacity dim on the dead section and a steering system prompt, so it is clean with slightly more than needed.",
+    "wit": "‘Agreement rate: 100% (by design)’, ‘Be the model (there is no other)’ and typed NO being rewritten letter by letter into YES with the original struck through land on the surface, and land again once you read the eighteen bytes of schema as the artworld."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, But is it art? (2025)",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Arthur Danto, The Artworld (1964)",
+    "Marcel Duchamp, Fountain (1917)",
+    "LLM sycophancy discourse (GPT-4o sycophancy rollback, April 2025)",
+    "W3C/WICG Prompt API, responseConstraint / constrained decoding"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P10",
+    "P6",
+    "P7",
+    "P9",
+    "P5",
+    "P4",
+    "P3",
+    "P8"
+  ],
+  "rationale": "A genuine P10 interrogation: the model's own decoding is masked to a single-value enum beside its unconstrained answer, so institutional conferral becomes a sampler parameter. It passes all gates and is ethically tight (CSP default-src 'none', no download, CC BY-SA). Its argument and its surface, however, closely re-run two catalogued works, and most visitors only ever meet a keystroke-rewrite fallback whose mechanism is already familiar in the catalogue.",
+  "reservations": "The catch branch writes 'YES' by hand when the constrained prompt fails, which breaks P1 at exactly the moment the work claims the YES comes from the decoder. The system prompt pre-shapes the 'free' answer toward hedging, so the overruled opinion is partly staged. Without a model, the experience collapses to But is it art? plus input masking. The footer and caption over-explain the Dickie reading.",
+  "revision_suggestion": "Remove the hard-coded YES on error: show the failure honestly, or show the empty bound column. Drop or neutralise the steering system prompt so the free answer is genuinely unscripted. Consider making the model-less path its own distinct argument, for example by displaying the schema rejecting the visitor's typed text as invalid output, rather than a generic keystroke rewrite.",
+  "jury_model": "claude-opus-5-5"
+}

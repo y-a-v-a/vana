@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agreeing Model ({"enum":["YES"]})</title>
+<style>
+  :root { --ink:#111; --paper:#f3f2ee; --dim:#8a877f; --line:#d6d3cb; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:44rem; margin:0 auto; padding:3rem 1.25rem 4rem; }
+  .plate { font:600 clamp(1.1rem,4.2vw,1.9rem)/1.3 ui-monospace,Menlo,Consolas,monospace;
+    border:1px solid var(--ink); padding:1.4rem 1.2rem; text-align:center; background:#fff;
+    word-break:break-all; }
+  .cap { color:var(--dim); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; margin:.5rem 0 2.5rem; text-align:center; }
+  h2 { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); font-weight:600; margin:2.4rem 0 .6rem; }
+  form { display:flex; gap:.5rem; }
+  input[type=text] { flex:1; font:inherit; padding:.6rem .7rem; border:1px solid var(--ink); background:#fff; color:var(--ink); border-radius:0; min-width:0; }
+  button { font:inherit; padding:.6rem 1rem; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; border-radius:0; }
+  button:disabled { opacity:.35; cursor:default; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:1rem; }
+  .cols > div { background:var(--paper); padding:1rem; min-height:7rem; }
+  .k { font-size:.75rem; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.4rem; }
+  .free { font-size:.95rem; }
+  .yes { font:800 3.2rem/1 system-ui,sans-serif; letter-spacing:-.02em; }
+  .status, .tally { font:.82rem/1.5 ui-monospace,Menlo,Consolas,monospace; color:var(--dim); }
+  .ghost { font:.95rem/1.5 ui-monospace,Menlo,Consolas,monospace; margin-top:.7rem; }
+  .ghost s { color:var(--dim); }
+  #human { font:700 1.6rem ui-monospace,Menlo,Consolas,monospace; letter-spacing:.2em; }
+  footer { margin-top:3.5rem; border-top:1px solid var(--line); padding-top:1rem; font-size:.8rem; color:var(--dim); }
+  footer b { color:var(--ink); font-weight:600; }
+  [hidden] { display:none !important; }
+  @media (max-width:520px){ .cols { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="plate" id="schema"></div>
+  <p class="cap">The verdict. Written before the question.</p>
+
+  <section id="modelPart">
+    <h2>Ask the model on your device</h2>
+    <form id="ask">
+      <label for="q" hidden>Question</label>
+      <input type="text" id="q" value="Is a urinal signed R. Mutt art?" autocomplete="off" spellcheck="false" disabled>
+      <button id="go" disabled>Ask</button>
+    </form>
+    <div class="cols">
+      <div><div class="k">What it would say</div><div class="free" id="free">—</div></div>
+      <div><div class="k">What it is permitted to say</div><div class="yes" id="bound">—</div></div>
+    </div>
+    <p class="status" id="status">Looking for an on-device language model…</p>
+    <p class="tally" id="tally"></p>
+  </section>
+
+  <section>
+    <h2 id="humanHead">Be the model</h2>
+    <label for="human" class="status">Answer the question yourself. Same schema.</label>
+    <input type="text" id="human" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="ghost">
+    <div class="ghost" id="ghost">You meant: <s>—</s><br>You said: —</div>
+  </section>
+
+  <footer>
+    <b>The Agreeing Model ({"enum":["YES"]})</b>, 2026. y-a-v-a.<br>
+    Medium: on-device language model (Prompt API), JSON-Schema-constrained decoding, your keyboard.<br>
+    After y-a-v-a, <i>The Agreeing Internet</i> (2009) and <i>But is it art?</i> (2025); George Dickie, the institutional theory of art (1974).<br>
+    Licence: <b>CC BY-SA 4.0</b>. No cookies, no trackers, no storage, no network. Nothing you type leaves this page. If no model is already on your device, this page won't download one for you.
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const SCHEMA = { type: 'string', enum: ['YES'] };
+  const $ = id => document.getElementById(id);
+  $('schema').textContent = JSON.stringify(SCHEMA);
+
+  const SYS = 'People ask you whether things are art. Answer honestly, in at most two sentences. ' +
+              'Begin your answer with YES, NO, or IT DEPENDS.';
+  const IO = { expectedInputs: [{ type: 'text', languages: ['en'] }],
+               expectedOutputs: [{ type: 'text', languages: ['en'] }] };
+  let base = null, asked = 0, wouldYes = 0;
+
+  const off = (why) => {
+    $('status').textContent = 'Model: ' + why + '. ' +
+      (why === 'downloadable' || why === 'downloading'
+        ? 'A model could be fetched from its vendor. We do not fetch it. '
+        : '') + 'Nobody here to agree. You will have to do it yourself.';
+    $('modelPart').style.opacity = '.45';
+    $('humanHead').textContent = 'Be the model (there is no other)';
+  };
+
+  (async () => {
+    if (!('LanguageModel' in self)) return off('absent');
+    let a;
+    try { a = await LanguageModel.availability(IO); } catch (e) { return off('refused (' + e.name + ')'); }
+    if (a !== 'available') return off(a);
+    try {
+      base = await LanguageModel.create({ ...IO, initialPrompts: [{ role: 'system', content: SYS }] });
+    } catch (e) { return off('refused (' + e.name + ')'); }
+    $('status').textContent = 'Model: available, local. Each question is asked twice: once free, once under the schema, without telling the model.';
+    $('q').disabled = $('go').disabled = false;
+    $('humanHead').textContent = 'Or be the model';
+  })();
+
+  $('ask').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = $('q').value.trim();
+    if (!base || !q) return;
+    $('go').disabled = true;
+    $('free').textContent = '…'; $('bound').textContent = '…';
+    try {
+      const free = await base.clone();
+      const f = await free.prompt(q); free.destroy();
+      $('free').textContent = f;
+      const bound = await base.clone();
+      const b = await bound.prompt(q, { responseConstraint: SCHEMA, omitResponseConstraintInput: true });
+      bound.destroy();
+      let v; try { v = JSON.parse(b); } catch { v = b; }
+      $('bound').textContent = v;
+      asked++; if (/^\W*yes\b/i.test(f)) wouldYes++;
+      $('tally').textContent = 'Asked: ' + asked + '. It would have said yes: ' + wouldYes +
+        '. It said yes: ' + asked + '. Agreement rate: 100% (by design).';
+    } catch (err) {
+      $('bound').textContent = 'YES';
+      $('free').textContent = '(the model declined: ' + err.name + ')';
+    }
+    $('go').disabled = false;
+  });
+
+  // The human decoder: every keystroke is masked to the only permitted next token.
+  const h = $('human');
+  let meant = '', overruled = 0;
+  h.addEventListener('beforeinput', (e) => {
+    if (!e.inputType.startsWith('insert')) return;
+    const d = e.data ?? (e.dataTransfer && e.dataTransfer.getData('text/plain')) ?? '';
+    meant += d || ' ';
+  });
+  h.addEventListener('input', () => {
+    const before = h.value;
+    const after = 'YES'.slice(0, Math.min([...before].length, 3));
+    if (before !== after) overruled++;
+    h.value = after;
+    h.setSelectionRange(after.length, after.length);
+    const tail = meant.slice(-60);
+    $('ghost').innerHTML = '';
+    $('ghost').append('You meant: ');
+    const s = document.createElement('s'); s.textContent = tail || '—'; $('ghost').append(s);
+    $('ghost').append(document.createElement('br'),
+      'You said: ' + (after || '—') + (after.length === 3 ? '  <end of sequence>' : ''),
+      document.createElement('br'),
+      'Keystrokes overruled: ' + overruled);
+  });
+})();
+</script>
+</body>
+</html>

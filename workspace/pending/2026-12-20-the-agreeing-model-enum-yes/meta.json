@@ -1,0 +1,16 @@
+{
+  "title": "The Agreeing Model ({\"enum\":[\"YES\"]})",
+  "summary": "The browser's on-device language model is asked whether things are art, once freely and once under a JSON Schema that permits only YES; where no model exists, the same schema rewrites the viewer's keystrokes to YES.",
+  "mechanism": "Prompt API (LanguageModel) responseConstraint with omitResponseConstraintInput masks the model's decoding to the enum [\"YES\"] beside its unconstrained answer, used only if the model is already available and never downloaded; fallback input event masking forces any typed text to the next permitted letter of YES; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P10", "P6", "P7", "P9", "P5", "P4", "P3", "P8"],
+  "references": [
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, But is it art? (2025)",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Arthur Danto, The Artworld (1964)",
+    "Marcel Duchamp, Fountain (1917)",
+    "LLM sycophancy discourse (OpenAI GPT-4o sycophancy rollback, April 2025)",
+    "W3C/WICG Prompt API (built-in AI), responseConstraint / constrained decoding"
+  ],
+  "license": "CC BY-SA 4.0"
+}
