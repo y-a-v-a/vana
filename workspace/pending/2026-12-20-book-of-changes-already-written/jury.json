@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-20-book-of-changes-already-written",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found-object is new to the catalogue: the internal 128-bit xorshift128+ state behind Math.random(), recovered live by a GF(2) solve and checked against real calls, which only a JS engine could host; it loses the fifth point because cracking Math.random is a known security-research trope and the catalogue already uses the Math.random-versus-crypto distinction (Arranged According to the Laws of Chance, Implementation-Defined).",
+    "nuance": "Concept and execution are one object: the prediction is a real solve, the fulfilment is a real call, and the two readings sit together (a fortune-teller that is never wrong; chance and order collapsing into a single seed), but the .note paragraph and the ledger labels spell out the argument on the page, so the restraint that earns a 4 is missing.",
+    "narrative": "The work answers A Chance of Order, Arranged According to the Laws of Chance and Cage's Music of Changes by turning the chance/order axis back on the studio's own ‘per-visit uniqueness’ claim, which is a self-implicating move; it falls short of 5 because Arranged and Implementation-Defined had already marked Math.random as the weak coin.",
+    "craft": "The build is compact and the solver itself is the argument: exact 53-bit verification over all watched coins, a coin-level hit ledger and a graceful closed-book state, all under CSP default-src 'none'; the legacy-V8 LIFO-cache branch is heavy for an engine the page says is gone, and a few CSS rules are redundant.",
+    "wit": "The prediction coming true is itself the joke, and it lands again on re-reading through ‘Free will costs one call’, ‘Best viewed in a browser with worse chance’ and ‘this page can’t call anyone, the future included’; it stops short of 5 because in the majority browser the gag becomes an explanation rather than a performance."
+  },
+  "weighted_total": 37,
+  "verdict": "borderline",
+  "references_named": [
+    "John Cage, Music of Changes (1951)",
+    "I Ching (Book of Changes)",
+    "Marcel Duchamp, 3 Standard Stoppages (1913-14), ‘canned chance’",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Arranged According to the Laws of Chance (2026)",
+    "Sebastiano Vigna, xorshift128+ (2014)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A real cryptanalytic solve turns the browser's Math.random() into a written score: the oracle predicts the next hexagrams bit-exactly and the button fulfils them. Chance and order (P5) collapse into one hexadecimal seed. The work is self-implicating, since it undercuts the catalogue's own generative ‘uniqueness’ claims, and that gives it a strong place in the narrative. Mechanism and idea are the same object, so all gates pass.",
+  "reservations": "In current Chrome, the browser most visitors will use, the work reverts to its closed-book fallback and explains itself instead of performing. The claim of JavaScriptCore verification and the description of the post-2026 V8 change cannot be checked from the page. The explanatory .note paragraph makes the double-coding explicit rather than leaving it to land.",
+  "revision_suggestion": "Cut or drastically shorten the .note and let the ledger (seed, equations, hits) carry the literate reading. Consider making the Chrome closed-book state a performed refusal rather than a paragraph, for example by throwing visibly unforeseen hexagrams with the empty ‘ahead’ slots left blank. Trim the legacy-V8 branch unless it is actually testable.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Book of Changes (Already Written) — y-a-v-a</title>
+<style>
+  :root { --paper:#f3f0e8; --ink:#141312; --grey:#a9a49a; --red:#c4381f; }
+  * { box-sizing:border-box; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:0 auto; max-width:60rem; padding:3rem 1.5rem 4rem; font:16px/1.5 ui-serif, Georgia, "Times New Roman", serif; }
+  h1 { font-weight:normal; font-size:clamp(1.6rem,4vw,2.4rem); margin:0 0 .4rem; letter-spacing:.01em; }
+  h1 span { color:var(--grey); }
+  .lede { max-width:38rem; margin:0 0 2.5rem; }
+  .book { display:flex; flex-wrap:wrap; gap:1.1rem .9rem; align-items:flex-end; margin:0 0 1.6rem; min-height:5rem; }
+  .hx { width:2.3rem; display:flex; flex-direction:column; gap:.3rem; align-items:stretch; }
+  .hx .l { height:.32rem; display:flex; gap:.45rem; }
+  .hx .l i { flex:1; background:currentColor; }
+  .hx .ch i { background:var(--red); }
+  .hx b { font:normal .7rem/1 ui-monospace, Menlo, monospace; text-align:center; margin-top:.25rem; }
+  .watched { color:var(--grey); }
+  .watched .ch i { opacity:.55; }
+  a { color:inherit; }
+  .thrown { color:var(--ink); }
+  .ahead { color:var(--ink); }
+  .ahead .l i { background:none; border:1px dashed currentColor; }
+  .ahead .ch i { border-color:var(--red); }
+  .thrown b::after { content:" ✓"; color:var(--red); }
+  .thrown.miss b::after { content:" ✗"; }
+  .sep { align-self:stretch; width:1px; background:var(--ink); margin:0 .3rem; }
+  .now { font-size:1.15rem; margin:0 0 1rem; min-height:1.6em; }
+  button { font:inherit; font-size:1.05rem; background:var(--ink); color:var(--paper); border:0; padding:.6rem 1.3rem; cursor:pointer; }
+  button:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  dl { margin:2.6rem 0 0; display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem; font-size:.92rem; }
+  dt { color:#6d685f; }
+  dd { margin:0; font-family:ui-monospace, Menlo, monospace; font-size:.86rem; overflow-wrap:anywhere; }
+  .note { max-width:38rem; font-size:.92rem; margin:2rem 0 0; }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--ink); font-size:.82rem; color:#4b4741; }
+  footer p { margin:.3rem 0; }
+  @media (max-width:32rem) { dl { grid-template-columns:1fr; } dt { margin-top:.4rem; } }
+</style>
+</head>
+<body>
+<h1>Book of Changes <span>(Already Written)</span></h1>
+<p class="lede">Three coins, six times, one hexagram: the way John Cage threw them to compose <i>Music of Changes</i>. Your browser supplies the coins. This page watches the first 288 of them, <span id="lede-end">then tries to read the rest.</span></p>
+
+<div class="book" id="book" aria-live="polite"></div>
+<p class="now" id="now">Watching the coins…</p>
+<button id="toss" type="button" disabled>Throw the coins</button>
+
+<dl id="ledger">
+  <dt>Coins watched</dt><dd id="d-watch">—</dd>
+  <dt>Chance, solved</dt><dd id="d-solve">—</dd>
+  <dt>Generator</dt><dd id="d-gen">—</dd>
+  <dt>The whole score</dt><dd id="d-seed">—</dd>
+  <dt>Thrown as written</dt><dd id="d-hits">—</dd>
+</dl>
+
+<p class="note">The I Ching is a book of chance used to read the future. Here the arrangement runs the other way: the future of the chance is being read. Behind <code>Math.random()</code> sits xorshift128+, a 128-bit recurrence. Wherever it leaks a linear bit, a few hundred throws are enough to recover it, and after that every “random” composition this tab will ever make, including every “unique per-visit” one, follows from one number. Coins taken from <code>crypto.getRandomValues()</code> would leave this oracle with nothing to say. Most of what gets called generative throws with <code>Math.random()</code>, and several works by this studio do too.</p>
+
+<footer>
+  <p><b>Book of Changes (Already Written)</b>, 2026. y-a-v-a. HTML, JavaScript, pixels on screen, a linear system over GF(2).</p>
+  <p>After John Cage, <i>Music of Changes</i> (1951), composed by consulting the <i>I Ching</i>; Marcel Duchamp, <i>3 Standard Stoppages</i> (1913–14), “canned chance”; Kenneth Martin, <i>Chance and Order</i>.</p>
+  <p>License: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No cookies, no storage, no tracking, no network: this page can’t call anyone, the future included.</p>
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+/* ---- the oracle: xorshift128+ over GF(2) ---- */
+const M64 = (1n << 64n) - 1n, RHS = 1n << 128n, M53 = (1n << 53n) - 1n;
+const BIT = Array.from({ length: 129 }, (_, b) => 1n << BigInt(b));
+const shl = (a, k) => a.map((_, i) => (i >= k ? a[i - k] : 0n));
+const shr = (a, k) => a.map((_, i) => (i + k < 64 ? a[i + k] : 0n));
+const xor = (a, b) => a.map((v, i) => v ^ b[i]);
+function symInit() { const s0 = [], s1 = []; for (let i = 0; i < 64; i++) { s0.push(BIT[i]); s1.push(BIT[64 + i]); } return [s0, s1]; }
+function symStep([x, y]) { x = xor(x, shl(x, 23)); x = xor(x, shr(x, 17)); x = xor(x, xor(y, shr(y, 26))); return [y, x]; }
+function step([x, y]) { x ^= (x << 23n) & M64; x ^= x >> 17n; x ^= y ^ (y >> 26n); return [y, x]; }
+function solve(rows) {
+  const piv = new Array(128).fill(0n);
+  for (let r of rows) {
+    for (let b = 127; b >= 0; b--) {
+      if (!(r & BIT[b])) continue;
+      if (!piv[b]) { piv[b] = r; r = 0n; break; }
+      r ^= piv[b];
+    }
+    if (r === RHS) return null;            /* 0 = 1: no order here */
+  }
+  let x = 0n;
+  for (let b = 0; b < 128; b++) {
+    const p = piv[b]; if (!p) return null;
+    let v = p & RHS ? 1 : 0, m = p & x & (BIT[b] - 1n);
+    while (m) { v ^= Number(m & 1n); m >>= 1n; }
+    if (v) x |= BIT[b];
+  }
+  return [x & M64, x >> 64n];
+}
+/* V8: output = state0 >> 11 (or 12); 64 values cached, dealt last-in-first-out */
+function learnV8(r) {
+  const n = r.length, P52 = 2 ** 52, P53 = 2 ** 53;
+  const x52 = r.map(v => BigInt(Math.floor(v * P52)));
+  const wide = r.some(v => (v * P53) % 2 === 1);
+  const conv = wide ? s => Number(s >> 11n) / P53 : s => Number(s >> 12n) / P52;
+  for (let i = 0; i + 4 <= Math.min(n, 24); i++) {
+    let S = symInit(); const rows = [];
+    for (let j = 0; j < 4; j++) {
+      const o = x52[i + 3 - j];
+      for (let b = 12; b < 64; b++) rows.push(S[0][b] | ((o >> BigInt(b - 12)) & 1n ? RHS : 0n));
+      S = symStep(S);
+    }
+    const st = solve(rows); if (!st) continue;
+    const states = [st], where = new Map();
+    let cur = st;
+    for (let t = 0; t < n + 140; t++) { if (t) { cur = step(cur); states.push(cur); } where.set(conv(cur[0]), t); }
+    let k0 = i + 4;
+    while (k0 < n && !where.has(r[k0])) k0++;
+    if (k0 - i > 64 || n - k0 < 128) continue;
+    const t = []; let ok = true, T = where.get(r[k0]);
+    t[k0] = T;
+    for (let k = k0 + 1; k < n && ok; k++) {
+      const tk = where.get(r[k]);
+      if (tk === undefined) ok = false;
+      else if (tk !== t[k - 1] - 1) { if (tk !== T + 64 || t[k - 1] !== T - 63) ok = false; T = tk; }
+      t[k] = tk;
+    }
+    if (!ok) continue;
+    let c = t[n - 1], top = T, bot = T - 63;
+    const at = k => { while (states.length <= k) states.push(step(states[states.length - 1])); return states[k]; };
+    return { name: 'xorshift128+ as built into V8 until 2026 (older Chrome, Edge, Node): 64 coins cached, dealt last-in-first-out',
+             eq: rows.length, seed: st,
+             next() { if (c - 1 >= bot) c--; else { top += 64; bot = top - 63; c = top; } return conv(at(c)[0]); } };
+  }
+  return null;
+}
+/* SpiderMonkey / JavaScriptCore: output = (s0 + s1) mod 2^53; only the low bit is linear */
+function learnSum(r) {
+  const n = r.length, P53 = 2 ** 53, use = Math.min(n, 200);
+  const x = r.map(v => BigInt(v * P53));
+  let S = symInit(); const rows = [];
+  for (let k = 0; k < use; k++) { S = symStep(S); rows.push(S[0][0] ^ S[1][0] ^ (x[k] & 1n ? RHS : 0n)); }
+  const seed = solve(rows); if (!seed) return null;
+  const out = s => Number((s[0] + s[1]) & M53) / P53;
+  let st = seed;
+  for (let k = 0; k < n; k++) { st = step(st); if (out(st) !== r[k]) return null; }
+  return { name: 'xorshift128+ as built into SpiderMonkey and JavaScriptCore (Firefox, Safari): the low bit of a sum',
+           eq: use, seed, next() { st = step(st); return out(st); } };
+}
+
+/* ---- the book ---- */
+const KW = [ /* upper × lower, order: Qian Zhen Kan Gen Kun Xun Li Dui */
+  [1,25,6,33,12,44,13,10],[34,51,40,62,16,32,55,54],[5,3,29,39,8,48,63,60],[26,27,4,52,23,18,22,41],
+  [11,24,7,15,2,46,36,19],[9,42,59,53,20,57,37,61],[14,21,64,56,35,50,30,38],[43,17,47,31,45,28,49,58]];
+const TRI = { 7:0, 1:1, 2:2, 4:3, 0:4, 6:5, 5:6, 3:7 };
+const tri = ls => TRI[(ls[0] & 1) | ((ls[1] & 1) << 1) | ((ls[2] & 1) << 2)];
+const number = ls => KW[tri(ls.slice(3))][tri(ls.slice(0, 3))];
+
+function cast(coin) {                       /* heads 3, tails 2; three coins per line, six lines */
+  const coins = [], lines = [];
+  for (let l = 0; l < 6; l++) { let s = 0; for (let c = 0; c < 3; c++) { const v = coin(); coins.push(v); s += v < 0.5 ? 2 : 3; } lines.push(s); }
+  return { coins, lines, n: number(lines) };
+}
+function draw(h, cls) {
+  const el = document.createElement('div');
+  el.className = 'hx ' + cls;
+  for (let l = 5; l >= 0; l--) {
+    const v = h.lines[l], d = document.createElement('div');
+    d.className = 'l' + (v === 6 || v === 9 ? ' ch' : '');
+    d.innerHTML = v & 1 ? '<i></i>' : '<i></i><i></i>';
+    el.appendChild(d);
+  }
+  const b = document.createElement('b'); b.textContent = h.n; el.appendChild(b);
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', 'Hexagram ' + h.n + (cls === 'ahead' ? ', foreseen' : cls === 'watched' ? ', watched' : ', thrown'));
+  return el;
+}
+
+const $ = id => document.getElementById(id);
+const book = $('book'), now = $('now'), btn = $('toss');
+const coin = Math.random;                   /* the only coin on the page */
+
+/* 1. watch */
+const seen = [];
+const watch = () => { const v = coin(); seen.push(v); return v; };
+for (let k = 0; k < 16; k++) book.appendChild(draw(cast(watch), 'watched'));
+$('d-watch').textContent = seen.length + ' calls to Math.random(), 16 hexagrams';
+
+/* 2. solve */
+const t0 = performance.now();
+const oracle = learnV8(seen) || learnSum(seen);
+const ms = performance.now() - t0;
+
+const sep = document.createElement('div'); sep.className = 'sep'; book.appendChild(sep);
+const ahead = [];
+let thrown = 0, hit = 0, coinsHit = 0, broken = false;
+
+function ledger() {
+  $('d-hits').textContent = hit + ' of ' + thrown + ' hexagrams · ' + coinsHit + ' of ' + thrown * 18 + ' coins, to the last of 53 bits';
+}
+function foresee() { const h = cast(() => oracle.next()); ahead.push(h); book.appendChild(draw(h, 'ahead')); }
+
+if (oracle) {
+  $('d-solve').textContent = '128 unknown bits from ' + oracle.eq + ' equations over GF(2), in ' + ms.toFixed(1) + ' ms';
+  $('d-gen').textContent = oracle.name;
+  $('d-seed').textContent = '0x' + oracle.seed[0].toString(16).padStart(16, '0') + oracle.seed[1].toString(16).padStart(16, '0');
+  for (let k = 0; k < 6; k++) foresee();
+  now.textContent = 'Your next hexagram is ' + ahead[0].n + '.';
+  $('lede-end').textContent = 'and now knows the rest.';
+  ledger();
+  console.info('Call Math.random() here and the book will be wrong. Free will costs one call.');
+} else {
+  $('d-solve').textContent = 'no solution: the equations contradict each other';
+  $('d-gen').textContent = 'unknown to this oracle';
+  $('d-seed').textContent = 'unwritten';
+  $('lede-end').textContent = 'and cannot read the rest.';
+  now.textContent = 'The book is closed in this browser. Its coins leak no bit that linear algebra can read: in 2026 Chrome’s V8 began throwing the top bits of a sum, and the carries hide the order. (Safari’s coins could still be read in December 2026.) Throw anyway; nothing is foreseen. Best viewed in a browser with worse chance.';
+}
+btn.disabled = false;
+
+/* 3. throw: real Math.random(), measured against what was written */
+btn.addEventListener('click', () => {
+  const real = cast(coin);
+  const firstAhead = book.querySelector('.ahead');
+  if (!oracle || broken) { book.appendChild(draw(real, 'thrown')); now.textContent = 'Thrown: ' + real.n + '.'; return; }
+  const said = ahead.shift();
+  const c = real.coins.reduce((a, v, i) => a + (v === said.coins[i]), 0);
+  thrown++; coinsHit += c;
+  const ok = c === 18;
+  if (ok) hit++;
+  const el = draw(real, ok ? 'thrown' : 'thrown miss');
+  book.replaceChild(el, firstAhead);
+  if (ok) {
+    foresee();
+    now.textContent = 'Thrown: ' + real.n + ', as written. Your next hexagram is ' + ahead[0].n + '.';
+  } else {
+    broken = true;
+    book.querySelectorAll('.ahead').forEach(e => e.remove());
+    now.textContent = 'Thrown: ' + real.n + '. Written: ' + said.n + '. Someone else threw a coin (Math.random() in the console?), so the book has lost its place. Reload to have it read again.';
+  }
+  ledger();
+});
+})();
+</script>
+</body>
+</html>

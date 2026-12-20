@@ -1806,5 +1806,13 @@
     "source": "John Baldessari, Throwing Three Balls in the Air to Get a Straight Line (Best of Thirty-Six Attempts) (1973); Record-value statistics (Rényi, 1962): P(record at n) = 1/n, infinite expected waiting time; Best-of-N sampling / cherry-picking in generative AI; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Arranged According to the Laws of Chance (2026)",
     "mechanism": "Unbounded requestAnimationFrame loop of Math.random three-point throws scored by triangle height over longest side; a record-keeper redraws the canvas only on a new best and a ledger shows records vs ln n + γ, median wait 2n, and the attempt after which improvements fall below one device pixel; RAM only, CSP default-src 'none'.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-book-of-changes-already-written",
+    "title": "Book of Changes (Already Written)",
+    "year": 2026,
+    "source": "John Cage, Music of Changes (1951), composed by consulting the I Ching; I Ching (Book of Changes); Marcel Duchamp, 3 Standard Stoppages (1913-14), 'canned chance'; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Arranged According to the Laws of Chance (2026); xorshift128+ (Sebastiano Vigna, 2014) as implemented in V8, SpiderMonkey and JavaScriptCore",
+    "mechanism": "Client-side GF(2) Gaussian elimination recovers the 128-bit xorshift128+ state behind Math.random() (JavaScriptCore/SpiderMonkey low-bit model; legacy V8 LIFO-cache model) and predicts future calls exactly, checked live against real throws; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]
