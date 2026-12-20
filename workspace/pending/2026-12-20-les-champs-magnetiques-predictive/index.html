@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Les Champs magnétiques (Predictive) — y-a-v-a</title>
+<style>
+  :root{
+    --paper:#f6f4ee; --ink:#141414; --mute:#6d6a63; --rule:#d8d4ca;
+    --m:#d3def3; --q:#b08a3e;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#141414; --ink:#eeeae0; --mute:#8d897f; --rule:#2c2b28; --m:#2a3958; --q:#c9a35a;}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font-family:var(--sans);font-size:15px;line-height:1.5}
+  main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+  h1{font-family:var(--serif);font-weight:normal;font-size:1.9rem;line-height:1.15;margin:0 0 .35rem}
+  h1 span{color:var(--mute)}
+  .rule{margin:0 0 1.75rem;color:var(--mute);max-width:36rem}
+  .sheet{position:relative;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .sheet textarea,.sheet .under{
+    font-family:var(--serif);font-size:1.4rem;line-height:1.55;letter-spacing:0;
+    padding:1rem 0;margin:0;border:0;
+    white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;
+  }
+  .under{position:absolute;inset:0;color:transparent;pointer-events:none;overflow:hidden}
+  .under .m{background:var(--m);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .under .q{border-bottom:2px dotted var(--q)}
+  textarea{
+    position:relative;display:block;width:100%;min-height:9.5rem;
+    background:transparent;color:var(--ink);caret-color:var(--ink);
+    resize:none;overflow:hidden;outline:none;-webkit-appearance:none;appearance:none;border-radius:0;
+  }
+  .legend{display:flex;gap:1.1rem;flex-wrap:wrap;margin:.6rem 0 1.6rem;color:var(--mute);font-size:.85rem}
+  .legend i{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;margin-right:.35em;border:1px solid var(--rule)}
+  .legend .lm{background:var(--m)} .legend .lq{border:0;border-bottom:2px dotted var(--q)}
+  .tally{display:flex;gap:1.4rem;flex-wrap:wrap;margin:0 0 .5rem;font-variant-numeric:tabular-nums}
+  .tally b{font-weight:600}
+  .bar{display:flex;height:6px;background:var(--rule);margin:0 0 1.1rem}
+  .bar i{display:block;height:100%;transition:width .25s}
+  #bh{background:var(--ink)} #bm{background:var(--m);filter:saturate(1.6) brightness(.85)} #bq{background:var(--q)}
+  .pct{font-family:var(--serif);font-size:3rem;line-height:1;margin:0 0 .6rem;font-variant-numeric:tabular-nums}
+  .pct small{font-family:var(--sans);font-size:.85rem;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin-left:.4rem}
+  #verdict{font-family:var(--serif);font-size:1.15rem;margin:0 0 .5rem;max-width:38rem}
+  #credit{color:var(--mute);margin:0 0 2rem;max-width:38rem}
+  .how{color:var(--mute);font-size:.85rem;max-width:38rem;margin:0 0 2.5rem}
+  footer{border-top:1px solid var(--rule);padding-top:1rem;color:var(--mute);font-size:.8rem;line-height:1.55}
+  footer p{margin:0 0 .5rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Les Champs magnétiques <span>(Predictive)</span></h1>
+  <p class="rule">Type one word. Then tap only the middle suggestion your keyboard offers, as fast as you can, without reading. Stop when you would rather not.</p>
+
+  <div class="sheet">
+    <div class="under" id="under" aria-hidden="true"></div>
+    <textarea id="t" rows="5" spellcheck="true" autocorrect="on" autocapitalize="sentences" aria-label="Automatic writing" aria-describedby="how"></textarea>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i></i>your hand</span>
+    <span><i class="lm"></i>your keyboard</span>
+    <span><i class="lq"></i>quoted</span>
+  </div>
+
+  <section aria-live="polite">
+    <p class="tally">
+      <span>hand <b id="h">0</b></span>
+      <span>keyboard <b id="m">0</b></span>
+      <span>quoted <b id="q">0</b></span>
+      <span>erased <b id="e">0</b></span>
+    </p>
+    <div class="bar" aria-hidden="true"><i id="bh" style="width:0"></i><i id="bm" style="width:0"></i><i id="bq" style="width:0"></i></div>
+    <p class="pct"><span id="pct">—</span><small>automatism</small></p>
+    <p id="verdict">Blank. The field is magnetised; nothing has been attracted yet.</p>
+    <p id="credit"></p>
+  </section>
+
+  <p class="how" id="how">This page cannot see your keyboard, only its handwriting. One keystroke delivers one character; anything that arrives several characters at once — a completed word, an autocorrection, a swipe, a dictated phrase, an IME conversion — was written by a model, and is credited to it.</p>
+
+  <footer>
+    <p><b>Les Champs magnétiques (Predictive)</b>, y-a-v-a, 2026. Text input, input-event ledger, the language model already in your keyboard. Edition: one per device, never twice the same.</p>
+    <p>After André Breton &amp; Philippe Soupault, <i>Les Champs magnétiques</i> (1919–20), the first book of automatic writing; André Breton, <i>Manifeste du surréalisme</i> (1924); Botnik Studios, <i>Harry Potter and the Portrait of What Looked Like a Large Pile of Ash</i> (2017, predictive keyboard).</p>
+    <p>Licensed <b>CC BY-SA 4.0</b> — y-a-v-a. No cookies, no storage, no network, no analytics: nothing you or your keyboard write leaves this page, and reload erases both hands. Your keyboard may learn from what you accept here. This page learns nothing.</p>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const t = document.getElementById('t');
+  const under = document.getElementById('under');
+  const $ = id => document.getElementById(id);
+  const cp = s => Array.from(s);
+
+  t.value = '';                 // no restored drafts: every visit starts blank
+  let prev = [];                // previous text, as code points
+  let own = [];                 // owner per code point: 'h' hand, 'm' machine, 'q' quoted
+  let erased = 0;
+  const seen = new Map();       // RAM-only: text -> owners, so undo/redo can restore the right hand
+
+  t.addEventListener('input', e => {
+    const next = cp(t.value);
+    const type = e.inputType || '';
+    const max = Math.min(prev.length, next.length);
+    let a = 0;
+    while (a < max && prev[a] === next[a]) a++;
+    let b = 0;
+    while (b < max - a && prev[prev.length - 1 - b] === next[next.length - 1 - b]) b++;
+    const removed = prev.length - a - b;
+    const added = next.length - a - b;
+    if (removed > 0) erased += removed;
+
+    let mid;
+    const remembered = /^history/.test(type) && seen.get(t.value);
+    if (remembered) {
+      own = remembered.split('');
+    } else {
+      let who = 'h';
+      if (/^insertFrom(Paste|Drop|Yank|PasteAsQuotation)/.test(type)) who = 'q';
+      else if (type === 'insertReplacementText' || added >= 2) who = 'm';
+      mid = new Array(added).fill(who);
+      own = own.slice(0, a).concat(mid, own.slice(prev.length - b));
+    }
+    prev = next;
+    if (seen.size > 2000) seen.clear();
+    seen.set(t.value, own.join(''));
+    render();
+  });
+
+  function render() {
+    // underlay: same text, transparent, with the machine's runs shaded
+    under.textContent = '';
+    let i = 0;
+    while (i < prev.length) {
+      const o = own[i];
+      let j = i;
+      while (j < prev.length && own[j] === o) j++;
+      const s = document.createElement('span');
+      s.className = o;
+      s.textContent = prev.slice(i, j).join('');
+      under.appendChild(s);
+      i = j;
+    }
+    under.appendChild(document.createTextNode('​'));
+
+    t.style.height = 'auto';
+    t.style.height = t.scrollHeight + 'px';
+
+    let h = 0, m = 0, q = 0;
+    for (const o of own) { if (o === 'h') h++; else if (o === 'm') m++; else q++; }
+    const all = h + m + q;
+    $('h').textContent = h; $('m').textContent = m; $('q').textContent = q; $('e').textContent = erased;
+    const w = n => all ? (100 * n / all).toFixed(2) + '%' : '0';
+    $('bh').style.width = w(h); $('bm').style.width = w(m); $('bq').style.width = w(q);
+
+    const pct = (h + m) ? 100 * m / (h + m) : null;
+    $('pct').textContent = pct === null ? '—' : pct.toFixed(1) + '%';
+
+    let v, c = '';
+    if (!all) {
+      v = 'Blank. The field is magnetised; nothing has been attracted yet.';
+    } else if (q > h + m) {
+      v = 'Mostly quoted. That is not automatism, it is appropriation: a different -ism, the same wall.';
+      c = 'Text: someone else, pasted by you.';
+    } else if (m === 0) {
+      v = h > 40
+        ? '0% automatic. Your keyboard has offered nothing, or you have refused it. On a phone, the middle word is always waiting.'
+        : '0% automatic. Written under the control of reason, which is precisely what Breton asked you to switch off.';
+      c = 'Text: you, unassisted. Conscious, therefore not yet Surrealist.';
+    } else if (pct < 50) {
+      v = 'Mostly you. The unconscious is interrupting, but politely.';
+      c = 'Text: you, with ' + m + ' character' + (m === 1 ? '' : 's') + ' supplied by your keyboard.';
+    } else if (pct < 90) {
+      v = 'Mostly your keyboard. You are now co-signing.';
+      c = 'Text: the language model in your keyboard, with interventions by you.';
+    } else {
+      v = 'Pure psychic automatism, “in the absence of any control exercised by reason” — supplied on-device by a model trained on everything you have typed before. The most probable word, every time.';
+      c = 'Text: the language model in your keyboard (vendor unknown to this page), after a prompt of ' + h + ' character' + (h === 1 ? '' : 's') + ' by you.';
+    }
+    $('verdict').textContent = v;
+    $('credit').textContent = c;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

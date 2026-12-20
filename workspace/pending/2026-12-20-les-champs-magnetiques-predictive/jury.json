@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-20-les-champs-magnetiques-predictive",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The catalogue has no work that uses the visitor's on-device predictive keyboard as its found object, and none that infers a model it cannot see from input-event provenance; the authorship ledger is new even though predictive-text automatic writing is a known meme and Botnik genre.",
+    "nuance": "The ledger does enact the argument: probability is order wearing chance's clothes, with authorship read from the shape of each keystroke. But the ‘how’ paragraph explains the mechanism, and the 90% verdict spells out the ‘most probable word’ irony, so the literate reading is told rather than left to land. That makes it concept = execution with one reading made explicit.",
+    "narrative": "It answers Breton and Soupault and the Manifeste directly. It sits legibly on the chance/order axis by recasting automatism as statistical order. It extends Modernipsum and Artist's Statement by moving from an artist-supplied lexicon to the visitor's own invisible model.",
+    "craft": "The diff is compact, RAM-only and CSP-locked, and the attribution heuristic is sound. But the tally, the three-part bar, the percentage, the legend, the erased counter and the undo-history map are more apparatus than the thought needs. The textarea/underlay overlay is also fragile to misalignment.",
+    "wit": "‘Conscious, therefore not yet Surrealist’, ‘you are now co-signing’ and a page that certifies pure psychic automatism with a straight face all land on the surface. The joke lands again once you see that the keyboard's ‘unconscious’ is a probability ranking of your past typing."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "André Breton & Philippe Soupault, Les Champs magnétiques (1919-20)",
+    "André Breton, Manifeste du surréalisme (1924)",
+    "Botnik Studios, Harry Potter and the Portrait of What Looked Like a Large Pile of Ash (2017)",
+    "The predictive-text 'middle suggestion' meme",
+    "W3C Input Events Level 2 (inputType)",
+    "y-a-v-a, Modernipsum (2012)",
+    "y-a-v-a, Artist's Statement (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A genuinely web- and AI-native move: the page interrogates a language model it can never address directly, reading the model's presence from how characters arrive. This turns Surrealist automatism into a provenance ledger. The chance/order inversion is precise, and the open, untracked, RAM-only delivery fits the ethic. The work loses points for over-explaining itself and for an apparatus heavier than the gesture needs.",
+  "reservations": "The surface leans on wall text: the instruction line and the ‘how’ paragraph explain the mechanism, and the top verdict states the irony outright. The work depends on the visitor obeying the instruction on a phone; on desktop it collapses to a 0% message. Pairing predictive text with Surrealist automatism is already a familiar internet joke, and only the attribution ledger is new. The diff heuristic will misattribute some cases, such as key-repeat bursts or IME composition quirks across vendors.",
+  "revision_suggestion": "Cut the ‘how’ paragraph and the 90% verdict's explanatory clause, and let the shading and the credit line carry the argument. Reduce the tally, bar, legend and erased counter to the single automatism percentage plus the credit line. Consider making the credit line the whole wall label (title, author = whoever the ledger says), so the authorship verdict is the only text on the page.",
+  "jury_model": "claude-opus-5-5"
+}

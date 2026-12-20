@@ -1,0 +1,16 @@
+{
+  "title": "Les Champs magnétiques (Predictive)",
+  "summary": "Surrealist automatic writing delegated to the language model in the visitor's own keyboard, with a live ledger that credits every character to the hand, or the machine, that wrote it.",
+  "mechanism": "An input-event diff (InputEvent.inputType plus prefix/suffix code-point comparison) attributes single-keystroke characters to the hand, and multi-character arrivals (predictive completions, autocorrect, swipe, dictation, IME) to the keyboard's on-device model, shading them in a textarea underlay; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9", "P10"],
+  "references": [
+    "André Breton & Philippe Soupault, Les Champs magnétiques (1919-20)",
+    "André Breton, Manifeste du surréalisme (1924): psychic automatism",
+    "Botnik Studios, Harry Potter and the Portrait of What Looked Like a Large Pile of Ash (2017)",
+    "The predictive-text 'middle suggestion' meme",
+    "W3C Input Events Level 2 (inputType)",
+    "y-a-v-a, Modernipsum (2012)",
+    "y-a-v-a, Artist's Statement (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
