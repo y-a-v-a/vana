@@ -1782,5 +1782,13 @@
     "source": "The 'Not by AI' / human-made badges (2023-); Han van Meegeren, Jesus among the Doctors (painted under guard, 1945); Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); DOM Standard (WHATWG), Event.isTrusted; y-a-v-a, Certificate of Authenticity (2026); y-a-v-a, Autographic (In the Hand of Your Machine) (2026)",
     "mechanism": "Pointer-event drawing gated by the browser-stamped, unforgeable event.isTrusted flag, with script-dispatched PointerEvent replay through the same handler and a getImageData pixel diff attesting identity; RAM only, CSP default-src 'none'.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-vingt-quatre-fois-par-seconde-requestanimationframe",
+    "title": "Vingt-quatre fois par seconde (requestAnimationFrame)",
+    "year": 2026,
+    "source": "Jean-Luc Godard, Le Petit Soldat (1960): 'le cinéma, c'est la vérité vingt-quatre fois par seconde'; Brian De Palma (attr.), 'The camera lies all the time; lies 24 times a second'; W3C / WHATWG HTML Standard, requestAnimationFrame and the display refresh (vsync); y-a-v-a, The webpage going on and off (2023); Martin Creed, Work No. 227: The lights going on and off (2000)",
+    "mechanism": "A requestAnimationFrame loop counts the frames delivered in a trailing one-second window and finds missed vsyncs from the median frame interval. The count is spelled in French inside the quotation and drawn as a four-second contact strip against Godard's 24; hidden-tab time is logged as unseen. RAM only, CSP default-src 'none', no network.",
+    "status": "pending"
   }
 ]

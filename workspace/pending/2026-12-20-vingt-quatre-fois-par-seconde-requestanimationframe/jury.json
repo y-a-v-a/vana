@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-20-vingt-quatre-fois-par-seconde-requestanimationframe",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The display refresh rate as Godard's number is a fresh found-object, but requestAnimationFrame timing is already well used in the catalogue (The webpage going on and off, Mapping the Studio, Theaters, Sallie Gardner), so only the pairing is new.",
+    "nuance": "Concept equals execution: the measured count literally rewrites the quotation, but the page explains its own joke (the English gloss ‘On this screen, now’, the De Palma parenthetical defining ‘mensonges’, the ‘neither truth nor lie’ note), so the double reading is spelled out rather than left implicit.",
+    "narrative": "It names The webpage going on and off and Creed, and the vsync-order versus dropped-frame-chance ledger is visible on the page, but its answer to the 2023 work (‘the loop is the subject rather than the timer’) is stated rather than enacted as a real extension.",
+    "craft": "Clean single file with correct French numeral spelling, CSP lockdown and reduced-motion handling, though the explanatory parentheticals inside the ledger and the long canvas aria-label are slightly more than the thought needs.",
+    "wit": "The struck-through ‘vingt-quatre’ replaced by ‘soixante’ or ‘cent vingt’ lands at once, and the ‘inflation de la vérité depuis 1960’ line lands a second time as a joke about hardware upgrades selling more truth."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Jean-Luc Godard, Le Petit Soldat (1960)",
+    "Brian De Palma (attr.), 'lies 24 times a second'",
+    "WHATWG HTML Standard, requestAnimationFrame / vsync",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "Martin Creed, Work No. 227 (2000)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "Every gate passes: the requestAnimationFrame count is the number spoken in Godard's sentence, so mechanism and idea coincide, and the delivery ethics are clean. The struck-through ‘vingt-quatre’ is a sharp, legible gag and the ‘inflation’ framing ties into P6. The work loses ground because render-loop timing is a well-worn material in this catalogue, and because the page glosses its own joke.",
+  "reservations": "The ledger's parenthetical explanations and the English translation line act as wall text inside the work. The De Palma ‘lies’ (dropped rAF callbacks) are a loose proxy for display honesty. The novelty margin over the existing render-loop and frame works is thin.",
+  "revision_suggestion": "Strip the explanatory parentheticals and the English gloss so that only the French sentence with its live numeral and the strip remain. Let the struck-through 24 and the red rules carry De Palma's lie without labels.",
+  "jury_model": "claude-opus-5-5"
+}

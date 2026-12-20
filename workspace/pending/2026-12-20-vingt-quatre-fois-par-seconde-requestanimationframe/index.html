@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vingt-quatre fois par seconde (requestAnimationFrame) — y-a-v-a</title>
+<style>
+  html,body{margin:0;background:#0b0b0a;color:#ece8df}
+  body{font:17px/1.45 Georgia,"Times New Roman",serif;min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6vh 6vw 2vh;max-width:62rem}
+  .q{font-size:clamp(1.5rem,4.2vw,3.1rem);line-height:1.2;margin:0}
+  .q + .q{margin-top:.35em}
+  s{color:#8a857c;text-decoration-color:#c0392b;text-decoration-thickness:.08em}
+  #word{font-style:italic}
+  .en{color:#8a857c;font-size:.95rem;margin:1.4em 0 0}
+  canvas{display:block;width:100%;height:150px;margin:5vh 0 0}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:.2em 1.2em;margin:2.2em 0 0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#bdb8ae}
+  dt{color:#8a857c} dd{margin:0}
+  footer{padding:2vh 6vw 4vh;font-size:12px;color:#7a766e;line-height:1.6}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <p class="q">La photographie, c’est la vérité.</p>
+  <p class="q">Et le cinéma, c’est la vérité <s id="was">vingt-quatre</s> <span id="word">…</span> fois par seconde.</p>
+  <p class="en">Photography is truth. And cinema is truth <span id="num">…</span> times per second. On this screen, now.</p>
+
+  <canvas id="strip" aria-label="The last four seconds of frames, one cell per refresh. Filled cells are delivered frames, empty cells are missed frames. Godard’s 24 frames are shown above for comparison."></canvas>
+
+  <dl>
+    <dt>Godard, 1960</dt><dd>24 vérités / s</dd>
+    <dt>cet écran</dt><dd id="hz">—</dd>
+    <dt>inflation de la vérité</dt><dd id="infl">—</dd>
+    <dt>vérités livrées</dt><dd id="truths">0</dd>
+    <dt>mensonges</dt><dd id="lies">0 <span style="color:#7a766e">(frames promised by the display, not delivered: “the camera lies all the time; lies 24 times a second.” attributed to Brian De Palma)</span></dd>
+    <dt>non regardé</dt><dd id="unseen">0 s <span style="color:#7a766e">(hidden tab: the browser stops painting; neither truth nor lie)</span></dd>
+  </dl>
+</main>
+<footer>
+  <strong>Vingt-quatre fois par seconde (requestAnimationFrame)</strong>, 2026. y-a-v-a.<br>
+  Medium: requestAnimationFrame, your display’s refresh rate, pixels on screen. Edition: every screen, at its own price.<br>
+  After Jean-Luc Godard, <em>Le Petit Soldat</em> (1960): “La photographie, c’est la vérité. Et le cinéma, c’est la vérité vingt-quatre fois par seconde.” Counter-quotation attributed to Brian De Palma.<br>
+  License: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No cookies, no storage, no trackers, no network requests. Everything is measured in RAM and forgotten on reload.
+</footer>
+<script>
+(() => {
+  'use strict';
+  // --- French number words (traditional spelling) ---
+  const U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+  const T = ['','','vingt','trente','quarante','cinquante','soixante'];
+  function b100(n){
+    if (n < 20) return U[n];
+    if (n < 70){ const t = Math.floor(n/10), u = n%10; return T[t] + (u===0 ? '' : u===1 ? ' et un' : '-' + U[u]); }
+    if (n < 80) return n === 71 ? 'soixante et onze' : 'soixante-' + U[n-60];
+    return n === 80 ? 'quatre-vingts' : 'quatre-vingt-' + U[n-80];
+  }
+  function fr(n){
+    if (n >= 1000) return String(n);
+    if (n < 100) return b100(n);
+    const h = Math.floor(n/100), r = n%100;
+    const head = h === 1 ? 'cent' : U[h] + ' cent' + (r === 0 ? 's' : '');
+    return r === 0 ? head : head + ' ' + b100(r);
+  }
+
+  const $ = id => document.getElementById(id);
+  const word = $('word'), was = $('was'), num = $('num'), hzEl = $('hz'), infl = $('infl'),
+        truthsEl = $('truths'), liesEl = $('lies'), unseenEl = $('unseen');
+  const cv = $('strip'), cx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let last = null, deltas = [], window1s = [], truths = 0, lies = 0, interval = 1000/60;
+  let rows = [], cur = null, lastText = 0, hiddenAt = null, unseen = 0, newRow = false;
+
+  function median(a){ const s = a.slice().sort((x,y)=>x-y); return s[s.length>>1]; }
+
+  function mark(t){
+    if (!cur || t - cur.start >= 1000){
+      cur = { start: t, filled: new Set() };
+      rows.push(cur); if (rows.length > 4) rows.shift();
+      newRow = true;
+    }
+    cur.filled.add(Math.floor((t - cur.start) / interval));
+  }
+
+  function draw(){
+    const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
+    cx.setTransform(dpr,0,0,dpr,0,0);
+    cx.clearRect(0,0,W,H);
+    const rowH = 22, gap = 8;
+    // Godard's second: 24 slots
+    cx.fillStyle = '#3a3731';
+    for (let i = 0; i < 24; i++) cx.fillRect(i*W/24 + 1, 0, W/24 - 2, rowH);
+    cx.fillStyle = '#7a766e'; cx.font = '11px ui-monospace,Menlo,monospace';
+    cx.fillText('1960 · 24', 4, rowH + 13);
+    const slots = Math.max(1, Math.round(1000/interval)), cw = W/slots;
+    rows.forEach((r, k) => {
+      const y = rowH + 22 + k*(rowH + gap);
+      for (let i = 0; i < slots; i++){
+        const on = r.filled.has(i);
+        const future = r === cur && i * interval > (performance.now() - r.start);
+        if (future) continue;
+        if (on){ cx.fillStyle = '#ece8df'; cx.fillRect(i*cw + (cw>3?0.5:0), y, Math.max(1, cw - (cw>3?1:0)), rowH); }
+        else { cx.fillStyle = '#c0392b'; cx.fillRect(i*cw, y + rowH/2 - 1, Math.max(1,cw), 2); }
+      }
+    });
+  }
+
+  function text(){
+    const n = window1s.length;
+    word.textContent = fr(n);
+    num.textContent = String(n);
+    was.style.visibility = n === 24 ? 'hidden' : 'visible';
+    const hz = 1000/interval;
+    hzEl.textContent = n + ' vérités / s  (refresh ≈ ' + hz.toFixed(1) + ' Hz)';
+    infl.textContent = '×' + (n/24).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' depuis 1960';
+    truthsEl.textContent = truths.toLocaleString('fr-FR');
+    liesEl.firstChild.textContent = lies.toLocaleString('fr-FR') + ' ';
+    unseenEl.firstChild.textContent = (unseen/1000).toFixed(1) + ' s ';
+  }
+
+  function frame(t){
+    if (last !== null){
+      const d = t - last;
+      deltas.push(d); if (deltas.length > 120) deltas.shift();
+      if (deltas.length >= 30){
+        interval = median(deltas);
+        const missed = Math.round(d / interval) - 1;
+        if (missed > 0) lies += missed;
+      }
+    }
+    last = t; truths++;
+    window1s.push(t); while (window1s[0] <= t - 1000) window1s.shift();
+    mark(t);
+    if (!reduced || newRow){ draw(); newRow = false; }
+    if (t - lastText > 250 && truths > 30){ text(); lastText = t; }
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    const now = performance.now();
+    if (document.hidden){ hiddenAt = now; }
+    else {
+      if (hiddenAt !== null) unseen += now - hiddenAt;
+      hiddenAt = null; last = null; cur = null; window1s = [];
+    }
+  });
+  addEventListener('resize', draw);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
