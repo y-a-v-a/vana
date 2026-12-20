@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:">
+<title>Another Readymade (navigator.clipboard.read)</title>
+<style>
+  :root { --ink:#1a1a1a; --grey:#8a8a8a; --wall:#f7f6f3; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--wall); color:var(--ink);
+    font: 15px/1.45 Helvetica, Arial, sans-serif; }
+  main { min-height:100vh; display:grid; grid-template-rows: 1fr auto auto; }
+  .room { display:flex; align-items:center; justify-content:center; padding:6vh 4vw 3vh; }
+  .exhibit { max-width:min(760px, 92vw); max-height:62vh; overflow:auto;
+    display:flex; align-items:center; justify-content:center; }
+  .exhibit.empty { color:var(--grey); font-style:italic; min-height:30vh; }
+  .exhibit.text { background:#fff; padding:2.2em 2.4em; box-shadow: 0 1px 0 #ddd, 0 14px 30px -18px rgba(0,0,0,.35);
+    font-family: "Courier New", Courier, monospace; font-size:14px; white-space:pre-wrap; word-break:break-word;
+    align-items:flex-start; justify-content:flex-start; }
+  .exhibit img { max-width:100%; max-height:62vh; display:block;
+    box-shadow: 0 14px 30px -18px rgba(0,0,0,.45); background:#fff; }
+  .depot { color:var(--grey); font-style:italic; }
+  .lower { display:flex; flex-wrap:wrap; gap:2.5em; justify-content:center; align-items:flex-start; padding:0 4vw 4vh; }
+  .label { width:300px; background:#fff; padding:1em 1.1em; font-size:12px; line-height:1.4;
+    border:1px solid #e4e2dc; }
+  .label h1 { font-size:13px; margin:0; font-weight:bold; }
+  .label .who { margin:0 0 .6em; }
+  .label dl { margin:0; display:grid; grid-template-columns: 6.2em 1fr; gap:.25em .6em; }
+  .label dt { color:var(--grey); }
+  .label dd { margin:0; }
+  .label code { font-size:11px; background:#f3f2ee; padding:0 .2em; word-break:break-word; }
+  .dot { display:inline-block; width:.8em; height:.8em; border-radius:50%; background:#c4141b; vertical-align:-1px; }
+  .controls { width:300px; font-size:13px; }
+  button { font: inherit; padding:.55em 1em; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
+  button.quiet { background:transparent; color:var(--ink); }
+  button[hidden] { display:none; }
+  .controls p { margin:.7em 0 0; color:#555; }
+  kbd { font: 11px "Courier New", monospace; border:1px solid #bbb; padding:0 .3em; border-radius:2px; background:#fff; }
+  footer { font-size:11px; color:#666; padding:1.2em 4vw 1.6em; border-top:1px solid #e4e2dc; max-width:none; }
+  footer p { margin:.2em 0; max-width:70em; }
+</style>
+</head>
+<body>
+<main>
+  <section class="room">
+    <div id="exhibit" class="exhibit empty">The room is empty. The collection is somewhere else.</div>
+  </section>
+
+  <section class="lower">
+    <aside class="label" aria-live="polite">
+      <h1>Another Readymade</h1>
+      <p class="who">y-a-v-a, after Maurizio Cattelan, 2026</p>
+      <dl>
+        <dt>Medium</dt><dd id="medium">to be acquired</dd>
+        <dt>Dimensions</dt><dd id="dims">—</dd>
+        <dt>Provenance</dt><dd id="prov">—</dd>
+        <dt>Status</dt><dd id="status">Gallery awaiting its contents.</dd>
+        <dt>Price</dt><dd id="price">—</dd>
+      </dl>
+    </aside>
+
+    <div class="controls">
+      <button id="take">Take the collection</button>
+      <button id="ret" class="quiet" hidden>Return to owner</button>
+      <p>Or donate it: <kbd>⌘V</kbd> / <kbd>Ctrl V</kbd>.</p>
+      <p>Whatever you last copied (a sentence, an image, a password) will be exhibited here as this gallery's own work. Only on this screen.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Another Readymade (navigator.clipboard.read)</strong>, y-a-v-a, 2026. After Maurizio Cattelan, <em>Another Fucking Readymade</em> (De Appel, Amsterdam, 1996): the contents of another Amsterdam gallery were taken and shown as Cattelan's own exhibition until the police asked for everything back. With thanks to Marcel Duchamp, the readymade.</p>
+    <p>Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. No cookies, no storage, no trackers, no network: this page's Content-Security-Policy (<code>default-src 'none'</code>) forbids it from sending anything anywhere. Your clipboard is read, never written, kept or sent; reload and the theft never happened.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const ex = $('exhibit'), take = $('take'), ret = $('ret');
+  const SHOW = 1200;
+  let blobUrl = null;
+  const now = () => new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  const n = x => x.toLocaleString('en');
+
+  function label(medium, dims, prov, status, price) {
+    $('medium').textContent = medium; $('dims').textContent = dims;
+    $('prov').innerHTML = prov; $('status').innerHTML = status; $('price').innerHTML = price;
+  }
+
+  function clear() {
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+    ex.className = 'exhibit empty'; ex.textContent = '';
+  }
+
+  function hang(kind, payload, types, how) {
+    clear();
+    const when = now();
+    const acquired = how === 'theft'
+      ? 'Taken from the visitor’s clipboard by <code>navigator.clipboard.read()</code>, ' + when + '.'
+      : 'Gift of the visitor (<code>paste</code> event), ' + when + '.';
+    const before = ' Before that: copied by the visitor from someone else.';
+    const medium = types.length ? types.join(', ') : 'unknown';
+    const status = 'Still in the owner’s possession. Nothing is missing.';
+    const price = '<span class="dot"></span> Sold (to the gallery, for nothing)';
+
+    if (kind === 'image') {
+      blobUrl = URL.createObjectURL(payload);
+      const img = new Image();
+      img.alt = 'The visitor’s clipboard, exhibited';
+      img.onload = () => { $('dims').textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' px, ' + n(payload.size) + ' bytes'; };
+      img.src = blobUrl;
+      ex.className = 'exhibit'; ex.appendChild(img);
+      label(medium, '…', acquired + before, status, price);
+    } else {
+      const s = payload, chars = [...s].length;
+      ex.className = 'exhibit text';
+      ex.textContent = [...s].slice(0, SHOW).join('');
+      if (chars > SHOW) {
+        const d = document.createElement('div'); d.className = 'depot';
+        d.textContent = '\n[+' + n(chars - SHOW) + ' characters held in the depot]';
+        ex.appendChild(d);
+      }
+      label(medium, n(chars) + ' characters', acquired + before, status, price);
+    }
+    take.hidden = true; ret.hidden = false;
+  }
+
+  function nothing(how) {
+    clear();
+    ex.textContent = 'The safe was empty.';
+    label('nothing', '0', (how === 'theft' ? 'Break-in' : 'Donation') + ' at ' + now() + '; nothing found.',
+      'The empty room remains on view.', 'Not for sale');
+  }
+
+  function refused(e) {
+    clear();
+    ex.textContent = 'The room is still empty.';
+    const msg = (e && (e.name ? e.name + ': ' : '') + (e.message || '')) || String(e);
+    label('none acquired', '—',
+      'Break-in attempted ' + now() + '.',
+      'Interrupted. The browser intervened: <code>' + msg.replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;') +
+      '</code>. As in Amsterdam, 1996, the authorities insist on returning what was taken. There is nothing to return.',
+      'Not for sale');
+  }
+
+  take.addEventListener('click', async () => {
+    $('status').textContent = 'Breaking in…';
+    try {
+      const cb = navigator.clipboard;
+      if (cb && cb.read) {
+        const items = await cb.read();
+        const types = [...new Set(items.flatMap(i => i.types))];
+        for (const it of items) for (const t of it.types)
+          if (t.startsWith('image/')) return hang('image', await it.getType(t), types, 'theft');
+        for (const it of items) if (it.types.includes('text/plain')) {
+          const s = await (await it.getType('text/plain')).text();
+          if (s.length) return hang('text', s, types, 'theft');
+        }
+        return nothing('theft');
+      }
+      if (cb && cb.readText) {
+        const s = await cb.readText();
+        return s.length ? hang('text', s, ['text/plain'], 'theft') : nothing('theft');
+      }
+      throw new Error('This browser has no door to the clipboard (navigator.clipboard.read is undefined). Try donating with paste.');
+    } catch (e) { refused(e); }
+  });
+
+  document.addEventListener('paste', e => {
+    e.preventDefault();
+    const dt = e.clipboardData; if (!dt) return nothing('gift');
+    const types = [...dt.types];
+    const file = [...dt.files].find(f => f.type.startsWith('image/'));
+    if (file) return hang('image', file, types, 'gift');
+    const s = dt.getData('text/plain');
+    s.length ? hang('text', s, types, 'gift') : nothing('gift');
+  });
+
+  ret.addEventListener('click', () => {
+    clear();
+    ex.textContent = 'The room is empty again.';
+    label('returned', '—', 'Returned to owner, ' + now() + '.',
+      'The owner never noticed it had gone.', '—');
+    ret.hidden = true; take.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "title": "Another Readymade (navigator.clipboard.read)",
+  "summary": "An empty gallery that, on one click, takes the contents of the visitor's clipboard and exhibits them as its own collection, with provenance, a sold dot, and a return that nobody notices.",
+  "mechanism": "Async Clipboard API read (navigator.clipboard.read/readText, browser permission prompt as the police; paste event as donation) renders clipboard text or image blobs under a live wall label; refusals shown verbatim; CSP default-src 'none', nothing written, stored or sent.",
+  "principles": ["P1", "P2", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Maurizio Cattelan, Another Fucking Readymade (De Appel, Amsterdam, 1996)",
+    "Marcel Duchamp / the readymade",
+    "W3C Clipboard API and events (navigator.clipboard.read)",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, Tragedian (2025)",
+    "y-a-v-a, Untitled (Copy) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

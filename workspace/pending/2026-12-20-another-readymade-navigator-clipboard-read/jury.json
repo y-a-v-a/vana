@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-20-another-readymade-navigator-clipboard-read",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Reading the clipboard inward through navigator.clipboard.read is a fresh direction, but the clipboard is already catalogue material (Untitled (Copy) intercepts the copy event, The Blackest Black writes to it), and the label, provenance and sold-dot apparatus is a well-worn catalogue staging (Three Ball, Hammer Price, Skied), so the found object is new while the pairing is familiar.",
+    "nuance": "The API call genuinely is the break-in and the theft-versus-gift split by DOM event (read() versus paste) is elegant, but the literate reading is spelled out on the page (‘Before that: copied by the visitor from someone else’, ‘Still in the owner’s possession. Nothing is missing.’, the Amsterdam 1996 police line in the refusal), so the label does the double-coding rather than leaving it latent: concept equals execution, single articulated reading.",
+    "narrative": "Cattelan’s Another Fucking Readymade is named and enacted, and the work explicitly answers Untitled (Copy) by reversing its direction, but it is the second Cattelan restaging after Tragedian and does not sit legibly on the chance/order axis beyond the visitor’s clipboard as unchosen content.",
+    "craft": "Clean, CSP-locked and self-contained, with slightly more than needed: a 1,200-character depot truncation, a readText fallback, a ‘no door’ thrown error and a return button whose punchline is again carried by label text.",
+    "wit": "Seeing your own grocery list or half-written email framed with a red sold dot ‘to the gallery, for nothing’ lands on the surface, and on re-reading the non-rivalrous theft and ‘The owner never noticed it had gone’ land again; this is the strongest criterion."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Maurizio Cattelan, Another Fucking Readymade (De Appel, Amsterdam, 1996)",
+    "Marcel Duchamp / the readymade",
+    "W3C Clipboard API and events (navigator.clipboard.read)",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, Tragedian (2025)",
+    "y-a-v-a, Untitled (Copy) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass. The Async Clipboard read is a real appropriation that enacts Cattelan’s borrowed exhibition, and the browser’s refusal stands in for the 1996 police. The theft-versus-gift distinction drawn from read() versus the paste event is the sharpest idea in the work. The piece leans on catalogue-familiar market apparatus, and it states its own second reading in the status lines instead of letting the mechanism carry it.",
+  "reservations": "The wall label explains the joke (‘Nothing is missing’, ‘copied from someone else’, the police analogy in the refusal), which works against P7’s ‘never require wall text’. The clipboard is already a catalogued material, and Cattelan is already restaged in Tragedian. Exhibiting a clipboard password on screen is local only, but it creates a shoulder-surfing risk that the work aestheticises without a safeguard.",
+  "revision_suggestion": "Strip the explanatory status and provenance prose down to dry tombstone facts (MIME types, byte count, ‘Acquired: navigator.clipboard.read()’ versus ‘Gift: paste’), and let the visitor discover for themselves that nothing is missing, for example by having ‘Return to owner’ silently do nothing measurable. Consider masking text when it looks like a credential, presented as a conservation measure.",
+  "jury_model": "claude-opus-5-5"
+}

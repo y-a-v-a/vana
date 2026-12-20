@@ -1830,5 +1830,13 @@
     "source": "Unicode Emoji 4.0 (2016) and Emoji 12.1 (2019): woman/man/person artist ZWJ sequences; RGI_Emoji_ZWJ_Sequence; Naruto v. Slater (9th Cir., 2018), the monkey selfie; Komar & Melamid, Asian Elephant Art & Conservation Project (1998); Harold Cohen, AARON (1973-2016); Obvious, Portrait of Edmond de Belamy (Christie's, 2018); Thaler v. Perlmutter (D.D.C. 2023; D.C. Cir. 2025); George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Marcel Duchamp, inframince / infrathin; y-a-v-a, But is it art? (2025); y-a-v-a, An Artist Who Cannot Speak English Is No Artist (2026)",
     "mechanism": "Emoji ZWJ sequences (applicant + U+200D + U+1F3A8) rendered by the system font, with fusion detected live by comparing rendered widths (getBoundingClientRect) against the separate parts; a nomination field joins any viewer-chosen emoji (Intl.Segmenter grapheme), CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-another-readymade-navigator-clipboard-read",
+    "title": "Another Readymade (navigator.clipboard.read)",
+    "year": 2026,
+    "source": "Maurizio Cattelan, Another Fucking Readymade (De Appel, Amsterdam, 1996); Marcel Duchamp / the readymade; W3C Clipboard API and events (navigator.clipboard.read); y-a-v-a, The Agreeing Internet (2009); y-a-v-a, Tragedian (2025); y-a-v-a, Untitled (Copy) (2026)",
+    "mechanism": "Async Clipboard API read (navigator.clipboard.read/readText, browser permission prompt as the police; paste event as donation) renders clipboard text or image blobs under a live wall label; refusals shown verbatim; CSP default-src 'none', nothing written, stored or sent.",
+    "status": "pending"
   }
 ]
