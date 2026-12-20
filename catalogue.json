@@ -573,7 +573,7 @@
     "year": 2026,
     "source": "Vito Acconci, Following Piece (1969); net.art / mouse-tracking surveillance analytics",
     "mechanism": "pointermove (the analytics/heatmap primitive) drives an easing cursor-pursuit that ends on mouseout/blur ('private space'); no cookie, storage, network, or log — the ledger reads 0 bytes and resets on reload.",
-    "status": "pending"
+    "status": "published"
   },
   {
     "id": "2026-06-27-i-am-sitting-in-a-room-re-encoded",
