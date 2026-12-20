@@ -741,7 +741,7 @@
     "year": 2026,
     "source": "Marcel Duchamp, \"The Creative Act\" (1957); Umberto Eco, The Open Work / Opera aperta (1962); net.art (IntersectionObserver / ad-viewability tracking as material)",
     "mechanism": "IntersectionObserver's intersectionRatio draws a per-visit generative composition in exact proportion to how much of the frame is in the spectator's view; scroll away and it un-paints — no storage, no network.",
-    "status": "pending"
+    "status": "published"
   },
   {
     "id": "2026-07-03-silencio",
