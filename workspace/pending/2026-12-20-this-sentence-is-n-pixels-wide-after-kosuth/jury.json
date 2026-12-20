@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-20-this-sentence-is-n-pixels-wide-after-kosuth",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using the live layout engine as the sole judge of a self-describing sentence, with a fixed point that may or may not exist on a given screen, is a found-object the catalogue lacks; it stays one notch from 5 because it still belongs to the crowded render-measurement family (Measurement: Viewport, What You See Is What You See, Character Limit).",
+    "nuance": "The mechanism is the argument and it carries two readings: on the surface a neon sign tells you how wide it is and stutters, while underneath each flickering version truthfully describes its predecessor and none describes itself; the ledger states the verdict without explaining the joke, though its line about lying when copied edges toward wall text.",
+    "narrative": "The la-trahison-des-images.be answer and the order-end placement on the chance/order axis are argued in the motivation more than enacted on the page, and Kosuth already appears in the catalogue via One and Three Chairs (HTTP), so this reads as a named prior work stated rather than a new move in the argument.",
+    "craft": "The solver is compact and correct (iterate, cycle detection, seeded starts, resize re-solve, reduced-motion path), but the Math.random stutter choreography and the multi-seed search add a layer of theatre beyond the smallest build.",
+    "wit": "A sign that announces its own pixel width and then flickers because no honest version exists lands on the surface, and lands again when you notice each version is truthful only about the previous one."
+  },
+  "weighted_total": 37,
+  "verdict": "borderline",
+  "references_named": [
+    "Joseph Kosuth, Neon Electrical Light English Glass Letters Red Eight (1966)",
+    "Joseph Kosuth, Five Words in Blue Neon (1965)",
+    "Lee Sallows, autograms (1982)",
+    "Douglas Hofstadter, Metamagical Themas",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work turns Kosuth's costless tautology into an autogram that must be solved against the viewer's own renderer. Truth becomes local and conditional, and is sometimes impossible: a cycle shown as neon flicker. Concept and execution are one object, and all gates pass. It loses ground on narrative, because Kosuth and viewport self-measurement are already well represented in the catalogue, and on craft, because of the decorative flicker logic.",
+  "reservations": "There is thematic overlap with the existing Kosuth piece and with the many render-measurement works. The random stutter is decoration on top of an already legible cycle. On most screens a fixed point may be found quickly, which would hide the more interesting no-fixed-point state.",
+  "revision_suggestion": "Drop the Math.random stutter and let the cycle's own alternation be the only flicker. Consider trimming the ledger to the bare verdict (TRUE / NO FIXED POINT) so that no sentence explains the copy-and-it-lies reading.",
+  "jury_model": "claude-opus-5-5"
+}

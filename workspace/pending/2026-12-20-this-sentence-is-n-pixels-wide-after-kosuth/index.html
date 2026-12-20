@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This Sentence Is N Pixels Wide (after Kosuth)</title>
+<style>
+  html, body { margin: 0; background: #0b0a0c; color: #bdb6b4; }
+  html { overflow-x: hidden; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { flex: 1; display: flex; align-items: center; padding: 8vh 6vw 4vh; }
+  #wall { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; }
+  .tube {
+    font-size: clamp(22px, 4.4vw, 64px); line-height: 1.25; font-weight: 300;
+    letter-spacing: .01em; margin: 0; font-family: inherit;
+  }
+  #neon {
+    color: #ffe2dc;
+    text-shadow: 0 0 .04em #fff, 0 0 .12em #ff3b2f, 0 0 .35em #ff1a0e, 0 0 .8em #c80000;
+    transition: color .05s;
+  }
+  #neon.off { color: #3d1512; text-shadow: none; }
+  #probe { position: absolute; left: 0; top: 0; width: 100%; visibility: hidden; pointer-events: none; }
+  #bench { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+  #rod { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  #ledger {
+    margin-top: 2.2em; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #8d8582; max-width: 60em;
+  }
+  #ledger b { color: #e9e3e1; font-weight: 600; }
+  footer {
+    padding: 1.2em 6vw 1.6em; font-size: 12px; line-height: 1.55; color: #6f6866;
+    border-top: 1px solid #1d1a1c;
+  }
+  footer i { color: #9a9290; }
+</style>
+</head>
+<body>
+<main>
+  <div id="wall">
+    <p id="neon" class="tube" aria-live="polite">This sentence is being measured.</p>
+    <p id="probe" class="tube" aria-hidden="true"></p>
+    <div id="bench" aria-hidden="true"><span id="rod" class="tube"></span></div>
+    <div id="ledger">measuring&hellip;</div>
+  </div>
+</main>
+<footer>
+  <i>This Sentence Is N Pixels Wide (after Kosuth)</i>, 2026. y-a-v-a. Neon on pixels; English; your fonts; your window.
+  After Joseph Kosuth, <i>Neon Electrical Light English Glass Letters Red Eight</i> (1966), and Lee Sallows's autograms.
+  Licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).
+  No cookies, no tracking, no network requests; nothing is stored. Measured in this browser only.
+</footer>
+<script>
+(() => {
+  'use strict';
+  const neon = document.getElementById('neon');
+  const probe = document.getElementById('probe');
+  const rod = document.getElementById('rod');
+  const ledger = document.getElementById('ledger');
+
+  const ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten',
+    'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function words(n) {
+    if (n < 20) return ONES[n];
+    if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+    if (n < 1000) return ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' and ' + words(n % 100) : '');
+    if (n < 1e6) {
+      const r = n % 1000;
+      return words(Math.floor(n / 1000)) + ' thousand' + (r ? (r < 100 ? ' and ' : ' ') + words(r) : '');
+    }
+    return String(n);
+  }
+
+  function sentence(s) {
+    return 'This sentence, written in red neon, is set at ' + words(s.size) +
+      ' pixels, runs ' + words(s.length) + ' pixels end to end, contains ' +
+      words(s.letters) + ' letters, and fills ' + words(s.lines) +
+      (s.lines === 1 ? ' line' : ' lines') + ' of this screen.';
+  }
+
+  // The only judge of truth: the layout engine, here, now.
+  function measure(text, size) {
+    probe.textContent = text;
+    rod.textContent = text;
+    const lh = parseFloat(getComputedStyle(probe).lineHeight);
+    return {
+      size,
+      length: Math.round(rod.getBoundingClientRect().width),
+      letters: (text.match(/[a-z]/gi) || []).length,
+      lines: Math.max(1, Math.round(probe.getBoundingClientRect().height / lh))
+    };
+  }
+  const key = s => s.size + '|' + s.length + '|' + s.letters + '|' + s.lines;
+
+  function iterate(seed) {
+    const seen = new Map(), seq = [];
+    let s = seed;
+    for (let i = 0; i < 200; i++) {
+      const k = key(s);
+      if (seen.has(k)) return { cycle: seq.slice(seen.get(k)), steps: i };
+      seen.set(k, i); seq.push(s);
+      s = measure(sentence(s), seed.size);
+    }
+    return { cycle: seq.slice(-2), steps: 200 };
+  }
+
+  function solve() {
+    const size = Math.round(parseFloat(getComputedStyle(probe).fontSize));
+    const first = measure(sentence({ size, length: 0, letters: 0, lines: 1 }), size);
+    let best = null, total = 0;
+    for (let dl = -2; dl <= 2; dl++) {
+      for (const f of [0.9, 1, 1.1]) {
+        const r = iterate({ size, length: Math.round(first.length * f),
+          letters: first.letters, lines: Math.max(1, first.lines + dl) });
+        total += r.steps;
+        if (!best || r.cycle.length < best.cycle.length ||
+            (r.cycle.length === best.cycle.length && r.steps < best.steps)) best = r;
+        if (best.cycle.length === 1) break;
+      }
+      if (best.cycle.length === 1) break;
+    }
+    best.total = total;
+    return best;
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+
+  function show() {
+    clearTimeout(timer);
+    neon.classList.remove('off');
+    const r = solve();
+    const c = r.cycle;
+    if (c.length === 1) {
+      neon.textContent = sentence(c[0]);
+      ledger.innerHTML = '<b>TRUE on this screen.</b> Fixed point reached after ' + r.total +
+        ' measurements. Resize the window, change the font or copy it anywhere else, and it lies.';
+      return;
+    }
+    ledger.innerHTML = '<b>NO FIXED POINT on this screen.</b> After ' + r.total +
+      ' measurements the sentence settles into ' + words(c.length) +
+      ' versions, and none of them is true. Each one correctly describes the one before it.';
+    let i = 0;
+    const tick = () => {
+      if (reduced) {
+        neon.textContent = sentence(c[i]); i = (i + 1) % c.length;
+        timer = setTimeout(tick, 4000); return;
+      }
+      neon.classList.add('off');
+      timer = setTimeout(() => {
+        neon.textContent = sentence(c[i]); i = (i + 1) % c.length;
+        neon.classList.remove('off');
+        if (Math.random() < 0.3) {            // the stutter of a tube that cannot hold
+          timer = setTimeout(() => { neon.classList.add('off');
+            timer = setTimeout(() => { neon.classList.remove('off'); timer = setTimeout(tick, 1100); }, 60);
+          }, 90);
+        } else timer = setTimeout(tick, 1300);
+      }, 70 + Math.random() * 90);
+    };
+    tick();
+  }
+
+  let rz = null;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(show, 200); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(show);
+})();
+</script>
+</body>
+</html>
