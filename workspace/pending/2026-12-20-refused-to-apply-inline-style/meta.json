@@ -1,0 +1,17 @@
+{
+  "title": "Refused to Apply Inline Style",
+  "summary": "An exhibition of once-refused works hung inside a page whose own Content Security Policy refuses them again; the only things on view are the browser's violation reports, each quoting forty characters of the work.",
+  "mechanism": "A meta Content-Security-Policy (default-src 'none', nonce-only script/style, 'report-sample') blocks inline style attributes, a style block and a script; securitypolicyviolation events become the wall labels, and an 'appeal' inserts a further meta policy that, since policies only accumulate, re-refuses the re-hung works.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Hans Haacke, Shapolsky et al. Manhattan Real Estate Holdings, a Real-Time Social System, as of May 1, 1971 (Guggenheim cancellation, 1971)",
+    "Richard Serra, Tilted Arc (1981; removed 1989)",
+    "Kazimir Malevich, Black Square (1915)",
+    "Gustave Courbet, L'Origine du monde (1866) / Facebook suspension (2011)",
+    "Institutional critique",
+    "W3C Content Security Policy Level 3 (securitypolicyviolation, report-sample, multiple-policy enforcement)",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, Art is Money (2013)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

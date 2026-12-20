@@ -1726,5 +1726,13 @@
     "source": "John Ruskin, The Seven Lamps of Architecture, 'The Lamp of Memory' (1849); Eugène Viollet-le-Duc, Dictionnaire raisonné de l'architecture française, 'Restauration' (1866); WHATWG HTML Standard, Parsing HTML documents (adoption agency algorithm, foster parenting, implied end tags); XHTML draconian error handling vs HTML5 (W3C/WHATWG, 2004-2009); y-a-v-a, Silencio (2026); y-a-v-a, Pentimento (Nothing Painted Over) (2026)",
     "mechanism": "DOMParser parses the same eroding source (random characters cut via crypto.getRandomValues) as application/xhtml+xml (draconian parsererror) and as text/html (WHATWG error recovery); a live character-level LCS diff shows the parser's infill and discards; CSP blocks all requests, nothing is stored.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-refused-to-apply-inline-style",
+    "title": "Refused to Apply Inline Style",
+    "year": 2026,
+    "source": "Hans Haacke, Shapolsky et al. Manhattan Real Estate Holdings, a Real-Time Social System, as of May 1, 1971 (Guggenheim cancellation, 1971); Richard Serra, Tilted Arc (1981; removed 1989); Kazimir Malevich, Black Square (1915); Gustave Courbet, L'Origine du monde (1866) / Facebook suspension (2011); Institutional critique; W3C Content Security Policy Level 3 (securitypolicyviolation, report-sample, multiple-policy enforcement); y-a-v-a, The Agreeing Internet (2009); y-a-v-a, Art is Money (2013)",
+    "mechanism": "A meta Content-Security-Policy (default-src 'none', nonce-only script/style, 'report-sample') blocks inline style attributes, a style block and a script; securitypolicyviolation events become the wall labels, and an 'appeal' inserts a further meta policy that, since policies only accumulate, re-refuses the re-hung works.",
+    "status": "pending"
   }
 ]

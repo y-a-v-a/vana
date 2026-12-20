@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-institution' 'report-sample'; style-src 'nonce-institution' 'report-sample'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refused to Apply Inline Style</title>
+<style nonce="institution">
+  :root { --wall:#f2f0eb; --ink:#1c1b19; --mute:#77736b; --frame:#2a2724; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--wall); color:var(--ink);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-weight:600; font-size:clamp(26px,4vw,40px); letter-spacing:-.01em; margin:0 0 6px; }
+  .sub { color:var(--mute); max-width:60ch; margin:0 0 28px; }
+  .hall { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:40px 32px; margin:0 0 40px; }
+  figure { margin:0; }
+  .box { border:11px solid var(--frame); background:#fff; padding:18px;
+    box-shadow:0 10px 22px -14px rgba(0,0,0,.45); }
+  .work { display:block; width:100%; aspect-ratio:4/5; background:#fbfaf7; }
+  figcaption { margin-top:12px; font-size:13px; }
+  figcaption b { display:block; font-weight:600; }
+  figcaption i { color:var(--mute); }
+  .refusal { color:var(--mute); }
+  pre { font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre-wrap;
+    word-break:break-all; background:#e8e5de; padding:8px 10px; margin:8px 0 0; border-left:3px solid #b3261e; }
+  pre.shown { border-left-color:#2e7d32; }
+  .ledger { display:flex; flex-wrap:wrap; gap:6px 28px; font-size:13px; border-top:1px solid #cfcac0;
+    border-bottom:1px solid #cfcac0; padding:10px 0; margin:0 0 18px; }
+  .ledger span b { font-variant-numeric:tabular-nums; }
+  button { font:inherit; font-size:13px; background:var(--ink); color:var(--wall); border:0; padding:8px 14px; cursor:pointer; }
+  button:focus-visible { outline:2px solid #b3261e; outline-offset:2px; }
+  #verdict { font-size:13px; color:var(--mute); min-height:1.5em; margin:10px 0 28px; max-width:70ch; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; font-weight:600; margin:28px 0 6px; }
+  #register { max-height:220px; overflow:auto; }
+  footer { font-size:12px; color:var(--mute); border-top:1px solid #cfcac0; margin-top:36px; padding-top:14px; }
+  footer p { margin:0 0 6px; max-width:80ch; }
+</style>
+<script nonce="institution">
+(function () {
+  'use strict';
+  var buffer = [], ready = false, total = 0, appeals = 0, figs = [];
+
+  function norm(s) { return String(s || '').replace(/\s+/g, ''); }
+  function carrier(fig) { return fig.querySelector('[data-src]'); }
+  function sourceOf(fig) {
+    var el = carrier(fig); if (!el) return '';
+    return (el.tagName === 'STYLE' || el.tagName === 'SCRIPT') ? el.textContent : (el.getAttribute('style') || '');
+  }
+  function workFor(e) {
+    var t = e.target;
+    if (t && t.nodeType === 1 && t.closest) { var f = t.closest('figure[data-work]'); if (f) return f; }
+    var s = norm(e.sample).slice(0, 24);
+    if (s) for (var i = 0; i < figs.length; i++) if (norm(sourceOf(figs[i])).indexOf(s) === 0) return figs[i];
+    return null;
+  }
+  function isShown(fig) {
+    var w = fig.querySelector('.work');
+    return getComputedStyle(w).getPropertyValue('--shown').trim() === '1' || w.getAttribute('data-shown') === '1';
+  }
+  function $(id) { return document.getElementById(id); }
+
+  function file(e) {
+    total++;
+    var dir = e.effectiveDirective || e.violatedDirective || '?';
+    var sample = e.sample ? '"' + e.sample + '"' : '(withheld by this browser)';
+    var fig = workFor(e);
+    var who = fig ? fig.getAttribute('data-work') : (e.blockedURI || 'unidentified');
+    var li = document.createElement('div');
+    li.textContent = '#' + total + '  ' + (performance.now() / 1000).toFixed(3) + 's  ' + dir + '  ' + who + '  ' + sample;
+    $('register').appendChild(li);
+    if (fig) {
+      var n = (+fig.getAttribute('data-refusals') || 0) + 1;
+      fig.setAttribute('data-refusals', n);
+      fig.querySelector('pre').textContent =
+        'REFUSED' + (n > 1 ? ' ×' + n : '') + '\n' +
+        'directive  ' + dir + '\n' +
+        'blocked    ' + (e.blockedURI || 'inline') + '\n' +
+        'line       ' + (e.lineNumber || '—') + '\n' +
+        'excerpt    ' + sample;
+    }
+    tally();
+  }
+
+  function onViolation(e) { if (ready) file(e); else buffer.push(e); }
+  document.addEventListener('securitypolicyviolation', onViolation);
+
+  function tally() {
+    var shown = 0;
+    figs.forEach(function (f) { if (isShown(f)) shown++; });
+    $('n-works').textContent = figs.length;
+    $('n-shown').textContent = shown;
+    $('n-refusals').textContent = total;
+    $('n-policies').textContent = document.querySelectorAll('meta[http-equiv="Content-Security-Policy" i]').length;
+    $('n-appeals').textContent = appeals;
+  }
+
+  function check() {
+    figs.forEach(function (f) {
+      var pre = f.querySelector('pre');
+      if (isShown(f)) {
+        pre.className = 'shown';
+        pre.textContent = 'SHOWN\nThis browser did not enforce the policy.\nThe work happened anyway.';
+      } else if (!f.getAttribute('data-refusals')) {
+        pre.textContent = 'NOT SHOWN\nno report received\n(the refusal was silent)';
+      }
+    });
+    tally();
+  }
+
+  function appeal() {
+    appeals++;
+    var m = document.createElement('meta');
+    m.httpEquiv = 'Content-Security-Policy';
+    m.content = "style-src 'unsafe-inline'; script-src 'unsafe-inline'";
+    document.head.appendChild(m);
+    figs.forEach(function (f) {
+      var el = carrier(f);
+      if (el.tagName === 'STYLE' || el.tagName === 'SCRIPT') {
+        var n = document.createElement(el.tagName);
+        n.setAttribute('data-src', '');
+        n.textContent = el.textContent;
+        el.replaceWith(n);
+      } else {
+        var v = el.getAttribute('style');
+        el.removeAttribute('style');
+        el.setAttribute('style', v);
+      }
+    });
+    $('verdict').textContent = 'Appeal no. ' + appeals + ' was filed as policy no. ' + (appeals + 1) +
+      '. Policies accumulate and none repeals another: a new one can only add restrictions. ' +
+      'The works were re-hung. Upheld: 0.';
+    setTimeout(check, 700);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    figs = Array.prototype.slice.call(document.querySelectorAll('figure[data-work]'));
+    $('house-rules').textContent = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+    ready = true;
+    buffer.splice(0).forEach(file);
+    $('appeal').addEventListener('click', appeal);
+    tally();
+    setTimeout(check, 900);
+  });
+})();
+</script>
+</head>
+<body>
+<main>
+  <h1>Refused to Apply Inline Style</h1>
+  <p class="sub">A permanent exhibition of works that this page's own Content Security Policy will not let happen.
+  Every line of every work is public (use view-source). Only the happening is refused. The censor may quote forty characters.</p>
+
+  <div class="ledger" aria-live="polite">
+    <span>Works on the wall <b id="n-works">4</b></span>
+    <span>Works shown <b id="n-shown">0</b></span>
+    <span>Refusals filed <b id="n-refusals">0</b></span>
+    <span>Policies on file <b id="n-policies">1</b></span>
+    <span>Appeals <b id="n-appeals">0</b> · upheld <b>0</b></span>
+  </div>
+
+  <section class="hall">
+    <figure data-work="Shapolsky et al.">
+      <div class="box"><div class="work" data-src style="--shown:1;background:repeating-linear-gradient(0deg,transparent 0 12px,#f6f4ee 12px 17px),repeating-linear-gradient(90deg,#3b3a37 0 17px,#f6f4ee 17px 23px)"></div></div>
+      <figcaption><b>Hans Haacke</b><i>Shapolsky et al. Manhattan Real Estate Holdings, a Real-Time Social System, as of May 1, 1971</i>
+        <div class="refusal">Previously refused: Solomon R. Guggenheim Museum, 1971 (exhibition cancelled)</div><pre>pending…</pre></figcaption>
+    </figure>
+
+    <figure data-work="Tilted Arc">
+      <div class="box"><div class="work" id="tilted-arc"></div></div>
+<style data-src>#tilted-arc{--shown:1;background:radial-gradient(ellipse 170% 62% at 50% 118%,transparent 0 57%,#6e3b1f 57.5% 60.5%,transparent 61%) #ebe7df}</style>
+      <figcaption><b>Richard Serra</b><i>Tilted Arc, 1981</i>
+        <div class="refusal">Previously refused: Federal Plaza, New York, 1989 (removed after a public hearing)</div><pre>pending…</pre></figcaption>
+    </figure>
+
+    <figure data-work="Black Square">
+      <div class="box"><div class="work" data-src style="--shown:1;background:linear-gradient(#15130f 0 0) center/64% 52% no-repeat #efe9dc"></div></div>
+      <figcaption><b>Kazimir Malevich</b><i>Black Square, 1915</i>
+        <div class="refusal">Previously refused: Soviet museum policy (kept from view in storage for decades)</div><pre>pending…</pre></figcaption>
+    </figure>
+
+    <figure data-work="L'Origine du monde">
+      <div class="box"><canvas class="work" id="origine" width="300" height="375"></canvas></div>
+<script data-src>var shown=1,c=document.getElementById('origine'),x=c.getContext('2d'),g=x.createRadialGradient(150,230,6,150,190,210);g.addColorStop(0,'#3a2317');g.addColorStop(.3,'#c79a7b');g.addColorStop(1,'#efe1d0');x.fillStyle=g;x.fillRect(0,0,300,375);c.setAttribute('data-shown',shown);</script>
+      <figcaption><b>Gustave Courbet</b><i>L'Origine du monde, 1866</i>
+        <div class="refusal">Previously refused: Facebook, 2011 (account suspended for posting it)</div><pre>pending…</pre></figcaption>
+    </figure>
+  </section>
+
+  <button id="appeal" type="button">File an appeal</button>
+  <div id="verdict" aria-live="polite"></div>
+
+  <h2>House rules (in force)</h2>
+  <pre id="house-rules"></pre>
+
+  <h2>Register of refusals</h2>
+  <pre id="register"></pre>
+
+  <footer>
+    <p>The same directive, <code>default-src 'none'</code>, also keeps this page free of trackers, cookies, fonts and requests of any kind. Safety and censorship are written in one line.</p>
+    <p><b>Refused to Apply Inline Style</b>, y-a-v-a, 2026. Medium: Content Security Policy, securitypolicyviolation events, pixels withheld from the screen.
+    After Hans Haacke, <i>Shapolsky et al.</i> (1971); Richard Serra, <i>Tilted Arc</i> (1981); Kazimir Malevich, <i>Black Square</i> (1915); Gustave Courbet, <i>L'Origine du monde</i> (1866).
+    Works are evoked in CSS and code; nothing is reproduced.</p>
+    <p>Licensed <b>CC BY-SA 4.0</b>. AI-generated candidate in the y-a-v-a DNA. No cookies, no tracking, no network.</p>
+  </footer>
+</main>
+</body>
+</html>

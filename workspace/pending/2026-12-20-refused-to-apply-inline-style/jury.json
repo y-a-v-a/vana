@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-20-refused-to-apply-inline-style",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Content Security Policy and its securitypolicyviolation reports, used as wall labels, are a found-object the catalogue lacks; but the pairing of a browser security or privacy mechanism refusing the art is already well worn, in Scripting: None, Pop-up Art (Blocked), I Went (:visited), Infra-mince (Enforced) and Salon des Refusés, so the mechanism is fresh and the pairing is not.",
+    "nuance": "Concept equals execution, since the real CSP really refuses and the reports really are the labels, but the page explains its own best reading: the footer states ‘Safety and censorship are written in one line’, the appeal verdict spells out the policy-accumulation rule, and every frame carries a ‘Previously refused’ caption, so the double-coding is told rather than left latent.",
+    "narrative": "It names The Agreeing Internet and Art is Money and states a chance/order position (‘order as bureaucratic ratchet’), but it skips the closest prior work, Salon des Refusés (2026), which already staged a client-side jury refusing the medium, and the link to Agreeing Internet is asserted in the motivation rather than enacted on the page.",
+    "craft": "The build is functional and honest, with a nonce'd script registering before parse, a buffered event queue and real policy stacking, but it carries more than the thought needs: four illustrative CSS evocations, a ledger, a register, a hard-coded ‘upheld 0’, and fallback branches for non-enforcing or silent browsers.",
+    "wit": "‘Appeals 0 · upheld 0’ and ‘the censor may quote forty characters’ land on the surface, and the joke lands again on re-reading when you notice that every report-sample excerpt opens with the work's own plea, ‘--shown:1’, quoted by its censor."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Hans Haacke, Shapolsky et al. (1971, Guggenheim cancellation)",
+    "Richard Serra, Tilted Arc (1981; removed 1989)",
+    "Kazimir Malevich, Black Square (1915)",
+    "Gustave Courbet, L'Origine du monde (1866) / Facebook suspension (2011)",
+    "Institutional critique",
+    "W3C Content Security Policy Level 3",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, Art is Money (2013)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A real meta CSP refuses four inline works, and the browser's own violation reports become the only things on view, so the mechanism genuinely is the refusal (P1). Its sharpest move is self-implication: default-src 'none', the enforcer of the practice's own no-tracking ethic (P8), is the same line that censors the art. The appeal button is technically accurate, because added policies can only tighten, and it gives the piece a bureaucratic ratchet. Against that, it joins a crowded catalogue strand of browser-mitigation-as-refusal, and it narrates its own punchline.",
+  "reservations": "The thematic territory, institutional or browser refusal, overlaps heavily with Salon des Refusés, Scripting: None and Pop-up Art (Blocked), and the work does not acknowledge Salon des Refusés. The footer and verdict text explain the safety-equals-censorship reading that should have been left to the literate viewer (P7). The four CSS ‘evocations’ of the refused works are close to decorative placeholders; any four snippets would do the same job. The fixed nonce ‘institution’ is a pun but gives the policy a public key. A default-src 'none' favicon fetch may file ‘unidentified’ entries in the register.",
+  "revision_suggestion": "Delete the explanatory footer sentence and the didactic appeal verdict, and let the ledger and the report samples carry the argument alone. Cut to a single work, ideally one whose 40-character report-sample excerpt is itself the whole piece, to reach the P3 minimum. Name Salon des Refusés as the prior work this answers: there a jury refused the medium, here the visitor's own protection does.",
+  "jury_model": "claude-opus-5-5"
+}
