@@ -1774,5 +1774,13 @@
     "source": "Christian Marclay, The Clock (2010); y-a-v-a, The webpage going on and off (2023); W3C Media Session API (setPositionState)",
     "mechanism": "Media Session API: setPositionState(duration = real length of today, position = seconds since local midnight) lets the OS extrapolate the playhead; seek/skip handlers refuse and re-sync, resume jumps to now, per-minute canvas still as artwork; locally generated tick WAV, CSP default-src 'none', no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-not-by-ai-istrusted",
+    "title": "Not by AI (isTrusted)",
+    "year": 2026,
+    "source": "The 'Not by AI' / human-made badges (2023-); Han van Meegeren, Jesus among the Doctors (painted under guard, 1945); Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); DOM Standard (WHATWG), Event.isTrusted; y-a-v-a, Certificate of Authenticity (2026); y-a-v-a, Autographic (In the Hand of Your Machine) (2026)",
+    "mechanism": "Pointer-event drawing gated by the browser-stamped, unforgeable event.isTrusted flag, with script-dispatched PointerEvent replay through the same handler and a getImageData pixel diff attesting identity; RAM only, CSP default-src 'none'.",
+    "status": "pending"
   }
 ]

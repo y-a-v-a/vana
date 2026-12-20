@@ -1,0 +1,15 @@
+{
+  "title": "Not by AI (isTrusted)",
+  "summary": "A drawing surface whose 'painted by a human' seal is issued by event.isTrusted; a script redraws your drawing pixel-identically (diff 0) and the seal is revoked, though agents driving the browser would pass.",
+  "mechanism": "Pointer-event drawing gated by the browser-stamped, unforgeable event.isTrusted flag, with script-dispatched PointerEvent replay through the same handler and a getImageData pixel diff attesting identity; RAM only, CSP default-src 'none'.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "The 'Not by AI' / human-made badges (2023-)",
+    "Han van Meegeren, Jesus among the Doctors (painted under guard, 1945)",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "DOM Standard (WHATWG), Event.isTrusted",
+    "y-a-v-a, Certificate of Authenticity (2026)",
+    "y-a-v-a, Autographic (In the Hand of Your Machine) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

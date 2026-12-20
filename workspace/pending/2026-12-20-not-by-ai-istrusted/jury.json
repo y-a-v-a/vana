@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-20-not-by-ai-istrusted",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "Event.isTrusted, the browser's unforgeable provenance bit, paired with the ‘Not by AI’ badge is a found-object and mechanism the catalogue lacks, and only the web could do it, though the broader authentication theme is heavily worked (Certificate of Authenticity, Autographic, No. 5 (Authenticated), The Difference).",
+    "nuance": "Concept equals execution, since an identical pixel diff with a revoked seal is the argument enacted, but the label spells out the ‘certifies the door, not the hand’ irony and the agent loophole in full, so the second reading is explained rather than discovered.",
+    "narrative": "It answers Certificate of Authenticity and Autographic by moving certification from object and machine to gesture, adds the AI-agent era to the twenty-year authenticity argument, and places deterministic replay against the unrepeatable hand on the chance/order axis.",
+    "craft": "The build is clean and the zero-diff replay is carefully engineered with integer coordinates and a fixed per-visit size, but the stroke log, the navigator.webdriver row and the tempo machinery are slightly more than the thought needs.",
+    "wit": "The seal flipping to ‘not certified’ over a pixel-identical drawing lands once on the surface, while the better joke, that an AI agent would be stamped human and this work was made by one, depends on the label."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "The ‘Not by AI’ / human-made badges (2023-)",
+    "Han van Meegeren, Jesus among the Doctors (1945)",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "DOM Standard (WHATWG), Event.isTrusted",
+    "y-a-v-a, Certificate of Authenticity (2026)",
+    "y-a-v-a, Autographic (In the Hand of Your Machine) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P8",
+    "P10"
+  ],
+  "rationale": "A genuinely new web-native found-object: the browser's isTrusted bit operates as a provenance system that lives in the record rather than the image, and a pixel-identical forgery that is refused certification enacts this directly. The agent loophole turns the human-made-badge economy back on itself and on the work's own AI authorship, which is a sharp P10 move. It loses ground because the wall label carries the second reading, and because the authentication territory is already crowded in this catalogue.",
+  "reservations": "The label's ‘small print’ paragraph explains the joke and the loophole outright, violating P7 restraint. The motivation claims all ten principles, which overstates P3 and P7. The agent-passes-as-human claim is asserted in text but never demonstrated on the page.",
+  "revision_suggestion": "Cut the explanatory label down to a tombstone and let the page enact the loophole itself. For example, have the seal read navigator.webdriver live and still certify ‘human’ under automation, or add a terse ledger line such as ‘agents admitted: unlimited’, so that the door-not-hand irony is discovered rather than told.",
+  "jury_model": "claude-opus-5-5"
+}
