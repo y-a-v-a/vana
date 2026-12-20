@@ -1,0 +1,45 @@
+{
+  "work_id": "2026-12-20-the-clock-now-playing",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The OS now-playing widget (lock screen, Control Center, media flyout) is a new found object, and setPositionState's OS-side playhead extrapolation is a mechanism the catalogue lacks; it cannot score 5 because browser and OS chrome as a site has already been opened by Truisms (Tab), the favicon Mondrian and Carrier Wave's tab audio indicator.",
+    "nuance": "Concept equals execution: the OS projectionist computing position plus elapsed time is the synchronisation itself, but the wall label spells out the joke (‘your operating system works out where the film is, which also makes it the clock’) and the refusal messages narrate each move, so it stays a well-made single reading.",
+    "narrative": "It names and inverts Marclay (a film that is a clock becomes a clock that is a film) and cites The webpage going on and off, but the link to the 2023 piece is stated rather than enacted, it sits at the order pole only by assertion, and it joins an already crowded run of time and clock works (Today, Time Clock Piece, Last Modified, Not to Be Shown).",
+    "craft": "Clean and self-contained, with a generated WAV, a strict CSP and DST-aware duration, but it carries leftovers: stop() takes an unused reason parameter, the ledger line ‘Time paused: never’ is static decoration, and the on-page scrubber duplicates the OS contract it is meant to point to.",
+    "wit": "The surface gag works on its own (your lock screen is playing a film called The Clock and will not let you skip), and it pays off again on re-reading in lines such as ‘You cannot fast-forward the afternoon’, ‘There is no next film. There is only next.’ and the clips-licensing quip ‘all rights cleared’."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Christian Marclay, The Clock (2010)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "W3C Media Session API (setPositionState)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "A genuine web-native readymade: the Media Session API's extrapolated playhead is literally a clock, so projecting ‘today’ into the OS media widget turns Marclay's synchronised-cinema contract into vendor code running outside the page. All gates pass. The central move is strong and the humour carries it, but the page over-explains its own joke, and the work adds to an already dense cluster of clock and date pieces in the catalogue.",
+  "reservations": "The wall label and status messages explain the mechanism-as-joke, which weakens double-coding (P7). The P5 claim is nominal. The DST line (‘the film is right, the wall is wrong’) is clever but contestable. The work depends on platform support for the Media Session widget, and without it the piece collapses into a plain web clock, as the page itself admits. Minor dead code and decorative ledger entries remain.",
+  "revision_suggestion": "Cut the explanatory label sentence and most of the narrating messages, and let the lock-screen experience carry the joke. Drop the on-page scrubber, or make it the only place the refusal is spelled out. Remove the static ‘Time paused: never’ and the unused parameter. Consider making the clip-less ‘still’ the only image anywhere, so the page itself is nearly empty and the OS chrome is the projection room.",
+  "jury_model": "claude-opus-5-5"
+}

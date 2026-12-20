@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>The Clock (Now Playing)</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #0b0b0b; color: #ddd; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 4vh 20px 6vh; }
+  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; display: grid; place-items: center; border: 1px solid #1c1c1c; }
+  .tc { font: 600 clamp(36px, 11vw, 96px)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #f4f4f4; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .cap { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 12px; color: #666; }
+  .bar { display: flex; gap: 12px; align-items: center; margin: 14px 0 4px; }
+  button { font: inherit; background: #eee; color: #000; border: 0; padding: 8px 16px; cursor: pointer; }
+  button:disabled { background: #333; color: #888; cursor: default; }
+  input[type=range] { flex: 1; accent-color: #ddd; }
+  .pos { font: 12px ui-monospace, Menlo, monospace; color: #888; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .msg { min-height: 1.5em; color: #bbb; font-style: italic; margin: 6px 0 18px; }
+  .ledger { font: 13px ui-monospace, Menlo, monospace; color: #aaa; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .label { margin-top: 26px; font-size: 13px; color: #999; max-width: 34em; }
+  .label b { color: #eee; font-weight: 600; }
+  .label p { margin: 0 0 8px; }
+  .hint { color: #777; font-size: 13px; }
+  footer { margin-top: 26px; font-size: 12px; color: #666; }
+</style>
+</head>
+<body>
+<main>
+  <div class="screen" aria-live="off">
+    <div class="tc" id="tc">--:--:--</div>
+    <div class="cap">clips: 0 &middot; the time remains</div>
+  </div>
+
+  <div class="bar">
+    <button id="go" type="button">&#9654; Project</button>
+    <input id="scrub" type="range" min="0" max="86400" step="1" value="0" aria-label="Film position">
+    <span class="pos" id="pos">00:00:00 / 24:00:00</span>
+  </div>
+  <div class="msg" id="msg">Press Project, then look at your operating system's media controls: the lock screen, Control Center, the media flyout, the &#9654; in the browser toolbar. Try to skip ahead.</div>
+
+  <div class="ledger">
+    <span>Clips: 0 (all rights cleared)</span>
+    <span>Seeks refused: <b id="seeks">0</b></span>
+    <span>Pauses: <b id="pauses">0</b></span>
+    <span>Time paused: never</span>
+  </div>
+
+  <div class="label">
+    <p><b>y-a-v-a</b>, after Christian Marclay<br>
+    <b><i>The Clock (Now Playing)</i></b>, 2026</p>
+    <p>Single-channel film without film. The Media Session API, your operating system's media controls, a one-second tick (8&nbsp;kHz, generated in your browser).</p>
+    <p>Duration: the length of today (<span id="dur">24 h</span>). The playhead is set once; from then on your operating system works out where the film is, which also makes it the clock.</p>
+    <p>Marclay's <i>The Clock</i> (2010) cut thousands of film clips together so that every minute on screen shows that minute, synchronised to local time. Edition of six. This edition: &infin;. Price: $0.00.</p>
+    <p class="hint" id="support"></p>
+  </div>
+
+  <footer>
+    &copy; 2026 y-a-v-a. Licensed <b>CC BY-SA 4.0</b>. Answers Christian Marclay, <i>The Clock</i> (2010), and y-a-v-a, <i>The webpage going on and off</i> (2023).
+    No cookies, no tracking, no storage, no network requests (the page's own Content-Security-Policy forbids them). Nothing about you leaves this tab.
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const tc = $('tc'), scrub = $('scrub'), pos = $('pos'), msg = $('msg');
+  const ms = ('mediaSession' in navigator) ? navigator.mediaSession : null;
+  let seeks = 0, pauses = 0, playing = false, dragging = false, lastMinute = '', dayKey = '';
+
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  const hms = s => pad(s / 3600) + ':' + pad(s % 3600 / 60) + ':' + pad(s % 60);
+  const wall = d => pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+
+  // The film: today. Position = real seconds elapsed since local midnight,
+  // duration = real length of today (23, 24 or 25 hours when clocks change).
+  function today() {
+    const now = new Date();
+    const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const b = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    return { now, dur: (b - a) / 1000, pos: (now - a) / 1000, key: a.toDateString() };
+  }
+
+  // The soundtrack that survives the removal of every clip: tick, tock.
+  function tickWav() {
+    const sr = 8000, secs = 10, n = sr * secs, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    w(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) {
+      const sec = Math.floor(i / sr), t = (i % sr) / sr;
+      const f = sec % 2 ? 1400 : 1900;
+      const s = t < 0.012 ? Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 480) * 16 : 0;
+      v.setUint8(44 + i, 128 + Math.round(s));
+    }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  const audio = new Audio();
+  audio.loop = true;
+  audio.preload = 'auto';
+
+  // One still per minute: the clip for this minute contains only this minute.
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 512;
+  function still(hhmm) {
+    const c = cv.getContext('2d');
+    c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512);
+    c.fillStyle = '#f4f4f4'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '600 150px ui-monospace, Menlo, Consolas, monospace';
+    c.fillText(hhmm, 256, 240);
+    c.fillStyle = '#777'; c.font = '22px ui-sans-serif, system-ui, sans-serif';
+    c.fillText('clips: 0', 256, 370);
+    return cv.toDataURL('image/png');
+  }
+
+  function metadata(hhmm) {
+    if (!ms || typeof MediaMetadata === 'undefined') return;
+    try {
+      ms.metadata = new MediaMetadata({
+        title: hhmm + ' — The Clock (Now Playing)',
+        artist: 'y-a-v-a, after Christian Marclay',
+        album: 'Edition of ∞ · CC BY-SA 4.0',
+        artwork: [{ src: still(hhmm), sizes: '512x512', type: 'image/png' }]
+      });
+    } catch (e) {}
+  }
+
+  // Set the playhead once. The operating system extrapolates it from here:
+  // position + elapsed x playbackRate. The projectionist is also the clock.
+  function sync() {
+    const t = today();
+    dayKey = t.key;
+    scrub.max = String(t.dur);
+    $('dur').textContent = (t.dur / 3600) + ' h' + (t.dur !== 86400 ? ': the clocks change today, so the film and your wall disagree by an hour. The film is right.' : '');
+    if (ms && ms.setPositionState) {
+      try { ms.setPositionState({ duration: t.dur, playbackRate: 1, position: Math.min(t.pos, t.dur) }); } catch (e) {}
+    }
+  }
+
+  function say(s) { msg.textContent = s; }
+  function count() { $('seeks').textContent = seeks; $('pauses').textContent = pauses; }
+
+  function refuseSeek() {
+    seeks++; count(); sync();
+    say('Seek refused. It is ' + wall(new Date()) + '. You cannot fast-forward the afternoon.');
+  }
+
+  async function start() {
+    if (!audio.src) audio.src = tickWav();
+    // Start on the next whole second so the tick lands on the second.
+    const wait = 1000 - (Date.now() % 1000);
+    await new Promise(r => setTimeout(r, wait));
+    try { audio.currentTime = 0; await audio.play(); }
+    catch (e) { say('The browser declined to project. Press Project again.'); return; }
+  }
+
+  function stop(reason) {
+    audio.pause();
+  }
+
+  audio.addEventListener('play', () => {
+    const wasPaused = pauses > 0 && !playing;
+    playing = true;
+    if (ms) ms.playbackState = 'playing';
+    lastMinute = '';
+    tick();
+    sync();
+    $('go').textContent = '▶ Projecting';
+    $('go').disabled = true;
+    say(wasPaused
+      ? 'Resumed at ' + wall(new Date()) + '. The film did not wait for you.'
+      : 'Now playing, in your operating system. Try to skip ahead, or pause.');
+  });
+  audio.addEventListener('pause', () => {
+    if (!playing) return;
+    playing = false; pauses++; count();
+    if (ms) ms.playbackState = 'paused';
+    $('go').textContent = '▶ Resume';
+    $('go').disabled = false;
+    say('Paused at ' + wall(new Date()) + '. The film is paused. The time is not.');
+  });
+
+  if (ms) {
+    const set = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
+    set('play', () => start());
+    set('pause', () => stop());
+    set('stop', () => stop());
+    set('seekto', refuseSeek);
+    set('seekforward', refuseSeek);
+    set('seekbackward', refuseSeek);
+    set('previoustrack', () => { seeks++; count(); say('There is no earlier film. There was only earlier.'); });
+    set('nexttrack', () => { seeks++; count(); say('There is no next film. There is only next.'); });
+    $('support').textContent = 'Your browser offers a Media Session: the film is also projected in your operating system’s media controls.';
+  } else {
+    $('support').textContent = 'Your browser offers no Media Session, so the operating system will not project this. The film plays here only, which leaves it a clock on a webpage.';
+  }
+
+  // The on-page scrubber obeys the same contract as the operating system's.
+  scrub.addEventListener('input', () => { dragging = true; });
+  scrub.addEventListener('change', () => { dragging = false; refuseSeek(); tick(); });
+
+  $('go').addEventListener('click', () => start());
+
+  function tick() {
+    const t = today();
+    if (t.key !== dayKey) sync();             // midnight: the film starts again, today's length
+    tc.textContent = wall(t.now);
+    if (!dragging) scrub.value = String(Math.floor(t.pos));
+    pos.textContent = hms(t.pos) + ' / ' + hms(t.dur);
+    const hhmm = wall(t.now).slice(0, 5);
+    if (playing && hhmm !== lastMinute) { lastMinute = hhmm; metadata(hhmm); }
+  }
+
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); tick(); } });
+  sync(); tick();
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>

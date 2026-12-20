@@ -1,0 +1,8 @@
+{
+  "title": "The Clock (Now Playing)",
+  "summary": "Christian Marclay's The Clock with every clip removed: today's length as a film in your operating system's now-playing widget, where the playhead is the time and seeking it is refused.",
+  "mechanism": "Media Session API: setPositionState(duration = real length of today, position = seconds since local midnight) lets the OS extrapolate the playhead; seek/skip handlers refuse and re-sync, resume jumps to now, per-minute canvas still as artwork; locally generated tick WAV, CSP default-src 'none', no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"],
+  "references": ["Christian Marclay, The Clock (2010)", "y-a-v-a, The webpage going on and off (2023)", "W3C Media Session API (setPositionState)"],
+  "license": "CC BY-SA 4.0"
+}
