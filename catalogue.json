@@ -453,7 +453,7 @@
     "year": 2026,
     "source": "Robert Smithson, Entropy and the New Monuments (1966); Robert Smithson, the sandbox parable; net.art (browser canvas as material)",
     "mechanism": "Pointer-driven, sand-conserving neighbour-swaps on a canvas grid with a live boundary-count disorder meter that only climbs; reload is the sole reset, no storage, no network.",
-    "status": "pending"
+    "status": "published"
   },
   {
     "id": "2026-06-23-inside-the-white-cube",
