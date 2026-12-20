@@ -1718,5 +1718,13 @@
     "source": "Alfred H. Barr Jr., the 'torpedo' diagram of the Museum of Modern Art's collection (1933); Museum deaccessioning / the permanent collection; WHATWG Storage Standard, best-effort vs persistent buckets (navigator.storage.persist); y-a-v-a, Le Vide (Reserved, Unused) (2026)",
     "mechanism": "navigator.storage.persist()/persisted() (StorageManager) deciding best-effort vs persistent storage for a localStorage collection of seeds and timestamps, subject to the browser's least-recently-used origin eviction; no network, no cookies.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-the-lamp-of-memory-restored-on-parse",
+    "title": "The Lamp of Memory (Restored on Parse)",
+    "year": 2026,
+    "source": "John Ruskin, The Seven Lamps of Architecture, 'The Lamp of Memory' (1849); Eugène Viollet-le-Duc, Dictionnaire raisonné de l'architecture française, 'Restauration' (1866); WHATWG HTML Standard, Parsing HTML documents (adoption agency algorithm, foster parenting, implied end tags); XHTML draconian error handling vs HTML5 (W3C/WHATWG, 2004-2009); y-a-v-a, Silencio (2026); y-a-v-a, Pentimento (Nothing Painted Over) (2026)",
+    "mechanism": "DOMParser parses the same eroding source (random characters cut via crypto.getRandomValues) as application/xhtml+xml (draconian parsererror) and as text/html (WHATWG error recovery); a live character-level LCS diff shows the parser's infill and discards; CSP blocks all requests, nothing is stored.",
+    "status": "pending"
   }
 ]

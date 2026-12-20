@@ -1,0 +1,15 @@
+{
+  "title": "The Lamp of Memory (Restored on Parse)",
+  "summary": "A weathering ruin of HTML is fed to the browser's two built-in parsers: the XML parser refuses it as Ruskin would, the HTML parser restores it as Viollet-le-Duc would, to a completeness that never existed.",
+  "mechanism": "DOMParser parses the same eroding source (random characters cut via crypto.getRandomValues) as application/xhtml+xml (draconian parsererror) and as text/html (WHATWG error recovery); a live character-level LCS diff shows the parser's infill and discards; CSP blocks all requests, nothing is stored.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "John Ruskin, The Seven Lamps of Architecture, 'The Lamp of Memory' (1849)",
+    "Eugène Viollet-le-Duc, Dictionnaire raisonné de l'architecture française, 'Restauration' (1866)",
+    "WHATWG HTML Standard, Parsing HTML documents (adoption agency algorithm, foster parenting, implied end tags)",
+    "XHTML draconian error handling vs HTML5 (W3C/WHATWG, 2004-2009)",
+    "y-a-v-a, Silencio (2026)",
+    "y-a-v-a, Pentimento (Nothing Painted Over) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

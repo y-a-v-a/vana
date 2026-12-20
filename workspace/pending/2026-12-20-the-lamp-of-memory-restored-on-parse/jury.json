@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-20-the-lamp-of-memory-restored-on-parse",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The browser's two built-in parsers, XML's draconian failure and the WHATWG error-recovery algorithm, are a found object the catalogue has never touched; staging them as rival restoration doctrines is something only the web can do, which earns 4 but not 5 because it extends the existing source-vs-render territory rather than opening a new location.",
+    "nuance": "Concept and execution are one object: the HTML parser restores and the XML parser refuses. But the lede, the two quotation captions and the closing note paragraph spell out the Ruskin and Viollet-le-Duc mapping and even the 2008 HTML5-versus-XHTML verdict, so the joke is explained on the page rather than left double-coded.",
+    "narrative": "It names Silencio, Pentimento, The Unkept and Erased (No Undo) and answers them from the opposite side: here the DOM itself is rewritten, where those works rendered over an intact DOM or let the web forget. Erosion (crypto chance) against parser infill (spec order) sits legibly on the chance/order axis.",
+    "craft": "Clean and self-contained, with a CSP lockdown and a working character-level LCS diff, but it carries more than the thought needs: a seven-row ledger, a dead htmlRefusals branch commented 'never happens; kept honest', and an O(n·m) diff on every keystroke, alongside the self-referential stray </span>.",
+    "wit": "The surface gag lands at once (you wreck the markup and the browser tidies it anyway). It lands again in the empty ruin delivered as a complete 39-character building and in the ledger's permanent 'HTML refusals: 0 / n'."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "John Ruskin, The Seven Lamps of Architecture, 'The Lamp of Memory' (1849)",
+    "Eugène Viollet-le-Duc, Dictionnaire raisonné de l'architecture française, 'Restauration' (1866)",
+    "WHATWG HTML Standard, Parsing HTML documents (adoption agency algorithm, foster parenting, implied end tags)",
+    "XHTML draconian error handling vs HTML5 (W3C/WHATWG, 2004-2009)",
+    "y-a-v-a, Silencio (2026)",
+    "y-a-v-a, Pentimento (Nothing Painted Over) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work finds a real readymade in browser plumbing: DOMParser run in its XML and HTML modes literally performs the Ruskin versus Viollet-le-Duc restoration quarrel, and the diff shows the restorer's infill as data, not illustration. Chance erosion against rule-bound restoration keeps it live and squarely on the chance/order axis. It is distinct from the catalogue's CSS source-vs-render works because the parse itself, not the render layer, does the rewriting. Its weakness is didactic framing: the page tells you the argument it should let you discover.",
+  "reservations": "The lede, the captions and especially the closing note paragraph explain the conceit, including the web's historical verdict, which undercuts P7's 'no wall text' restraint. The ledger and the dead refusal counter are more apparatus than the thought requires. The XML panel almost always shows only an error, since the seed ruin has no single root, so Ruskin's side reads as a static refusal rather than a live counterpart.",
+  "revision_suggestion": "Cut the explanatory note paragraph and shorten the lede to one line, letting the two column headers (Ruskin · application/xhtml+xml / Viollet-le-Duc · text/html) and the gold and struck-through diff carry the argument. Trim the ledger to found / restored / refusals so the 'HTML refusals: 0' joke stands alone.",
+  "jury_model": "claude-opus-5-5"
+}

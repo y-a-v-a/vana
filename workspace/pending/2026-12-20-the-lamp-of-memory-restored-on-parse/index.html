@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>The Lamp of Memory (Restored on Parse) — y-a-v-a</title>
+<style>
+  :root { --paper:#f3eee3; --ink:#2b2620; --mute:#8a8073; --infill:#c8962a; --loss:#a3412f; --line:#d9d1c2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width:1180px; margin:0 auto; padding:2.2rem 1.2rem 3rem; }
+  h1 { font-weight:normal; font-size:1.9rem; margin:0 0 .4rem; letter-spacing:.01em; }
+  .lede { max-width:46rem; margin:0 0 1.6rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; }
+  section { border-top:1px solid var(--ink); padding-top:.6rem; min-width:0; }
+  h2 { font:600 .78rem/1.3 ui-monospace, Menlo, Consolas, monospace; text-transform:uppercase; letter-spacing:.08em; margin:0 0 .2rem; }
+  .cap { color:var(--mute); font-style:italic; font-size:.92rem; margin:0 0 .6rem; min-height:2.8em; }
+  textarea, pre { width:100%; height:24rem; margin:0; padding:.7rem; border:1px solid var(--line); background:#fbf8f1;
+    font:12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; color:var(--ink); white-space:pre-wrap; word-break:break-word; overflow:auto; }
+  textarea { resize:vertical; }
+  .verdict { font:600 .8rem/1.3 ui-monospace, Menlo, Consolas, monospace; margin:0 0 .4rem; letter-spacing:.04em; }
+  .refused { color:var(--loss); } .accepted, .restored { color:#4c6a3a; }
+  ins { text-decoration:none; background:var(--infill); color:#fff; }
+  del { color:var(--loss); text-decoration:line-through; }
+  .legend { font-size:.8rem; color:var(--mute); margin:.4rem 0 0; }
+  .ledger { margin:1.4rem 0 0; padding:.6rem 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+    font:13px/1.7 ui-monospace, Menlo, Consolas, monospace; display:flex; flex-wrap:wrap; gap:.2rem 1.6rem; }
+  .ledger b { font-weight:600; }
+  button { font:13px ui-monospace, Menlo, Consolas, monospace; background:none; border:1px solid var(--ink); color:var(--ink); padding:.3rem .7rem; cursor:pointer; margin-top:.6rem; }
+  button:hover { background:var(--ink); color:var(--paper); }
+  .note { max-width:46rem; margin:1.6rem 0 0; font-size:.95rem; }
+  .colo { margin:2rem 0 0; font-size:.82rem; color:var(--mute); max-width:46rem; }
+  .end { color:var(--infill); font-style:italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Lamp of Memory <span style="color:var(--mute)">(Restored on Parse)</span></h1>
+  <p class="lede">On the left is a ruin: a scrap of HTML, broken, and losing a character every second or so. Your browser has two parsers built in. One refuses to touch the ruin. The other restores it every time, completely, to a state it was never in.</p>
+
+  <div class="grid">
+    <section>
+      <h2>As found</h2>
+      <p class="cap">The source. Time weathers it while you are not touching it. You may damage it yourself.</p>
+      <textarea id="src" spellcheck="false" maxlength="1500" aria-label="The ruin: editable HTML source"></textarea>
+      <button id="reset" type="button">Re-excavate the ruin</button>
+    </section>
+
+    <section>
+      <h2>Ruskin · application/xhtml+xml</h2>
+      <p class="cap">“Do not let us talk then of restoration. The thing is a Lie from beginning to end.” (1849)</p>
+      <p class="verdict" id="xv"></p>
+      <pre id="xml" aria-live="polite"></pre>
+    </section>
+
+    <section>
+      <h2>Viollet-le-Duc · text/html</h2>
+      <p class="cap">« …le rétablir dans un état complet qui peut n’avoir jamais existé à un moment donné. » (1866)</p>
+      <p class="verdict restored" id="hv"></p>
+      <pre id="html"></pre>
+      <p class="legend"><ins>&nbsp;infill&nbsp;</ins> added by the restorer &nbsp; <del>discarded</del> removed by the restorer</p>
+    </section>
+  </div>
+
+  <div class="ledger" id="ledger"></div>
+
+  <p class="note">The web chose Viollet-le-Duc. XHTML’s rule that one error means no page lost out. HTML5 specified a restoration for every possible ruin, and the specification has its own names for the methods: the <i>adoption agency algorithm</i>, <i>foster parenting</i>, <i>generate implied end tags</i>. Nothing on the web is shown as found. That includes this page. Its source contains one damage of its own, which View Source will show you and the DOM never will.</p>
+
+  <p class="colo"><b>The Lamp of Memory (Restored on Parse)</b>, y-a-v-a, 2026. Medium: one ruin, two parsers, chance erosion. After John Ruskin, <i>The Seven Lamps of Architecture</i>, “The Lamp of Memory” (1849), and Eugène Viollet-le-Duc, <i>Dictionnaire raisonné de l’architecture française</i>, “Restauration” (1866). The WHATWG HTML Standard, §13.2 Parsing, was the restorer. License: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. No cookies, no tracking, no network: everything is parsed on your device and forgotten on reload.</span></p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const RUIN =
+`<h1>The Lamp of Memory</h2>
+<p>Do not let us talk then of <b>restoration. <i>The thing is</b> a Lie</i> from beginning to end.
+<table><tr>You may make a model of a building as you may of a corpse<td>John Ruskin, 1849</table>
+</div>
+<p>Restaurer un édifice, c'est le rétablir dans un état complet qui peut n'avoir jamais existé à un moment donné.<br>— Viollet-le-Duc, 1866
+<p class=fragment>`;
+
+  const $ = id => document.getElementById(id);
+  const src = $('src'), xmlOut = $('xml'), htmlOut = $('html'), xv = $('xv'), hv = $('hv'), ledger = $('ledger');
+  const parser = new DOMParser();
+  let parses = 0, xmlRefusals = 0, htmlRefusals = 0, weathered = 0, timer = null;
+
+  // Character-level LCS diff: what the restorer kept, added, discarded.
+  function diff(a, b) {
+    const n = a.length, m = b.length, W = m + 1, t = new Uint16Array((n + 1) * W), out = [];
+    for (let i = n - 1; i >= 0; i--)
+      for (let j = m - 1; j >= 0; j--)
+        t[i * W + j] = a[i] === b[j] ? t[(i + 1) * W + j + 1] + 1 : Math.max(t[(i + 1) * W + j], t[i * W + j + 1]);
+    const push = (k, c) => { const l = out[out.length - 1]; if (l && l[0] === k) l[1] += c; else out.push([k, c]); };
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { push('=', a[i]); i++; j++; }
+      else if (t[(i + 1) * W + j] >= t[i * W + j + 1]) push('-', a[i++]);
+      else push('+', b[j++]);
+    }
+    while (i < n) push('-', a[i++]);
+    while (j < m) push('+', b[j++]);
+    return out;
+  }
+
+  function render() {
+    const s = src.value;
+    parses++;
+
+    // Ruskin: the XML parser. Draconian: an error means nothing is restored.
+    const x = parser.parseFromString(s, 'application/xhtml+xml');
+    const err = x.getElementsByTagName('parsererror')[0];
+    if (err) {
+      xmlRefusals++;
+      xv.className = 'verdict refused';
+      xv.textContent = 'REFUSED. Shown as found; nothing added.';
+      xmlOut.textContent = (err.textContent || '').replace(/\s+\n/g, '\n').trim().slice(0, 600);
+    } else {
+      xv.className = 'verdict accepted';
+      xv.textContent = 'ACCEPTED as found. 0 characters changed.';
+      xmlOut.textContent = s;
+    }
+
+    // Viollet-le-Duc: the HTML parser. It cannot refuse.
+    const h = parser.parseFromString(s, 'text/html');
+    const restored = h.documentElement ? h.documentElement.outerHTML : '';
+    if (!h.documentElement) htmlRefusals++; // never happens; kept honest
+    const d = diff(s, restored);
+    let add = 0, cut = 0;
+    const frag = document.createDocumentFragment();
+    for (const [k, c] of d) {
+      const el = k === '+' ? document.createElement('ins') : k === '-' ? document.createElement('del') : null;
+      if (k === '+') add += c.length; else if (k === '-') cut += c.length;
+      if (el) { el.textContent = c; frag.appendChild(el); } else frag.appendChild(document.createTextNode(c));
+    }
+    htmlOut.replaceChildren(frag);
+    hv.textContent = s.length === 0
+      ? 'RESTORED. Nothing was found; a complete building was delivered.'
+      : 'RESTORED, as always. ' + h.body.getElementsByTagName('*').length + ' elements standing.';
+
+    ledger.innerHTML = '';
+    const rows = [
+      ['found', s.length + ' chars'],
+      ['restored', restored.length + ' chars'],
+      ['infill', '+' + add],
+      ['discarded', '−' + cut],
+      ['weathered', weathered + ' chars'],
+      ['XML refusals', xmlRefusals + ' / ' + parses],
+      ['HTML refusals', htmlRefusals + ' / ' + parses]
+    ];
+    for (const [k, v] of rows) {
+      const span = document.createElement('span');
+      span.append(k + ': ');
+      const b = document.createElement('b'); b.textContent = v; span.append(b);
+      ledger.append(span);
+    }
+  }
+
+  // Chance: time removes one to three characters at a random place.
+  function rnd(n) { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; }
+  function weather() {
+    if (document.activeElement === src) return;
+    const s = src.value;
+    if (!s.length) { clearInterval(timer); timer = null; return; }
+    const k = 1 + rnd(3), at = rnd(s.length);
+    const cut = Math.min(k, s.length - at);
+    src.value = s.slice(0, at) + s.slice(at + cut);
+    weathered += cut;
+    render();
+  }
+  function start() { if (!timer) timer = setInterval(weather, 1100); }
+
+  src.addEventListener('input', render);
+  src.addEventListener('blur', start);
+  $('reset').addEventListener('click', () => { src.value = RUIN; weathered = 0; render(); start(); });
+
+  src.value = RUIN;
+  render();
+  start();
+})();
+</script>
+</body>
+</html>
