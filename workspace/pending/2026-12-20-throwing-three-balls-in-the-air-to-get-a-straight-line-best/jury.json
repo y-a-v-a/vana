@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-20-throwing-three-balls-in-the-air-to-get-a-straight-line-best",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Baldessari and record-value statistics (P(record at n) = 1/n, infinite expected wait) are a fresh found-object pairing the catalogue lacks; the mechanism itself, a requestAnimationFrame loop over Math.random drawn to canvas, is among the most familiar in the catalogue, so this is a fresh object on a seen mechanism.",
+    "nuance": "Concept equals execution: the loop condition is the ∞ and the record-keeper is the selection. The sub-pixel threshold gives a real second reading, improvement no one can see. But the label line ‘Also known as best-of-N sampling’, the ‘keeps improving it anyway’ note and a nine-row ledger with ln n + γ all spell out the literate reading on the page instead of leaving it latent.",
+    "narrative": "It explicitly answers A Chance of Order and Arranged According to the Laws of Chance with a genuine move: order that is selected rather than generated. That places it legibly on the chance/order axis while turning Baldessari’s budgeted selection into the authorship question.",
+    "craft": "Clean, self-contained, CSP-locked and RAM-only, and it redraws only on a new record, which is apt. Still, the radial-gradient balls, the sky gradient, the rolling records list with ratio gaps and the dataset flag are slightly more than the thought needs.",
+    "wit": "The crooked best-of-36 inset, ‘visibly the only one that looks like art’, lands on the surface. The sub-pixel line, ‘the page keeps improving it anyway’, lands again on re-reading as a dry jab at logarithmic AI gains."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "John Baldessari, Throwing Three Balls in the Air to Get a Straight Line (Best of Thirty-Six Attempts) (1973)",
+    "Rényi, record-value statistics (1962)",
+    "Best-of-N sampling / cherry-picking in generative AI",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Arranged According to the Laws of Chance (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A sound readymade-by-loop. Removing Baldessari’s budget of 36 makes the selection process itself the work, and the gap between record statistics and screen resolution turns ‘progress’ into something only a ledger can register. It sits clearly on the chance/order axis and answers two named prior works. It is held back by an over-explaining ledger and label and by a common rAF/Math.random mechanism.",
+  "reservations": "The P10 claim is metaphorical: no model is interrogated, and best-of-N is asserted by a label line rather than enacted on an actual generative model. The ledger (ln n + γ, median wait, ratio gaps) explains the mathematics the work should let the viewer feel. Decorative gradients add weight without meaning.",
+  "revision_suggestion": "Cut the ‘Also known as best-of-N sampling’ line and most of the ledger, leaving the attempt count, the best-at attempt and the sub-pixel note. Either drop the P10 claim, or make the throws genuinely come from a sampler (for example, a model’s outputs rerolled) so that best-of-N is enacted rather than named.",
+  "jury_model": "claude-opus-5-5"
+}

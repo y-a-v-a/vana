@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Throwing Three Balls in the Air to Get a Straight Line (Best of ∞ Attempts)</title>
+<style>
+  :root { --ink:#1b1b1b; --mute:#777; --paper:#f4f2ee; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:28px 20px 40px; }
+  figure { margin:0; }
+  #photo { display:block; width:100%; aspect-ratio:3/2; background:#6f9fd0; }
+  .row { display:flex; gap:28px; flex-wrap:wrap; margin-top:20px; }
+  .label { flex:1 1 300px; }
+  .label h1 { font-size:15px; margin:0 0 4px; font-weight:600; }
+  .label p { margin:0 0 4px; }
+  .mute { color:var(--mute); }
+  .ledger { flex:1 1 360px; font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .ledger div { display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid #ddd8cf; }
+  .ledger b { font-weight:600; }
+  #records { margin-top:10px; color:#555; white-space:pre; overflow:hidden; }
+  .budget { display:flex; gap:12px; align-items:center; margin-top:18px; font-size:13px; }
+  #thirtysix { width:150px; aspect-ratio:3/2; display:block; }
+  #note { margin-top:14px; font-size:13px; min-height:1.4em; }
+  footer { margin-top:32px; font-size:12px; color:var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <figure>
+    <canvas id="photo" aria-label="Three balls against a blue sky: the best throw so far"></canvas>
+  </figure>
+
+  <div class="row">
+    <div class="label">
+      <h1>Throwing Three Balls in the Air to Get a Straight Line (Best of ∞ Attempts)</h1>
+      <p>y-a-v-a, after John Baldessari, 2026</p>
+      <p class="mute">Math.random, a record-keeper, your patience. Throws only while watched.</p>
+      <p class="mute">Also known as best-of-N sampling.</p>
+      <div class="budget">
+        <canvas id="thirtysix" aria-label="Best of the first 36 throws"></canvas>
+        <span>Best of 36, the 1973 budget:<br><b id="b36">throwing…</b></span>
+      </div>
+    </div>
+
+    <div class="ledger" aria-live="off">
+      <div><span>attempts</span><b id="n">0</b></div>
+      <div><span>throws / second</span><b id="rate">–</b></div>
+      <div><span>best so far</span><b id="bestAt">–</b></div>
+      <div><span>off the line (frame)</span><b id="dev">–</b></div>
+      <div><span>off the line (your screen)</span><b id="devScreen">–</b></div>
+      <div><span>improvements</span><b id="k">0</b></div>
+      <div><span>expected improvements, ln n + γ</span><b id="hn">–</b></div>
+      <div><span>expected wait for the next</span><b>∞ attempts</b></div>
+      <div><span>median wait: before attempt</span><b id="median">–</b></div>
+      <div id="records"></div>
+    </div>
+  </div>
+
+  <p id="note"></p>
+
+  <footer>
+    After John Baldessari, <i>Throwing Three Balls in the Air to Get a Straight Line (Best of Thirty-Six Attempts)</i>, 1973.
+    Work by y-a-v-a, 2026. Licensed <b>CC BY-SA 4.0</b>. Nothing is stored, sent, or tracked: no cookies, no network.
+    Each visit throws its own balls; reload and the record is gone.
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  // The frame Baldessari pointed his camera at, in arbitrary units.
+  const W = 1200, H = 800, R = 18, MIN = 170, MIN2 = MIN * MIN;
+  const GAMMA = 0.5772156649015329;
+
+  const photo = document.getElementById('photo');
+  const ctx = photo.getContext('2d');
+  const small = document.getElementById('thirtysix');
+  const sctx = small.getContext('2d');
+  const $ = id => document.getElementById(id);
+
+  let n = 0;                 // attempts, including the ones that left the frame badly
+  let best = Infinity, bestBalls = null, bestAt = 0;
+  let best36 = Infinity, balls36 = null;
+  const records = [];        // [attempt, deviation]
+  let invisibleSince = 0;
+
+  // One throw. The balls land wherever they land.
+  // An attempt only counts as a candidate if the balls are spread out enough to read as a line.
+  // Score = the triangle's height over its longest side: 0 is a perfect line.
+  function throwOnce() {
+    const x1 = R + Math.random() * (W - 2 * R), y1 = R + Math.random() * (H - 2 * R);
+    const x2 = R + Math.random() * (W - 2 * R), y2 = R + Math.random() * (H - 2 * R);
+    const x3 = R + Math.random() * (W - 2 * R), y3 = R + Math.random() * (H - 2 * R);
+    n++;
+    const a = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    const b = (x3 - x1) ** 2 + (y3 - y1) ** 2;
+    const c = (x3 - x2) ** 2 + (y3 - y2) ** 2;
+    let h = Infinity;
+    if (a >= MIN2 && b >= MIN2 && c >= MIN2) {
+      const area2 = Math.abs((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1));
+      h = area2 / Math.sqrt(Math.max(a, b, c));
+    }
+    if (n <= 36 && h < best36) { best36 = h; balls36 = [x1, y1, x2, y2, x3, y3]; }
+    if (h < best) {
+      best = h; bestAt = n; bestBalls = [x1, y1, x2, y2, x3, y3];
+      records.push([n, h]);
+      return true;
+    }
+    return false;
+  }
+
+  function sky(c, w, h) {
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#3f78b8');
+    g.addColorStop(1, '#a9c9e6');
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+  }
+
+  function drawBalls(c, balls, s) {
+    if (!balls) return;
+    for (let i = 0; i < 6; i += 2) {
+      const x = balls[i] * s, y = balls[i + 1] * s, r = R * s;
+      const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+      g.addColorStop(0, '#ffb36b');
+      g.addColorStop(0.6, '#e2541c');
+      g.addColorStop(1, '#8e2c0c');
+      c.fillStyle = g;
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    }
+  }
+
+  function fit(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(w * 2 / 3 * dpr);
+    return cv.width / W; // device pixels per frame unit
+  }
+
+  let scale = 1;
+  function renderPhoto() {
+    scale = fit(photo);
+    sky(ctx, photo.width, photo.height);
+    drawBalls(ctx, bestBalls, scale);
+  }
+  function renderSmall() {
+    const s = fit(small);
+    sky(sctx, small.width, small.height);
+    drawBalls(sctx, balls36, s);
+  }
+
+  // Human-scale number formatting for ever-smaller distances.
+  const sup = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  function fmt(x) {
+    if (!isFinite(x)) return '–';
+    if (x >= 0.01) return x.toFixed(x >= 10 ? 1 : 3);
+    const [m, e] = x.toExponential(2).split('e');
+    return m + ' × 10' + String(+e).split('').map(ch => sup[ch]).join('');
+  }
+  const int = new Intl.NumberFormat('en-US');
+
+  function ledger(rate) {
+    $('n').textContent = int.format(n);
+    if (rate) $('rate').textContent = int.format(Math.round(rate));
+    $('bestAt').textContent = bestAt ? 'attempt #' + int.format(bestAt) : '–';
+    $('dev').textContent = fmt(best) + ' u';
+    const onScreen = best * scale;
+    $('devScreen').textContent = fmt(onScreen) + ' device px';
+    $('k').textContent = records.length;
+    $('hn').textContent = n ? (Math.log(n) + GAMMA).toFixed(2) : '–';
+    $('median').textContent = bestAt ? '#' + int.format(2 * bestAt) : '–';
+    $('records').textContent = records.slice(-9).reverse().map(([at, d], i, arr) => {
+      const prev = arr[i + 1];
+      const gap = prev ? '  ×' + (at / prev[0]).toFixed(1) : '';
+      return ('#' + int.format(at)).padEnd(16) + (fmt(d) + ' u').padEnd(18) + gap;
+    }).join('\n');
+    if (n >= 36) $('b36').textContent = fmt(best36) + ' u off the line';
+
+    if (!invisibleSince && onScreen < 1 && bestAt) invisibleSince = bestAt;
+    if (invisibleSince) {
+      $('note').textContent = 'Since attempt #' + int.format(invisibleSince) +
+        ' every improvement is smaller than one pixel of your screen. The page keeps improving it anyway.';
+    }
+  }
+
+  // The studio: as many throws as fit in a few milliseconds per frame, for as long as someone watches.
+  let lastT = performance.now(), lastN = 0, rate = 0, lastLedger = 0;
+  function frame(t) {
+    const t0 = performance.now();
+    let improved = false;
+    while (performance.now() - t0 < 6) {
+      for (let i = 0; i < 2000; i++) if (throwOnce()) improved = true;
+    }
+    if (improved) renderPhoto();
+    if (n >= 36 && !small.dataset.done) { renderSmall(); small.dataset.done = '1'; }
+    if (t - lastT > 500) { rate = (n - lastN) / ((t - lastT) / 1000); lastT = t; lastN = n; }
+    if (t - lastLedger > 100) { ledger(rate); lastLedger = t; }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', () => { renderPhoto(); renderSmall(); ledger(rate); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { lastT = performance.now(); lastN = n; }
+  });
+
+  renderPhoto();
+  renderSmall();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

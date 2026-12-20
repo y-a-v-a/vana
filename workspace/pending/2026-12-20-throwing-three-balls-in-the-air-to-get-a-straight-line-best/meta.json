@@ -1,0 +1,15 @@
+{
+  "title": "Throwing Three Balls in the Air to Get a Straight Line (Best of ∞ Attempts)",
+  "summary": "Baldessari's best-of-36 without the budget: an endless client-side throw loop that only keeps records, improving logarithmically, then invisibly, with an infinite expected wait for the next.",
+  "mechanism": "Unbounded requestAnimationFrame loop of Math.random three-point throws scored by triangle height over longest side; a record-keeper redraws the canvas only on a new best and a ledger shows records vs ln n + γ, median wait 2n, and the attempt after which improvements fall below one device pixel; RAM only, CSP default-src 'none'.",
+  "principles": ["P1", "P3", "P4", "P5", "P7", "P8", "P9", "P10"],
+  "references": [
+    "John Baldessari, Throwing Three Balls in the Air to Get a Straight Line (Best of Thirty-Six Attempts) (1973)",
+    "Record-value statistics (Rényi, 1962): P(record at n) = 1/n, infinite expected waiting time",
+    "Best-of-N sampling / cherry-picking in generative AI",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Arranged According to the Laws of Chance (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

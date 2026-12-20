@@ -1798,5 +1798,13 @@
     "source": "Joseph Kosuth, Neon Electrical Light English Glass Letters Red Eight (1966); Joseph Kosuth, Five Words in Blue Neon (1965); Lee Sallows, autograms (self-enumerating sentences, 1982); Douglas Hofstadter, Metamagical Themas (self-referential sentences); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "Fixed-point iteration against the live layout engine (getBoundingClientRect length, line-height line count, letter count of spelled-out numbers) from several seeds; a cycle is shown as neon flicker between versions that each describe the previous one; re-solved on resize; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-throwing-three-balls-in-the-air-to-get-a-straight-line-best",
+    "title": "Throwing Three Balls in the Air to Get a Straight Line (Best of ∞ Attempts)",
+    "year": 2026,
+    "source": "John Baldessari, Throwing Three Balls in the Air to Get a Straight Line (Best of Thirty-Six Attempts) (1973); Record-value statistics (Rényi, 1962): P(record at n) = 1/n, infinite expected waiting time; Best-of-N sampling / cherry-picking in generative AI; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Arranged According to the Laws of Chance (2026)",
+    "mechanism": "Unbounded requestAnimationFrame loop of Math.random three-point throws scored by triangle height over longest side; a record-keeper redraws the canvas only on a new best and a ledger shows records vs ln n + γ, median wait 2n, and the attempt after which improvements fall below one device pixel; RAM only, CSP default-src 'none'.",
+    "status": "pending"
   }
 ]
