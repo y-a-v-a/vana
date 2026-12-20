@@ -1750,5 +1750,13 @@
     "source": "y-a-v-a, The Agreeing Internet (2009); y-a-v-a, But is it art? (2025); George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Arthur Danto, The Artworld (1964); Marcel Duchamp, Fountain (1917); LLM sycophancy discourse (OpenAI GPT-4o sycophancy rollback, April 2025); W3C/WICG Prompt API (built-in AI), responseConstraint / constrained decoding",
     "mechanism": "Prompt API (LanguageModel) responseConstraint with omitResponseConstraintInput masks the model's decoding to the enum [\"YES\"] beside its unconstrained answer, used only if the model is already available and never downloaded; fallback input event masking forces any typed text to the next permitted letter of YES; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-20-wanted-autofill",
+    "title": "Wanted (Autofill)",
+    "year": 2026,
+    "source": "Marcel Duchamp, Wanted: $2,000 Reward (1923); Marcel Duchamp / Rrose Sélavy (alias); Marcel Duchamp / the readymade; WHATWG HTML Standard, autofill field names (autocomplete tokens incl. 'photo'); WHATWG HTML Standard, form method=dialog; y-a-v-a, The Agreeing Internet (2009)",
+    "mechanism": "Standard autocomplete tokens (name, organization, street-address, email, tel) invite the browser's autofill; zero-JS CSS :autofill/:has() and counters stamp and tally what the browser volunteered, autocomplete=\"photo\" stays empty in every browser, and method=\"dialog\" plus CSP form-action 'none' send the reward claim nowhere.",
+    "status": "pending"
   }
 ]

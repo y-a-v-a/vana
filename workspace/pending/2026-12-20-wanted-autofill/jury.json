@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-20-wanted-autofill",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 2,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Browser autofill, its stored dossier and the :autofill state are a found object no catalogued work touches, and only a live browser profile can make a poster fill itself with the viewer's own identity; earlier form-shaped pieces (consent banner, validation bubble, predictive text) use different mechanisms.",
+    "nuance": "Concept and execution are one object: the browser's real offer to complete the form is the act of informing, and the empty ‘photo’ token as the withheld face is a quiet second reading; the tally's parenthetical explaining that no browser fills ‘photo’ comes close to wall text, which costs some restraint.",
+    "narrative": "Duchamp's Wanted poster and Rrose Sélavy are answered directly, and the link to The Agreeing Internet is apt, but the work sits only loosely on the chance/order axis (per-profile contingency) and the lineage is stated rather than enacted.",
+    "craft": "The zero-JS :autofill/:has()/counter build is lean and the CSP plus method=dialog is tidy, but the poster has eleven autofill blanks (name, given, family, org, street, city, zip, country, email, tel, username) while the tally reads ‘of 10’, so a fully filled poster reports 11 of 10, a visible counting bug.",
+    "wit": "‘IDENTIFIED by the suspect's own browser’ lands on first contact, and it lands again on re-reading through the faceless mugshots, ‘known also under name [username]’ and a reward claimed by nobody."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, Wanted: $2,000 Reward (1923)",
+    "Marcel Duchamp / Rrose Sélavy (alias)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, autofill field names (autocomplete tokens incl. 'photo')",
+    "WHATWG HTML Standard, form method=dialog",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A sharp digital readymade: Duchamp's alias-laden wanted poster becomes a real form, and the browser's autofill does the informing, so the mechanism is the argument. It uses zero JavaScript, enforces no-send through CSP and method=dialog, and the empty ‘photo’ token gives it a genuine double reading. Execution is clean apart from a miscounted tally, and the narrative link to the chance/order axis is thin.",
+  "reservations": "The tally denominator ‘of 10’ is wrong: there are 11 autofillable blanks, so the confession count can exceed its total. The ‘no browser fills it in’ parenthetical and the footer explain more of the joke than the poster needs. The claim that ‘photo’ is never filled is asserted rather than demonstrated.",
+  "revision_suggestion": "Fix the denominator to 11, or drop one field. Cut the explanatory parenthetical so the empty mugshots and the 0 of 2 carry the face-withholding joke on their own. Consider letting the hand-versus-browser tally frame the chance/order tension more explicitly.",
+  "jury_model": "claude-opus-5-5"
+}

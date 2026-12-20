@@ -1,0 +1,15 @@
+{
+  "title": "Wanted (Autofill)",
+  "summary": "Duchamp's 1923 wanted poster rebuilt as a real form whose blanks your own browser offers to fill with your identity: the informant was already inside the machine.",
+  "mechanism": "Standard autocomplete tokens (name, organization, street-address, email, tel) invite the browser's autofill; zero-JS CSS :autofill/:has() and counters stamp and tally what the browser volunteered, autocomplete=\"photo\" stays empty in every browser, and method=\"dialog\" plus CSP form-action 'none' send the reward claim nowhere.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Marcel Duchamp, Wanted: $2,000 Reward (1923)",
+    "Marcel Duchamp / Rrose Sélavy (alias)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, autofill field names (autocomplete tokens incl. 'photo')",
+    "WHATWG HTML Standard, form method=dialog",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
