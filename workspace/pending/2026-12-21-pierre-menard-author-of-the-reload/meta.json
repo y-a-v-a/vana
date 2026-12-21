@@ -1,0 +1,16 @@
+{
+  "title": "Pierre Menard, Author of the Reload",
+  "summary": "A byte-identical fragment of Don Quijote whose author is decided by how the browser loaded it: first visit Cervantes, reload Pierre Menard, back-button an erroneous attribution.",
+  "mechanism": "PerformanceNavigationTiming.type (navigate / reload / back_forward / prerender, plus pageshow.persisted for bfcache) selects the attribution, while a live digest of the unchanged DOM text proves every author signs the same bytes; crypto.getRandomValues picks the misattribution; CSP default-src 'none', nothing stored or sent.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Jorge Luis Borges, Pierre Menard, autor del Quijote (1939)",
+    "Miguel de Cervantes, Don Quijote, Part I, Chapter IX (1605)",
+    "Sherrie Levine, After Walker Evans (1981)",
+    "Marcel Duchamp / the readymade",
+    "W3C Navigation Timing Level 2, PerformanceNavigationTiming.type",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Untitled (Copy) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

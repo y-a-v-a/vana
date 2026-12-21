@@ -1846,5 +1846,13 @@
     "source": "Yves Klein, Le Saut dans le vide (Leap into the Void), 1960; Harry Shunk & János Kender, the photomontage for Dimanche, 27 November 1960; US Patent 7,469,381 (the 'bounce' / rubber-band overscroll), Apple v. Samsung (2012); W3C CSS Overscroll Behavior Module (overscroll-behavior); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Le Vide (Reserved, Unused) (2026); y-a-v-a, Inside the White Cube (2026)",
     "mechanism": "Vendor-drawn elastic overscroll (the bounce) toggled by CSS overscroll-behavior:auto/none, with passive wheel/touch/scroll listeners logging leaps, the measurable fall depth (negative scrollY where the engine discloses it), and an always-complete 'returned n of n'; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-pierre-menard-author-of-the-reload",
+    "title": "Pierre Menard, Author of the Reload",
+    "year": 2026,
+    "source": "Jorge Luis Borges, Pierre Menard, autor del Quijote (1939); Miguel de Cervantes, Don Quijote, Part I, Chapter IX (1605); Sherrie Levine, After Walker Evans (1981); Marcel Duchamp / the readymade; W3C Navigation Timing Level 2, PerformanceNavigationTiming.type; y-a-v-a, The Original (2026); y-a-v-a, Untitled (Copy) (2026)",
+    "mechanism": "PerformanceNavigationTiming.type (navigate / reload / back_forward / prerender, plus pageshow.persisted for bfcache) selects the attribution, while a live digest of the unchanged DOM text proves every author signs the same bytes; crypto.getRandomValues picks the misattribution; CSP default-src 'none', nothing stored or sent.",
+    "status": "pending"
   }
 ]

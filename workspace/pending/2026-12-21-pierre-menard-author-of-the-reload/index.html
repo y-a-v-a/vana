@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pierre Menard, Author of the Reload — y-a-v-a</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; background: #fbfaf6; color: #1b1a17; }
+  body { font: 16px/1.5 Georgia, "Times New Roman", serif; min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; max-width: 38rem; margin: 0 auto; padding: 12vh 1.5rem 3rem; }
+  blockquote { margin: 0; font-size: clamp(1.25rem, 3.2vw, 1.7rem); line-height: 1.45; }
+  .gloss { margin: 1rem 0 0; font-size: .9rem; color: #6b675e; font-style: italic; }
+  .label { margin-top: 3.5rem; border-top: 1px solid #1b1a17; padding-top: .9rem; font: 13px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .label dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: .15rem .8rem; margin: 0; }
+  .label dt { color: #6b675e; }
+  .label dd { margin: 0; }
+  #author { font-weight: 600; }
+  #note { margin: .9rem 0 0; }
+  code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #efece3; padding: 0 .25em; }
+  button { font: inherit; margin-top: 1.2rem; padding: .35rem .8rem; background: #1b1a17; color: #fbfaf6; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #1b1a17; outline-offset: 3px; }
+  footer { max-width: 38rem; margin: 0 auto; padding: 0 1.5rem 2rem; font: 11px/1.5 ui-sans-serif, system-ui, sans-serif; color: #6b675e; }
+</style>
+</head>
+<body>
+<main>
+  <blockquote id="text" lang="es">…la verdad, cuya madre es la historia, émula del tiempo, depósito de las acciones, testigo de lo pasado, ejemplo y aviso de lo presente, advertencia de lo por venir.</blockquote>
+  <p class="gloss">…truth, whose mother is history, rival of time, storehouse of deeds, witness for the past, example and counsel for the present, and warning for the future.</p>
+
+  <section class="label" aria-live="polite">
+    <dl>
+      <dt>Author</dt><dd id="author">—</dd>
+      <dt>Title</dt><dd><i>Don Quijote</i>, Part I, Chapter IX (fragment)</dd>
+      <dt>Date</dt><dd id="date">—</dd>
+      <dt>Value</dt><dd id="value">—</dd>
+      <dt>Reading</dt><dd><code id="type">—</code> <span style="color:#6b675e">(as certified by your browser)</span></dd>
+      <dt>Text</dt><dd><span id="len">—</span> characters · digest <code id="digest">—</code> · <span style="color:#6b675e">identical in every reading</span></dd>
+    </dl>
+    <p id="note"></p>
+    <button id="again" type="button">Write it again</button>
+  </section>
+</main>
+
+<footer>
+  This page stores nothing: no cookies, no storage, no network. Which reading this is, the browser already knew (W3C Navigation Timing, <code>PerformanceNavigationTiming.type</code>).
+  Reload to write it again. Open it in a new tab to read it for the first time. Leave and come back to misattribute it.<br>
+  <b>Pierre Menard, Author of the Reload</b> — y-a-v-a, 2026. After Jorge Luis Borges, “Pierre Menard, autor del Quijote” (1939).
+  Text: Miguel de Cervantes, <i>Don Quijote</i> I.9 (1605); English: John Ormsby (1885), both public domain.
+  Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" style="color:inherit">CC BY-SA 4.0</a>.
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // The same words, every time. Proven, not claimed.
+  const words = $('text').textContent;
+  let h = 0x811c9dc5;
+  for (const ch of words) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  $('len').textContent = Array.from(words).length;
+  $('digest').textContent = '0x' + h.toString(16).padStart(8, '0');
+
+  const now = () => new Intl.DateTimeFormat(undefined, { dateStyle: 'long', timeStyle: 'medium' }).format(new Date());
+
+  // Erroneous attribution, after Borges's own proposal (Joyce) and its descendants.
+  const misattributions = [
+    ['James Joyce', 'as Borges proposed for the Imitatio Christi'],
+    ['Sherrie Levine', 'After Cervantes'],
+    ['Marcel Duchamp', 'a readymade, chosen not written'],
+    ['a large language model', 'it does not copy; it remembers']
+  ];
+
+  const readings = {
+    navigate: () => ({
+      author: 'Miguel de Cervantes Saavedra',
+      date: '1605',
+      value: 'Public domain',
+      note: 'A first reading. A lay genius writing in the Spanish of his day, offering history some conventional rhetorical praise.'
+    }),
+    reload: () => ({
+      author: 'Pierre Menard',
+      date: 'Written ' + now() + ', on reload',
+      value: 'Almost infinitely richer (Borges)',
+      note: 'Verbally identical. But here history is not the record of what happened. It is the mother of truth, an astonishing idea for a contemporary of William James. The archaic style is affected; this author is a foreigner to it. He did not copy it. He reloaded it.'
+    }),
+    back_forward: () => {
+      const [who, why] = misattributions[crypto.getRandomValues(new Uint32Array(1))[0] % misattributions.length];
+      return {
+        author: who + ' (attributed)',
+        date: 'Returned to ' + now(),
+        value: 'Under review',
+        note: 'Reached by the Back button. Applied: the technique of deliberate anachronism and erroneous attribution (' + why + ').'
+      };
+    },
+    prerender: () => ({
+      author: 'Nobody yet',
+      date: 'Not yet read',
+      value: 'Speculative',
+      note: 'The browser fetched this before anyone asked. A text with no reader has no author.'
+    }),
+    unknown: () => ({
+      author: 'Anonymous',
+      date: 'Undated',
+      value: 'Unknown',
+      note: 'This browser declines to say how you got here. Without a way of reading, the author cannot be established.'
+    })
+  };
+
+  function navType() {
+    try {
+      const e = performance.getEntriesByType('navigation')[0];
+      if (e && e.type) return e.type;
+    } catch (_) {}
+    try {
+      return ['navigate', 'reload', 'back_forward'][performance.navigation.type] || 'unknown';
+    } catch (_) { return 'unknown'; }
+  }
+
+  function render(type, label) {
+    const r = (readings[type] || readings.unknown)();
+    $('author').textContent = r.author;
+    $('date').textContent = r.date;
+    $('value').textContent = r.value;
+    $('note').textContent = r.note;
+    $('type').textContent = label || type;
+    document.title = r.author + ', Don Quijote I.IX — y-a-v-a';
+    console.info('[Menard] reading:', label || type, '| author:', r.author, '| digest unchanged:', $('digest').textContent);
+  }
+
+  render(navType());
+
+  // Restored from the back/forward cache: no script re-ran, yet it is a return.
+  addEventListener('pageshow', e => { if (e.persisted) render('back_forward', 'back_forward (from cache)'); });
+
+  $('again').addEventListener('click', () => location.reload());
+})();
+</script>
+</body>
+</html>

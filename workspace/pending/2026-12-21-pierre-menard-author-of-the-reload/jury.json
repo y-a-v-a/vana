@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-21-pierre-menard-author-of-the-reload",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "PerformanceNavigationTiming.type as the deciding instrument of authorship is a mechanism the catalogue lacks, and Borges's Menard is an unused found-object; only a browser keeps this record of how a document was reached, though the underlying move (identical bytes, flipping wall label) repeats a trope already seen in An Oak Tree (Accessible Name), Hierarchy of Genres and Skied.",
+    "nuance": "Concept and execution coincide, since reload genuinely is Menard's second reading of unchanged bytes, but the page explains its own joke: the reload note ends ‘He did not copy it. He reloaded it.’, the footer instructs ‘Reload to write it again… Leave and come back to misattribute it’, and the ‘identical in every reading’ gloss spells out what the live digest should prove silently, so the double-coding is narrated rather than withheld.",
+    "narrative": "It answers The Original and Untitled (Copy) with a precise move (no copy made, only a second reading) and puts Borges before Levine, but the chance pole is a thin four-item crypto.getRandomValues pick bolted onto the back-button branch, and the P10 large-language-model entry is a one-line misattribution rather than an interrogation of a model.",
+    "craft": "The build is compact and CSP-tight, with a live FNV digest that carries the argument, but it holds more than the thought needs: a deprecated performance.navigation fallback, an ‘unknown’ apology branch, a console echo, and a prerender branch that never re-renders on activation, so a prerendered visitor keeps reading ‘Nobody yet’.",
+    "wit": "‘Reload and Cervantes becomes Pierre Menard’ lands on the surface, and it lands again for a reader who knows Borges's ‘almost infinitely richer’ placed in the Value field, but the explanatory notes take some of the dryness out of the second laugh."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Jorge Luis Borges, Pierre Menard, autor del Quijote (1939)",
+    "Miguel de Cervantes, Don Quijote, Part I, Chapter IX (1605)",
+    "Sherrie Levine, After Walker Evans (1981)",
+    "Marcel Duchamp / the readymade",
+    "W3C Navigation Timing Level 2, PerformanceNavigationTiming.type",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Untitled (Copy) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The browser's own classification of a visit (navigate, reload or back_forward) decides who wrote byte-identical text, and a live digest attests that the text never changed; this is a true concept-equals-execution reading of Borges, and it is new to the catalogue in both source and mechanism. Its weakness is self-explanation: the notes and the footer narrate the joke that the mechanism should be left to deliver on its own. The chance pole and the P10 claim are nominal.",
+  "reservations": "The wall-label notes and footer instructions explain the gag, which works against P7. The ‘identical-bytes, swapped label’ structure is a recurring catalogue pattern. The LLM misattribution is a token gesture toward P10, not an interrogation of a model. The prerender path never updates on activation. The deprecated performance.navigation fallback and the ‘unknown’ branch are apologetic surplus.",
+  "revision_suggestion": "Cut the explanatory notes down to the bare label fields (Author, Date, Value, Reading, digest) and drop the footer's how-to lines, so the viewer discovers reload-as-authorship alone. Handle prerenderingchange so activation becomes the first reading. Either remove the LLM entry or make it real, for example a model reproducing the passage verbatim, so that P10 is earned. Remove the legacy performance.navigation fallback.",
+  "jury_model": "claude-opus-5-5"
+}
