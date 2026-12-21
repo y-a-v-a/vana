@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medium Rectangle (300 × 250) — y-a-v-a</title>
+<style>
+  html, body { margin: 0; background: #f4f3ef; color: #1b1b1b; font: 15px/1.45 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; padding: 48px 24px; box-sizing: border-box; }
+  .wall { width: 300px; height: 250px; outline: 1px dashed rgba(0,0,0,.18); outline-offset: 0; position: relative; flex: none; }
+  .wall > div { width: 300px; height: 250px; background: #808080; position: relative; }
+  .wall > div span { position: absolute; top: 3px; left: 5px; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: #c8c8c8; }
+  .label { max-width: 330px; font-size: 13px; }
+  .label h1 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+  .label p { margin: 0 0 10px; }
+  .muted { color: #6b6b6b; }
+  .status { border-left: 3px solid #1b1b1b; padding: 4px 0 4px 10px; margin: 14px 0; min-height: 3.6em; }
+  .status.out { border-color: #c0392b; }
+  code { font: 11.5px/1.4 ui-monospace, Menlo, Consolas, monospace; background: #e8e6df; padding: 6px 8px; display: block; word-break: break-all; }
+  fieldset { border: 0; padding: 0; margin: 10px 0; }
+  legend { padding: 0; margin-bottom: 4px; }
+  label { margin-right: 14px; cursor: pointer; }
+  footer { font-size: 11px; color: #6b6b6b; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="wall" id="wall"><div class="ad-banner adsbox advertisement ad-slot banner-ad sponsored-ad" id="div-gpt-ad-300x250"><span>Advertisement</span></div></div>
+
+  <div class="label">
+    <h1>Medium Rectangle (300 × 250)</h1>
+    <p class="muted">y-a-v-a, 2026<br>
+      50% grey on pixels; one class attribute<br>
+      300 × 250 CSS px (IAB standard unit “Medium Rectangle”)<br>
+      Price: free (CC BY-SA 4.0)</p>
+
+    <div class="status" id="status">Waiting for your browser’s critic to look at it.</div>
+
+    <fieldset>
+      <legend class="muted">Call it:</legend>
+      <label><input type="radio" name="name" value="ad" checked> an advertisement</label>
+      <label><input type="radio" name="name" value="art"> an artwork</label>
+    </fieldset>
+
+    <code id="tag"></code>
+    <p class="muted" id="diff" style="margin-top:6px"></p>
+
+    <footer>
+      “Being good in business is the most fascinating kind of art.” Andy Warhol, <i>The Philosophy of Andy Warhol</i> (1975).<br>
+      Answers George Dickie’s institutional theory of art (1974) and Marcel Duchamp’s act of nomination, with the jury handed to EasyList / Adblock Plus-style cosmetic filter lists.<br>
+      <span id="lic">CC BY-SA 4.0</span> y-a-v-a. No cookies, no trackers, no network requests. Ironically, there are no ads.
+    </footer>
+  </div>
+</main>
+
+<script>
+(() => {
+  const AD  = { cls: 'ad-banner adsbox advertisement ad-slot banner-ad sponsored-ad', id: 'div-gpt-ad-300x250' };
+  const ART = { cls: 'artwork', id: 'work' };
+  const wall = document.getElementById('wall');
+  const status = document.getElementById('status');
+  const tag = document.getElementById('tag');
+  const diff = document.getElementById('diff');
+
+  let el = wall.firstElementChild;
+  const content = el.innerHTML;          // the picture, as markup: never changes
+  let name = 'ad', wasOut = false, renamedFrom = null;
+
+  function verdict() {
+    if (!el || !el.isConnected) return 'removed it from the document';
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none') return 'set it to display: none';
+    if (cs.visibility === 'hidden') return 'set it to visibility: hidden';
+    if (parseFloat(cs.opacity) === 0) return 'turned its opacity to 0';
+    if (el.offsetWidth === 0 || el.offsetHeight === 0) return 'collapsed it to 0 px';
+    const r = el.getBoundingClientRect();
+    if (r.right < 0 || r.bottom < 0) return 'moved it off the wall';
+    return null;
+  }
+
+  function render() {
+    const how = verdict();
+    const out = !!how;
+    const N = name === 'ad' ? AD : ART;
+    status.classList.toggle('out', out);
+    if (name === 'ad' && !out) {
+      status.textContent = 'On view. Your browser lets advertising through, so it lets this through too. Nobody here has checked whether it is either.';
+    } else if (name === 'ad' && out) {
+      status.textContent = 'Withdrawn. A filter list in your browser judged this work by its name and ' + how + '. It never looked at the grey.';
+    } else if (name === 'art' && !out) {
+      status.textContent = renamedFrom === 'out'
+        ? 'Back on view. The picture is unchanged; only the name changed. Duchamp needed a signature. Here a class attribute will do.'
+        : 'On view, now as art. Same grey, same markup inside. Your browser had no opinion either way.';
+    } else {
+      status.textContent = 'Withdrawn even under the name “artwork”: your browser ' + how + '. Your critic is stricter than the institution.';
+    }
+    wasOut = out;
+    const open = el && el.isConnected ? el.outerHTML.slice(0, el.outerHTML.indexOf('>') + 1) : '<div class="' + N.cls + '" id="' + N.id + '"> (removed)';
+    tag.textContent = open;
+    const same = el && el.isConnected ? (el.innerHTML === content) : true;
+    diff.textContent = 'Changed inside the frame by renaming: ' + (same ? '0 characters, 0 pixels.' : 'something. That was not us.');
+  }
+
+  function rename(to) {
+    renamedFrom = wasOut ? 'out' : 'in';
+    name = to;
+    const N = to === 'ad' ? AD : ART;
+    if (!el || !el.isConnected) {             // some blockers delete; re-hang a fresh copy
+      el = document.createElement('div');
+      el.innerHTML = content;
+      wall.appendChild(el);
+      watch();
+    }
+    el.className = N.cls;
+    el.id = N.id;
+    // filters apply via injected style sheets: give the cascade a frame, then look
+    requestAnimationFrame(() => requestAnimationFrame(render));
+    setTimeout(render, 600);
+  }
+
+  let ro, mo;
+  function watch() {
+    if (ro) ro.disconnect();
+    if ('ResizeObserver' in window) { ro = new ResizeObserver(render); ro.observe(el); }
+  }
+  mo = new MutationObserver(render);
+  mo.observe(wall, { childList: true, subtree: true, attributes: true });
+  mo.observe(document.documentElement, { childList: true, subtree: false });
+  watch();
+
+  document.querySelectorAll('input[name=name]').forEach(r => r.addEventListener('change', e => rename(e.target.value)));
+
+  // cosmetic filters can arrive late; the critic is allowed a few looks
+  render();
+  [300, 1000, 2500, 5000].forEach(t => setTimeout(render, t));
+  window.addEventListener('load', render);
+  window.addEventListener('resize', render);
+})();
+</script>
+</body>
+</html>

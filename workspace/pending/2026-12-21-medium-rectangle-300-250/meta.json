@@ -1,0 +1,17 @@
+{
+  "title": "Medium Rectangle (300 × 250)",
+  "summary": "A 50%-grey monochrome in the IAB banner format whose class names get it hidden by your ad blocker; renaming it 'artwork' changes nothing else and brings it back.",
+  "mechanism": "Ad-blocker cosmetic filter lists (EasyList-style generic hiding of class/id selectors) judge the element by its class attribute alone; getComputedStyle/offset/isConnected/ResizeObserver report the verdict live and a radio rename toggles only the class; CSP default-src 'none', no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp / the readymade (nomination)",
+    "Andy Warhol, The Philosophy of Andy Warhol (1975): 'Being good in business is the most fascinating kind of art'",
+    "Ad Reinhardt / Robert Ryman, the monochrome",
+    "IAB standard ad unit 'Medium Rectangle' (300 × 250)",
+    "EasyList (2005) / Adblock Plus (2006) cosmetic element-hiding filters",
+    "y-a-v-a, Ornament and Crime (Reader View) (2026)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

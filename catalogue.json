@@ -1886,5 +1886,13 @@
     "source": "Marcel Duchamp, À bruit secret (With Hidden Noise), 1916; Walter Arensberg, the undisclosed object inside; Marcel Duchamp / the readymade; ECMA-262, Function.prototype.toString and the NativeFunction syntax ('[native code]'); y-a-v-a, Book of Changes (Already Written) (2026); Kenneth Martin, Chance and Order",
     "mechanism": "Function.prototype.toString on a built-in returns the spec-mandated 'function random() { [native code] }' (engraved live on the top plate) beside the artist's fully legible shake() source; clicking plays a Web Audio rattle whose every sample comes from the sealed Math.random, with a live 'contents disclosed: 0 bytes' report; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-medium-rectangle-300-250",
+    "title": "Medium Rectangle (300 × 250)",
+    "year": 2026,
+    "source": "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Marcel Duchamp / the readymade (nomination); Andy Warhol, The Philosophy of Andy Warhol (1975): 'Being good in business is the most fascinating kind of art'; Ad Reinhardt / Robert Ryman, the monochrome; IAB standard ad unit 'Medium Rectangle' (300 × 250); EasyList (2005) / Adblock Plus (2006) cosmetic element-hiding filters; y-a-v-a, Ornament and Crime (Reader View) (2026); y-a-v-a, But is it art? (2025)",
+    "mechanism": "Ad-blocker cosmetic filter lists (EasyList-style generic hiding of class/id selectors) judge the element by its class attribute alone; getComputedStyle/offset/isConnected/ResizeObserver report the verdict live and a radio rename toggles only the class; CSP default-src 'none', no storage, no network.",
+    "status": "pending"
   }
 ]

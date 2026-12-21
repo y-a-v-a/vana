@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-21-medium-rectangle-300-250",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The ad blocker's cosmetic filter list as the art jury is a found-object the catalogue lacks, but the argument (identical bytes, status flipped by a name) is already in An Oak Tree (Accessible Name), Je signe (===) and Pierre Menard, so it lands at a fresh found-object in a familiar pairing.",
+    "nuance": "Concept and execution are one: the class attribute is both the nomination and the trigger, and the grey is never inspected; but the status lines (‘It never looked at the grey’, ‘Duchamp needed a signature’) and the footer explaining Dickie and the jury spell out the literate reading instead of leaving it double-coded.",
+    "narrative": "It names Ornament and Crime (Reader View) and But is it art? and answers the first with a clear inversion (innocent content, convicting name), but its place on the chance/order axis is only asserted through ‘lists change weekly’, so the lineage is stated more than enacted.",
+    "craft": "One grey div and one attribute complete the thought, but the redundant render triggers (MutationObserver on the document root, ResizeObserver, four staggered timeouts, load, resize, double rAF plus a 600 ms retry) and the re-hang branch make it clean yet slightly more than needed.",
+    "wit": "The vanishing grey ‘Advertisement’ lands on the surface, and the title's triple pun (ad unit, medium, medium grey) plus ‘Price: free’ pays off again on re-reading; a visitor without a blocker gets only a grey box and an explanation."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp / the readymade (nomination)",
+    "Andy Warhol, The Philosophy of Andy Warhol (1975)",
+    "Ad Reinhardt / Robert Ryman, the monochrome",
+    "IAB Medium Rectangle (300 × 250)",
+    "EasyList / Adblock Plus cosmetic element-hiding filters",
+    "y-a-v-a, Ornament and Crime (Reader View) (2026)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, ethically clean piece that recruits the viewer's ad blocker as an institutional jury judging by selector alone, with a one-attribute rename as curation. The mechanism genuinely enacts the idea and the title pun is sharp. It reworks the catalogue's recurring ‘same bytes, different name’ argument rather than extending it. The on-page text does too much of the explaining.",
+  "reservations": "The work only performs for visitors who run a blocker that matches these classes; for everyone else the rename visibly does nothing and the piece collapses into a grey box with a caption. The naming-versus-identical-content argument closely shadows An Oak Tree (Accessible Name), Je signe and Pierre Menard. The status messages and footer explain the Dickie/Duchamp reading, which weakens P7.",
+  "revision_suggestion": "Cut the explanatory status sentences and the footer's theory line down to bare factual readouts (verdict, property, selector), and let the grey and the dashed hole carry the joke. Consider making the no-blocker state its own deliberate reading rather than a fallback. Collapse the polling to a single observer-driven render.",
+  "jury_model": "claude-opus-5-5"
+}
