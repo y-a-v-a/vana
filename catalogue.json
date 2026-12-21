@@ -1910,5 +1910,13 @@
     "source": "Vitaly Komar & Alexander Melamid, People's Choice / Most Wanted Paintings (1994-97); Google '41 shades of blue' link-colour test (Marissa Mayer, 2009); Douglas Bowman, 'Goodbye, Google' (2009); y-a-v-a, The Agreeing Internet (2009); y-a-v-a, A Chance of Order (2021); Kenneth Martin, Chance and Order",
     "mechanism": "Client-side Thompson-sampling multi-armed bandit (Beta posteriors via Marsaglia-Tsang gamma variates) serving 41 interpolated link blues on 2.2 s visibility-gated impressions, with clicks as conversions and a Monte Carlo P(best) at or above 95% to 'ship'; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-mappa-embroidered-by-your-device",
+    "title": "Mappa (Embroidered by Your Device)",
+    "year": 2026,
+    "source": "Alighiero Boetti, Mappa (1971-1994); Alighiero Boetti, statement on Mappa: 'the world is made as it is and I did not draw it; the flags are what they are and I did not design them'; Marcel Duchamp / the readymade; Unicode regional indicator symbols and the Unicode CLDR (Common Locale Data Repository); y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026); y-a-v-a, Tir (U+1F52B PISTOL) (2026)",
+    "mechanism": "Regional indicator symbol pairs (U+1F1E6–U+1F1FF) placed by centroid, with canvas measureText testing whether the system emoji font fused each into a flag, Intl.DisplayNames naming each region in navigator.languages (live on languagechange), and a per-visit crypto.getRandomValues sea colour; CSP default-src 'none', RAM only.",
+    "status": "rejected"
   }
 ]

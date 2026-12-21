@@ -1,0 +1,15 @@
+{
+  "title": "Mappa (Embroidered by Your Device)",
+  "summary": "A world map with no line drawn: regional-indicator flags at country centroids, rendered or refused by the device's emoji font and named by the browser's CLDR, after Boetti's 'I chose nothing'.",
+  "mechanism": "Regional indicator symbol pairs (U+1F1E6–U+1F1FF) placed by centroid, with canvas measureText testing whether the system emoji font fused each into a flag, Intl.DisplayNames naming each region in navigator.languages (live on languagechange), and a per-visit crypto.getRandomValues sea colour; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Alighiero Boetti, Mappa (1971-1994)",
+    "Alighiero Boetti, statement on Mappa: 'the world is made as it is and I did not draw it; the flags are what they are and I did not design them'",
+    "Marcel Duchamp / the readymade",
+    "Unicode regional indicator symbols and the Unicode CLDR (Common Locale Data Repository)",
+    "y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026)",
+    "y-a-v-a, Tir (U+1F52B PISTOL) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

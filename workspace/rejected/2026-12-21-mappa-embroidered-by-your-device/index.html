@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa (Embroidered by Your Device) — y-a-v-a</title>
+<style>
+:root{--sea:#2f4f7a;--frame:#d9d2c0;--ink:#3a2f24}
+*{box-sizing:border-box}
+html,body{margin:0;background:#151311;color:#e7e0cf;font:15px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:1440px;margin:0 auto;padding:clamp(12px,3vw,40px)}
+.tapestry{background:var(--frame);padding:0 clamp(10px,2vw,28px);box-shadow:0 2px 30px #0008}
+.band{font:clamp(8px,.95vw,12px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;padding:1.1em 0}
+.map{position:relative;width:100%;padding-bottom:46.667%;background:var(--sea);overflow:hidden}
+.f{position:absolute;transform:translate(-50%,-50%);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif;font-size:clamp(8px,1.4vw,21px);line-height:1;cursor:default;outline:none;white-space:nowrap}
+.f:hover,.f:focus-visible{z-index:3;transform:translate(-50%,-50%) scale(2.2)}
+.placeless{font:clamp(8px,.95vw,12px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding:1.1em 0;display:flex;gap:1em;align-items:center}
+.placeless .f{position:static;transform:none;font-size:clamp(12px,1.6vw,22px)}
+.placeless .f:hover,.placeless .f:focus-visible{transform:scale(1.6)}
+#cap{min-height:1.6em;margin:1.2em 0 .2em;font-size:1.05em}
+#census{color:#cfc6b2;max-width:62em}
+#census b{color:#fff;font-weight:normal;border-bottom:1px solid #fff6}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.25em 1.2em;margin:2em 0 0;font-size:.86em;color:#a99f8b;max-width:62em}
+dt{color:#7d7464}dd{margin:0}
+</style>
+</head>
+<body>
+<main>
+  <div class="tapestry" id="tapestry">
+    <div class="band" id="top" aria-hidden="true"></div>
+    <div class="map" id="map" role="group" aria-label="World map made only of flags"></div>
+    <div class="placeless" id="placeless"><span>without territory</span></div>
+    <div class="band" id="bottom" aria-hidden="true"></div>
+  </div>
+
+  <p id="cap">Point at a flag.</p>
+  <p id="census"></p>
+
+  <dl>
+    <dt>Title</dt><dd>Mappa (Embroidered by Your Device)</dd>
+    <dt>Artist</dt><dd>y-a-v-a (Vincent Bruijn), 2026</dd>
+    <dt>After</dt><dd>Alighiero Boetti, <i>Mappa</i> (1971–1994), embroidered to his commission by women in Kabul, later Peshawar</dd>
+    <dt>Medium</dt><dd>Regional indicator symbol pairs (U+1F1E6–U+1F1FF), drawn or not by this device's emoji font; place names in your language from this browser's Unicode CLDR data (Intl.DisplayNames); sea colour by chance</dd>
+    <dt>Supplied by the artist</dt><dd>a list of two-letter codes and approximate centroids. Nothing else. No coastline, no border, no flag.</dd>
+    <dt>Edition</dt><dd>one per operating system, font version, browser version and region setting</dd>
+    <dt>Licence</dt><dd>Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Flags: their states. Glyphs: their vendors.</dd>
+    <dt>Privacy</dt><dd>No cookies, no trackers, no storage, no network requests (CSP default-src 'none'). Your languages are read and never leave this page.</dd>
+  </dl>
+</main>
+
+<script>
+(() => {
+  // ISO 3166-1 alpha-2 + the extra Unicode flag regions; "CODElat,lon" — approximate centroids.
+  const D = "AD42.5,1.5;AE24,54;AF33,65;AG17.1,-61.8;AI18.2,-63.1;AL41,20;AM40,45;AO-12.5,18.5;AQ-77,0;AR-34,-64;AS-14.3,-170.7;AT47.3,13.3;AU-25,134;AW12.5,-70;AX60.2,20;AZ40.5,47.5;BA44,18;BB13.2,-59.5;BD24,90;BE50.8,4;BF13,-2;BG43,25;BH26,50.5;BI-3.5,30;BJ9.5,2.3;BL17.9,-62.8;BM32.3,-64.8;BN4.5,114.7;BO-17,-65;BQ12.2,-68.3;BR-10,-55;BS24,-76;BT27.5,90.5;BV-54.4,3.4;BW-22,24;BY53,28;BZ17.2,-88.7;CA60,-95;CC-12.2,96.8;CD-2.5,23.5;CF7,21;CG-1,15;CH47,8;CI8,-5.5;CK-21.2,-159.8;CL-30,-71;CM6,12;CN35,105;CO4,-72;CR10,-84;CU21.5,-80;CV16,-24;CW12.2,-69;CX-10.5,105.7;CY35,33;CZ49.8,15.5;DE51,9;DJ11.5,43;DK56,10;DM15.4,-61.4;DO19,-70.7;DZ28,3;EC-2,-77.5;EE59,26;EG27,30;EH24.5,-13;ER15,39;ES40,-4;ET8,38;FI64,26;FJ-18,178;FK-51.8,-59;FM6.9,158.2;FO62,-7;FR46,2;GA-1,11.8;GB54,-2;GD12.1,-61.7;GE42,43.5;GF4,-53;GG49.5,-2.6;GH8,-1.2;GI36.1,-5.4;GL72,-40;GM13.5,-15.5;GN11,-10;GP16.2,-61.6;GQ2,10;GR39,22;GS-54.5,-37;GT15.5,-90.3;GU13.4,144.8;GW12,-15;GY5,-59;HK22.3,114.2;HM-53.1,73.5;HN15,-86.5;HR45.2,15.5;HT19,-72.4;HU47,20;ID-5,120;IE53,-8;IL31.5,34.8;IM54.2,-4.5;IN21,78;IO-6,71.5;IQ33,44;IR32,53;IS65,-18;IT42.8,12.8;JE49.2,-2.1;JM18.1,-77.3;JO31,36;JP36,138;KE1,38;KG41,75;KH13,105;KI1.4,173;KM-12.2,44.3;KN17.3,-62.7;KP40,127;KR37,127.5;KW29.5,47.7;KY19.3,-81.3;KZ48,68;LA18,105;LB33.8,35.8;LC13.9,-61;LI47.2,9.5;LK7.5,80.7;LR6.5,-9.5;LS-29.5,28.5;LT55.5,24;LU49.8,6.2;LV57,25;LY27,17;MA32,-6;MC43.7,7.4;MD47,29;ME42.5,19.3;MF18.1,-63;MG-20,47;MH7.1,171.2;MK41.6,21.7;ML17,-4;MM21,96;MN46,105;MO22.2,113.5;MP15.2,145.7;MQ14.7,-61;MR20,-12;MS16.7,-62.2;MT35.9,14.4;MU-20.3,57.6;MV3.2,73;MW-13.5,34;MX23,-102;MY4,102;MZ-18,35;NA-22,17;NC-21.5,165.5;NE16,8;NF-29,168;NG10,8;NI13,-85;NL52.5,5.7;NO62,10;NP28,84;NR-0.5,166.9;NU-19,-169.9;NZ-41,174;OM21,57;PA9,-80;PE-10,-76;PF-17.6,-149.4;PG-6,147;PH13,122;PK30,70;PL52,20;PM46.8,-56.3;PN-25.1,-130.1;PR18.2,-66.5;PS32,35.2;PT39.5,-8;PW7.5,134.6;PY-23,-58;QA25.5,51.2;RE-21.1,55.5;RO46,25;RS44,21;RU60,100;RW-2,30;SA24,45;SB-9,160;SC-4.6,55.5;SD15,30;SE62,15;SG1.35,103.8;SH-15.9,-5.7;SI46,15;SJ78,20;SK48.7,19.5;SL8.5,-11.5;SM43.9,12.4;SN14.5,-14.5;SO6,46;SR4,-56;SS7,30;ST1,7;SV13.8,-88.9;SX18,-63.05;SY35,38;SZ-26.5,31.5;TC21.7,-71.8;TD15,19;TF-49.3,69.2;TG8,1.2;TH15,101;TJ39,71;TK-9,-172;TL-8.8,126;TM40,60;TN34,9;TO-20,-175;TR39,35;TT10.7,-61.3;TV-8,178;TW23.7,121;TZ-6,35;UA49,32;UG1,32;UM19.3,166.6;US39,-98;UY-33,-56;UZ41,64;VA41.9,12.45;VC13.25,-61.2;VE8,-66;VG18.4,-64.6;VI18.3,-64.9;VN16,107;VU-16,167;WF-13.3,-176.2;WS-13.6,-172.3;YE15.5,47.5;YT-12.8,45.2;ZA-29,24;ZM-15,28;ZW-19,29.5;AC-7.9,-14.4;CP10.3,-109.2;DG-7.3,72.4;EA35.9,-5.3;IC28.3,-16;TA-37.1,-12.3;XK42.6,20.9";
+  const PLACES = D.split(';').map(s => {
+    const [la, lo] = s.slice(2).split(',').map(Number);
+    return { c: s.slice(0, 2), la, lo };
+  });
+  const PLACELESS = ['EU', 'UN'];
+
+  // Two capital letters, shifted into the regional-indicator block. That is all the artist writes.
+  const flag = c => String.fromCodePoint(...[...c].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65));
+
+  // Chance: the sea colour, as Boetti left it to the embroiderers.
+  const SEAS = [
+    ['blue', '#2f4f7a'], ['pink', '#c98aa3'], ['green', '#3d6b52'], ['ochre', '#b08a3e'],
+    ['madder', '#7d3036'], ['violet', '#5a4a7d'], ['undyed', '#9d968a'], ['black', '#1e1d1c']
+  ];
+  const FRAMES = ['#d9d2c0', '#e3c9a8', '#cbd3c4', '#e0c3c8', '#d6cfb4'];
+  const r = new Uint32Array(2); crypto.getRandomValues(r);
+  const [seaName, seaHex] = SEAS[r[0] % SEAS.length];
+  const root = document.documentElement.style;
+  root.setProperty('--sea', seaHex);
+  root.setProperty('--frame', FRAMES[r[1] % FRAMES.length]);
+
+  // Did this device fuse the pair into a flag, or leave two letters? Ask the font, not the artist.
+  const FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = '40px ' + FONT;
+  const w = s => ctx.measureText(s).width;
+  const fused = c => {
+    const pair = w(flag(c)), parts = w(flag(c[0])) + w(flag(c[1]));
+    return parts > 0 && pair < 0.75 * parts;
+  };
+
+  const map = document.getElementById('map');
+  const cap = document.getElementById('cap');
+  const census = document.getElementById('census');
+  const nodes = [];
+
+  const make = (c, parent, la, lo) => {
+    const s = document.createElement('span');
+    s.className = 'f';
+    s.textContent = flag(c);
+    s.tabIndex = 0;
+    s.setAttribute('role', 'img');
+    s.dataset.c = c;
+    if (la !== undefined) {
+      s.style.left = ((lo + 180) / 360 * 100).toFixed(3) + '%';
+      s.style.top = ((84 - la) / 168 * 100).toFixed(3) + '%';
+    }
+    parent.appendChild(s);
+    nodes.push(s);
+    return s;
+  };
+  PLACES.forEach(p => make(p.c, map, p.la, p.lo));
+  PLACELESS.forEach(c => make(c, document.getElementById('placeless')));
+
+  const FUSED = {};
+  nodes.forEach(n => { FUSED[n.dataset.c] = fused(n.dataset.c); });
+
+  let names, langName;
+  const nameOf = c => { try { return names ? names.of(c) : c; } catch (e) { return c; } };
+
+  const render = () => {
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    try { names = new Intl.DisplayNames(langs, { type: 'region', fallback: 'code' }); } catch (e) { names = null; }
+    try { langName = new Intl.DisplayNames(langs, { type: 'language' }).of(langs[0]); } catch (e) { langName = langs[0]; }
+
+    let drawn = 0, spelled = [], named = 0;
+    nodes.forEach(n => {
+      const c = n.dataset.c, nm = nameOf(c);
+      if (nm && nm !== c) named++;
+      if (FUSED[c]) drawn++; else spelled.push(c);
+      n.setAttribute('aria-label', nm + ' (' + c + ')');
+    });
+    const total = nodes.length;
+
+    let tail;
+    if (drawn === 0) tail = ' This device declines to draw national flags at all: the world is spelled, not embroidered.';
+    else if (spelled.length) tail = ' Left as letters by this device: <b>' + spelled.join(' ') + '</b>.';
+    else tail = ' This device drew every one. It could have declined; some do.';
+
+    census.innerHTML =
+      'Of <b>' + total + '</b> places, this device embroidered <b>' + drawn + '</b> as flags and left <b>' +
+      spelled.length + '</b> as two letters. Your browser named <b>' + named + '</b> of them in <b>' + langName +
+      '</b>.' + tail + ' The sea came out <b>' + seaName + '</b>. None of it was drawn, coloured or named by the artist.';
+
+    let date = '';
+    try { date = new Intl.DateTimeFormat(langs, { dateStyle: 'long' }).format(new Date()); } catch (e) { date = new Date().toDateString(); }
+    const top = 'Mappa · ' + date + ' · ' + total + ' flags · sea: ' + seaName + ' (by chance) · embroidered by this device · ';
+    const bottom = 'the world is made as it is and I did not draw it · the flags are what they are and I did not design them · after Alighiero Boetti · neither did y-a-v-a: the font did, the CLDR did · ';
+    document.getElementById('top').textContent = top.repeat(8);
+    document.getElementById('bottom').textContent = bottom.repeat(6);
+  };
+
+  const show = e => {
+    const n = e.target.closest && e.target.closest('.f');
+    if (!n) return;
+    const c = n.dataset.c;
+    cap.textContent = flag(c) + '  ' + nameOf(c) + ' · ' + c + ' · ' +
+      (FUSED[c] ? 'embroidered as a flag by this device' : 'left as two letters by this device');
+  };
+  document.addEventListener('pointerover', show);
+  document.addEventListener('focusin', show);
+  window.addEventListener('languagechange', render);
+
+  render();
+})();
+</script>
+</body>
+</html>

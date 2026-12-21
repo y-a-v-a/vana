@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-21-mappa-embroidered-by-your-device",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "Boetti’s Mappa is a fresh found-object, but the engine is the catalogue’s own: canvas width-comparison to detect whether the system emoji font fused a sequence is Zero Width Joiner’s mechanism almost line for line, and ‘the vendor’s hand on an emoji glyph’ is Tir’s argument, so this is a familiar mechanism with a new label.",
+    "nuance": "Concept equals execution: on Chrome-on-Windows the world appears as boxed letter pairs while Firefox’s bundled Twemoji embroiders it, so the edition really is the vendor’s decision. But the page over-explains. The census paragraph, the bottom band quoting Boetti and the ‘neither did y-a-v-a: the font did’ line spell out the reading instead of letting the map carry it, which keeps it at a single, labelled reading.",
+    "narrative": "It names and answers ZWJ and Tir and the Boetti renunciation, and it states the order/chance split (ISO list and projection versus sea colour). The chance pole is a decorative per-visit sea colour, though, and the geopolitical move it claims (region settings hiding a flag) is asserted in the motivation rather than staged on the page, so the prior work is stated more than enacted.",
+    "craft": "A clean single file with inline centroid data, a strict CSP and a working languagechange re-render. The 0.75 width-ratio fusion heuristic is fragile across fonts, and the repeated marquee bands, frame-colour randomisation and hover scaling are slightly more than the thought needs.",
+    "wit": "The line for a flagless device, ‘the world is spelled, not embroidered’, lands, and so does the authorship hand-off to ‘the font’ and ‘the CLDR’. It lands once, and it relies on the census text rather than the mechanism."
+  },
+  "weighted_total": 27,
+  "verdict": "reject",
+  "references_named": [
+    "Alighiero Boetti, Mappa (1971-1994)",
+    "Alighiero Boetti, statement on Mappa",
+    "Marcel Duchamp / the readymade",
+    "Unicode regional indicator symbols and the Unicode CLDR",
+    "y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026)",
+    "y-a-v-a, Tir (U+1F52B PISTOL) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, ethically clean readymade of Boetti’s ‘I chose nothing’, where the device’s emoji font decides whether a world of flags exists at all, so the mechanism genuinely enacts the transfer of authorship. The candidate passes all gates. Its weakness is derivation: the fusion-measurement engine and the vendor-hand argument are already in the catalogue, and the Boetti/geopolitics layer is mostly carried by explanatory text rather than by anything the page uniquely does.",
+  "reservations": "Mechanism near-duplicates Zero Width Joiner (width-based fusion detection) and Tir (vendor emoji font as author). The geopolitical claim (vendors and region settings deciding borders) is never actually staged. The chance pole (sea colour) is decoration. The census and bands explain the joke the map should land alone.",
+  "revision_suggestion": "Make the geopolitics the mechanism instead of the caption. Stage the contested or suppressible regions directly, for example Taiwan, Kosovo, Western Sahara, Palestine and the CLDR names that change across locales: show the same code’s name varying across several locales via Intl.DisplayNames side by side, and let the fused/unfused state of those specific flags be the work. Cut the census paragraph and the quoting band so a viewer on a flagless device simply meets a spelled-out world.",
+  "jury_model": "claude-opus-5-5"
+}
