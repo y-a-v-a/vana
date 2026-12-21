@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-21-most-wanted-41-shades-of-blue",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Thompson-sampling A/B bandit and Komar & Melamid's polling are fresh found-objects for the catalogue, but the move of disarming a tracking mechanism with the no-storage ethic has already been made in We Value Your Privacy, Following Piece (Nothing Recorded) and The Artist Is Present, so the pairing is familiar.",
+    "nuance": "The real bandit, optimising on a population of one and forgetting on reload, is the argument itself, so concept equals execution; but the grey paragraph in the wall label retells Komar & Melamid, Google and Bowman and so explains the joke on the page.",
+    "narrative": "It answers The Agreeing Internet (automated agreement, same year Bowman quit) and A Chance of Order by enacting explore-to-exploit as a legible chance-to-order path, and P6 runs through 'Value: whatever converts'.",
+    "craft": "It is clean and dependency-free, with visibility-gated dwell, a minimum-seen click guard and an honest Marsaglia-Tsang Beta sampler; the posterior bar dashboard and its long caption add more than the thought strictly needs.",
+    "wit": "A giant hyperlink pleading 'Click it if you want it' lands on the surface, and it lands again on re-reading in 'Population polled: 1', 'your index finger' as medium, and the ship message 'The people: you'."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Vitaly Komar & Alexander Melamid, People's Choice / Most Wanted Paintings (1994-97)",
+    "Google '41 shades of blue' link-colour test (Marissa Mayer, 2009)",
+    "Douglas Bowman, 'Goodbye, Google' (2009)",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, A Chance of Order (2021)",
+    "Kenneth Martin, Chance and Order"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A real Thompson-sampling bandit serves 41 near-identical link blues to one viewer and freezes on a 'people's choice' whose people are you. The industry's taste-by-statistics machine therefore runs as a found object, and the no-tracking ethic shrinks Komar & Melamid's nation to a single finger. The chance-to-order trajectory is genuinely enacted rather than stated. The point is sharp, but it sits in a by-now crowded corner of the catalogue: analytics apparatus neutered by privacy.",
+  "reservations": "The wall-label paragraph explains both references and the punchline, which undercuts P7. Two-RGB-step adjacent blues and a strict 95% P(best) over 41 arms mean most visits will never ship, so the frozen 'people's choice' ending may rarely be seen. The 'surveillance tool rendered harmless by no-storage' move repeats several 2026 entries.",
+  "revision_suggestion": "Cut the explanatory grey paragraph and let 'Population polled: 1' and the dashboard carry the reading. Consider making the never-shipping behaviour the visible verdict, for example a status that reads 'inconclusive, more traffic needed' with the traffic fixed at one, so Bowman's complaint lands without prose.",
+  "jury_model": "claude-opus-5-5"
+}

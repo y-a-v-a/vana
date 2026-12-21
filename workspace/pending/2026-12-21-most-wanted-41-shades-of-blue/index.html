@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Most Wanted (41 Shades of Blue) — y-a-v-a</title>
+<style>
+  :root { --shade: #2200cc; --ink: #1d1d1b; --grey: #77756f; --paper: #f7f6f2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 15px/1.45 Georgia, "Times New Roman", serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 6vh 5vw 4vh; display: grid; gap: 4vh; }
+  .painting { min-height: 46vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #link {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(3rem, 13vw, 9.5rem); line-height: 1; letter-spacing: -0.02em;
+    color: var(--shade); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em;
+    cursor: pointer; outline-offset: 0.2em;
+  }
+  #link:visited { color: var(--shade); }
+  .dwell { width: min(60vw, 420px); height: 1px; background: #c9c7c0; margin: 3.2vh auto 1.2vh; overflow: hidden; }
+  #dwell { height: 100%; background: var(--ink); transform-origin: left; }
+  .variant { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--grey); margin: 0; }
+  #prompt { margin: 0.6em 0 0; font-style: italic; min-height: 1.5em; }
+  figure { margin: 0; }
+  #bars { display: flex; align-items: flex-end; gap: 2px; height: 120px; border-bottom: 1px solid var(--ink); }
+  #bars div { flex: 1 1 0; min-height: 2px; position: relative; transition: height .4s ease; }
+  #bars div.now { outline: 1px solid var(--ink); outline-offset: 1px; }
+  #bars div.lead::after { content: "▲"; position: absolute; left: 50%; bottom: -1.35em; transform: translateX(-50%); font-size: 9px; color: var(--ink); }
+  figcaption { font-size: 12px; color: var(--grey); margin-top: 1.4em; }
+  .label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4vw; font-size: 13px; border-top: 1px solid #d9d7d0; padding-top: 2.5vh; }
+  .label h1 { font-size: 15px; margin: 0; font-weight: normal; font-style: italic; }
+  .label p { margin: 0.25em 0; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.15em 1em; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  dt { color: var(--grey); }
+  dd { margin: 0; }
+  footer { font-size: 11px; color: var(--grey); border-top: 1px solid #d9d7d0; padding-top: 1.5vh; }
+  footer p { margin: 0.3em 0; }
+  @media (max-width: 640px) { .label { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { #bars div { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="painting" aria-live="polite">
+    <a id="link" href="#most-wanted">Most Wanted</a>
+    <div class="dwell" aria-hidden="true"><div id="dwell"></div></div>
+    <p class="variant" id="variant">shade — of 41</p>
+    <p id="prompt">Click it if you want it.</p>
+  </section>
+
+  <figure>
+    <div id="bars" role="img" aria-label="Posterior click-through rate for each of the 41 shades"></div>
+    <figcaption>The poll so far: estimated click-through rate per shade (Beta posterior mean). The outlined bar is the one being shown now; ▲ marks the current favourite.</figcaption>
+  </figure>
+
+  <section class="label">
+    <div>
+      <h1>Most Wanted (41 Shades of Blue), 2026</h1>
+      <p>y-a-v-a</p>
+      <p>Hyperlink, Thompson sampling, your index finger</p>
+      <p>Population polled: 1</p>
+      <p>Value: whatever converts</p>
+      <p style="margin-top:1em;color:var(--grey)">In 1994 Komar &amp; Melamid hired pollsters to find out which painting each nation wanted most. Blue came out as the favourite colour almost everywhere. In 2009 Google tested 41 shades of blue to find out which link got the most clicks, and a designer quit. This page runs that test on you. It keeps no data, so its population is one and its result is lost on reload.</p>
+    </div>
+    <dl>
+      <dt>status</dt><dd id="status">testing</dd>
+      <dt>impressions</dt><dd id="n">0</dd>
+      <dt>clicks</dt><dd id="c">0</dd>
+      <dt>click-through</dt><dd id="ctr">—</dd>
+      <dt>favourite</dt><dd id="lead">none yet</dd>
+      <dt>P(favourite is best)</dt><dd id="pbest">—  (ships at 95%)</dd>
+      <dt>population</dt><dd>1 (you, probably)</dd>
+      <dt>bytes sent</dt><dd>0</dd>
+      <dt>kept after reload</dt><dd>nothing</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p><strong>Most Wanted (41 Shades of Blue)</strong> — y-a-v-a (Vincent Bruijn), 2026. Licensed <strong>CC BY-SA 4.0</strong>.</p>
+    <p>After Vitaly Komar &amp; Alexander Melamid, <em>People's Choice</em> / <em>Most Wanted Paintings</em> (1994–97), and the Google “41 shades of blue” link test (Marissa Mayer; Douglas Bowman, “Goodbye, Google”, 2009). The two endpoint blues are ours: Google never published its values.</p>
+    <p>No cookies, no trackers, no storage, no network. The test runs only in this tab's memory and forgets you on reload.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const N = 41, DWELL = 2200, SHIP = 0.95, MC = 2000, MIN_SEEN = 180;
+  const A = [34, 0, 204], B = [0, 102, 204];           // #2200cc → #0066cc
+  const hex = v => '#' + v.map(x => x.toString(16).padStart(2, '0')).join('');
+  const shades = Array.from({ length: N }, (_, i) =>
+    hex(A.map((a, k) => Math.round(a + (B[k] - a) * i / (N - 1)))));
+
+  const shown = new Array(N).fill(0), clicked = new Array(N).fill(0);
+  let n = 0, c = 0, current = -1, timer = 0, servedAt = 0, shipped = false, ackTimer = 0;
+  let leader = -1, pLeader = 0;
+
+  const $ = id => document.getElementById(id);
+  const link = $('link'), dwell = $('dwell'), bars = $('bars'), prompt = $('prompt');
+  const barEls = shades.map(s => { const d = document.createElement('div'); d.style.background = s; bars.appendChild(d); return d; });
+
+  // Beta sampling via Marsaglia–Tsang gamma variates.
+  function gauss() { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
+  function gamma(k) {
+    const d = k - 1 / 3, cc = 1 / Math.sqrt(9 * d);
+    for (;;) {
+      let x, v; do { x = gauss(); v = 1 + cc * x; } while (v <= 0);
+      v = v * v * v; const u = Math.random();
+      if (u < 1 - 0.0331 * x * x * x * x || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+    }
+  }
+  const beta = (a, b) => { const x = gamma(a), y = gamma(b); return x / (x + y); };
+  const al = i => 1 + clicked[i], be = i => 1 + shown[i] - clicked[i];
+
+  function thompson() {
+    let best = 0, bv = -1;
+    for (let i = 0; i < N; i++) { const s = beta(al(i), be(i)); if (s > bv) { bv = s; best = i; } }
+    return best;
+  }
+  function evaluate() {
+    const wins = new Array(N).fill(0);
+    for (let t = 0; t < MC; t++) wins[thompson()]++;
+    leader = 0; for (let i = 1; i < N; i++) if (wins[i] > wins[leader]) leader = i;
+    pLeader = wins[leader] / MC;
+    if (n > 0 && pLeader >= SHIP) ship();
+  }
+
+  function render() {
+    barEls.forEach((d, i) => {
+      d.style.height = (100 * al(i) / (al(i) + be(i))).toFixed(1) + '%';
+      d.title = `shade ${i + 1} ${shades[i]} — shown ${shown[i]}, clicked ${clicked[i]}`;
+      d.classList.toggle('now', i === current && !shipped);
+      d.classList.toggle('lead', i === leader && n > 0);
+    });
+    $('n').textContent = n;
+    $('c').textContent = c;
+    $('ctr').textContent = n ? (100 * c / n).toFixed(1) + '%' : '—';
+    $('lead').textContent = n ? `shade ${leader + 1} (${shades[leader]})` : 'none yet';
+    $('pbest').textContent = n ? (100 * pLeader).toFixed(1) + '%  (ships at 95%)' : '—  (ships at 95%)';
+  }
+
+  function paint(i) {
+    document.documentElement.style.setProperty('--shade', shades[i]);
+    $('variant').textContent = `shade ${i + 1} of 41 · ${shades[i]}`;
+  }
+
+  function startDwell() {
+    clearTimeout(timer);
+    dwell.style.transition = 'none'; dwell.style.transform = 'scaleX(1)';
+    void dwell.offsetWidth;
+    dwell.style.transition = `transform ${DWELL}ms linear`; dwell.style.transform = 'scaleX(0)';
+    timer = setTimeout(() => settle(false), DWELL);
+  }
+
+  function serve() {
+    if (shipped) return;
+    current = thompson();
+    shown[current]++; n++;
+    servedAt = performance.now();
+    paint(current); render();
+    if (!document.hidden) startDwell();
+  }
+
+  function settle(reward) {
+    clearTimeout(timer);
+    if (reward) { clicked[current]++; c++; }
+    evaluate();
+    render();
+    if (!shipped) serve();
+  }
+
+  function ship() {
+    shipped = true; clearTimeout(timer);
+    current = leader; paint(leader);
+    dwell.style.transition = 'none'; dwell.style.transform = 'scaleX(0)';
+    $('status').textContent = 'shipped';
+    prompt.textContent = `Shipped. Shade ${leader + 1} of 41 is the people's choice. The people: you. Reload to poll them again.`;
+  }
+
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    if (shipped || current < 0) return;
+    if (performance.now() - servedAt < MIN_SEEN) return;   // no voting for a shade you haven't seen
+    clearTimeout(ackTimer);
+    prompt.textContent = 'Preference noted, in RAM, until you reload.';
+    ackTimer = setTimeout(() => { if (!shipped) prompt.textContent = 'Click it if you want it.'; }, 1100);
+    settle(true);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (shipped || current < 0) return;
+    if (document.hidden) { clearTimeout(timer); dwell.style.transition = 'none'; dwell.style.transform = 'scaleX(1)'; }
+    else { servedAt = performance.now(); startDwell(); }
+  });
+
+  evaluate(); serve();
+})();
+</script>
+</body>
+</html>

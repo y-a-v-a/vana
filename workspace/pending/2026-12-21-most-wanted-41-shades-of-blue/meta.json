@@ -1,0 +1,15 @@
+{
+  "title": "Most Wanted (41 Shades of Blue)",
+  "summary": "A hyperlink-painting A/B-tests 41 blues on its single viewer with a real Thompson-sampling bandit, and because it tracks nothing, its 'most wanted' poll has a population of one and forgets the result on reload.",
+  "mechanism": "Client-side Thompson-sampling multi-armed bandit (Beta posteriors via Marsaglia-Tsang gamma variates) serving 41 interpolated link blues on 2.2 s visibility-gated impressions, with clicks as conversions and a Monte Carlo P(best) at or above 95% to 'ship'; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Vitaly Komar & Alexander Melamid, People's Choice / Most Wanted Paintings (1994-97)",
+    "Google '41 shades of blue' link-colour test (Marissa Mayer, 2009)",
+    "Douglas Bowman, 'Goodbye, Google' (2009)",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, A Chance of Order (2021)",
+    "Kenneth Martin, Chance and Order"
+  ],
+  "license": "CC BY-SA 4.0"
+}
