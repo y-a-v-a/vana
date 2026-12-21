@@ -1,0 +1,54 @@
+{
+  "work_id": "2026-12-21-indiscernible-ln-2",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Training a critic live in the tab, with gradient descent on getImageData features, is a fresh mechanism for the catalogue. But the subject is already well covered: Danto/Brillo indiscernibility appears in The Artworld (web+art:), An Oak Tree, The End of Art (<plaintext>), COPY / COPY and The Difference (after Sturtevant), so the pairing has been seen.",
+    "nuance": "Concept equals execution: identical inputs with opposite labels really do force P(art)=0.5 and loss=ln 2. However, the subtitle, the checkbox text ('one input the eye cannot see') and the eight-line ledger narrate the Danto argument on the page, and the 'object's contribution w·(x₁ − x₂)' line is zero by construction rather than discovered, so the work reads once and is partly explained.",
+    "narrative": "It explicitly answers But is it art? (2025), turning its unasked YES into a coin toss asked thousands of times. It also sits legibly and enacted on the chance/order axis: every visit's crypto-random critic, with its own prejudices, converges on the same constant.",
+    "craft": "The build is clean and honest. It reports anti-fingerprinting noise if the bytes differ, uses a numerically stable log-loss, and keeps everything RAM-only under CSP. It carries more than the thought needs (a hand-drawn carton, an appraisal line, a chart, an eight-row ledger), so it is competent rather than minimal.",
+    "wit": "'Both boxes are exactly 50% art', each appraised at $1,525,250, lands for a casual viewer. The joke lands again for the literate one, because the title ln 2 is the exact entropy of a critic who cannot tell."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Andy Warhol, Brillo Box (1964)",
+    "James Harvey, Brillo carton (1961)",
+    "Arthur C. Danto, The Artworld (1964)",
+    "Arthur C. Danto, The Transfiguration of the Commonplace (1981)",
+    "George Dickie, institutional theory (1974)",
+    "Frank Rosenblatt, Perceptron (1958)",
+    "Warhol, Brillo Box (3¢ Off), Christie's 2010",
+    "AI aesthetic predictors",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A real, live computation in which the mathematics of indiscernibility is the work: a one-neuron critic trained on two identical bitmaps with opposite labels can only arrive at ln 2. All gates pass. The chance-to-order convergence is genuinely enacted, and the 50%-art appraisal is a good surface gag. However, the Danto/indiscernible-copy territory is already heavily mined in the catalogue, and the outcome is a foregone textbook result rather than an interrogation of an actual AI model.",
+  "reservations": "The P10 claim is thin: this is a hand-built toy whose result is known before it runs, not a probe of a real model's behaviour. The 'artworld' toggle is a guaranteed result: the object's share is zero by construction, so the 100% institutional verdict is asserted through code rather than learned. The page's ledger and labels explain the joke. The footer pre-declares 'DNA-validated' before validation has happened. The Danto/Brillo lineage duplicates the argument of several 2026 entries.",
+  "revision_suggestion": "Cut the explanatory checkbox copy and most of the ledger, keeping the two P(art) readouts, the price and ln 2. To earn P10, point the same identical pair at an actual on-device model (for example, the Prompt API or a built-in image classifier where already available) and show its non-0.5 verdict beside the neuron's honest ln 2. That would make the interrogation about real learned taste rather than a theorem.",
+  "jury_model": "claude-opus-5-5"
+}

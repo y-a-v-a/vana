@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indiscernible (ln 2) — y-a-v-a</title>
+<style>
+  :root { --ink:#1b1b1b; --dim:#77736b; --wall:#eee9df; --red:#c8102e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--wall); color:var(--ink);
+         font:15px/1.45 Georgia, "Times New Roman", serif; }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-weight:normal; font-size:26px; margin:0 0 4px; letter-spacing:.01em; }
+  .sub { color:var(--dim); margin:0 0 28px; font-style:italic; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  figure { margin:0; }
+  canvas.box { width:100%; max-width:320px; aspect-ratio:1; display:block; image-rendering:auto; }
+  figcaption { font-size:13px; margin-top:10px; }
+  figcaption b { font-weight:normal; font-style:italic; }
+  .label { color:var(--dim); }
+  .p { font:600 30px/1.1 ui-monospace, Menlo, Consolas, monospace; margin:10px 0 2px; font-variant-numeric:tabular-nums; }
+  .appr { font:12px ui-monospace, Menlo, Consolas, monospace; color:var(--dim); }
+  .ledger { margin:30px 0 0; border-top:1px solid #cfc8ba; padding-top:16px;
+            font:13px/1.7 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; }
+  .ledger div { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dotted #d8d1c3; }
+  .ledger span:last-child { text-align:right; }
+  #chart { width:100%; height:120px; display:block; margin:18px 0 6px; }
+  .verdict { font-size:19px; margin:18px 0 4px; min-height:2.9em; }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:16px 0 0; font-size:14px; }
+  button { font:inherit; background:none; border:1px solid var(--ink); padding:4px 12px; cursor:pointer; color:var(--ink); }
+  button:hover { background:var(--ink); color:var(--wall); }
+  label { cursor:pointer; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--red); vertical-align:middle; margin-left:6px; visibility:hidden; }
+  footer { margin-top:44px; font-size:12px; color:var(--dim); border-top:1px solid #cfc8ba; padding-top:12px; }
+  footer p { margin:0 0 6px; }
+  @media (max-width:560px) { .pair { gap:12px; } .p { font-size:21px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Indiscernible (ln&nbsp;2)</h1>
+  <p class="sub">A machine is taught which of these is art. It is shown both, over and over, for as long as you stay.</p>
+
+  <div class="pair">
+    <figure>
+      <canvas class="box" id="a" width="192" height="192" aria-label="A Brillo box. The same pixels as the box on the right."></canvas>
+      <figcaption>
+        <b>Andy Warhol</b>, <i>Brillo Box</i>, 1964<br>
+        <span class="label">Silkscreen ink and paint on plywood. Stable Gallery, New York.<br>Training label: <b>art</b> (1)</span><span class="dot" id="dotA" title="sold"></span>
+        <div class="p" id="pa">P(art) = —</div>
+        <div class="appr" id="va">appraisal —</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <canvas class="box" id="b" width="192" height="192" aria-label="A Brillo box. The same pixels as the box on the left."></canvas>
+      <figcaption>
+        <b>James Harvey</b> (design), Brillo shipping carton, 1961<br>
+        <span class="label">Printed corrugated cardboard. A supermarket stockroom.<br>Training label: <b>not art</b> (0)</span>
+        <div class="p" id="pb">P(art) = —</div>
+        <div class="appr" id="vb">appraisal —</div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <canvas id="chart" width="820" height="120" aria-label="Training loss over time, with a dashed line at ln 2"></canvas>
+  <p class="verdict" id="verdict">The critic is looking.</p>
+
+  <div class="ledger" id="ledger">
+    <div><span>critic</span><span id="lCritic">one neuron: 256 pixel weights + bias</span></div>
+    <div><span>training steps</span><span id="lStep">0</span></div>
+    <div><span>loss</span><span id="lLoss">—</span></div>
+    <div><span>ln 2</span><span>0.6931471805599453</span></div>
+    <div><span>|loss − ln 2|</span><span id="lGap">—</span></div>
+    <div><span>bytes differing between the two images</span><span id="lBytes">—</span></div>
+    <div><span>object's contribution to the difference  w·(x₁ − x₂)</span><span id="lObj">—</span></div>
+    <div><span>institution's contribution  w<sub>c</sub>·(c₁ − c₂)</span><span id="lInst">not admitted</span></div>
+  </div>
+
+  <div class="controls">
+    <button id="reset" type="button">New critic</button>
+    <label><input type="checkbox" id="world"> Admit the artworld (one input the eye cannot see: where the box stands)</label>
+  </div>
+
+  <footer>
+    <p><i>Indiscernible (ln&nbsp;2)</i>, y-a-v-a, 2026. Medium: one logistic neuron, gradient descent, pixels on screen. Edition: one new critic per visit.</p>
+    <p>After Andy Warhol, <i>Brillo Box</i> (1964); James Harvey, the Brillo carton (1961); Arthur C. Danto, “The Artworld” (1964) and <i>The Transfiguration of the Commonplace</i> (1981); George Dickie, the institutional theory of art (1974); Frank Rosenblatt, the Perceptron (1958). Appraisal benchmark: Warhol, <i>Brillo Box (3¢ Off)</i>, Christie’s New York, November 2010, $3,050,500. Brillo is a trademark of its owner, quoted here as the subject of Warhol’s work.</p>
+    <p>Licensed <b>CC BY-SA 4.0</b>. Everything is computed in this tab. No cookies, no storage, no trackers, no network requests (CSP <code>default-src 'none'</code>). AI-generated and DNA-validated work in the y-a-v-a family.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const S = 192, N = 16, CELL = S / N, D = N * N;
+  const PRICE = 3050500;
+  const $ = id => document.getElementById(id);
+  const usd = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 });
+
+  // ---- one box, drawn once --------------------------------------------------
+  function wave(g, x, y, w, amp, ph) {
+    for (let i = 0; i <= w; i += 2) g.lineTo(x + i, y + Math.sin(i / w * Math.PI * 2 + ph) * amp);
+  }
+  function drawBox(g) {
+    const x0 = 30, y0 = 52, w = 124, h = 124, d = 18;
+    g.fillStyle = '#eee9df'; g.fillRect(0, 0, S, S);
+    g.lineJoin = 'round'; g.strokeStyle = '#555'; g.lineWidth = 1;
+    // top and side
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + d, y0 - d); g.lineTo(x0 + w + d, y0 - d); g.lineTo(x0 + w, y0); g.closePath();
+    g.fillStyle = '#f6f6f2'; g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x0 + w, y0); g.lineTo(x0 + w + d, y0 - d); g.lineTo(x0 + w + d, y0 + h - d); g.lineTo(x0 + w, y0 + h); g.closePath();
+    g.fillStyle = '#d6d5cd'; g.fill(); g.stroke();
+    // front
+    g.fillStyle = '#fbfbf8'; g.fillRect(x0, y0, w, h);
+    g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip();
+    // red wave band
+    g.beginPath(); g.moveTo(x0, y0 + h * .40); wave(g, x0, y0 + h * .40, w, 5, 0);
+    g.lineTo(x0 + w, y0 + h * .64); for (let i = w; i >= 0; i -= 2) g.lineTo(x0 + i, y0 + h * .64 + Math.sin(i / w * Math.PI * 2) * 5);
+    g.closePath(); g.fillStyle = '#d4232a'; g.fill();
+    // blue wave lines
+    g.lineWidth = 6; g.strokeStyle = '#1f4fa8';
+    for (const f of [.31, .73]) { g.beginPath(); g.moveTo(x0, y0 + h * f); wave(g, x0, y0 + h * f, w, 5, 0); g.stroke(); }
+    g.restore();
+    g.lineWidth = 1; g.strokeStyle = '#555'; g.strokeRect(x0 + .5, y0 + .5, w - 1, h - 1);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#fff'; g.font = 'italic bold 28px Helvetica, Arial, sans-serif';
+    g.fillText('Brillo', x0 + w / 2, y0 + h * .52);
+    g.fillStyle = '#1f4fa8'; g.font = 'bold 12px Helvetica, Arial, sans-serif';
+    g.fillText('SOAP PADS', x0 + w / 2, y0 + h * .17);
+    g.fillStyle = '#d4232a'; g.font = 'bold 8px Helvetica, Arial, sans-serif';
+    g.fillText('24 GIANT SIZE PKGS', x0 + w / 2, y0 + h * .88);
+  }
+  const src = document.createElement('canvas'); src.width = src.height = S;
+  drawBox(src.getContext('2d'));
+
+  // the same bitmap, hung twice
+  const read = id => {
+    const g = $(id).getContext('2d', { willReadFrequently:true });
+    g.drawImage(src, 0, 0);
+    return g.getImageData(0, 0, S, S).data;
+  };
+  const A = read('a'), B = read('b');
+  let differ = 0; for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) differ++;
+  $('lBytes').textContent = differ + ' of ' + A.length.toLocaleString('en-US') +
+    (differ ? '  (your browser added anti-fingerprinting noise)' : '');
+
+  // features: 16×16 mean luminance in [0,1], read from the canvases themselves
+  function features(px) {
+    const x = new Float64Array(D);
+    for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) {
+      const i = (y * S + xx) * 4;
+      x[((y / CELL) | 0) * N + ((xx / CELL) | 0)] += (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+    }
+    for (let k = 0; k < D; k++) x[k] /= CELL * CELL;
+    return x;
+  }
+  const xa = features(A), xb = features(B);
+  let sq = 1; for (let k = 0; k < D; k++) sq += (xa[k] * xa[k] + xb[k] * xb[k]) / 2;
+  const LR = 0.16 / sq;          // pixel weights + bias
+  const LRC = 1.0;               // the institution's single weight
+
+  // ---- the critic -------------------------------------------------------------
+  const u32 = new Uint32Array(2);
+  function gauss() {
+    crypto.getRandomValues(u32);
+    const u = (u32[0] + 1) / 4294967297, v = u32[1] / 4294967296;
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  let w, b, wc, step, hist;
+  function newCritic() {
+    w = new Float64Array(D); for (let k = 0; k < D; k++) w[k] = gauss() * 0.16;
+    b = gauss() * 0.5; wc = 0; step = 0; hist = [];
+  }
+  const sig = z => 1 / (1 + Math.exp(-z));
+  const world = $('world');
+  function logits() {
+    const c = world.checked ? 1 : 0;
+    let za = b, zb = b;
+    for (let k = 0; k < D; k++) { za += w[k] * xa[k]; zb += w[k] * xb[k]; }
+    return [za + wc * c, zb];  // c₁ = 1 (gallery), c₂ = 0 (stockroom)
+  }
+  function loss(za, zb) {
+    // mean binary cross-entropy, written to stay exact near 0 and 1
+    const lp = z => z > 0 ? Math.log1p(Math.exp(-z)) : -z + Math.log1p(Math.exp(z));
+    return (lp(za) + lp(-zb)) / 2;
+  }
+  function train() {
+    const [za, zb] = logits();
+    const ga = (sig(za) - 1) / 2, gb = sig(zb) / 2;
+    for (let k = 0; k < D; k++) w[k] -= LR * (ga * xa[k] + gb * xb[k]);
+    b -= LR * (ga + gb);
+    if (world.checked) wc -= LRC * ga;
+    step++;
+  }
+
+  // ---- display ------------------------------------------------------------------
+  const chart = $('chart'), cg = chart.getContext('2d');
+  function fit() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    chart.width = chart.clientWidth * r; chart.height = chart.clientHeight * r;
+  }
+  fit(); addEventListener('resize', fit);
+  function plot() {
+    const W = chart.width, H = chart.height, top = Math.max(1.2, ...hist.slice(0, 1));
+    cg.clearRect(0, 0, W, H);
+    const y = v => H - 4 - (v / top) * (H - 10);
+    cg.setLineDash([4, 4]); cg.strokeStyle = '#a49c8c'; cg.lineWidth = 1;
+    cg.beginPath(); cg.moveTo(0, y(Math.LN2)); cg.lineTo(W, y(Math.LN2)); cg.stroke(); cg.setLineDash([]);
+    cg.fillStyle = '#77736b'; cg.font = `${Math.round(H / 10)}px ui-monospace, Menlo, monospace`;
+    cg.fillText('ln 2', 4, y(Math.LN2) - 4);
+    const n = hist.length, span = Math.max(n, 600);
+    cg.strokeStyle = '#1b1b1b'; cg.lineWidth = 1.5; cg.beginPath();
+    for (let i = 0; i < n; i++) { const X = i / span * W; i ? cg.lineTo(X, y(hist[i])) : cg.moveTo(X, y(hist[i])); }
+    cg.stroke();
+  }
+  function frame() {
+    for (let i = 0; i < 2; i++) train();
+    const [za, zb] = logits(), L = loss(za, zb), pa = sig(za), pb = sig(zb);
+    hist.push(L); if (hist.length > 4000) hist.splice(0, hist.length - 4000);
+    let obj = 0; for (let k = 0; k < D; k++) obj += w[k] * (xa[k] - xb[k]);
+    const inst = world.checked ? wc : 0;
+
+    $('pa').textContent = 'P(art) = ' + pa.toFixed(6);
+    $('pb').textContent = 'P(art) = ' + pb.toFixed(6);
+    $('va').textContent = 'appraisal: P(art) × ' + usd.format(PRICE) + ' = ' + usd.format(pa * PRICE);
+    $('vb').textContent = 'appraisal: P(art) × ' + usd.format(PRICE) + ' = ' + usd.format(pb * PRICE);
+    $('dotA').style.visibility = pa > 0.99 ? 'visible' : 'hidden';
+    $('lStep').textContent = step.toLocaleString('en-US');
+    $('lLoss').textContent = L.toFixed(16);
+    const gap = Math.abs(L - Math.LN2);
+    $('lGap').textContent = gap === 0 ? '0 (exactly)' : gap.toExponential(3);
+    $('lObj').textContent = obj === 0 ? '0 (exactly)' : obj.toExponential(3);
+    $('lInst').textContent = world.checked ? inst.toFixed(6) : 'not admitted';
+    $('lCritic').textContent = world.checked ? 'one neuron: 256 pixel weights + bias + 1 invisible input'
+                                             : 'one neuron: 256 pixel weights + bias';
+
+    let v;
+    if (!world.checked) {
+      v = gap < 1e-12
+        ? 'Verdict: both boxes are exactly 50% art. The critic has learned what the eye can learn.'
+        : 'The critic is looking. Whatever it believed at birth, it is unlearning it.';
+    } else {
+      const share = Math.abs(obj) + Math.abs(inst);
+      const pct = share ? (100 * Math.abs(inst) / share) : 0;
+      v = pa > 0.9
+        ? `Verdict: the one in the gallery is art. Owed to the object: ${(100 - pct).toFixed(3)}%. Owed to where it stands: ${pct.toFixed(3)}%.`
+        : 'The critic has been told where each box stands. It is learning quickly.';
+    }
+    $('verdict').textContent = v;
+    plot();
+    requestAnimationFrame(frame);
+  }
+
+  $('reset').addEventListener('click', newCritic);
+  world.addEventListener('change', () => { hist.length = 0; if (!world.checked) wc = 0; });
+  newCritic();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
