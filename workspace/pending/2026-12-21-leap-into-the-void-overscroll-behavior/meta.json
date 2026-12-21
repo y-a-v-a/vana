@@ -1,0 +1,16 @@
+{
+  "title": "Leap into the Void (overscroll-behavior)",
+  "summary": "Pull the page past its edge and the browser's patented elastic net catches you; edit the net out with one CSS property and the void vanishes with it: no net, no void.",
+  "mechanism": "Vendor-drawn elastic overscroll (the bounce) toggled by CSS overscroll-behavior:auto/none, with passive wheel/touch/scroll listeners logging leaps, the measurable fall depth (negative scrollY where the engine discloses it), and an always-complete 'returned n of n'; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Yves Klein, Le Saut dans le vide (Leap into the Void), 1960",
+    "Harry Shunk & János Kender, the photomontage for Dimanche, 27 November 1960",
+    "US Patent 7,469,381 (the 'bounce' / rubber-band overscroll), Apple v. Samsung (2012)",
+    "W3C CSS Overscroll Behavior Module (overscroll-behavior)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Le Vide (Reserved, Unused) (2026)",
+    "y-a-v-a, Inside the White Cube (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
