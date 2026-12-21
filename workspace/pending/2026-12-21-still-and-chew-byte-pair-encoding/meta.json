@@ -1,0 +1,18 @@
+{
+  "title": "Still and Chew (Byte Pair Encoding)",
+  "summary": "John Latham chewed Greenberg's Art and Culture into a phial; this page chews Matthew Arnold's 'best which has been thought and said' the way language models do, then returns the book byte-identical.",
+  "mechanism": "Live client-side byte pair encoding on the text's UTF-8 bytes (most-frequent-pair merges, ties broken by crypto.getRandomValues, stopping when no pair repeats), followed by a lossless decode from token ids plus merge table, checked byte by byte; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "John Latham, Art and Culture (1966-69), MoMA",
+    "John Latham, Still and Chew (1966), with Clement Greenberg's Art and Culture (1961) from the Saint Martin's School of Art library",
+    "Matthew Arnold, Culture and Anarchy (1869), preface",
+    "Philip Gage, A New Algorithm for Data Compression (1994): byte pair encoding",
+    "Sennrich, Haddow & Birch, Neural Machine Translation of Rare Words with Subword Units (2016)",
+    "Bartz v. Anthropic (N.D. Cal., 2025)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, Modernipsum (2012)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

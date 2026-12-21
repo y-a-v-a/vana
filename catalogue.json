@@ -1918,5 +1918,13 @@
     "source": "Alighiero Boetti, Mappa (1971-1994); Alighiero Boetti, statement on Mappa: 'the world is made as it is and I did not draw it; the flags are what they are and I did not design them'; Marcel Duchamp / the readymade; Unicode regional indicator symbols and the Unicode CLDR (Common Locale Data Repository); y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026); y-a-v-a, Tir (U+1F52B PISTOL) (2026)",
     "mechanism": "Regional indicator symbol pairs (U+1F1E6–U+1F1FF) placed by centroid, with canvas measureText testing whether the system emoji font fused each into a flag, Intl.DisplayNames naming each region in navigator.languages (live on languagechange), and a per-visit crypto.getRandomValues sea colour; CSP default-src 'none', RAM only.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-21-still-and-chew-byte-pair-encoding",
+    "title": "Still and Chew (Byte Pair Encoding)",
+    "year": 2026,
+    "source": "John Latham, Art and Culture (1966-69), MoMA; John Latham, Still and Chew (1966), with Clement Greenberg's Art and Culture (1961) from the Saint Martin's School of Art library; Matthew Arnold, Culture and Anarchy (1869), preface; Philip Gage, A New Algorithm for Data Compression (1994): byte pair encoding; Sennrich, Haddow & Birch, Neural Machine Translation of Rare Words with Subword Units (2016); Bartz v. Anthropic (N.D. Cal., 2025); Kenneth Martin, Chance and Order; y-a-v-a, Modernipsum (2012); y-a-v-a, Images That Never Were (2025)",
+    "mechanism": "Live client-side byte pair encoding on the text's UTF-8 bytes (most-frequent-pair merges, ties broken by crypto.getRandomValues, stopping when no pair repeats), followed by a lossless decode from token ids plus merge table, checked byte by byte; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

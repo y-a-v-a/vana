@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Still and Chew (Byte Pair Encoding) — y-a-v-a</title>
+<style>
+  :root { --paper:#f3efe6; --ink:#1f1d1a; --mute:#7a7368; --g0:#f4d3db; --g1:#e8b2c0; --edge:#b03a5b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.5 Georgia, "Times New Roman", serif; padding:clamp(1rem,4vw,3rem); max-width:52rem; margin:auto; }
+  h1 { font-weight:normal; font-size:clamp(1.4rem,3.4vw,2rem); margin:0 0 .2rem; }
+  .after { color:var(--mute); margin:0 0 1.6rem; font-style:italic; }
+  .book { font:clamp(14px,2.1vw,17px)/1.95 ui-monospace, Menlo, Consolas, monospace; white-space:pre-wrap; word-break:break-word;
+          padding:1.2rem 1.3rem; background:#fbf9f4; border:1px solid #d9d2c4; min-height:9rem; }
+  .t { border-radius:.4em; padding:.12em 0; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .t:nth-child(odd) { background:var(--g0); } .t:nth-child(even) { background:var(--g1); }
+  .t.new { box-shadow:0 0 0 1px var(--edge); }
+  .stats { font:13px/1.6 ui-monospace, Menlo, Consolas, monospace; color:var(--mute); margin:.6rem 0 1.4rem; }
+  .stats b { color:var(--ink); font-weight:normal; }
+  .row { display:flex; gap:1.2rem; flex-wrap:wrap; }
+  .col { flex:1 1 18rem; min-width:0; }
+  h2 { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; font-weight:normal; color:var(--mute); margin:0 0 .4rem; }
+  .vial { font:11px/1.45 ui-monospace, Menlo, Consolas, monospace; height:11rem; overflow:auto; background:#fbf9f4; border:1px solid #d9d2c4; padding:.6rem .7rem; color:#5d564c; word-break:break-all; }
+  ol.vial { margin:0; list-style:none; }
+  ol.vial li { white-space:pre; }
+  button { font:inherit; font-size:.95rem; background:var(--ink); color:var(--paper); border:0; padding:.55rem 1rem; cursor:pointer; margin:1.2rem .5rem 0 0; }
+  button:disabled { opacity:.3; cursor:default; }
+  button.quiet { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  .slip { margin-top:1rem; padding:.9rem 1rem; border-left:3px solid var(--edge); background:#fbf9f4; display:none; }
+  .slip.on { display:block; }
+  .label { margin-top:2.4rem; font-size:.9rem; border-top:1px solid #d9d2c4; padding-top:1rem; }
+  .label p { margin:.15rem 0; }
+  .note { color:var(--mute); font-size:.88rem; margin-top:1.4rem; }
+  footer { margin-top:2rem; font-size:.78rem; color:var(--mute); }
+</style>
+</head>
+<body>
+<h1>Still and Chew (Byte Pair Encoding)</h1>
+<p class="after">after John Latham, <cite>Art and Culture</cite>, 1966–69</p>
+
+<div id="book" class="book" aria-live="off"></div>
+<div id="stats" class="stats"></div>
+
+<div class="row">
+  <div class="col">
+    <h2>The phial — what the reader keeps</h2>
+    <div id="phial" class="vial" title="token ids"></div>
+  </div>
+  <div class="col">
+    <h2>The recipe — one merge per bite</h2>
+    <ol id="recipe" class="vial"></ol>
+  </div>
+</div>
+
+<button id="ret" disabled>Return the book to the library</button>
+<button id="again" class="quiet">Chew again</button>
+
+<div id="slip" class="slip" role="status"></div>
+
+<p class="note">In 1966 John Latham borrowed Clement Greenberg’s <cite>Art and Culture</cite> from the Saint Martin’s School of Art library, had its pages chewed by friends and students, and distilled the result. When the library asked for the book back, he handed in a phial. His teaching job ended soon after.<br><br>
+Language models do not read books either; they chew them first. Byte pair encoding finds the pair of symbols that occurs most often, merges it into one lump, and repeats until nothing occurs twice. Order decides which pair is most frequent; chance breaks the ties, so no two visitors chew alike.</p>
+
+<div class="label">
+  <p><b>y-a-v-a</b>, <i>Still and Chew (Byte Pair Encoding)</i>, 2026</p>
+  <p>Medium: Matthew Arnold, preface to <cite>Culture and Anarchy</cite> (1869), chewed by byte pair encoding (Gage 1994; Sennrich, Haddow &amp; Birch 2016) in your browser’s JavaScript engine</p>
+  <p>Dimensions: <span id="dim">—</span></p>
+  <p>Restitution: $0.00 (public domain)</p>
+</div>
+
+<footer>
+  © y-a-v-a, licensed <b>CC BY-SA 4.0</b>. After John Latham, <cite>Art and Culture</cite> (1966–69, collection MoMA, New York). Text: Matthew Arnold, <cite>Culture and Anarchy</cite> (1869), public domain.
+  No cookies, no tracking, no storage, no network: the chewing happens in this tab and is forgotten on reload. An AI-generated candidate work.
+</footer>
+
+<script>
+(() => {
+  const BOOK = "The whole scope of the essay is to recommend culture as the great help out of our present difficulties; culture being a pursuit of our total perfection by means of getting to know, on all the matters which most concern us, the best which has been thought and said in the world, and, through this knowledge, turning a stream of fresh and free thought upon our stock notions and habits, which we now follow staunchly but mechanically, vainly imagining that there is a virtue in following them staunchly which makes up for the mischief of following them mechanically.";
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const SRC = enc.encode(BOOK);
+  const $ = id => document.getElementById(id);
+  const bookEl = $('book'), statsEl = $('stats'), phialEl = $('phial'), recipeEl = $('recipe'),
+        retBtn = $('ret'), againBtn = $('again'), slipEl = $('slip'), dimEl = $('dim');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let ids, vocab, merges, timer = 0, lastId = -1;
+
+  const pick = n => { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; };
+  const show = bytes => dec.decode(bytes).replace(/ /g, '␣');
+
+  function reset() {
+    clearTimeout(timer);
+    ids = Array.from(SRC);
+    vocab = []; for (let i = 0; i < 256; i++) vocab.push(Uint8Array.of(i));
+    merges = []; lastId = -1;
+    recipeEl.textContent = '';
+    slipEl.className = 'slip'; slipEl.textContent = '';
+    retBtn.disabled = true;
+    render(false);
+    timer = setTimeout(tick, calm ? 0 : 900);
+  }
+
+  // One bite: count every adjacent pair, merge the most frequent (ties by chance).
+  function bite() {
+    const counts = new Map(); let max = 0;
+    for (let i = 0; i < ids.length - 1; i++) {
+      const k = ids[i] * 65536 + ids[i + 1];
+      const c = (counts.get(k) || 0) + 1; counts.set(k, c);
+      if (c > max) max = c;
+    }
+    if (max < 2) return false;
+    const ties = []; for (const [k, c] of counts) if (c === max) ties.push(k);
+    const k = ties[pick(ties.length)], a = Math.floor(k / 65536), b = k % 65536;
+    const id = vocab.length, A = vocab[a], B = vocab[b];
+    const bytes = new Uint8Array(A.length + B.length); bytes.set(A); bytes.set(B, A.length);
+    vocab.push(bytes);
+    merges.push([a, b, id, max, ties.length]);
+    const out = [];
+    for (let i = 0; i < ids.length; i++) {
+      if (i < ids.length - 1 && ids[i] === a && ids[i + 1] === b) { out.push(id); i++; }
+      else out.push(ids[i]);
+    }
+    ids = out; lastId = id;
+    const li = document.createElement('li');
+    li.textContent = `${String(merges.length).padStart(3)}  ${show(A)} + ${show(B)} → ${show(bytes)}   ×${max}` + (ties.length > 1 ? `  (1 of ${ties.length} tied)` : '');
+    recipeEl.prepend(li);
+    return true;
+  }
+
+  function tick() {
+    if (calm) { while (bite()); lastId = -1; render(true); return; }
+    if (bite()) { render(false); timer = setTimeout(tick, 170); }
+    else { lastId = -1; render(true); }
+  }
+
+  function render(stilled) {
+    const frag = document.createDocumentFragment();
+    for (const id of ids) {
+      const s = document.createElement('span');
+      s.className = 't' + (id === lastId ? ' new' : '');
+      s.textContent = dec.decode(vocab[id]);
+      frag.appendChild(s);
+    }
+    bookEl.replaceChildren(frag);
+    phialEl.textContent = ids.join(' ');
+    const pct = (100 * ids.length / SRC.length).toFixed(1);
+    statsEl.innerHTML = `bytes <b>${SRC.length}</b> · tokens <b>${ids.length}</b> · merges <b>${merges.length}</b> · chewed to <b>${pct}%</b>` +
+      (stilled ? ` · <b>stilled</b>: no pair occurs twice` : ` · chewing…`);
+    dimEl.textContent = `${ids.length} tokens + ${merges.length} merges (from ${SRC.length} bytes)`;
+    retBtn.disabled = !stilled;
+  }
+
+  // Return: rebuild the book from the phial (token ids) and the recipe (vocab) alone.
+  retBtn.addEventListener('click', () => {
+    const parts = ids.map(id => vocab[id]);
+    const total = parts.reduce((n, p) => n + p.length, 0);
+    const out = new Uint8Array(total); let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    let same = out.length === SRC.length;
+    for (let i = 0; same && i < out.length; i++) if (out[i] !== SRC[i]) same = false;
+    bookEl.textContent = dec.decode(out);
+    statsEl.innerHTML = `returned <b>${out.length}</b> of <b>${SRC.length}</b> bytes · ${same ? '<b>byte-identical</b>' : '<b>damaged</b>'}`;
+    slipEl.innerHTML = same
+      ? `Library slip: <i>received in good condition.</i><br>Latham’s phial could not be read back. This one could, to the last byte: ${ids.length} integers and a ${merges.length}-step recipe were the whole book all along. The chewing was lossless.<br><br>Your services are still required.`
+      : `Library slip: <i>received damaged.</i> Your services are no longer required.`;
+    slipEl.className = 'slip on';
+    retBtn.disabled = true;
+  });
+
+  againBtn.addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

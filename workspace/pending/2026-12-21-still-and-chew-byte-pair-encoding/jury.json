@@ -1,0 +1,53 @@
+{
+  "work_id": "2026-12-21-still-and-chew-byte-pair-encoding",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "The tokenizer is a found object the catalogue lacks: no prior work uses BPE as material, and the nearest neighbours (Aesthetic Measure’s deflate, Character Limit’s counters) measure text rather than ingest it. A live per-visit merge sequence with chance-broken ties is something only a browser/AI process can do. It earns the extra point, though it stays inside the familiar ‘browser primitive as readymade’ template rather than opening a new location.",
+    "nuance": "The merges are the chewing, so concept and execution are the same object, and the lossless return quietly argues against ‘transformative’ ingestion. However, the on-page note paragraph retells the Latham anecdote and explains BPE and the chance/order tie-break, so the page explains its own joke. The ‘language models chew like this’ claim also glosses over the fact that the merge table is learned from this one text rather than taken from a real model’s vocabulary.",
+    "narrative": "It answers Latham’s Art and Culture directly by reversing its outcome: the phial is readable and the job is kept. The chance/order axis is legibly enacted, with order picking the most frequent pair and crypto chance breaking ties while every chew returns the same bytes. It also links credibly to Modernipsum as discourse-machinery.",
+    "craft": "The build is clean, self-contained and CSP-locked, with a sensible reduced-motion path. It carries slightly more than needed: the explanatory note, and a ‘damaged’ branch that the lossless algorithm can never trigger, which is a fallback written for show.",
+    "wit": "The library slip’s ‘Your services are still required’ is a good reversal of Latham’s dismissal, and the pink-gum tokens give a surface visual. But the punchline only lands once the viewer has read the on-page anecdote, so the joke lands once and leans on the label."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "John Latham, Art and Culture (1966-69), MoMA",
+    "John Latham, Still and Chew (1966)",
+    "Clement Greenberg, Art and Culture (1961)",
+    "Matthew Arnold, Culture and Anarchy (1869)",
+    "Philip Gage, byte pair encoding (1994)",
+    "Sennrich, Haddow & Birch (2016)",
+    "Bartz v. Anthropic (2025)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, Modernipsum (2012)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P10"
+  ],
+  "rationale": "Live byte pair encoding on Arnold’s ‘best which has been thought and said’, followed by a byte-identical return, is a genuine concept-equals-execution restaging of Latham’s chewed Greenberg for the tokenizer age. The work is fresh to the catalogue, and its chance/order engine is legible: random ties, identical output. It loses depth by explaining itself on the page. Its AI argument is also looser than claimed, because tokenisation is not training and the merge table is self-learned, not a model’s.",
+  "reservations": "The note paragraph functions as wall text, and the surface joke and the title depend on it. The Bartz point is somewhat sophistic, since lossless tokenisation says little about what training transforms. The P10 claim of interrogating the model is weak: no actual model or real vendor vocabulary is involved. The ‘damaged’ slip is dead code.",
+  "revision_suggestion": "Cut the explanatory note and let the anecdote live only in the wall label’s provenance line. Consider chewing the text with a real published tokenizer merge table (e.g. a GPT-2 vocab subset, bundled locally) instead of, or beside, the self-learned one. That would make it the model’s mouth rather than a textbook BPE, and the contrast between how the vendor chews and how the text chews itself becomes the interrogation.",
+  "jury_model": "claude-opus-5-5"
+}
