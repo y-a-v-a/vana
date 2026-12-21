@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>As If It Were a Property (text-wrap: pretty) — y-a-v-a</title>
+<style>
+:root{color-scheme:light;--ink:#1b1a17;--paper:#f4f1ea;--red:#b3261e;--mute:#7a746b}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:clamp(18px,2.2vw,26px)/1.45 Georgia,"Times New Roman",serif;padding:9vh 6vw 6vh}
+main{max-width:30em;margin:0 auto}
+.text p{margin:0 0 .9em}
+.text .t{hyphens:manual}
+.text.written .t{text-wrap:wrap}
+.text.pretty .t{text-wrap:pretty}
+.text.pretty .moved{text-decoration:underline 2px var(--red);text-underline-offset:.24em;text-decoration-skip-ink:none}
+.cite{font-size:.6em;color:var(--mute);margin:-.35em 0 2em !important;letter-spacing:.01em}
+.cite i{font-style:italic}
+.panel{margin-top:2.6em;padding-top:1em;border-top:1px solid #d8d2c6;font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#3d3a35}
+.panel dl{display:grid;grid-template-columns:max-content 1fr;gap:.15em 1.4em;margin:0 0 1em}
+.panel dt{color:var(--mute)}
+.panel dd{margin:0}
+.verdict{font:italic 15px/1.5 Georgia,serif;color:var(--ink);margin:0 0 1em}
+button{font:12.5px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:.45em .9em;cursor:pointer;border-radius:0}
+button:hover{background:var(--ink);color:var(--paper)}
+footer{margin-top:3em;font:11px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <article id="text" class="text pretty">
+    <p class="t">Whoever calls a thing beautiful does not mean merely that it pleases him. He demands the same pleasure of everyone else, and so he speaks of beauty as if it were a property of the thing.</p>
+    <p class="cite">after Immanuel Kant, <i>Critique of the Power of Judgment</i>, §7 (1790)</p>
+    <p class="t">This page has exactly one such property. It is called text-wrap and its value is pretty. Nobody here decided what pretty means. The specification leaves that to your browser, which has read these lines, found some of them wanting, and moved the words it did not like.</p>
+    <p class="t">It did not ask. It does not explain. It simply assumes that you agree, which is what taste has always done.</p>
+    <p class="t">Resize the window and taste changes its mind.</p>
+  </article>
+
+  <section class="panel" aria-live="polite">
+    <p class="verdict" id="verdict">Judging…</p>
+    <dl>
+      <dt>CSS.supports(pretty)</dt><dd id="sup">–</dd>
+      <dt>computed value</dt><dd id="cv">–</dd>
+      <dt>judged at</dt><dd id="w">–</dd>
+      <dt>lines, as written</dt><dd id="la">–</dd>
+      <dt>lines, pretty</dt><dd id="lb">–</dd>
+      <dt>orphans, as written</dt><dd id="oa">–</dd>
+      <dt>orphans, pretty</dt><dd id="ob">–</dd>
+      <dt>words relocated</dt><dd id="mv">–</dd>
+      <dt>reasons given</dt><dd>0</dd>
+    </dl>
+    <button id="toggle" type="button" aria-pressed="true">show as written</button>
+  </section>
+
+  <footer>
+    <p><b>As If It Were a Property (text-wrap: pretty)</b>, 2026. y-a-v-a.<br>
+    Medium: one CSS declaration; the reader's layout engine; red pencil.<br>
+    After Immanuel Kant, <i>Critique of the Power of Judgment</i> (1790), §7–8. CSS Text Module Level 4, <code>text-wrap-style: pretty</code> (W3C).<br>
+    Licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). No cookies, no tracking, no network requests, nothing stored.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const art = document.getElementById('text');
+  const ps = [...art.querySelectorAll('p.t')];
+  const $ = id => document.getElementById(id);
+  const supported = (window.CSS && CSS.supports) ?
+    (CSS.supports('text-wrap', 'pretty') || CSS.supports('text-wrap-style', 'pretty')) : false;
+
+  // Each word in its own inline span: line-breaking is untouched, but now measurable.
+  const words = ps.map(p => {
+    const raw = p.textContent.trim().split(/\s+/);
+    p.textContent = '';
+    return raw.map((w, i) => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      p.append(s);
+      if (i < raw.length - 1) p.append(' ');
+      return s;
+    });
+  });
+
+  // Line index of every word, per paragraph, under the current text-wrap.
+  function lines() {
+    return words.map(ws => {
+      let idx = 0, prev = null;
+      return ws.map(s => {
+        const r = s.getClientRects()[0];
+        const top = r ? r.top : 0;
+        if (prev !== null && top - prev > 4) { idx++; prev = top; }
+        if (prev === null) prev = top;
+        return idx;
+      });
+    });
+  }
+  const count = L => L.reduce((n, p) => n + (p.length ? p[p.length - 1] + 1 : 0), 0);
+  const orphans = L => L.filter(p => p.length > 1 && p[p.length - 1] !== p[p.length - 2]).length;
+
+  function measure() {
+    const view = art.className;
+    art.className = 'text written';
+    const a = lines();
+    art.className = 'text pretty';
+    const b = lines();
+    const cs = getComputedStyle(ps[0]);
+    const computed = cs.textWrapStyle || cs.textWrap || '(not reported)';
+    art.className = view;
+
+    const moved = [];
+    words.forEach((ws, i) => ws.forEach((s, j) => {
+      const m = a[i][j] !== b[i][j];
+      s.classList.toggle('moved', m);
+      if (m) moved.push(s.textContent.replace(/[.,;:!?]+$/, ''));
+    }));
+
+    $('sup').textContent = String(supported);
+    $('cv').textContent = computed;
+    $('w').textContent = Math.round(art.getBoundingClientRect().width) + ' CSS px column';
+    $('la').textContent = count(a);
+    $('lb').textContent = count(b);
+    $('oa').textContent = orphans(a);
+    $('ob').textContent = orphans(b);
+    $('mv').textContent = moved.length ? moved.length + ' (' + moved.map(w => '“' + w + '”').join(', ') + ')' : '0';
+
+    let v;
+    if (!supported) {
+      v = 'Your browser does not support pretty. It declines to judge, so every line stands exactly as written. Some would call that integrity.';
+    } else if (!moved.length) {
+      v = 'At this width your browser finds nothing to improve. Resize the window and ask again.';
+    } else {
+      v = 'Your browser found ' + moved.length + ' word' + (moved.length === 1 ? '' : 's') +
+          ' out of place and moved ' + (moved.length === 1 ? 'it' : 'them') + '. It did not ask.';
+    }
+    $('verdict').textContent = v;
+  }
+
+  const btn = $('toggle');
+  btn.addEventListener('click', () => {
+    const pretty = art.classList.contains('pretty');
+    art.className = pretty ? 'text written' : 'text pretty';
+    btn.textContent = pretty ? 'make it pretty' : 'show as written';
+    btn.setAttribute('aria-pressed', String(!pretty));
+  });
+
+  let raf = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); });
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-21-as-if-it-were-a-property-text-wrap-pretty",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "text-wrap: pretty is a fresh found-object, an undefined aesthetic keyword delegated to the vendor, but the pairing of layout engine and unauthored typographic change has already been used in Rivers, Indivisible, Non-finito and Silencio, and the vendor-as-judge idea in Balance des Peintres, so the found-object is new while the move is familiar.",
+    "nuance": "Concept equals execution: one declared keyword, and the engine's own relocations are the red-pencilled marks. But the article body explains the joke on the page (‘Nobody here decided what pretty means… moved the words it did not like… which is what taste has always done’), so the surface works as self-commentary rather than restrained double-coding.",
+    "narrative": "It explicitly answers Balance des Peintres (the browser moves from drawing grades to making the aesthetic judgment) and Rivers, and claims the order pole with uncontrollable variance. The Duchamp ‘visual indifference’ reversal lives only in the motivation, not on the page, so the lineage is stated more than enacted, in a typographic sub-series that is already crowded.",
+    "craft": "The single-pass class swap with per-word getClientRects is clean and correct, and the unsupported-browser fallback is graceful. The nine-row ledger, cite line and verdict sentences are somewhat more apparatus than the thought needs.",
+    "wit": "The red editor's underline marking what the browser silently ‘fixed’, plus ‘reasons given: 0’ and the ‘make it pretty’ button, lands as a client-request gag on the surface. It lands again on the Kantian reading of taste as an unexplained universal demand."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Immanuel Kant, Critique of the Power of Judgment (1790), §7-8",
+    "Marcel Duchamp, Apropos of Readymades (1961)",
+    "W3C CSS Text Module Level 4, text-wrap-style: pretty",
+    "y-a-v-a, Rivers (2026)",
+    "y-a-v-a, Balance des Peintres (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight, honest piece. The vendor-defined heuristic behind a CSS keyword literally named ‘pretty’ becomes the found object, and the browser's unexplained relocations are made visible as editorial marks, so mechanism and Kantian argument coincide. It passes all gates. It is, however, another entry in an already saturated source-versus-render typographic line, and its own text spells out the joke it should let the red marks carry.",
+  "reservations": "Heavy overlap in kind with Rivers, Indivisible, Non-finito and Balance des Peintres. The paragraphs on the page explain the concept (taste as assumption without reasons), which weakens P7. The Duchamp indifference reading, arguably the sharper twist, is absent from the page. In engines where pretty only adjusts the last few lines, the visible effect may be one or two words or none, which makes the work fragile at many widths.",
+  "revision_suggestion": "Replace the self-explaining paragraphs with a neutral or found text, for example Kant's sentence alone or a readymade passage, so that only the red underlines and the ‘reasons given: 0’ line argue the point. Consider enacting the Duchamp reversal by offering text-wrap: balance or stable beside pretty as rival ‘tastes’ of the same engine, so the work stages competing judgments rather than one judgment.",
+  "jury_model": "claude-opus-5-5"
+}

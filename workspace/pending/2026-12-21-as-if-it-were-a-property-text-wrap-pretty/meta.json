@@ -1,0 +1,14 @@
+{
+  "title": "As If It Were a Property (text-wrap: pretty)",
+  "summary": "A text that declares one CSS property, text-wrap: pretty, and lets the reader's browser decide what is beautiful, then red-pencils every word the vendor moved without giving a reason.",
+  "mechanism": "CSS text-wrap: pretty (vendor-defined line-break heuristic) measured against text-wrap: wrap in one synchronous layout pass via per-word getClientRects; relocated words underlined, orphans and computed value reported live, re-judged on resize; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Immanuel Kant, Critique of the Power of Judgment (1790), §7-8: beauty spoken of 'as if it were a property of the thing'",
+    "Marcel Duchamp, Apropos of Readymades (1961): choice by 'visual indifference', 'a total absence of good or bad taste'",
+    "W3C CSS Text Module Level 4, text-wrap-style: pretty",
+    "y-a-v-a, Rivers (2026)",
+    "y-a-v-a, Balance des Peintres (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

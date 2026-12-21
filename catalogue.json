@@ -1950,5 +1950,13 @@
     "source": "Andy Warhol, Brillo Box (1964), Stable Gallery, New York; James Harvey, Brillo shipping carton design (1961); Arthur C. Danto, The Artworld (1964); Arthur C. Danto, The Transfiguration of the Commonplace (1981); George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Frank Rosenblatt, the Perceptron (1958); Andy Warhol, Brillo Box (3¢ Off), Christie's New York, November 2010, $3,050,500; AI aesthetic predictors / learned-taste dataset filtering; Kenneth Martin, Chance and Order; y-a-v-a, But is it art? (2025)",
     "mechanism": "In-browser logistic-regression gradient descent on canvas getImageData features of the same bitmap drawn twice (crypto.getRandomValues init per visit), with live loss vs ln 2, a computed w·(x1 − x2) = 0, and an optional unrendered context input; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-as-if-it-were-a-property-text-wrap-pretty",
+    "title": "As If It Were a Property (text-wrap: pretty)",
+    "year": 2026,
+    "source": "Immanuel Kant, Critique of the Power of Judgment (1790), §7-8: beauty spoken of 'as if it were a property of the thing'; Marcel Duchamp, Apropos of Readymades (1961): choice by 'visual indifference', 'a total absence of good or bad taste'; W3C CSS Text Module Level 4, text-wrap-style: pretty; y-a-v-a, Rivers (2026); y-a-v-a, Balance des Peintres (2026)",
+    "mechanism": "CSS text-wrap: pretty (vendor-defined line-break heuristic) measured against text-wrap: wrap in one synchronous layout pass via per-word getClientRects; relocated words underlined, orphans and computed value reported live, re-judged on resize; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]
