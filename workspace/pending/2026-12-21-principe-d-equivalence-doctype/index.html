@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Principe d'équivalence (&lt;!DOCTYPE&gt;) — y-a-v-a, after Robert Filliou</title>
+<style>
+  :root { --wall:#ecebe6; --ink:#1b1b1a; --dim:#77756f; --rule:#cfcdc6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--wall); color:var(--ink);
+    font:15px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 32px; }
+  h1 { font-weight:normal; font-size:26px; margin:0 0 4px; letter-spacing:.01em; }
+  .sub { color:var(--dim); margin:0 0 28px; }
+  .lede { max-width:640px; margin:0 0 36px; }
+  .row { display:flex; flex-wrap:wrap; gap:28px; justify-content:space-between; }
+  .plinth { flex:1 1 260px; max-width:290px; }
+  code, pre, .mono { font:12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  .decl { min-height:3.2em; color:var(--dim); word-break:break-all; margin:0 0 8px; }
+  .decl b { color:var(--ink); font-weight:normal; }
+  .name { font:13px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.25em; margin:0 0 10px; }
+  iframe { display:block; width:100%; height:240px; border:0; background:#fff;
+    box-shadow:0 1px 0 var(--rule), 0 10px 24px -18px rgba(0,0,0,.35); }
+  dl { margin:12px 0 0; display:grid; grid-template-columns:auto 1fr; gap:2px 10px; }
+  dt { color:var(--dim); } dd { margin:0; }
+  .price { margin-top:10px; padding-top:8px; border-top:1px solid var(--rule); }
+  .verdict { margin:40px 0 0; max-width:680px; font-size:17px; }
+  details { margin:28px 0 0; }
+  summary { cursor:pointer; color:var(--dim); }
+  pre { white-space:pre-wrap; word-break:break-all; background:#f6f5f1; padding:12px; margin:8px 0 0; }
+  .foot { margin-top:28px; color:var(--dim); font-size:13px; max-width:680px; }
+  footer { margin-top:44px; padding-top:14px; border-top:1px solid var(--rule); color:var(--dim); font-size:13px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Principe d'équivalence (&lt;!DOCTYPE&gt;)</h1>
+  <p class="sub">y-a-v-a, 2026 — after Robert Filliou, <i>Principe d'équivalence: bien fait, mal fait, pas fait</i> (1968)</p>
+
+  <p class="lede">A red sock in a yellow box. The same body, byte for byte, is served three times.
+  Only the first line differs. Filliou held that the well made, the badly made and the not made are
+  equivalent. The browser has its own opinion, and three modes to express it.</p>
+
+  <div class="row" id="row"></div>
+
+  <p class="verdict" id="verdict">Waiting for the browser to judge…</p>
+
+  <details>
+    <summary id="bodysum">The identical body</summary>
+    <pre id="src"></pre>
+  </details>
+
+  <p class="foot" id="srcdocnote">Footnote: the HTML Standard forbids an iframe <code>srcdoc</code> document from
+  ever being in quirks mode. Hung that way, all three would have been declared well made by decree.
+  A control specimen with no declaration, hung via <code>srcdoc</code>, reports: <span class="mono" id="srcdocmode">…</span></p>
+
+  <footer>
+    <p><i>Principe d'équivalence (&lt;!DOCTYPE&gt;)</i>, 2026. y-a-v-a (yet another visual artist).
+    After Robert Filliou, <i>Principe d'équivalence: bien fait, mal fait, pas fait</i> (1968).
+    Medium: one HTML body, three document type declarations, the WHATWG quirks / limited-quirks / no-quirks modes.
+    AI-generated, DNA-validated.</p>
+    <p>Licensed <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    No cookies, no trackers, no storage, no network: the documents are made locally as blobs and revoked once hung.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // One red sock, drawn once, carried as data.
+  var SOCK = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 120" width="72" height="120">' +
+    '<path d="M24 2h30v70l8 12c8 12 4 26-10 30-9 3-18 0-26-4L8 102C0 97-1 86 6 80c5-4 12-6 18-8z" fill="#d1121b"/>' +
+    '<path d="M24 8h30M24 14h30M24 20h30" stroke="#fff" stroke-width="2" opacity=".55"/></svg>');
+
+  // The body. Written as it might have been in 1997: unitless lengths, hashless colours.
+  // It is the same string in all three documents.
+  var BODY =
+    '<div id="box" style="width:220;height:170;padding-top:25;margin:12 auto;background-color:ffd200">\n' +
+    '<table cellspacing="0" cellpadding="0" style="margin:0 auto;border-collapse:collapse"><tr>' +
+    '<td id="c" style="padding:0;background-color:#1b1b1a"><img id="s" alt="a red sock" width="72" height="120" src="' + SOCK + '"></td>' +
+    '</tr></table>\n</div>\n' +
+    '<script>addEventListener("load",function(){' +
+    'var g=function(i){return document.getElementById(i).getBoundingClientRect()},b=g("box"),c=g("c"),s=g("s");' +
+    'parent.postMessage({mode:document.compatMode,w:Math.round(b.width),h:Math.round(b.height),' +
+    'bg:getComputedStyle(document.getElementById("box")).backgroundColor,gap:Math.round((c.bottom-s.bottom)*100)/100},"*")});' +
+    '<\/script>\n';
+
+  var WORKS = [
+    { name: 'BIEN FAIT', decl: '<!DOCTYPE html>' },
+    { name: 'MAL FAIT',  decl: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">' },
+    { name: 'PAS FAIT',  decl: '' }
+  ];
+
+  var row = document.getElementById('row');
+  var results = [];
+  var frames = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  WORKS.forEach(function (w, i) {
+    var p = el('section', 'plinth');
+    var d = el('p', 'decl mono');
+    if (w.decl) { var b = el('b', null, w.decl); d.appendChild(b); }
+    else d.textContent = '(no first line)';
+    p.appendChild(d);
+    p.appendChild(el('p', 'name', w.name));
+
+    var f = document.createElement('iframe');
+    f.title = w.name + ': a red sock in a yellow box';
+    p.appendChild(f);
+
+    var dl = el('dl', 'mono');
+    w.out = {};
+    ['compatMode', 'mode', 'yellow box', 'under sock'].forEach(function (k) {
+      dl.appendChild(el('dt', null, k));
+      var dd = el('dd', null, '…');
+      dl.appendChild(dd);
+      w.out[k] = dd;
+    });
+    p.appendChild(dl);
+    p.appendChild(el('p', 'price mono', 'Price: equivalent'));
+    row.appendChild(p);
+
+    var html = (w.decl ? w.decl + '\n' : '') + BODY;
+    var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    f.addEventListener('load', function () { URL.revokeObjectURL(url); }, { once: true });
+    f.src = url;
+    frames[i] = f;
+  });
+
+  document.getElementById('src').textContent = BODY;
+  document.getElementById('bodysum').textContent =
+    'The identical body (' + new TextEncoder().encode(BODY).length + ' bytes, served three times)';
+
+  // A control specimen: no declaration, hung via srcdoc. Off-wall.
+  var ctl = document.createElement('iframe');
+  ctl.hidden = true;
+  ctl.srcdoc = BODY;
+  document.body.appendChild(ctl);
+
+  addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || typeof m.mode !== 'string') return;
+    if (e.source === ctl.contentWindow) {
+      document.getElementById('srcdocmode').textContent =
+        'document.compatMode = "' + m.mode + '"' + (m.mode === 'CSS1Compat' ? ' (well made, by decree)' : '');
+      return;
+    }
+    var i = frames.findIndex(function (f) { return f.contentWindow === e.source; });
+    if (i < 0) return;
+    var w = WORKS[i];
+    var boxed = m.bg !== 'rgba(0, 0, 0, 0)' && m.bg !== 'transparent';
+    var mode = m.mode === 'BackCompat' ? 'quirks'
+             : (m.gap > 0.5 ? 'no-quirks' : 'limited-quirks');
+    w.out.compatMode.textContent = '"' + m.mode + '"';
+    w.out.mode.textContent = mode + (mode === 'limited-quirks' ? ' (not admitted)' : '');
+    w.out['yellow box'].textContent = boxed ? m.w + ' × ' + m.h + ' px, made' : 'none (ffd200 refused)';
+    w.out['under sock'].textContent = m.gap > 0.5 ? m.gap + ' px of line, kept' : '0 px (gap forgiven)';
+    results[i] = { boxed: boxed, mode: mode, gap: m.gap };
+    if (results.filter(Boolean).length === 3) judge();
+  });
+
+  function judge() {
+    var modes = results.map(function (r) { return r.mode; });
+    var distinct = modes.filter(function (m, i) { return modes.indexOf(m) === i; }).length;
+    var boxedNames = WORKS.filter(function (w, i) { return results[i].boxed; })
+                          .map(function (w) { return w.name.toLowerCase(); });
+    var v = 'One body, three declarations, ' + distinct + ' rendering mode' + (distinct === 1 ? '' : 's') + '. ';
+    if (boxedNames.length === 1 && boxedNames[0] === 'pas fait') {
+      v += 'The yellow box exists only where nothing was declared. ';
+    } else if (boxedNames.length) {
+      v += 'The yellow box exists in: ' + boxedNames.join(', ') + '. ';
+    } else {
+      v += 'The yellow box exists nowhere. ';
+    }
+    v += 'Filliou: equivalent. This browser: ' +
+         (distinct === 1 ? 'equivalent, for once.' : 'not equivalent, but it renders them all anyway. Same price.');
+    document.getElementById('verdict').textContent = v;
+  }
+})();
+</script>
+</body>
+</html>

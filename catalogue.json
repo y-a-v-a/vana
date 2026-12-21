@@ -1926,5 +1926,13 @@
     "source": "John Latham, Art and Culture (1966-69), MoMA; John Latham, Still and Chew (1966), with Clement Greenberg's Art and Culture (1961) from the Saint Martin's School of Art library; Matthew Arnold, Culture and Anarchy (1869), preface; Philip Gage, A New Algorithm for Data Compression (1994): byte pair encoding; Sennrich, Haddow & Birch, Neural Machine Translation of Rare Words with Subword Units (2016); Bartz v. Anthropic (N.D. Cal., 2025); Kenneth Martin, Chance and Order; y-a-v-a, Modernipsum (2012); y-a-v-a, Images That Never Were (2025)",
     "mechanism": "Live client-side byte pair encoding on the text's UTF-8 bytes (most-frequent-pair merges, ties broken by crypto.getRandomValues, stopping when no pair repeats), followed by a lossless decode from token ids plus merge table, checked byte by byte; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-principe-d-equivalence-doctype",
+    "title": "Principe d'équivalence (<!DOCTYPE>)",
+    "year": 2026,
+    "source": "Robert Filliou, Principe d'équivalence: bien fait, mal fait, pas fait (1968); Marcel Duchamp / the readymade (nomination by declaration); WHATWG HTML Standard, the DOCTYPE and quirks / limited-quirks / no-quirks modes; WHATWG Quirks Mode Standard (unitless length, hashless hex colour, line height calculation quirks); Jon Postel, robustness principle (RFC 761, 1980); y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026); y-a-v-a, The Lamp of Memory (Restored on Parse) (2026)",
+    "mechanism": "Three local Blob-URL iframes differing only by DOCTYPE trigger WHATWG no-quirks / limited-quirks / quirks mode; each document reports document.compatMode, the unitless-length and hashless-colour quirks (box made or refused) and the line-height quirk (descender gap) to the parent via postMessage, with a srcdoc control proving srcdoc can never be quirks; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

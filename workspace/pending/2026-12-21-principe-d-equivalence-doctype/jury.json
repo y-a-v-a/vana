@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-21-principe-d-equivalence-doctype",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Browser rendering modes (quirks, limited-quirks, no-quirks), triggered only by a contentless DOCTYPE line, are a found object and mechanism the catalogue lacks, and only a browser could stage them. It stops short of 5 because 'the spec as jury' is now the catalogue's dominant ontology (Lamp of Memory, Statement of Esthetic Withdrawal, Refused to Apply Inline Style), so no new location is opened.",
+    "nuance": "Filliou's triad maps closely onto the spec's three regimes, and the declaration-as-label really is nomination moved into the parser. The inversion, where the undeclared ‘pas fait’ is the only one granted its box, is enacted by actual quirks rather than illustrated. The ‘Price: equivalent’ plinths carry P6 without comment. The verdict sentence spells out the inversion a little more than it needs to.",
+    "narrative": "It answers Statement of Esthetic Withdrawal and The Lamp of Memory by name and places itself legibly at the ‘order’ pole as legislated rule. It also turns Filliou's anti-market equivalence against the browser's tiers of judgement, but this extends the browser-as-curator line rather than adding a move the argument lacked.",
+    "craft": "The build is compact and correct on the spec points: the XHTML Transitional public id gives limited-quirks, hashless colours and unitless lengths work only in quirks, and srcdoc never enters quirks. Blobs are revoked and the CSP is tight. However, limited-quirks is inferred from a single img-in-cell descender measurement rather than attested directly, so the ‘(not admitted)’ label rests on a heuristic that could mislabel in an engine with different inline-image layout.",
+    "wit": "The surface gag lands: the one that made nothing gets the box. It lands again on re-reading, when document.compatMode reports the badly made work as CSS1Compat and the browser never admits that its middle tier exists."
+  },
+  "weighted_total": 39,
+  "verdict": "strong",
+  "references_named": [
+    "Robert Filliou, Principe d'équivalence: bien fait, mal fait, pas fait (1968)",
+    "Marcel Duchamp / the readymade (nomination by declaration)",
+    "WHATWG HTML Standard, DOCTYPE and quirks / limited-quirks / no-quirks modes",
+    "WHATWG Quirks Mode Standard",
+    "Jon Postel, robustness principle (RFC 761, 1980)",
+    "y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026)",
+    "y-a-v-a, The Lamp of Memory (Restored on Parse) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A well-chosen pairing: Filliou's three-tier equivalence is re-staged on the HTML Standard's three rendering modes, and the contentless DOCTYPE acts as the nominating label. The quirks it relies on are real and spec-accurate, and the inverted outcome (only the undeclared work gets its box) is produced by the engine rather than asserted. It sits firmly within the catalogue's browser-as-jury lineage, so it reads as a strong extension rather than a new chapter.",
+  "reservations": "Limited-quirks mode is detected indirectly through the descender gap, so the key ‘not admitted’ reveal depends on a layout heuristic rather than direct attestation. The verdict sentence and lede explain the inversion slightly more than P7 asks. The price label is static text rather than a mechanism. P4 is weak: the result is per-engine but the same on every visit.",
+  "revision_suggestion": "Attest limited-quirks with a second, independent probe, for example a known table-cell line-height case alongside the img gap, so the ‘not admitted’ claim is proven by measurement and not inferred. Trim the verdict to the bare readout and let the empty-handed box land without a narrated punchline.",
+  "jury_model": "claude-opus-5-5"
+}
