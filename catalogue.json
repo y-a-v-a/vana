@@ -1934,5 +1934,13 @@
     "source": "Robert Filliou, Principe d'équivalence: bien fait, mal fait, pas fait (1968); Marcel Duchamp / the readymade (nomination by declaration); WHATWG HTML Standard, the DOCTYPE and quirks / limited-quirks / no-quirks modes; WHATWG Quirks Mode Standard (unitless length, hashless hex colour, line height calculation quirks); Jon Postel, robustness principle (RFC 761, 1980); y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026); y-a-v-a, The Lamp of Memory (Restored on Parse) (2026)",
     "mechanism": "Three local Blob-URL iframes differing only by DOCTYPE trigger WHATWG no-quirks / limited-quirks / quirks mode; each document reports document.compatMode, the unitless-length and hashless-colour quirks (box made or refused) and the line-height quirk (descender gap) to the parent via postMessage, with a srcdoc control proving srcdoc can never be quirks; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-the-end-of-art-plaintext",
+    "title": "The End of Art (<plaintext>)",
+    "year": 2026,
+    "source": "G. W. F. Hegel, Lectures on Aesthetics (1820s): art as 'a thing of the past'; Arthur C. Danto, The End of Art (1984); Arthur C. Danto, The Artworld (1964); Andy Warhol, Brillo Box (1964); Art & Language, Art-Language vol. 1 no. 1 (1969); Joseph Kosuth, Art after Philosophy (1969); Joseph Kosuth, One and Three Chairs (1965); Lawrence Weiner, Declaration of Intent (1968); Zombie formalism (Walter Robinson, 2014); WHATWG HTML Standard, tokenization: PLAINTEXT state; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, But is it art? (2025)",
+    "mechanism": "DOMParser re-parses the timeline with a <plaintext> start tag inserted at the chosen point; the WHATWG tokenizer's PLAINTEXT state has no exit, so later works become raw text, </plaintext> is read as words, and the page's own closing tags stay on screen; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

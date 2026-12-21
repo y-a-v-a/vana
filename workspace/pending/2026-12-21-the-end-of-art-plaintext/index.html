@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; form-action 'none'">
+<title>The End of Art (&lt;plaintext&gt;) — y-a-v-a</title>
+<style>
+  :root { --ink:#151515; --paper:#f4f1ea; --dim:#77726a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font: 15px/1.5 Georgia, "Times New Roman", serif; }
+  header, .controls, .readout, .colophon { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 36px; }
+  h1 { font-weight: normal; font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
+  h1 code { font-size: .8em; }
+  .sub { color: var(--dim); margin: 0 0 22px; }
+  code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .controls input[type=range] { flex: 1 1 320px; }
+  .controls button { font: inherit; font-size: 13px; background: none; border: 1px solid var(--ink);
+                     padding: 3px 10px; cursor: pointer; }
+  .controls button:hover { background: var(--ink); color: var(--paper); }
+  #where { flex-basis: 100%; font-style: italic; }
+  .readout { margin-top: 8px; color: var(--dim); }
+  .readout b { color: var(--ink); font-weight: normal; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+  #hall { max-width: 980px; margin: 22px auto 0; padding: 22px 20px 30px;
+          border-top: 1px solid #d8d2c4; border-bottom: 1px solid #d8d2c4; }
+  #hall .rooms { display:flex; flex-wrap:wrap; gap: 22px 18px; }
+  #hall plaintext { display:block; margin: 26px 0 0; padding: 16px 18px; background:#fff;
+                    border-left: 3px solid var(--ink); white-space: pre-wrap; word-break: break-word;
+                    font: 12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; color:#333; }
+
+  /* the works (they only exist while the parser still reads HTML) */
+  .w { margin:0; width: 140px; }
+  .w figcaption { font-size: 11.5px; line-height: 1.35; margin-top: 6px; color:#333; }
+  .w figcaption i { display:block; }
+  .p { width:140px; height:104px; position:relative; overflow:hidden; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .p span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; }
+  .manet   { background: radial-gradient(ellipse 13% 22% at 34% 66%, #f0dcc4 0 96%, transparent),
+                         radial-gradient(ellipse 18% 24% at 62% 64%, #1d1d1b 0 96%, transparent),
+                         linear-gradient(#263a22, #4d6a35 60%, #6d7f3e); }
+  .monet   { background: radial-gradient(circle at 58% 38%, #ea6a2a 0 7px, transparent 8px),
+                         repeating-linear-gradient(0deg, transparent 0 9px, rgba(234,106,42,.25) 9px 11px) 58% 70%/14px 40% no-repeat,
+                         linear-gradient(#8a98a3, #56697a); }
+  .malevich{ background: linear-gradient(#111,#111) center/58% 58% no-repeat, #efe9da; }
+  .duchamp { background: radial-gradient(ellipse 28% 36% at 50% 52%, #fbfbf8 0 90%, #9a978f 93%, transparent 97%), #cbc5b7; }
+  .duchamp span { align-items:flex-end; justify-content:flex-start; font: 9px Georgia,serif; color:#222; padding:6px 10px; }
+  .magritte{ background: #e8dcc0; }
+  .magritte span { align-items:flex-end; font: italic 11px Georgia,serif; padding-bottom:10px; }
+  .magritte span::before { content:""; position:absolute; left:34px; top:28px; width:58px; height:16px; border-radius:8px 3px 3px 8px; background:#3b2212; }
+  .magritte span::after  { content:""; position:absolute; left:84px; top:22px; width:24px; height:30px; border-radius:3px 3px 12px 12px; background:#3b2212; }
+  .pollock { background:
+      radial-gradient(circle at 20% 30%, #111 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 20%, #fff 0 3px, transparent 4px),
+      radial-gradient(circle at 45% 75%, #c9a227 0 2px, transparent 3px),
+      repeating-linear-gradient(37deg, transparent 0 7px, rgba(20,20,20,.55) 7px 8px, transparent 8px 19px),
+      repeating-linear-gradient(-61deg, transparent 0 11px, rgba(250,250,250,.7) 11px 12px, transparent 12px 23px),
+      repeating-linear-gradient(113deg, transparent 0 5px, rgba(160,120,40,.45) 5px 6px, transparent 6px 17px),
+      #b8ad9c; }
+  .newman  { background: linear-gradient(90deg, #b3111b 0 61%, #f2e6cf 61% 63%, #b3111b 63%); }
+  .manzoni { background: radial-gradient(ellipse 24% 30% at 50% 50%, #9a9a98 0 60%, #d8d8d4 75%, #7d7d7a 92%, transparent 96%), #ece8de; }
+  .manzoni span { font: bold 5.5px Arial,sans-serif; color:#fff; padding:0 40px; }
+  .warhol  { background: linear-gradient(transparent 0 26%, #e6252e 26% 74%, transparent 74%), #f7f7f4; }
+  .warhol span { font: 900 italic 22px Arial,sans-serif; color:#fff; letter-spacing:-1px; }
+  .warhol span::after { content:""; position:absolute; left:0; right:0; top:22%; height:3px; background:#1d5fb5; box-shadow:0 56px 0 #1d5fb5; }
+  .kosuth  { background:#fafafa; display:flex; }
+  .kosuth span { position:static; flex:1; font: 8px/1.3 Arial,sans-serif; color:#333; border-right:1px solid #ddd; }
+  .lewitt  { background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(80,80,80,.7) 4px 5px) 0 0/50% 50% no-repeat,
+                         repeating-linear-gradient(90deg, transparent 0 4px, rgba(80,80,80,.7) 4px 5px) 100% 0/50% 50% no-repeat,
+                         repeating-linear-gradient(45deg, transparent 0 4px, rgba(80,80,80,.7) 4px 5px) 0 100%/50% 50% no-repeat,
+                         repeating-linear-gradient(-45deg, transparent 0 4px, rgba(80,80,80,.7) 4px 5px) 100% 100%/50% 50% no-repeat, #fff; }
+  .weiner span, .artlang span, .danto span { font: bold 10px/1.25 Arial,sans-serif; text-transform:uppercase; }
+  .weiner  { background:#fff; }
+  .artlang { background:#e9e4d6; }
+  .artlang span { font-family: Georgia,serif; text-transform:none; font-weight:normal; font-size:11px; }
+  .danto   { background:#1b1b1b; color:#eee; }
+  .zombie  { background:
+      linear-gradient(115deg, transparent 0 30%, rgba(255,255,255,.35) 31% 33%, transparent 34%),
+      radial-gradient(ellipse at 30% 40%, #6c4fa3, transparent 60%),
+      radial-gradient(ellipse at 70% 60%, #d94f2a, transparent 55%),
+      linear-gradient(#2a6b5f, #e3c23d); }
+  .yava    { background: #fff; outline: 1px dashed #bbb; outline-offset:-8px; }
+  .yava span { font: 10px ui-monospace, Menlo, monospace; color:#999; }
+
+  .colophon { margin: 26px auto 0; font-size: 13px; color: var(--dim); }
+  .colophon p { margin: 0 0 8px; }
+  .coda { max-width: 980px; margin: 16px auto 40px; padding: 0 20px; color: var(--dim);
+          font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The End of Art (<code>&lt;plaintext&gt;</code>)</h1>
+  <p class="sub">The HTML parser has one state it can never leave. Once it reads <code>&lt;plaintext&gt;</code>, everything after it is text for good. There is no closing tag. You decide when art ends.</p>
+</header>
+
+<div class="controls">
+  <input id="end" type="range" min="0" step="1" aria-label="Where the end of art falls">
+  <button type="button" data-preset="hegel">Hegel, 1828</button>
+  <button type="button" data-preset="danto">Danto, 1964</button>
+  <button type="button" data-preset="never">Not yet</button>
+  <div id="where" aria-live="polite"></div>
+</div>
+<div class="readout" aria-live="polite">
+  works rendered as works: <b id="r-works">0</b> ·
+  works surviving only as their own description: <b id="r-text">0</b> characters ·
+  end tags read as words: <b id="r-tags">0</b> ·
+  <code>&lt;/plaintext&gt;</code> honoured by the parser: <b id="r-honour">0</b>
+</div>
+
+<main id="hall" aria-label="The history of art, as parsed"></main>
+
+<div class="colophon">
+  <p><b>y-a-v-a</b>, <i>The End of Art (&lt;plaintext&gt;)</i>, 2026. Pixels on screen and the WHATWG HTML tokenizer (PLAINTEXT state). Answering G. W. F. Hegel, <i>Lectures on Aesthetics</i> (1820s): “art is and remains for us a thing of the past”; Arthur C. Danto, <i>The End of Art</i> (1984) and <i>The Artworld</i> (1964), after Andy Warhol, <i>Brillo Box</i> (1964); Art &amp; Language, <i>Art-Language</i> vol. 1 no. 1 (1969); Joseph Kosuth, <i>Art after Philosophy</i> (1969). The works in the hall are CSS paraphrases, cited by name: Manet, Monet, Malevich, Duchamp, Magritte, Pollock, Newman, Manzoni, Warhol, Kosuth, LeWitt, Weiner, Art &amp; Language, Danto, and the 2014 “zombie formalism” revival of painting.</p>
+  <p>Licensed <b>CC BY-SA 4.0</b>. No cookies, no storage, no trackers, no network (CSP <code>default-src 'none'</code>). Every parse happens in your browser through <code>DOMParser</code>, and it is thrown away when you move the slider.</p>
+  <p>This page ends the same way. Below this line the parser stopped reading HTML, so the page cannot close itself.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // The history of art as markup. Each entry is real HTML, rendered or not depending on where the end falls.
+  var H = [
+    [1863, 'manet',   '<span></span>', 'Édouard Manet', 'Le Déjeuner sur l’herbe'],
+    [1872, 'monet',   '<span></span>', 'Claude Monet', 'Impression, soleil levant'],
+    [1915, 'malevich','<span></span>', 'Kazimir Malevich', 'Black Square'],
+    [1917, 'duchamp', '<span>R. Mutt 1917</span>', 'Marcel Duchamp', 'Fountain'],
+    [1929, 'magritte','<span>Ceci n’est pas une pipe.</span>', 'René Magritte', 'La trahison des images'],
+    [1950, 'pollock', '<span></span>', 'Jackson Pollock', 'Number 1, 1950'],
+    [1951, 'newman',  '<span></span>', 'Barnett Newman', 'Vir Heroicus Sublimis'],
+    [1961, 'manzoni', '<span>MERDA D’ARTISTA</span>', 'Piero Manzoni', 'Merda d’artista'],
+    [1964, 'warhol',  '<span>Brillo</span>', 'Andy Warhol', 'Brillo Box'],
+    [1965, 'kosuth',  '<span>CHAIR (chār), n. A seat, esp. for one person…</span><span>[photograph of chair]</span><span>[chair]</span>', 'Joseph Kosuth', 'One and Three Chairs'],
+    [1967, 'lewitt',  '<span></span>', 'Sol LeWitt', 'Wall Drawing (lines in four directions)'],
+    [1968, 'weiner',  '<span>The work need not be built.</span>', 'Lawrence Weiner', 'Declaration of Intent'],
+    [1969, 'artlang', '<span>Art-Language<br>vol. 1 no. 1<br>“this editorial… may be held as a work of art”</span>', 'Art &amp; Language', 'Art-Language'],
+    [1984, 'danto',   '<span>The End of Art</span>', 'Arthur C. Danto', 'The End of Art'],
+    [2014, 'zombie',  '<span></span>', 'Zombie formalism', 'The Return of Painting', '</plaintext>'],
+    [2026, 'yava',    '<span>&lt;plaintext&gt;</span>', 'y-a-v-a', 'The End of Art']
+  ];
+  var DANTO = 9;          // the end falls right after Brillo Box
+  var N = H.length;
+
+  function figure(e) {
+    // e[5]: markup the entry tries to put before itself (painting's attempted return)
+    return (e[5] ? '    ' + e[5] + '\n' : '') +
+      '    <figure class="w">\n' +
+      '      <div class="p ' + e[1] + '">' + e[2] + '</div>\n' +
+      '      <figcaption>' + e[0] + ' · ' + e[3] + '<i>' + e[4] + '</i></figcaption>\n' +
+      '    </figure>\n';
+  }
+
+  function source(k) {
+    var s = '<!DOCTYPE html>\n<html>\n<body>\n  <section class="rooms">\n';
+    for (var i = 0; i < N; i++) {
+      if (i === k) s += '  <plaintext>\n';
+      s += figure(H[i]);
+    }
+    if (k === N) s += '  <plaintext>\n';
+    return s + '  </section>\n</body>\n</html>\n';
+  }
+
+  var hall = document.getElementById('hall');
+  var range = document.getElementById('end');
+  var where = document.getElementById('where');
+  range.max = String(N);
+
+  function parse(k) {
+    var src = source(k);
+    var doc = new DOMParser().parseFromString(src, 'text/html');   // the browser's own tokenizer decides
+    var pt = doc.querySelector('plaintext');
+    var works = doc.querySelectorAll('figure').length;
+    var text = pt ? pt.textContent : '';
+    var tags = (text.match(/<\//g) || []).length;
+    var honoured = 0;
+    // A </plaintext> that the parser honoured would leave elements after the plaintext element: count them.
+    if (pt) { var n = pt.nextElementSibling; while (n) { honoured++; n = n.nextElementSibling; } }
+
+    hall.replaceChildren();
+    Array.prototype.slice.call(doc.body.childNodes).forEach(function (node) {
+      hall.appendChild(document.adoptNode(node));
+    });
+
+    document.getElementById('r-works').textContent = works;
+    document.getElementById('r-text').textContent = text.length.toLocaleString('en');
+    document.getElementById('r-tags').textContent = tags;
+    document.getElementById('r-honour').textContent = honoured + (pt && pt.children.length === 0 ? ' (no child elements, ever)' : '');
+
+    var before = k > 0 ? H[k - 1] : null, after = k < N ? H[k] : null;
+    var line;
+    if (!before) line = 'Art ends before Manet. After the Salon des Refusés there is only its description. Hegel would sign this.';
+    else if (!after) line = 'Art has not ended yet. Only the page’s own closing tags are left as text. They are the last thing it says.';
+    else line = 'Art ends between ' + before[0] + ' (' + before[3] + ') and ' + after[0] + ' (' + after[3] + '). Everything later survives only as its own markup.';
+    if (k === DANTO) line += ' This is Danto’s answer: after Brillo Box, art became philosophy.';
+    if (k <= 14) line += ' Painting tries to return in 2014 with </plaintext>. The parser reads that as twelve characters.';
+    else if (k > 14) line += ' The 2014 </plaintext> came before any end, so the parser drops it as a stray end tag: no return from something that never ended.';
+    where.textContent = line;
+  }
+
+  range.addEventListener('input', function () { parse(+range.value); });
+  document.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-preset');
+      range.value = p === 'hegel' ? 0 : p === 'danto' ? DANTO : N;
+      parse(+range.value);
+    });
+  });
+  range.value = DANTO;
+  parse(DANTO);
+})();
+</script>
+<plaintext class="coda">
+</body>
+</html>

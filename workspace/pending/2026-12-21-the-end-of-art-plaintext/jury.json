@@ -1,0 +1,54 @@
+{
+  "work_id": "2026-12-21-the-end-of-art-plaintext",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The WHATWG tokenizer's PLAINTEXT state, a one-way door with no exit, is a fresh found-object the catalogue lacks; but its effect, render collapsing into visible source, is the source-vs-render move already made in Silencio, Lamp of Memory, Principe d'équivalence and others, so the pairing has been seen.",
+    "nuance": "Concept equals execution: works after the cut really do survive only as language, which is conceptual art's own claim, and the zombie-formalism </plaintext> printed as words is a genuine second reading; but the #where line spells out every joke ('Danto's answer', 'twelve characters', 'stray end tag'), so the page does its own explaining.",
+    "narrative": "It answers la-trahison-des-images.be and But is it art? by having a real parser enact Hegel and Danto's end-of-art thesis rather than just cite it, and it sits legibly on the order side through a strict spec rule with user placement; it extends the existing argument rather than adding a move the twenty years lacked.",
+    "craft": "The parse-and-adopt pipeline is clean and the self-closing coda <plaintext> is precise, but sixteen hand-built CSS gradient paraphrases are far more hall than the thought needs, and the 'honoured' counter cannot be anything but 0 by construction.",
+    "wit": "The page that cannot close itself, with its own </body></html> left on screen, lands on the surface, and the zombie-painting </plaintext> read as twelve characters lands again on re-reading; the explanatory captions slightly blunt the timing."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "G. W. F. Hegel, Lectures on Aesthetics (1820s)",
+    "Arthur C. Danto, The End of Art (1984)",
+    "Arthur C. Danto, The Artworld (1964)",
+    "Andy Warhol, Brillo Box (1964)",
+    "Art & Language, Art-Language vol. 1 no. 1 (1969)",
+    "Joseph Kosuth, Art after Philosophy (1969)",
+    "Joseph Kosuth, One and Three Chairs (1965)",
+    "Lawrence Weiner, Declaration of Intent (1968)",
+    "Zombie formalism (Walter Robinson, 2014)",
+    "WHATWG HTML Standard, tokenization: PLAINTEXT state",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The PLAINTEXT tokenizer state is a real, spec-mandated one-way door, and using it to stage Hegel and Danto's end of art is a tight P1 fit. Post-end works survive only as their markup, which mirrors conceptual art's turn to language. The stray-end-tag handling of the 2014 </plaintext> and the page's own unclosable tail are the strongest details. It still sits within the catalogue's crowded source-vs-render family, and it over-explains itself on the page.",
+  "reservations": "The #where narration states the punchline for every slider position, which works against P7's 'no wall text needed'. The CSS-paraphrase hall is decorative bulk relative to P3. The 'closing tags honoured: 0' counter is tautological by construction, not measured. The flex-item layout of the plaintext block inside .rooms is incidental. The order-axis claim rests on user placement rather than a generative rule.",
+  "revision_suggestion": "Cut the hall to a handful of works, with Brillo Box and Kosuth essential, and let figcaptions carry the rest. Remove the explanatory #where sentences, keeping only the year range. Drop or reframe the tautological 'honoured' counter so the visible </plaintext> characters and the page's own unclosed ending carry the joke unaided.",
+  "jury_model": "claude-opus-5-5"
+}
