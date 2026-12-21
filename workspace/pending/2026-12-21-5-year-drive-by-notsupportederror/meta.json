@@ -1,0 +1,15 @@
+{
+  "title": "5 Year Drive-By (NotSupportedError)",
+  "summary": "The page asks the browser for Douglas Gordon's five-year playback rate; the vendor's 1/16 floor refuses it (or quietly overrides it), admits 24 Hour Psycho instead, and so sets the work's real duration.",
+  "mechanism": "HTMLMediaElement.playbackRate set to 119 min / 5 years on a locally generated looped silent WAV blob; the throw or silent clamp is shown verbatim, the effective rate measured from currentTime against the wall clock drives a canvas doorway whose grain changes only per granted frame, and log-space probing of a scratch element maps the admitted range; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Douglas Gordon, 5 Year Drive-By (1995)",
+    "Douglas Gordon, 24 Hour Psycho (1993)",
+    "John Ford, The Searchers (1956) (referenced by duration only, not shown)",
+    "WHATWG HTML Standard, HTMLMediaElement.playbackRate (NotSupportedError for unsupported rates)",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

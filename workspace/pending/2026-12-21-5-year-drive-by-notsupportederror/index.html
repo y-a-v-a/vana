@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 Year Drive-By (NotSupportedError) — y-a-v-a</title>
+<style>
+  html,body{margin:0;background:#0e0d0c;color:#cfc6b8;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main{max-width:880px;margin:0 auto;padding:4vh 20px 6vh}
+  #screen{display:block;width:100%;aspect-ratio:1.85/1;background:#000;box-shadow:0 0 0 1px #2a2622,0 30px 80px #000}
+  #start{display:none;margin:14px 0 0;background:none;color:#f0dcb4;border:1px solid #f0dcb4;padding:6px 14px;font:inherit;cursor:pointer}
+  h1{font-size:15px;font-weight:normal;color:#f0dcb4;margin:28px 0 2px}
+  .log{margin:10px 0 0;border-top:1px solid #2a2622}
+  .row{display:grid;grid-template-columns:13em 1fr;gap:1em;padding:5px 0;border-bottom:1px solid #1d1b19}
+  .row b{font-weight:normal;color:#8c8376}
+  .no{color:#e0866a}.yes{color:#a9c48a}
+  .gag{color:#f0dcb4;margin:18px 0 0}
+  .label{margin-top:30px;font-size:12px;color:#8c8376;line-height:1.6}
+  .label i{color:#cfc6b8;font-style:normal}
+  @media (max-width:560px){.row{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main>
+  <canvas id="screen" width="384" height="208" aria-label="A projection: a dark interior with a doorway onto a desert. The door opens and closes at the speed your browser allows."></canvas>
+  <button id="start" type="button">Start the projector</button>
+
+  <h1>5 Year Drive-By (NotSupportedError)</h1>
+
+  <div class="log" id="reel">
+    <div class="row"><b>requested rate</b><span id="req"></span></div>
+    <div class="row"><b>browser answered</b><span id="ans">…</span></div>
+    <div class="row"><b>projecting at</b><span id="set">…</span></div>
+    <div class="row"><b>element reports</b><span id="rep">…</span></div>
+    <div class="row"><b>measured</b><span id="meas">waiting for the reel to move</span></div>
+    <div class="row"><b>frame</b><span id="frame">0 of 171,360</span></div>
+    <div class="row"><b>the door closes</b><span id="close">requested: <span id="closeReq"></span><br>granted: <span id="closeGot">—</span></span></div>
+  </div>
+
+  <div class="log" id="jury">
+    <div class="row"><b>24 Hour Psycho (1993)</b><span id="j24"></span></div>
+    <div class="row"><b>5 Year Drive-By (1995)</b><span id="j5"></span></div>
+    <div class="row"><b>stillness (rate 0)</b><span id="j0"></span></div>
+    <div class="row"><b>admitted range</b><span id="jr"></span></div>
+  </div>
+
+  <p class="gag" id="gag">Stopping is permitted. Sixteen times faster is permitted. Near-stillness is not.</p>
+
+  <p class="label">
+    <i>y-a-v-a — 5 Year Drive-By (NotSupportedError), 2026</i><br>
+    after Douglas Gordon, <i>5 Year Drive-By</i> (1995) and <i>24 Hour Psycho</i> (1993)<br>
+    Medium: HTMLMediaElement.playbackRate, sixty seconds of locally generated silence on loop, a door, film grain<br>
+    Duration: requested five years; granted per vendor<br>
+    Film shown: none. The reel is 119 minutes long, as long as John Ford's <i>The Searchers</i> (1956), and contains no Ford.<br>
+    Reload rewinds to frame 0. Nothing is stored, sent or tracked: no cookies, no network.<br>
+    Licence: <i>CC BY-SA 4.0</i> — y-a-v-a (Vincent Bruijn). Douglas Gordon's works are referenced, not reproduced.
+  </p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const FILM = 119 * 60, FPS = 24, FRAMES = FILM * FPS;
+  const YEAR = 365.2425 * 86400;
+  const GORDON5 = FILM / (5 * YEAR);           // The Searchers over five years
+  const PSYCHO24 = (109 * 60) / 86400;         // Psycho over one day
+  const $ = id => document.getElementById(id);
+  const nf = new Intl.NumberFormat('en');
+  const dtf = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmtRate = r => r === 1/16 ? '0.0625 (1/16)' : (r >= 0.001 ? String(+r.toPrecision(4)) : r.toPrecision(3)) + '×';
+  const dur = s => {
+    if (!isFinite(s)) return 'never';
+    if (s >= YEAR) return (s / YEAR).toFixed(2) + ' years';
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = Math.floor(s % 60);
+    return (d ? d + ' d ' : '') + (d || h ? h + ' h ' : '') + (d || h || m ? m + ' min' : '') + (d || h ? '' : (m ? ' ' : '') + sec + ' s');
+  };
+
+  // ---- the jury: ask a scratch element which rates it will admit ----
+  function admits(r) {
+    const m = document.createElement('audio');
+    try { m.playbackRate = r; return { ok: true, read: m.playbackRate }; }
+    catch (e) { return { ok: false, err: e.name + ': ' + e.message }; }
+  }
+  function boundary(bad, good) { // log-space bisection between a refused and an admitted rate
+    for (let i = 0; i < 90; i++) {
+      const mid = Math.sqrt(bad * good);
+      admits(mid).ok ? (good = mid) : (bad = mid);
+    }
+    return Math.abs(good - 1/16) < 1e-9 ? 1/16 : Math.abs(good - 16) < 1e-6 ? 16 : good;
+  }
+  let floor = null, ceil = null;
+  if (!admits(1e-12).ok) floor = boundary(1e-12, 1);
+  if (!admits(1e9).ok) ceil = boundary(1e9, 1);
+
+  const verdict = (r) => {
+    const a = admits(r);
+    return a.ok
+      ? `<span class="yes">${fmtRate(r)} — admitted</span>${a.read !== r ? ' (reads back ' + fmtRate(a.read) + ')' : ''}`
+      : `<span class="no">${fmtRate(r)} — refused</span>`;
+  };
+  $('j24').innerHTML = verdict(PSYCHO24);
+  $('j5').innerHTML = verdict(GORDON5) + (admits(GORDON5).ok ? ' <span class="no">on paper — see “measured”</span>' : '');
+  $('j0').innerHTML = verdict(0);
+  $('jr').textContent = (floor === null && ceil === null)
+    ? 'no limits declared; the setter accepts anything ≥ 0. Whether the reel obeys is measured above.'
+    : `0, and ${floor === null ? 'anything' : fmtRate(floor)} to ${ceil === null ? '∞' : fmtRate(ceil)}`;
+
+  // ---- the reel: sixty seconds of silence, made here, never fetched ----
+  function silentWav(sec, sr) {
+    const n = sec * sr, b = new ArrayBuffer(44 + n), v = new DataView(b);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    w(36, 'data'); v.setUint32(40, n, true); new Uint8Array(b, 44).fill(128);
+    return new Blob([b], { type: 'audio/wav' });
+  }
+  const reel = new Audio();
+  reel.loop = true; reel.muted = true; reel.preload = 'auto';
+  reel.src = URL.createObjectURL(silentWav(60, 8000));
+
+  const startedAt = Date.now();
+  $('req').textContent = `${fmtRate(GORDON5)} — 119 minutes stretched over five years, one frame every ${dur(1 / FPS / GORDON5)}`;
+  $('closeReq').textContent = dtf.format(new Date(startedAt + 5 * YEAR * 1000));
+
+  let answered = false;
+  function setRate() {
+    try {
+      reel.playbackRate = GORDON5;
+      if (!answered) $('ans').innerHTML = '<span class="yes">accepted, without comment</span>';
+    } catch (e) {
+      if (!answered) $('ans').innerHTML = `<span class="no">${e.name}: ${e.message}</span>`;
+      reel.playbackRate = floor !== null ? floor : 1/16;
+    }
+    answered = true;
+    $('set').textContent = reel.playbackRate === GORDON5 ? fmtRate(GORDON5) + ' as requested, supposedly' : fmtRate(reel.playbackRate) + ', the slowest admitted';
+  }
+  reel.addEventListener('ratechange', () => { $('rep').textContent = 'reel.playbackRate = ' + reel.playbackRate; });
+
+  // ---- measurement: the media clock is the only clock that moves the film ----
+  let filmT = 0, lastCT = null, playWall = null;
+  reel.addEventListener('playing', () => { if (playWall === null) playWall = performance.now(); lastCT = reel.currentTime; });
+  function sample() {
+    if (lastCT === null || reel.paused) return;
+    const ct = reel.currentTime;
+    let d = ct - lastCT;
+    if (d < -1 && reel.duration) d += reel.duration;   // the loop wrapped
+    if (d > 0) filmT = Math.min(FILM, filmT + d);
+    lastCT = ct;
+    const wall = (performance.now() - playWall) / 1000;
+    if (wall > 2) {
+      const r = filmT / wall;
+      $('meas').innerHTML = r > 0
+        ? `${r.toPrecision(3)} film-seconds per second — the whole film in ${dur(FILM / r)}`
+          + (Math.abs(r - reel.playbackRate) / reel.playbackRate > 0.5 ? ` <span class="no">(not the rate it reports)</span>` : '')
+        : 'the reel is not moving';
+      $('closeGot').textContent = r > 0 ? dtf.format(new Date(Date.now() + (FILM - filmT) / r * 1000)) + ', if this tab stays open' : 'never';
+    }
+  }
+
+  // ---- the screen: a doorway; grain changes only when a new frame is granted ----
+  const cv = $('screen'), cx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const img = cx.createImageData(W, H), px = img.data;
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  let shown = -1;
+  function draw(frame) {
+    const t = frame / FPS;
+    const a = Math.min(sm(0, 60, t), 1 - sm(FILM - 60, FILM, t));     // the door opens, the door closes
+    const x0 = W * 0.41, x1 = W * 0.59, y0 = H * 0.12, y1 = H * 0.93, hz = H * 0.6;
+    const xo = x0 + a * (x1 - x0);
+    const R = rng(frame + 1), flick = (R() - 0.5) * 6;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let r, g, b;
+      if (x >= x0 && x < x1 && y >= y0 && y < y1) {
+        if (x < xo) {
+          if (y < hz) { const k = y / hz; r = 206 + 34 * k; g = 190 + 30 * k; b = 160 + 20 * k; }
+          else { const k = (y - hz) / (H - hz); r = 168 - 50 * k; g = 104 - 34 * k; b = 58 - 20 * k; }
+        } else { r = 26; g = 18; b = 12; }
+      } else {
+        const v = 1 - Math.hypot((x - W / 2) / W, (y - H / 2) / H) * 0.9;
+        r = 14 * v; g = 10 * v; b = 8 * v;
+      }
+      const n = (R() - 0.5) * 26 + flick, i = (y * W + x) * 4;
+      px[i] = r + n; px[i + 1] = g + n; px[i + 2] = b + n; px[i + 3] = 255;
+    }
+    cx.putImageData(img, 0, 0);
+    const s = Math.floor(frame / FPS), p2 = v => String(v).padStart(2, '0');
+    $('frame').textContent = `${nf.format(frame)} of ${nf.format(FRAMES)} · ${p2(Math.floor(s / 3600))}:${p2(Math.floor(s / 60) % 60)}:${p2(s % 60)}:${p2(frame % FPS)}`;
+  }
+  draw(0);
+  function loop() {
+    sample();
+    const f = Math.min(FRAMES - 1, Math.floor(filmT * FPS));
+    if (f !== shown) { shown = f; draw(f); }
+  }
+  setInterval(loop, 100);
+
+  function roll() {
+    setRate();
+    reel.play().then(() => { $('start').style.display = 'none'; setRate(); })
+      .catch(() => { $('start').style.display = 'inline-block'; });
+  }
+  $('start').addEventListener('click', roll);
+  reel.addEventListener('loadedmetadata', setRate);   // loading resets the rate to the default; ask again
+  roll();
+})();
+</script>
+</body>
+</html>

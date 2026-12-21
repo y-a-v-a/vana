@@ -1854,5 +1854,13 @@
     "source": "Jorge Luis Borges, Pierre Menard, autor del Quijote (1939); Miguel de Cervantes, Don Quijote, Part I, Chapter IX (1605); Sherrie Levine, After Walker Evans (1981); Marcel Duchamp / the readymade; W3C Navigation Timing Level 2, PerformanceNavigationTiming.type; y-a-v-a, The Original (2026); y-a-v-a, Untitled (Copy) (2026)",
     "mechanism": "PerformanceNavigationTiming.type (navigate / reload / back_forward / prerender, plus pageshow.persisted for bfcache) selects the attribution, while a live digest of the unchanged DOM text proves every author signs the same bytes; crypto.getRandomValues picks the misattribution; CSP default-src 'none', nothing stored or sent.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-5-year-drive-by-notsupportederror",
+    "title": "5 Year Drive-By (NotSupportedError)",
+    "year": 2026,
+    "source": "Douglas Gordon, 5 Year Drive-By (1995); Douglas Gordon, 24 Hour Psycho (1993); John Ford, The Searchers (1956) (referenced by duration only, not shown); WHATWG HTML Standard, HTMLMediaElement.playbackRate (NotSupportedError for unsupported rates); y-a-v-a, The webpage going on and off (2023); y-a-v-a, The Agreeing Internet (2009)",
+    "mechanism": "HTMLMediaElement.playbackRate set to 119 min / 5 years on a locally generated looped silent WAV blob; the throw or silent clamp is shown verbatim, the effective rate measured from currentTime against the wall clock drives a canvas doorway whose grain changes only per granted frame, and log-space probing of a scratch element maps the admitted range; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]
