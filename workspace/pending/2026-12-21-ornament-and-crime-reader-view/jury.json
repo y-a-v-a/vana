@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-21-ornament-and-crime-reader-view",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Browser Reader View is a found-object and mechanism the catalogue lacks: a third-party content classifier that deletes the page's market apparatus from outside, where the page's own script cannot see or appeal. Only the web could do this, though the broader ‘vendor decides the render’ theme is well worn in the catalogue.",
+    "nuance": "Concept equals execution, since the claims become true only in the reduced render. But the header gives step-by-step instructions, and the article paragraphs explain the mechanism outright (‘class names and position gave them away’), so the joke is narrated rather than left to land.",
+    "narrative": "It answers Three Ball Total Equilibrium Slot Machine by having a browser button remove the label, price and sold dot. It differs clearly from Statement of Esthetic Withdrawal (self-disabling versus third-party judgement), and it stages chance (per-visit rosette) against order (the uniform reader column), adding Loos to the lineage.",
+    "craft": "Compact and dependency-free, and the price is derived from the real CSS-inch size of the canvas. However, success depends on heterogeneous, unverified vendor heuristics (Safari, Chrome, Edge and Firefox each strip differently), and the ‘no reader available’ line is a mild apologetic fallback.",
+    "wit": "‘To see the work, remove it’, ‘Related: this list’ and the 1908/1910 date as ornament land on the surface. The ornament and price leaving together as the same markup lands again on re-reading."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Adolf Loos, Ornament und Verbrechen (1908/1910)",
+    "Clement Greenberg, Modernist Painting (1960)",
+    "Ad Reinhardt, Twelve Rules for a New Academy (1957)",
+    "Arc90 Readability / Mozilla Readability.js",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "Reader View as an outside jury that purges ornament and market apparatus together is a genuinely new, web-only found-object, and the truth-flipping claims make the mechanism the argument. The sold rosette disappearing under the same heuristic as advertising is a sharp P6 move that answers the Koons slot machine. The work is held back by how much it explains itself in the header instructions and the article prose, and by its dependence on inconsistent vendor reader heuristics.",
+  "reservations": "The surface depends on an instruction block telling the viewer what to do, and the article paragraphs over-explain the classifier logic, which goes against P7 restraint. The P10 claim is a stretch, since Readability is a heuristic rather than a model, and it is not interrogated as AI. Whether every claim becomes true (canvas, figcaption and list removed; licence retained) varies by browser and was not demonstrated.",
+  "revision_suggestion": "Cut the explanatory clauses from the article so each paragraph is a bare self-descriptive claim, and reduce the header to the single line ‘To see the work, remove it.’ plus the reader icon hint. Either drop the P10 framing or test the claims against each vendor's reader and adjust the markup so the result is consistent.",
+  "jury_model": "claude-opus-5-5"
+}

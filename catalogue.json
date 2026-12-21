@@ -1862,5 +1862,13 @@
     "source": "Douglas Gordon, 5 Year Drive-By (1995); Douglas Gordon, 24 Hour Psycho (1993); John Ford, The Searchers (1956) (referenced by duration only, not shown); WHATWG HTML Standard, HTMLMediaElement.playbackRate (NotSupportedError for unsupported rates); y-a-v-a, The webpage going on and off (2023); y-a-v-a, The Agreeing Internet (2009)",
     "mechanism": "HTMLMediaElement.playbackRate set to 119 min / 5 years on a locally generated looped silent WAV blob; the throw or silent clamp is shown verbatim, the effective rate measured from currentTime against the wall clock drives a canvas doorway whose grain changes only per granted frame, and log-space probing of a scratch element maps the admitted range; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-ornament-and-crime-reader-view",
+    "title": "Ornament and Crime (Reader View)",
+    "year": 2026,
+    "source": "Adolf Loos, Ornament und Verbrechen (Ornament and Crime), dated 1908, delivered 1910; Clement Greenberg, Modernist Painting (1960); Ad Reinhardt, Twelve Rules for a New Academy (1957); Arc90 Readability (2009) / Mozilla Readability.js; y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026)",
+    "mechanism": "Browser Reader View (Mozilla Readability / Safari Reader / Chrome reading mode) classifies the page's sponsor banner, priced generative ornament, ticker and script as clutter and strips colour, layout and JavaScript, so the article's self-descriptive claims become true only in the reduced render; CSP default-src 'none', no storage.",
+    "status": "pending"
   }
 ]
