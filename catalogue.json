@@ -1870,5 +1870,13 @@
     "source": "Adolf Loos, Ornament und Verbrechen (Ornament and Crime), dated 1908, delivered 1910; Clement Greenberg, Modernist Painting (1960); Ad Reinhardt, Twelve Rules for a New Academy (1957); Arc90 Readability (2009) / Mozilla Readability.js; y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026)",
     "mechanism": "Browser Reader View (Mozilla Readability / Safari Reader / Chrome reading mode) classifies the page's sponsor banner, priced generative ornament, ticker and script as clutter and strips colour, layout and JavaScript, so the article's self-descriptive claims become true only in the reduced render; CSP default-src 'none', no storage.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-number-1-goes-first-object-keys",
+    "title": "Number 1 Goes First (Object.keys)",
+    "year": 2026,
+    "source": "Clement Greenberg, Modernist Painting (1960); Jackson Pollock, Number 1, 1950 (Lavender Mist) (1950) and the numbered titles; Mark Rothko, No. 61 (Rust and Blue) (1953); Ad Reinhardt, Twelve Rules for a New Academy (1957); Roman Opałka, OPAŁKA 1965 / 1 – ∞; Salon hanging committees (Académie des Beaux-Arts); ECMA-262, OrdinaryOwnPropertyKeys / array index (2^32 − 2); y-a-v-a, A Chance of Order (2021); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "ECMAScript OrdinaryOwnPropertyKeys enumeration order (array-index keys ascending first, string keys in insertion order; overwrite merges) read live via Object.keys on an Object.create(null) wall, attested against JSON.stringify, for…in and Reflect.ownKeys; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

@@ -1,0 +1,53 @@
+{
+  "work_id": "2026-12-21-number-1-goes-first-object-keys",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "OrdinaryOwnPropertyKeys order (integer-like keys first, strings by arrival) is a found object the catalogue lacks, but the pairing ‘engine as jury’ is already well covered by Salon des Refusés, Balance des Peintres, Hierarchy of Genres and Implementation-Defined (sort), so it is a fresh mechanism in a familiar pairing.",
+    "nuance": "Concept and execution are one object: no sorting code exists and the hang is literally Object.keys. Pollock reducing to ‘1’ and evicting the house artist’s ‘1’ is a fine double reading. But the ‘Standing orders’ box and the per-card ‘array index → hung by number’ labels spell the spec out on the page, so the joke is explained rather than left to land.",
+    "narrative": "The Greenbergian reduction is enacted rather than name-dropped: subtitle, year and ‘Number’ are stripped until Pollock, Rothko and Opałka collapse into array indices. Market and canon critique (P6) is made literal through deaccession. The claimed link to A Chance of Order is stated rather than enacted.",
+    "craft": "The build is compact and correct about the spec, including the 2^32−2 boundary, overwrite keeping position for string keys, and ‘4294967295’ becoming an index after one character is removed. However, the JSON/for…in/Reflect ‘agree: yes’ attestation can never say no, and the moved-outline timer is decoration.",
+    "wit": "The house artist’s youngest work outranking Manet because it is called ‘1’ lands on the surface. It lands again when Pollock’s reduced title deaccessions it, and when ‘4294967295’ ranks as a word until it loses a digit."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Clement Greenberg, Modernist Painting (1960)",
+    "Jackson Pollock, Number 1, 1950 (Lavender Mist)",
+    "Mark Rothko, No. 61 (Rust and Blue) (1953)",
+    "Ad Reinhardt, Twelve Rules for a New Academy (1957)",
+    "Roman Opałka, OPAŁKA 1965 / 1 – ∞",
+    "Salon hanging committees (Académie des Beaux-Arts)",
+    "ECMA-262, OrdinaryOwnPropertyKeys",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A precise, spec-correct use of property enumeration order as a hanging committee. The page never sorts, and Greenbergian reduction is enacted step by step until titles become array indices and jump the canon or collide and deaccession. All gates pass: it is web-native, licensed, tracker-free with a strict CSP, and distinct from the catalogue’s sort and jury pieces in mechanism. It is held back by an over-explained surface and an already crowded ‘spec as jury’ genre.",
+  "reservations": "The rules box and per-card status labels explain the mechanism on the page, which weakens P7. The three-way agreement ledger is tautological and can only ever read ‘yes’. The chance side of P5 is asserted rather than felt. The work sits close in kind to Salon des Refusés, Balance des Peintres and Implementation-Defined (sort).",
+  "revision_suggestion": "Remove the ‘Standing orders’ list and the per-card ‘array index / string’ labels so the viewer discovers the rule by reducing works. Replace the always-true agreement ledger with a single exported catalogue line (the JSON) that carries the reordering silently. Consider starting with Pollock one step from collision so the house artist’s deaccession is the first thing a curious visitor causes.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number 1 Goes First (Object.keys) — y-a-v-a</title>
+<style>
+  :root { --wall: #6e2a2a; --card: #f4efe4; --ink: #1d1a17; --dim: #6b645a; --gold: #c9a64a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--wall); color: var(--card); font: 15px/1.45 Georgia, "Times New Roman", serif; }
+  header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 36px; }
+  h1 { font-weight: normal; font-size: clamp(26px, 4vw, 40px); margin: 0 0 6px; letter-spacing: .01em; }
+  h1 code { font-size: .7em; color: var(--gold); }
+  .sub { margin: 0 0 18px; opacity: .85; font-style: italic; }
+  .rules { border-top: 1px solid rgba(244,239,228,.3); border-bottom: 1px solid rgba(244,239,228,.3); padding: 10px 0; margin: 0 0 24px; font-size: 14px; }
+  .rules ol { margin: 0; padding-left: 1.3em; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+  .card { background: var(--card); color: var(--ink); padding: 12px 14px 12px; box-shadow: 0 6px 14px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 4px; min-height: 178px; transition: outline-color .6s; outline: 3px solid transparent; outline-offset: 3px; }
+  .card.moved { outline-color: var(--gold); }
+  .pos { font: 11px/1 ui-monospace, Menlo, Consolas, monospace; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
+  .key { font: 600 15px/1.3 ui-monospace, Menlo, Consolas, monospace; word-break: break-word; }
+  .artist { font-size: 14px; }
+  .orig { font-size: 12px; color: var(--dim); font-style: italic; }
+  .status { font: 11px/1.3 ui-monospace, Menlo, Consolas, monospace; margin-top: auto; }
+  .status.idx { color: #8a1c1c; }
+  .status.str { color: var(--dim); }
+  button { font: 12px ui-monospace, Menlo, Consolas, monospace; background: none; border: 1px solid var(--ink); color: var(--ink); padding: 3px 8px; cursor: pointer; align-self: flex-start; }
+  button:disabled { opacity: .3; cursor: default; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; align-items: center; }
+  form label { font-style: italic; }
+  form input { font: 14px ui-monospace, Menlo, Consolas, monospace; padding: 5px 8px; border: 0; min-width: 240px; background: var(--card); color: var(--ink); }
+  form button { border-color: var(--card); color: var(--card); padding: 5px 10px; }
+  #notice { min-height: 1.5em; color: var(--gold); margin: 6px 0 0; }
+  pre { background: rgba(0,0,0,.25); color: var(--card); padding: 10px 12px; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; }
+  .ledger { font: 12px ui-monospace, Menlo, Consolas, monospace; opacity: .85; margin: 8px 0 0; }
+  footer { padding: 30px 20px 40px; font-size: 12px; opacity: .8; }
+  footer p { margin: 4px 0; }
+  a { color: var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Number 1 Goes First <code>(Object.keys)</code></h1>
+  <p class="sub">A salon hung by ECMA-262. The works arrived in the order history made them. The engine has its own opinion.</p>
+  <div class="rules">
+    <strong>Standing orders of the hanging committee</strong> (ECMA-262, <code>OrdinaryOwnPropertyKeys</code>):
+    <ol>
+      <li>A work titled with a whole number from 0 to 4,294,967,294, with no words, no year, no sign, no decimals and no leading zero, hangs first, smallest first.</li>
+      <li>Every other work hangs in order of arrival.</li>
+      <li>Two works with the same title are one work.</li>
+    </ol>
+  </div>
+</header>
+<main>
+  <ol class="wall" id="wall" aria-live="polite"></ol>
+  <form id="submit" autocomplete="off">
+    <label for="t">Submit a work to the committee:</label>
+    <input id="t" maxlength="120" placeholder="title" required>
+    <button type="submit">submit</button>
+  </form>
+  <p id="notice" role="status"></p>
+  <p class="ledger" id="ledger"></p>
+  <pre id="keys"></pre>
+</main>
+<footer>
+  <p><strong>Number 1 Goes First (Object.keys)</strong>, y-a-v-a, 2026. Medium: ECMAScript property enumeration order, pixels on screen. Dimensions: 2<sup>32</sup> − 1 positions.</p>
+  <p>Answers Jackson Pollock’s and Mark Rothko’s numbered titles, and Clement Greenberg, <em>Modernist Painting</em> (1960). Titles quoted from Manet, Monet, Picasso, Malevich, Duchamp, Mondrian, Pollock, Rothko and Roman Opałka for reference only. No images reproduced.</p>
+  <p>Licensed <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No cookies, no storage, no trackers, no network. Everything lives in one <code>Object.create(null)</code> in RAM, and reloading rehangs the salon.</p>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const wall = Object.create(null);           // the committee is this object's [[OwnPropertyKeys]]
+  const seed = [
+    ['Le Déjeuner sur l’herbe', 'Édouard Manet', '1863'],
+    ['Impression, soleil levant', 'Claude Monet', '1872'],
+    ['Les Demoiselles d’Avignon', 'Pablo Picasso', '1907'],
+    ['Black Square', 'Kazimir Malevich', '1915'],
+    ['Fountain', 'Marcel Duchamp', '1917'],
+    ['Composition with Red, Blue and Yellow', 'Piet Mondrian', '1930'],
+    ['Number 1, 1950 (Lavender Mist)', 'Jackson Pollock', '1950'],
+    ['No. 61 (Rust and Blue)', 'Mark Rothko', '1953'],
+    ['1965 / 1 – ∞', 'Roman Opałka', '1965'],
+    ['4294967295', 'y-a-v-a', '2026'],
+    ['01', 'y-a-v-a', '2026'],
+    ['1', 'y-a-v-a', '2026']
+  ];
+  for (const [title, artist, year] of seed) wall[title] = { artist, year, original: title };
+
+  let deaccessioned = 0;
+  let lastMoved = null;
+  const $ = id => document.getElementById(id);
+
+  // Only used to *label* a key. The hang itself is whatever Object.keys returns.
+  const isArrayIndex = k => { const n = Number(k); return Number.isInteger(n) && n >= 0 && n < 4294967295 && String(n) === k; };
+
+  // One Greenbergian step: subtitle, year, "Number", words, characters.
+  function reduce(t) {
+    let m;
+    if ((m = t.replace(/\s*\([^)]*\)\s*$/, '')) !== t) return m;
+    if ((m = t.replace(/,\s*\d{4}$/, '')) !== t) return m;
+    if ((m = t.replace(/^(Number|No\.)\s+/i, '')) !== t) return m;
+    if (/\s/.test(t.trim())) return t.trim().replace(/\s*\S+$/, '');
+    return Array.from(t).slice(0, -1).join('');
+  }
+
+  const show = k => k === '' ? '“”' : '“' + k + '”';
+
+  function hang(work, key, verb) {
+    let msg = '';
+    if (key in wall) {
+      const gone = wall[key];
+      deaccessioned++;
+      msg = `${gone.artist}, “${gone.original}” (${gone.year}) shared the title ${show(key)} and is deaccessioned. ` +
+            (isArrayIndex(key) ? '' : 'The newcomer inherits its place on the wall. ');
+    }
+    wall[key] = work;
+    lastMoved = key;
+    const pos = Object.keys(wall).indexOf(key) + 1;
+    $('notice').textContent = msg + `${work.artist}, ${show(key)} ${verb}: position ${pos}.`;
+    render();
+  }
+
+  function render() {
+    const keys = Object.keys(wall);
+    const ol = $('wall');
+    ol.textContent = '';
+    keys.forEach((k, i) => {
+      const w = wall[k];
+      const li = document.createElement('li');
+      li.className = 'card' + (k === lastMoved ? ' moved' : '');
+      const idx = isArrayIndex(k);
+      const next = reduce(k);
+      li.innerHTML =
+        `<span class="pos">Position ${i + 1}</span>` +
+        `<span class="key"></span><span class="artist"></span><span class="orig"></span>` +
+        `<span class="status ${idx ? 'idx' : 'str'}">${idx ? 'array index → hung by number' : 'string → hung by arrival'}</span>` +
+        `<button type="button"${k === '' ? ' disabled' : ''}>reduce</button>`;
+      li.querySelector('.key').textContent = show(k);
+      li.querySelector('.artist').textContent = `${w.artist}, ${w.year}`;
+      li.querySelector('.orig').textContent = w.original !== k ? `originally “${w.original}”` : '';
+      const b = li.querySelector('button');
+      b.title = k === '' ? 'nothing left to remove' : `reduce to ${show(next)}`;
+      b.addEventListener('click', () => {
+        delete wall[k];                       // a renamed key is a new arrival...
+        hang(w, next, 'reduced');             // ...unless it has become a pure number
+      });
+      ol.appendChild(li);
+    });
+    if (lastMoved !== null) setTimeout(() => { const el = ol.querySelector('.moved'); if (el) el.classList.remove('moved'); }, 1400);
+
+    // Attestation: every reader of the object agrees with the committee.
+    const viaJSON = Object.keys(JSON.parse(JSON.stringify(wall)));
+    const viaForIn = []; for (const k in wall) viaForIn.push(k);
+    const viaReflect = Reflect.ownKeys(wall);
+    const same = a => a.length === keys.length && a.every((k, i) => k === keys[i]);
+    const agree = same(viaJSON) && same(viaForIn) && same(viaReflect);
+    $('ledger').textContent =
+      `works on the wall: ${keys.length} · hung by number: ${keys.filter(isArrayIndex).length} · deaccessioned: ${deaccessioned} · ` +
+      `JSON.stringify, for…in and Reflect.ownKeys agree: ${agree ? 'yes' : 'no'}`;
+    $('keys').textContent = 'Object.keys(wall)\n→ ' + JSON.stringify(keys);
+  }
+
+  $('submit').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('t').value;
+    if (!v.length) return;
+    hang({ artist: 'you', year: String(new Date().getFullYear()), original: v }, v, 'submitted');
+    $('t').value = '';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

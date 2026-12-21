@@ -1,0 +1,18 @@
+{
+  "title": "Number 1 Goes First (Object.keys)",
+  "summary": "A salon wall hung by ECMA-262: works titled with a bare whole number jump ahead of Manet, every other title waits in arrival order, and reducing a title far enough makes it either canonical or deaccessioned.",
+  "mechanism": "ECMAScript OrdinaryOwnPropertyKeys enumeration order (array-index keys ascending first, string keys in insertion order; overwrite merges) read live via Object.keys on an Object.create(null) wall, attested against JSON.stringify, for…in and Reflect.ownKeys; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Clement Greenberg, Modernist Painting (1960)",
+    "Jackson Pollock, Number 1, 1950 (Lavender Mist) (1950) and the numbered titles",
+    "Mark Rothko, No. 61 (Rust and Blue) (1953)",
+    "Ad Reinhardt, Twelve Rules for a New Academy (1957)",
+    "Roman Opałka, OPAŁKA 1965 / 1 – ∞",
+    "Salon hanging committees (Académie des Beaux-Arts)",
+    "ECMA-262, OrdinaryOwnPropertyKeys / array index (2^32 − 2)",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
