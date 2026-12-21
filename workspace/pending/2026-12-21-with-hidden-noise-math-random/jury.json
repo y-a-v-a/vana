@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-21-with-hidden-noise-math-random",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Function.prototype.toString’s spec-mandated ‘[native code]’ is a fresh found-object the catalogue lacks, but Math.random as the sealed source of chance has already been mined by Book of Changes, so the pairing is half-familiar rather than a new location.",
+    "nuance": "Concept equals execution: the top plate is the live toString output and every rattle sample comes from the sealed function, but the wall label spells out the Arensberg-equals-vendor reading and the manufacturer/artist plate split, and the motivation calls the open-source V8/SpiderMonkey/JavaScriptCore implementations ‘proprietary’, which blunts the sealed-versus-open opposition.",
+    "narrative": "It explicitly answers y-a-v-a’s Book of Changes by inversion, refusing to unscrew the plates, and sits legibly on the chance pole of the chance/order axis through Duchamp’s readymade lineage, which earns more than a stated reference.",
+    "craft": "The build is clean and CSP-sealed, but the 260-stroke canvas twine and the CSS screws are decorative illustration, and the re-engraving of the top plate on every click is a redundant gesture, so it is slightly more than needed.",
+    "wit": "The surface gag of a brass box that rattles and will not open lands without help, and it lands again on re-reading, when ‘[native code]’ turns out to be Duchamp’s missing engraved letters and the condition report reads ‘contents disclosed: 0 bytes’."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, À bruit secret (With Hidden Noise), 1916",
+    "Walter Arensberg, the undisclosed object inside",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, Function.prototype.toString and the NativeFunction syntax ('[native code]')",
+    "y-a-v-a, Book of Changes (Already Written) (2026)",
+    "Kenneth Martin, Chance and Order"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work passes every gate. Its mechanism is a genuine enactment: the sealed plate is the engine’s own toString answer, and the noise is the hidden object’s real output, which suits Duchamp’s piece because white noise reveals nothing about its source. It answers Book of Changes by inversion, which gives it a clear place in the chance lineage. It stays a competent rather than exceptional catalogue entry because the label explains its joke and the canvas twine is illustrative.",
+  "reservations": "The sealed-versus-open premise is factually soft. Every major JS engine is open source, so ‘[native code]’ conceals only at the reflection layer, not from the world, and the motivation’s ‘proprietary’ framing overreaches. The wall label pre-explains the double reading (P7). The decorative canvas twine and the drawn screws illustrate the sculpture rather than enact it. Any built-in would return ‘[native code]’, so the choice of Math.random rests on the audio alone.",
+  "revision_suggestion": "Cut the label sentence that explains the manufacturer/artist plate split and let the two engraved plates carry it. Reframe ‘sealed’ as sealed-at-runtime rather than proprietary, for example by noting on the report that the vendor’s source is public yet unreachable from the page. Consider replacing the painted twine with something the sealed function produces that is less illustrative, or dropping it to tighten the build toward P3.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1878,5 +1878,13 @@
     "source": "Clement Greenberg, Modernist Painting (1960); Jackson Pollock, Number 1, 1950 (Lavender Mist) (1950) and the numbered titles; Mark Rothko, No. 61 (Rust and Blue) (1953); Ad Reinhardt, Twelve Rules for a New Academy (1957); Roman Opałka, OPAŁKA 1965 / 1 – ∞; Salon hanging committees (Académie des Beaux-Arts); ECMA-262, OrdinaryOwnPropertyKeys / array index (2^32 − 2); y-a-v-a, A Chance of Order (2021); y-a-v-a, Modernipsum (2012)",
     "mechanism": "ECMAScript OrdinaryOwnPropertyKeys enumeration order (array-index keys ascending first, string keys in insertion order; overwrite merges) read live via Object.keys on an Object.create(null) wall, attested against JSON.stringify, for…in and Reflect.ownKeys; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-with-hidden-noise-math-random",
+    "title": "With Hidden Noise (Math.random)",
+    "year": 2026,
+    "source": "Marcel Duchamp, À bruit secret (With Hidden Noise), 1916; Walter Arensberg, the undisclosed object inside; Marcel Duchamp / the readymade; ECMA-262, Function.prototype.toString and the NativeFunction syntax ('[native code]'); y-a-v-a, Book of Changes (Already Written) (2026); Kenneth Martin, Chance and Order",
+    "mechanism": "Function.prototype.toString on a built-in returns the spec-mandated 'function random() { [native code] }' (engraved live on the top plate) beside the artist's fully legible shake() source; clicking plays a Web Audio rattle whose every sample comes from the sealed Math.random, with a live 'contents disclosed: 0 bytes' report; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

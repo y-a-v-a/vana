@@ -1,0 +1,15 @@
+{
+  "title": "With Hidden Noise (Math.random)",
+  "summary": "Duchamp's sealed ball of twine, rebuilt from the browser's own sealed object: the noise is Math.random's real output, and its contents are '[native code]'.",
+  "mechanism": "Function.prototype.toString on a built-in returns the spec-mandated 'function random() { [native code] }' (engraved live on the top plate) beside the artist's fully legible shake() source; clicking plays a Web Audio rattle whose every sample comes from the sealed Math.random, with a live 'contents disclosed: 0 bytes' report; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Marcel Duchamp, À bruit secret (With Hidden Noise), 1916",
+    "Walter Arensberg, the undisclosed object inside",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, Function.prototype.toString and the NativeFunction syntax ('[native code]')",
+    "y-a-v-a, Book of Changes (Already Written) (2026)",
+    "Kenneth Martin, Chance and Order"
+  ],
+  "license": "CC BY-SA 4.0"
+}

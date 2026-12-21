@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>With Hidden Noise (Math.random)</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#ebe8e1;color:#222;font:15px/1.5 Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:7vh 1rem 2rem}
+#object{position:relative;width:min(360px,84vw);border:0;background:none;padding:0 0 0;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+#object:focus-visible{outline:1px dashed #555;outline-offset:10px}
+.plate{position:relative;z-index:2;background:linear-gradient(#ead08a,#c29a43 55%,#8d6b25);border-radius:2px;box-shadow:inset 0 1px 0 #f8e9b6,inset 0 -1px 0 #6e521a,0 3px 4px rgba(0,0,0,.3);padding:.85em .9em;font:12.5px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#3f2e06;text-shadow:0 1px 0 rgba(255,244,200,.55);text-align:center;word-break:break-word;white-space:pre-wrap}
+.screw{position:absolute;z-index:1;top:-10px;bottom:-10px;width:7px;background:linear-gradient(90deg,#7c7466,#d9d3c4,#6a6357);border-radius:2px}
+.screw.l{left:9%}.screw.r{right:9%}
+.screw::before,.screw::after{content:"";position:absolute;left:-4px;width:15px;height:6px;border-radius:2px;background:linear-gradient(#ddd6c6,#7d7568)}
+.screw::before{top:0}.screw::after{bottom:0}
+canvas{display:block;width:76%;margin:-6px auto;position:relative;z-index:0;aspect-ratio:1/0.82}
+.shaking{animation:rattle .7s linear}
+@keyframes rattle{
+ 0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-4px,1px) rotate(-1.2deg)}
+ 20%{transform:translate(5px,-2px) rotate(1.4deg)}32%{transform:translate(-5px,2px) rotate(-1deg)}
+ 44%{transform:translate(4px,-1px) rotate(.9deg)}58%{transform:translate(-3px,1px) rotate(-.6deg)}
+ 72%{transform:translate(2px,0) rotate(.3deg)}86%{transform:translate(-1px,0)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.shaking{animation:none}}
+.hint{font-style:italic;color:#666;margin:-1.2rem 0 0;font-size:13px}
+.report{width:min(420px,92vw);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#333;border-top:1px solid #bbb;padding-top:.8rem}
+.report div{display:flex;justify-content:space-between;gap:1rem}
+.report span:last-child{text-align:right;word-break:break-word}
+.report .z{color:#a01818}
+.label{width:min(420px,92vw);font-size:13px;color:#333;border-left:3px solid #222;padding:.2rem 0 .2rem .8rem}
+.label b{font-size:15px}
+.label p{margin:.35rem 0}
+footer{font-size:11.5px;color:#666;text-align:center;padding:1rem 1rem 1.6rem}
+</style>
+</head>
+<body>
+<main>
+  <button id="object" type="button" aria-label="Shake the object">
+    <span class="screw l" aria-hidden="true"></span><span class="screw r" aria-hidden="true"></span>
+    <span class="plate" id="top">…</span>
+    <canvas id="twine" aria-hidden="true"></canvas>
+    <span class="plate" id="bottom">…</span>
+  </button>
+  <p class="hint">Click to shake. It does not open.</p>
+
+  <section class="report" aria-label="Condition report">
+    <div><span>contents</span><span id="r-src"></span></div>
+    <div><span>name / length</span><span id="r-name"></span></div>
+    <div><span>own properties</span><span id="r-own"></span></div>
+    <div><span>inserted by</span><span>the vendor of this browser</span></div>
+    <div><span>times shaken</span><span id="r-shaken">0</span></div>
+    <div><span>samples of noise heard</span><span id="r-samples">0</span></div>
+    <div><span>contents disclosed</span><span class="z" id="r-disc"></span></div>
+  </section>
+
+  <section class="label">
+    <b>With Hidden Noise (Math.random)</b>, 2026<br>
+    y-a-v-a
+    <p>Two brass plates, a ball of twine, four screws, <code>Function.prototype.toString</code>, and an unknown object inserted by your browser's vendor. Dimensions variable.</p>
+    <p>After Marcel Duchamp, <i>À bruit secret (With Hidden Noise)</i>, 1916. Walter Arensberg put something inside, and Duchamp never asked what. The top plate is the manufacturer's part, sealed as ECMA-262 requires. The bottom plate is the artist's part, legible to the last character.</p>
+    <p>Not for sale. Shaking is free.</p>
+  </section>
+</main>
+<footer>
+  y-a-v-a · after Marcel Duchamp, <i>À bruit secret</i> (1916) · licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a><br>
+  No cookies, no trackers, no storage, no network. The noise is made here and never recorded.
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  // The artist's part: open, licensed, engraved on the bottom plate.
+  function shake() { return Math.random() * 2 - 1; }
+
+  var sealed = Function.prototype.toString.call(Math.random);
+  var open = Function.prototype.toString.call(shake);
+  document.getElementById('top').textContent = sealed;
+  document.getElementById('bottom').textContent = open;
+
+  var inner = sealed.slice(sealed.indexOf('{') + 1, sealed.lastIndexOf('}')).trim();
+  var disclosed = (inner === '[native code]') ? 0 : inner.length;
+  document.getElementById('r-src').textContent = inner;
+  document.getElementById('r-name').textContent = JSON.stringify(Math.random.name) + ' / ' + Math.random.length;
+  document.getElementById('r-own').textContent = Object.getOwnPropertyNames(Math.random).join(', ');
+  document.getElementById('r-disc').textContent = disclosed + ' bytes';
+
+  // The twine, wound by the hidden object.
+  var cv = document.getElementById('twine');
+  function wind() {
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.47;
+    var g = c.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R);
+    g.addColorStop(0, '#d8bf8e'); g.addColorStop(1, '#8a6c3e');
+    c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, R, R * .96, 0, 0, Math.PI * 2); c.fill();
+    c.lineCap = 'round';
+    for (var i = 0; i < 260; i++) {
+      var a = Math.random() * Math.PI, r = R * (0.55 + Math.random() * 0.45);
+      c.strokeStyle = 'rgba(' + (70 + Math.random() * 60 | 0) + ',' + (50 + Math.random() * 40 | 0) + ',20,' + (0.25 + Math.random() * 0.35) + ')';
+      c.lineWidth = 0.6 + Math.random() * 1.4;
+      c.beginPath();
+      c.ellipse(cx + shake() * R * .08, cy + shake() * R * .08, r, r * (0.12 + Math.random() * 0.88), a, Math.random() * Math.PI * 2, Math.random() * Math.PI * 2 + 2);
+      c.stroke();
+    }
+  }
+  wind();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(wind, 150); });
+
+  // The rattle: every sample comes from the sealed object.
+  var ac = null, shaken = 0, heard = 0, obj = document.getElementById('object');
+  function rattle() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      ac = ac || new AC();
+      if (ac.state === 'suspended') ac.resume();
+      var sr = ac.sampleRate, n = Math.floor(sr * 0.75), buf = ac.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      var knocks = [], t = 0.01;
+      while (t < 0.62) { knocks.push(t); t += 0.035 + Math.random() * 0.13; }
+      for (var i = 0; i < n; i++) {
+        var s = i / sr, env = 0;
+        for (var k = 0; k < knocks.length; k++) if (s >= knocks[k]) env += Math.exp(-(s - knocks[k]) * 70);
+        d[i] = shake() * Math.min(1, env) * 0.6;
+      }
+      var src = ac.createBufferSource(), lp = ac.createBiquadFilter(), out = ac.createGain();
+      lp.type = 'lowpass'; lp.frequency.value = 1400 + Math.random() * 900; lp.Q.value = 2.5;
+      out.gain.value = 0.9;
+      src.buffer = buf; src.connect(lp); lp.connect(out); out.connect(ac.destination);
+      src.start();
+      heard += n;
+    }
+    shaken++;
+    document.getElementById('r-shaken').textContent = shaken;
+    document.getElementById('r-samples').textContent = heard.toLocaleString('en');
+    // Looking again changes nothing.
+    var again = Function.prototype.toString.call(Math.random);
+    document.getElementById('top').textContent = again;
+    obj.classList.remove('shaking'); void obj.offsetWidth; obj.classList.add('shaking');
+  }
+  obj.addEventListener('click', rattle);
+})();
+</script>
+</body>
+</html>
