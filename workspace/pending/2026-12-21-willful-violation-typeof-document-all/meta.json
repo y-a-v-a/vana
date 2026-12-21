@@ -1,0 +1,19 @@
+{
+  "title": "Willful Violation (typeof document.all)",
+  "summary": "An exhibit that holds every element on the page, which JavaScript is required by specification to declare undefined, falsy and uninsurable.",
+  "mechanism": "Live evaluation of document.all (HTMLAllCollection with the ECMA-262 [[IsHTMLDDA]] slot): length and indexing work, typeof returns \"undefined\" and a real if (document.all) prints the verdict; acquisitions grow the count while the insured value document.all ? appraised : 0 stays $0; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "René Magritte, La trahison des images (1929)",
+    "Marcel Broodthaers, 'Ceci n'est pas un objet d'art' / Musée d'Art Moderne, Département des Aigles (1968-72)",
+    "Marcel Duchamp / the readymade (nomination by declaration)",
+    "Marcel Duchamp, The Large Glass (1915-23), the crack kept as completion",
+    "ECMA-262 Annex B, the [[IsHTMLDDA]] internal slot",
+    "WHATWG HTML Standard, HTMLAllCollection (the 'willful violation')",
+    "Internet Explorer 4 (1997) and if (document.all) browser sniffing",
+    "typeof null === 'object' (JavaScript, 1995)",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

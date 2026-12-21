@@ -1894,5 +1894,13 @@
     "source": "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Marcel Duchamp / the readymade (nomination); Andy Warhol, The Philosophy of Andy Warhol (1975): 'Being good in business is the most fascinating kind of art'; Ad Reinhardt / Robert Ryman, the monochrome; IAB standard ad unit 'Medium Rectangle' (300 × 250); EasyList (2005) / Adblock Plus (2006) cosmetic element-hiding filters; y-a-v-a, Ornament and Crime (Reader View) (2026); y-a-v-a, But is it art? (2025)",
     "mechanism": "Ad-blocker cosmetic filter lists (EasyList-style generic hiding of class/id selectors) judge the element by its class attribute alone; getComputedStyle/offset/isConnected/ResizeObserver report the verdict live and a radio rename toggles only the class; CSP default-src 'none', no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-21-willful-violation-typeof-document-all",
+    "title": "Willful Violation (typeof document.all)",
+    "year": 2026,
+    "source": "René Magritte, La trahison des images (1929); Marcel Broodthaers, 'Ceci n'est pas un objet d'art' / Musée d'Art Moderne, Département des Aigles (1968-72); Marcel Duchamp / the readymade (nomination by declaration); Marcel Duchamp, The Large Glass (1915-23), the crack kept as completion; ECMA-262 Annex B, the [[IsHTMLDDA]] internal slot; WHATWG HTML Standard, HTMLAllCollection (the 'willful violation'); Internet Explorer 4 (1997) and if (document.all) browser sniffing; typeof null === 'object' (JavaScript, 1995); y-a-v-a, But is it art? (2025); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "Live evaluation of document.all (HTMLAllCollection with the ECMA-262 [[IsHTMLDDA]] slot): length and indexing work, typeof returns \"undefined\" and a real if (document.all) prints the verdict; acquisitions grow the count while the insured value document.all ? appraised : 0 stays $0; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

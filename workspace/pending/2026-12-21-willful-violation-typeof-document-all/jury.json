@@ -1,0 +1,52 @@
+{
+  "work_id": "2026-12-21-willful-violation-typeof-document-all",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object is genuinely fresh (the [[IsHTMLDDA]] slot, the spec's own ‘willful violation’), but the move of a thing present in the DOM yet officially denied is now a familiar catalogue trope (Département des Aigles, Inert Gas, Linea, Wrapped, One and Three Chairs), so this is a fresh found object in a pairing already seen.",
+    "nuance": "The headline verdict really is printed by a live if (document.all), so concept equals execution, but the long Provenance and Medium paragraphs on the cartel explain the joke, and the insured-value ternary is an authored contrivance (any falsy value would do) rather than something the mechanism itself performs.",
+    "narrative": "It names But is it art? (2025) as its answer and adds the conservation-of-shipped-mistakes reading via the Large Glass crack, but the link is stated in the label rather than enacted, and the work does not sit legibly on the chance/order axis.",
+    "craft": "Clean, CSP-locked, RAM-only and readable, though the acquisition swatches, the hover tooltips and the typeof null pendant add more than the smallest build needs.",
+    "wit": "‘This exhibit contains everything on this page, including this sentence’ above a giant ‘It does not exist.’ lands at once, and it lands again on re-reading, when typeof null → ‘object’ inverts it and an insured value of $0 against a climbing appraisal recasts it as market farce."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "René Magritte, La trahison des images (1929)",
+    "Marcel Broodthaers, 'Ceci n'est pas un objet d'art' / Département des Aigles (1968-72)",
+    "Marcel Duchamp / the readymade",
+    "Marcel Duchamp, The Large Glass (1915-23)",
+    "ECMA-262 Annex B, [[IsHTMLDDA]]",
+    "WHATWG HTML Standard, HTMLAllCollection",
+    "Internet Explorer 4 (1997)",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A real if (document.all) prints the work's own non-existence while document.all.length counts every element on the page, including the verdict itself. That is a sound mechanism-as-message use of an obscure but authentic spec quirk. The surface gag is strong, but the cartel does much of the explaining, and the market layer is a decorative ternary rather than a consequence of the mechanism. In a catalogue already dense with ‘present but officially absent’ works, it is competent rather than exceptional.",
+  "reservations": "The thesis that the work exists but is denied existence substantially overlaps Département des Aigles (In the Crates), Inert Gas, Linea and Wrapped (Closed Shadow). The insurance line works only because the artist wrote document.all ? appraised : 0; the browser does not impose it, so P6 is bolted on. The Provenance paragraph leans toward wall-text dependence (P7).",
+  "revision_suggestion": "Cut the cartel down to title, medium and licence, and let the readout rows carry the contradiction unaided. Either drop the acquisition and insurance layer or tie value to a quantity the engine actually reports, so the market critique comes from the spec rather than from an authored conditional.",
+  "jury_model": "claude-opus-5-5"
+}
