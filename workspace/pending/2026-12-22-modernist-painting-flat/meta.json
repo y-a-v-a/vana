@@ -1,0 +1,14 @@
+{
+  "title": "Modernist Painting (.flat())",
+  "summary": "Greenberg's flatness as a JavaScript method: a Dutch corridor flattens into a stripe painting, while Las Meninas, an array that contains itself, overflows the stack.",
+  "mechanism": "Pictures are nested arrays (colour = stripe, bracket = receding room) and Array.prototype.flat() is run on them live: the nested corridor loses its depth level by level, while the self-containing array stays infinitely deep and .flat(Infinity) throws the engine's own error, shown verbatim; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P5", "P7", "P9"],
+  "references": [
+    "Clement Greenberg, Modernist Painting (1960)",
+    "Diego Velázquez, Las Meninas (1656)",
+    "Samuel van Hoogstraten, View of a Corridor (1662)",
+    "ECMA-262, Array.prototype.flat (ES2019)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

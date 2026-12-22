@@ -2086,5 +2086,13 @@
     "source": "William Carlos Williams, The Red Wheelbarrow (Spring and All, 1923); William Carlos Williams, introduction to The Wedge (1944): 'A poem is a small (or large) machine made of words'; ECMA-262, Automatic Semicolon Insertion and restricted productions ([no LineTerminator here]); Marcel Duchamp / the readymade; y-a-v-a, Silencio (2026)",
     "mechanism": "JavaScript automatic semicolon insertion (return [no LineTerminator here]): each press of a gap adds or removes a line break and the rewritten source is re-executed by the browser's own engine, which keeps, ignores or fatally obeys the same character; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-modernist-painting-flat",
+    "title": "Modernist Painting (.flat())",
+    "year": 2026,
+    "source": "Clement Greenberg, Modernist Painting (1960); Diego Velázquez, Las Meninas (1656); Samuel van Hoogstraten, View of a Corridor (1662); ECMA-262, Array.prototype.flat (ES2019); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "Pictures are nested arrays (colour = stripe, bracket = receding room) and Array.prototype.flat() is run on them live: the nested corridor loses its depth level by level, while the self-containing array stays infinitely deep and .flat(Infinity) throws the engine's own error, shown verbatim; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

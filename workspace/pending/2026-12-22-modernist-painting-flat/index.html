@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modernist Painting (.flat())</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: clamp(1.2rem, 3.5vw, 3rem); background: #ece9e2; color: #1d1b18;
+         font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif }
+  header { max-width: 44rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem) }
+  h1 { font-size: 1.25rem; margin: 0 0 .3rem }
+  p { margin: 0 }
+  main { display: grid; gap: clamp(2rem, 4vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)) }
+  figure { margin: 0; min-width: 0 }
+  canvas { display: block; width: 100%; aspect-ratio: 4 / 3 }
+  .buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 }
+  button { font: 1rem ui-monospace, Menlo, Consolas, monospace; padding: .55em .9em; border: 1px solid #1d1b18;
+           border-radius: 0; background: none; color: inherit; cursor: pointer }
+  button:hover { background: #1d1b18; color: #ece9e2 }
+  button:focus-visible { outline: 3px solid #b3261e; outline-offset: 2px }
+  .array { font: 1rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; max-height: 9em; overflow: auto; margin-bottom: .8rem;
+           width: fit-content; max-width: 100%; padding: .2em .6em; background: #b8b1a3 }
+  .array b { font-size: 1.15em }
+  .status { min-height: 3em }
+  footer { margin-top: 3rem; max-width: 44rem; font-size: .85rem; color: #55504a }
+  a { color: inherit }
+</style>
+</head>
+<body>
+<header>
+  <h1>Modernist Painting (.flat())</h1>
+  <p>In these arrays a colour is a stripe and a bracket is a room. JavaScript has a method that removes brackets.</p>
+</header>
+
+<main>
+  <figure id="corridor">
+    <canvas role="img"></canvas>
+    <div class="buttons"><button>.flat()</button><button>.flat(Infinity)</button></div>
+    <div class="array" aria-hidden="true"></div>
+    <figcaption><i class="title"></i><p class="status" role="status"></p></figcaption>
+  </figure>
+  <figure id="meninas">
+    <canvas role="img"></canvas>
+    <div class="buttons"><button>.flat()</button><button>.flat(Infinity)</button></div>
+    <div class="array" aria-hidden="true"></div>
+    <figcaption><i class="title"></i><p class="status" role="status"></p></figcaption>
+  </figure>
+</main>
+
+<footer>
+  <p>&ldquo;Flatness, two-dimensionality, was the only condition painting shared with no other art.&rdquo; Clement Greenberg, <i>Modernist Painting</i>, 1960.</p>
+  <p>y-a-v-a, 2026. After Samuel van Hoogstraten, <i>View of a Corridor</i> (1662), and Diego Vel&aacute;zquez, <i>Las Meninas</i> (1656). Pixels on screen.
+  <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No cookies, no trackers, no requests.</p>
+</footer>
+
+<script>
+'use strict';
+
+/* ---- the pictures ---- */
+
+const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+const take = (set, n) => Array.from({ length: n }, () => set.splice(rnd(set.length), 1)[0]);
+
+// A corridor: five rooms, darkest in front, daylight at the back. New every visit.
+const rooms = [
+  ['#2a1d18', '#46261d', '#1f2a2c', '#5a3a22'],
+  ['#7a2f22', '#3d4a3c', '#8a5a2b', '#54382c'],
+  ['#a8752f', '#2f5560', '#94402c', '#7d7a55'],
+  ['#c99a45', '#5f8a92', '#b9614a', '#a9a57c'],
+  ['#e3c270', '#9fbfc0', '#d99a7a', '#d3cba4'],
+  ['#fbf3d6', '#f3dc8e', '#dfeceb', '#f0c9ae']
+];
+const corridor = rooms.reduceRight((beyond, colours) => {
+  const set = [...colours];
+  if (!beyond) return take(set, 3);
+  return [...take(set, 1 + rnd(2)), beyond, ...take(set, 1 + rnd(2))];
+}, null);
+
+// Painter, maid, infanta, maid, dwarf, dog. At the far left stands a large
+// canvas, seen from behind, on which he may be painting this picture.
+const lasMeninas = ['#1b1917', '#8d8778', '#f1e6d2', '#5d6a66', '#27323c', '#8a5b32'];
+lasMeninas.unshift(lasMeninas);
+
+/* ---- reading an array ---- */
+
+const isRoom = Array.isArray;
+const depth = (a, inside = []) => inside.includes(a) ? Infinity
+  : Math.max(0, ...a.filter(isRoom).map(r => 1 + depth(r, [...inside, a])));
+const surface = a => a.filter(x => !isRoom(x)).length;
+
+const FAR = .76;     // how much smaller the next room looks
+const ENDLESS = 11;  // stripes' worth of wall given to a room with no last stripe
+
+function paint(ctx, picture, t, all) {
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  // A room is as wide as the stripes in it, so flattening moves nothing sideways.
+  const width = (x, level) => !isRoom(x) ? 1
+    : depth(x) === Infinity ? ENDLESS + (level === 0 ? surface(x) * t : 0)
+    : x.reduce((sum, y) => sum + width(y, level + 1), 0);
+  const quad = (colour, ...p) => {
+    ctx.fillStyle = ctx.strokeStyle = colour;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i += 2) ctx.lineTo(p[i], p[i + 1]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();   // closes the hairline between two planes
+  };
+  (function row(items, x, y, w, h, level) {
+    if (w < 1 || h < 1) return;
+    const widths = items.map(i => width(i, level));
+    const unit = w / widths.reduce((a, b) => a + b, 0), end = x + w;
+    items.forEach((item, i) => {
+      const iw = widths[i] * unit;
+      if (!isRoom(item)) {
+        ctx.fillStyle = item;
+        ctx.fillRect(x, y, Math.min(iw + 1, end - x), h);
+      } else {
+        // Floor, ceiling and side walls are in no array. They are the bracket.
+        const s = all || level === 0 ? FAR + (1 - FAR) * t : FAR;
+        const X = x + iw * (1 - s) / 2, Y = y + h * (1 - s) * .42, R = X + iw * s, B = Y + h * s, r = x + iw, b = y + h;
+        quad('#28231f', x, y, r, y, R, Y, X, Y);
+        quad('#ab9a7c', x, b, r, b, R, B, X, B);
+        quad('#4b433a', x, y, X, Y, X, B, x, b);
+        quad('#6b6053', r, y, R, Y, R, B, r, b);
+        row(item, X, Y, iw * s, h * s, level + 1);
+      }
+      x += iw;
+    });
+  })(picture, 0, 0, W, H, 0);
+}
+
+function write(el, picture) {
+  const out = [];
+  const add = (tag, text, colour) => {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    if (colour) e.style.color = colour;
+    out.push(e);
+  };
+  (function list(a) {
+    add('b', '[');
+    a.forEach(x => !isRoom(x) ? add('span', '■', x) : x === lasMeninas ? add('span', 'lasMeninas ') : list(x));
+    add('b', ']');
+  })(picture);
+  el.replaceChildren(...out);
+}
+
+/* ---- hanging them ---- */
+
+function hang(id, picture, describe) {
+  const fig = document.getElementById(id), $ = s => fig.querySelector(s);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  let frame = 0;
+
+  const draw = () => {
+    cancelAnimationFrame(frame);
+    const ratio = devicePixelRatio || 1;
+    canvas.width = Math.round(canvas.clientWidth * ratio);
+    canvas.height = Math.round(canvas.clientHeight * ratio);
+    paint(ctx, picture, 0, false);
+  };
+  const label = refusal => {
+    const [title, status] = describe(surface(picture), depth(picture));
+    write($('.array'), picture);
+    $('.title').textContent = title;
+    $('.status').textContent = refusal || status;
+    canvas.setAttribute('aria-label', title + '. ' + status);
+  };
+
+  fig.querySelectorAll('button').forEach((button, all) => button.onclick = () => {
+    const before = picture;
+    try {
+      picture = all ? picture.flat(Infinity) : picture.flat();   // the whole work
+    } catch (e) {
+      return label(e + '. The picture stays as it was.');        // the browser's own words
+    }
+    label();
+    if (depth(before) === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return draw();
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    frame = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 900));
+      if (t === 1) return draw();
+      paint(ctx, before, t * t * (3 - 2 * t), !!all);
+      frame = requestAnimationFrame(step);
+    });
+  });
+
+  new ResizeObserver(draw).observe(canvas);
+  label();
+}
+
+hang('corridor', corridor, (stripes, deep) => deep
+  ? ['View of a Corridor', deep + (deep === 1 ? ' room' : ' rooms') + ' deep.']
+  : [`Untitled (${stripes} Stripes)`, 'Flat. No colour was lost, only brackets. There is no .unflat().']);
+
+hang('meninas', lasMeninas, stripes =>
+  ['Las Meninas', `${stripes} stripes on the surface. Infinity rooms deep: the picture contains the picture.`]);
+</script>
+</body>
+</html>
