@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-22-art-is-not-a-valid-custom-element-name",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "customElements.define() and the valid-custom-element-name grammar are a mechanism the catalogue lacks, but the pairing of a browser registry with Dickie’s artworld-as-granting-institution was already made by The Artworld (web+art:), and the unknown-tag-as-art move by One and Three Chairs (HTTP) and Willful Violation, so this is a fresh mechanism on a seen pairing.",
+    "nuance": "Concept equals execution: the vendor’s own SyntaxError is the title and :defined is the only styling decision; but the author-written column headings ‘Cannot be defined’ / ‘Awaiting definition’ pre-announce the browser’s ruling, and the captions (‘defined as unknown’), assertion table, ledger and Weitz quote explain the literate reading, so the doubling is told rather than left implicit.",
+    "narrative": "It explicitly answers But is it art? (YES vs SyntaxError), re-sorts Modernipsum’s isms by grammar, and sits on the order side; but it does not acknowledge The Artworld (web+art:), which already staged Dickie through a browser registration API, so the move restates more than it extends.",
+    "craft": "Technically correct (whenDefined('art') really rejects with SyntaxError, parser-made unknown tags really match :defined, fresh constructors avoid reuse errors), but the build is larger than the thought needs: hero, assertion table, two-column salon, proposal form, ledger, blockquote and full label, plus a stray inline style.",
+    "wit": "The vendor sentence as title lands immediately, and it lands again on re-reading: the undefinable movements are inked because they are ‘defined as unknown’, ‘y-a-v-a’ passes where ‘art’ fails, net.art fails while net-art passes, and the price is ‘undefined’."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Morris Weitz, The Role of Theory in Aesthetics (1956)",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, valid custom element name / CustomElementRegistry.define()",
+    "W3C Selectors Level 4, :defined",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuinely found sentence, the registry’s SyntaxError, serves as both title and verdict. The :defined pseudo-class quietly inks the ‘undefinable’ movements as HTMLUnknownElement, which is a neat parser-level rendering of Weitz’s open concept. The mechanism is honest, and all gates pass. However, the browser-registry-as-artworld argument is already in the catalogue, and the page surrounds its one good joke with explanatory apparatus.",
+  "reservations": "There is close argumentative overlap with The Artworld (web+art:) and Willful Violation (typeof document.all), and the candidate does not acknowledge either. The authored column headings and captions pre-empt and explain the browser’s rulings, which cuts against the claim that ‘every verdict on the page is the registry’s’. The build is not minimal (P3).",
+  "revision_suggestion": "Strip the build to the <art> element, its live error message and the :defined ink. Drop the pre-sorted headings so the movements sit in one unsorted salon and the grammar alone separates them. Let ‘y-a-v-a’ be the sole definable name, discovered rather than captioned. Move the assertion table and Weitz quote to the console or source, and position the work explicitly against The Artworld (web+art:).",
+  "jury_model": "claude-opus-5-5"
+}

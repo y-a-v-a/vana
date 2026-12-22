@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>"art" is not a valid custom element name</title>
+<style>
+:root{color-scheme:light;--ink:#111;--grey:#a3a3a3;--paper:#fbfbf8;--err:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{max-width:60rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font:inherit;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .25rem;color:#555}
+.hero{text-align:center;margin:1.5rem 0 .5rem}
+.hero button{all:unset;cursor:pointer;display:inline-block;padding:0 .2em}
+.hero button:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+art{display:block;font:400 clamp(6rem,26vw,16rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.hint{text-align:center;color:#666;margin:.25rem 0 1.5rem}
+#verdict{min-height:4.5em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.75rem 0;margin:0 0 2rem;word-break:break-word}
+#verdict code{display:block;color:#555}
+#verdict .res{display:block;margin-top:.25rem}
+#verdict .err{color:var(--err)}
+table{border-collapse:collapse;width:100%;margin:0 0 2.5rem}
+td{padding:.3rem .5rem .3rem 0;vertical-align:top;border-bottom:1px dotted #ccc;word-break:break-word}
+td:last-child{text-align:right;white-space:nowrap}
+.salon{display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:2.5rem}
+@media (min-width:44rem){.salon{grid-template-columns:1fr 1fr}}
+.salon h2{font:inherit;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#555;margin:0 0 .5rem}
+.salon ul{list-style:none;margin:0;padding:0}
+.salon li{margin:0 0 .6rem}
+.tag{all:unset;cursor:pointer;display:inline-block}
+.tag:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tag > *{display:inline-block;font:400 1.6rem/1.2 Georgia,"Times New Roman",serif;padding:0 .15em}
+/* The only styling decision on the page: whatever the browser says is :defined gets ink. */
+.tag > :defined{color:var(--ink);border-bottom:2px solid var(--ink)}
+.tag > :not(:defined){color:var(--grey);border-bottom:2px dashed var(--grey)}
+.cap{display:block;font-size:.75rem;color:#777}
+form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
+label{width:100%;color:#555}
+input{font:inherit;padding:.4rem .5rem;border:1px solid var(--ink);background:#fff;min-width:14rem;flex:1}
+form button{font:inherit;padding:.4rem .8rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+#ledger{color:#555;margin:1.5rem 0 2.5rem}
+blockquote{margin:0 0 2rem;padding:0 0 0 1rem;border-left:2px solid var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:1.05rem}
+blockquote cite{display:block;font:12px/1.5 ui-monospace,Menlo,monospace;color:#666;margin-top:.35rem;font-style:normal}
+dl.label{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;font-size:.8rem;border-top:1px solid var(--ink);padding-top:1rem;margin:0}
+dl.label dt{color:#777}
+dl.label dd{margin:0}
+footer{font-size:.75rem;color:#666;margin-top:1.5rem}
+</style>
+</head>
+<body>
+<main>
+<h1>y-a-v-a — a definition attempt</h1>
+
+<div class="hero">
+  <button type="button" id="defineArt" aria-label="Try to define art: customElements.define('art')"><art>art</art></button>
+</div>
+<p class="hint">Click to define it.</p>
+
+<div id="verdict" aria-live="polite"><code>// no definition attempted yet</code></div>
+
+<table aria-label="What the browser already says about art">
+  <tbody>
+    <tr><td><code>document.querySelector('art').constructor.name</code></td><td id="a1">…</td></tr>
+    <tr><td><code>document.querySelector('art').matches(':defined')</code></td><td id="a2">…</td></tr>
+    <tr><td><code>customElements.get('art')</code></td><td id="a3">…</td></tr>
+    <tr><td><code>customElements.whenDefined('art')</code></td><td id="a4">…</td></tr>
+    <tr><td><code>customElements.whenDefined('y-a-v-a')</code></td><td id="a5">…</td></tr>
+  </tbody>
+</table>
+
+<section class="salon" aria-label="Movements, submitted for definition">
+  <div>
+    <h2>Cannot be defined</h2>
+    <ul>
+      <li><button type="button" class="tag"><dada>dada</dada></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><fluxus>fluxus</fluxus></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><cubism>cubism</cubism></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><suprematism>suprematism</suprematism></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><minimalism>minimalism</minimalism></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><net.art>net.art</net.art></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><missing-glyph>missing-glyph</missing-glyph></button><span class="cap"></span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Awaiting definition</h2>
+    <ul>
+      <li><button type="button" class="tag"><pop-art>pop-art</pop-art></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><op-art>op-art</op-art></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><land-art>land-art</land-art></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><arte-povera>arte-povera</arte-povera></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><art-nouveau>art-nouveau</art-nouveau></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><net-art>net-art</net-art></button><span class="cap"></span></li>
+      <li><button type="button" class="tag"><y-a-v-a>y-a-v-a</y-a-v-a></button><span class="cap"></span></li>
+    </ul>
+  </div>
+</section>
+
+<form id="propose" autocomplete="off">
+  <label for="name">Propose a definition. The browser will rule on it.</label>
+  <input id="name" name="name" spellcheck="false" placeholder="e.g. art-is-what-artists-do">
+  <button type="submit">customElements.define()</button>
+</form>
+<ul id="yours" class="salon" style="display:block;list-style:none;padding:0;margin:0" aria-label="Your granted definitions"></ul>
+
+<p id="ledger"></p>
+
+<blockquote>“… makes it logically impossible to ensure any set of defining properties.”
+<cite>Morris Weitz, “The Role of Theory in Aesthetics”, 1956 — on art as an open concept</cite></blockquote>
+
+<dl class="label">
+  <dt>Title</dt><dd>"art" is not a valid custom element name</dd>
+  <dt>Artist</dt><dd>y-a-v-a (a valid custom element name)</dd>
+  <dt>Year</dt><dd>2026</dd>
+  <dt>Medium</dt><dd>CustomElementRegistry.define(), the :defined pseudo-class, one hyphen</dd>
+  <dt>Dimensions</dt><dd>one registry per document</dd>
+  <dt>Conditions</dt><dd>Definitions granted here cannot be withdrawn: the registry has no delete. Reload and the art world forgets them all.</dd>
+  <dt>After</dt><dd>Morris Weitz, <i>The Role of Theory in Aesthetics</i> (1956); George Dickie, <i>Art and the Aesthetic</i> (1974); the WHATWG HTML Standard, “valid custom element name”</dd>
+  <dt>Price</dt><dd>undefined</dd>
+</dl>
+
+<footer>
+  © 2026 y-a-v-a · licensed <strong>CC BY-SA 4.0</strong> (Creative Commons Attribution-ShareAlike). Copy it and define it differently.
+  No cookies, no storage, no trackers, no network requests. Every verdict comes from your browser's own registry and is held in RAM only.
+</footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const tally = { tries: 0, granted: 0, SyntaxError: 0, NotSupportedError: 0, other: 0 };
+
+  // Each definition needs a fresh constructor (the registry refuses to reuse one).
+  const pascal = (n) => String(n).split(/[^A-Za-z0-9]+/).filter(Boolean)
+    .map((p) => p[0].toUpperCase() + p.slice(1)).join('') || 'Untitled';
+  const mint = (name) => { const k = pascal(name); return ({ [k]: class extends HTMLElement {} })[k]; };
+  const q = (s) => "'" + String(s).replace(/[\\']/g, '\\$&') + "'";
+
+  function report(code, text, ok) {
+    const v = $('#verdict');
+    v.textContent = '';
+    const c = document.createElement('code'); c.textContent = code;
+    const r = document.createElement('span'); r.className = 'res' + (ok ? '' : ' err'); r.textContent = text;
+    v.append(c, r);
+  }
+
+  function define(name) {
+    tally.tries++;
+    const C = mint(name);
+    const code = 'customElements.define(' + q(name) + ', class ' + C.name + ' extends HTMLElement {})';
+    try {
+      customElements.define(name, C);
+      tally.granted++;
+      report(code, '→ granted. Nothing inside <' + name + '> has changed. It now matches :defined, and this page inks whatever matches. The definition is permanent until reload.', true);
+      return C;
+    } catch (e) {
+      if (e && (e.name === 'SyntaxError' || e.name === 'NotSupportedError')) tally[e.name]++; else tally.other++;
+      report(code, '→ ' + (e && e.name) + ': ' + (e && e.message), false);
+      return null;
+    } finally {
+      refresh();
+    }
+  }
+
+  function caption(el) {
+    const d = el.matches(':defined');
+    let note = '';
+    if (el.constructor === HTMLUnknownElement) note = ' · defined as unknown';
+    else if (!d) note = ' · awaiting definition';
+    return el.constructor.name + ' · :defined ' + (d ? 'yes' : 'no') + note;
+  }
+
+  function refresh() {
+    document.querySelectorAll('.tag').forEach((b) => {
+      const cap = b.nextElementSibling;
+      if (cap) cap.textContent = caption(b.firstElementChild);
+    });
+    const art = document.querySelector('art');
+    $('#a1').textContent = art.constructor.name;
+    $('#a2').textContent = String(art.matches(':defined'));
+    $('#a3').textContent = String(customElements.get('art'));
+    $('#ledger').textContent =
+      'attempts ' + tally.tries + ' · granted ' + tally.granted +
+      ' · SyntaxError ' + tally.SyntaxError + ' · NotSupportedError ' + tally.NotSupportedError +
+      (tally.other ? ' · other ' + tally.other : '') + ' · withdrawals possible 0';
+  }
+
+  $('#defineArt').addEventListener('click', () => define('art'));
+
+  document.querySelectorAll('.tag').forEach((b) => {
+    b.addEventListener('click', () => define(b.firstElementChild.localName));
+  });
+
+  $('#propose').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const name = $('#name').value;
+    const C = define(name);
+    if (!C) return;
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tag';
+    const el = new C();
+    el.textContent = name;
+    b.append(el);
+    b.addEventListener('click', () => define(name));
+    const cap = document.createElement('span'); cap.className = 'cap';
+    li.append(b, cap);
+    $('#yours').append(li);
+    $('#name').value = '';
+    refresh();
+  });
+
+  $('#a4').textContent = 'pending';
+  customElements.whenDefined('art').then(
+    () => { $('#a4').textContent = 'fulfilled'; },
+    (e) => { $('#a4').textContent = 'rejected: ' + e.name; }
+  );
+  $('#a5').textContent = 'pending';
+  customElements.whenDefined('y-a-v-a').then(() => {
+    $('#a5').textContent = 'fulfilled ' + new Date().toLocaleTimeString();
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>

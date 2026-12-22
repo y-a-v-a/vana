@@ -1982,5 +1982,13 @@
     "source": "Robert Rauschenberg, White Painting [seven panel] (1951); John Cage, Experimental Music (1957): 'There is no such thing as an empty space or an empty time'; John Cage, On Robert Rauschenberg, Artist, and His Work (1961): the White Paintings as 'airports for the lights, shadows, and particles'; John Cage, 4'33\" (1952); W3C Selectors, the :empty pseudo-class; y-a-v-a, But is it art? (2025); y-a-v-a, Silencio (2026)",
     "mechanism": "Zero-JavaScript CSS :empty selector verdicts on contenteditable=plaintext-only panels (white text on white) with a CSS counter tally; editing changes the verdict live, and whether a touched panel can return to empty is vendor-dependent; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-art-is-not-a-valid-custom-element-name",
+    "title": "\"art\" is not a valid custom element name",
+    "year": 2026,
+    "source": "Morris Weitz, The Role of Theory in Aesthetics (1956): art as an open concept; George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Marcel Duchamp / the readymade (nomination); WHATWG HTML Standard, custom elements: valid custom element name and CustomElementRegistry.define(); W3C Selectors Level 4, the :defined pseudo-class; y-a-v-a, But is it art? (2025); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "customElements.define() attempts with fresh empty classes, judged live by the WHATWG valid-custom-element-name grammar (SyntaxError) and the irrevocable registry (NotSupportedError), with the :defined pseudo-class as the only styling decision; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]
