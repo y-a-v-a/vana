@@ -1974,5 +1974,13 @@
     "source": "René Magritte, La Trahison des images (1929); Walter Benjamin, Die Aufgabe des Übersetzers / The Task of the Translator (1923); Traduttore, traditore (Italian proverb); Douglas Hofstadter, self-referential sentences (Metamagical Themas, 1985); Browser machine translation: Chrome Translate, Firefox Translations, Safari translation; W3C DOM Standard, MutationObserver; HTML translate attribute; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "The browser's built-in page translation (Chrome Translate, Firefox Translations, Safari) rewrites the DOM, and a MutationObserver re-judges each sentence's fixed meaning against its new letters (language via the lang attribute and a stopword guess, words via Intl.Segmenter, characters, diacritics via NFD), stamping VRAI or FAUX live. No requests and no storage are made by the page itself.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-white-painting-seven-panel-empty",
+    "title": "White Painting [seven panel] (:empty)",
+    "year": 2026,
+    "source": "Robert Rauschenberg, White Painting [seven panel] (1951); John Cage, Experimental Music (1957): 'There is no such thing as an empty space or an empty time'; John Cage, On Robert Rauschenberg, Artist, and His Work (1961): the White Paintings as 'airports for the lights, shadows, and particles'; John Cage, 4'33\" (1952); W3C Selectors, the :empty pseudo-class; y-a-v-a, But is it art? (2025); y-a-v-a, Silencio (2026)",
+    "mechanism": "Zero-JavaScript CSS :empty selector verdicts on contenteditable=plaintext-only panels (white text on white) with a CSS counter tally; editing changes the verdict live, and whether a touched panel can return to empty is vendor-dependent; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

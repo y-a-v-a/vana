@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>White Painting [seven panel] (:empty) — y-a-v-a</title>
+<style>
+  html { background: #e8e7e3; color: #222; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font: 13px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    counter-reset: empty;
+    padding: 6vh 4vw;
+    box-sizing: border-box;
+  }
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    width: min(92vw, 62vh, 760px);
+  }
+  figure { margin: 0; }
+  .p {
+    display: block;
+    aspect-ratio: 17.9 / 72;
+    background: #fff;
+    color: #fff;
+    caret-color: #b9b9b9;
+    overflow: hidden;
+    outline: none;
+    font-size: 11px;
+    word-break: break-all;
+    box-shadow: 0 1px 1px rgba(0,0,0,.05), 0 14px 30px -12px rgba(0,0,0,.12);
+    cursor: text;
+  }
+  .p::selection, .p *::selection { background: rgba(0,0,0,.035); color: #fff; }
+  .p:focus { box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 34px -12px rgba(0,0,0,.2); }
+  .p:empty { counter-increment: empty; }
+  .v {
+    margin-top: .9em;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    min-height: 2.6em;
+  }
+  .p:empty + .v::after { content: "empty"; color: #999; }
+  .p:not(:empty) + .v::after { content: "not empty"; color: #111; }
+  .tally {
+    margin: 2.2em 0 0;
+    font-size: 15px;
+    text-align: center;
+  }
+  .tally::before { content: "According to this browser, " counter(empty) " of 7 panels are empty."; }
+  .label {
+    margin-top: 2.4em;
+    max-width: 34em;
+    border-top: 1px solid #cfcdc7;
+    padding-top: 1.2em;
+  }
+  .label p { margin: 0 0 .7em; }
+  .label .t { font-weight: bold; }
+  .label i { font-style: italic; }
+  .small { color: #666; font-size: 11px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95em; }
+</style>
+</head>
+<body>
+
+<main class="wall" aria-label="Seven white panels">
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 1"></div><figcaption class="v"></figcaption></figure>
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 2"><!-- my kid could do that --></div><figcaption class="v"></figcaption></figure>
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 3"> </div><figcaption class="v"></figcaption></figure>
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 4">
+</div><figcaption class="v"></figcaption></figure>
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 5">&#8203;</div><figcaption class="v"></figcaption></figure>
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 6"><span></span></div><figcaption class="v"></figcaption></figure>
+<figure><div class="p" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Panel 7"></div><figcaption class="v"></figcaption></figure>
+</main>
+
+<p class="tally" aria-live="polite"></p>
+
+<section class="label">
+  <p class="t">y-a-v-a — <i>White Painting [seven panel] (:empty)</i>, 2026</p>
+  <p>After Robert Rauschenberg, <i>White Painting [seven panel]</i>, 1951.</p>
+  <p>Medium, left to right: nothing; a critic’s comment; one space; one line break; one zero-width space; an empty <code>&lt;span&gt;</code>; nothing, reserved for you. Verdicts by the CSS <code>:empty</code> selector. Zero JavaScript.</p>
+  <p>Click a panel and type. Nothing will show. The verdict will. Whether you can make a panel empty again is between you and your browser vendor.</p>
+  <p>“There is no such thing as an empty space or an empty time.” — John Cage, <i>Experimental Music</i>, 1957</p>
+  <p class="small">CC BY-SA 4.0 — y-a-v-a. Reference: Robert Rauschenberg; John Cage. No scripts, no cookies, no tracking, no requests. Nothing you type leaves this tab or survives a reload.</p>
+</section>
+
+</body>
+</html>

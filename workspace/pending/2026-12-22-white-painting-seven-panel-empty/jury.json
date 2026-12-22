@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-22-white-painting-seven-panel-empty",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "The CSS :empty selector as a found-object judge is new to the catalogue, and Rauschenberg's White Paintings are an unused source, but invisible-content-the-engine-sees-differently is already a heavily worked seam (Silencio, Schreibzeit, Quotation, Not in the Dictionary, I Am Still Alive (Caret)), so this is a fresh mechanism inside a familiar pairing.",
+    "nuance": "Concept and execution are one object: the selector really rules, with zero JS. The double-coding is precise: the comment ‘my kid could do that’ registers as nothing while a single space registers as something, which half-confirms Cage. The wall label has to inventory the invisible contents, but that inventory reads as a medium line rather than an explanation of the joke.",
+    "narrative": "It names and answers Rauschenberg and Cage, and cites But is it art? and Silencio. The chance pole, vendor-dependent editor residue that may stop a panel from ever being empty again, is asserted in the label more than staged, so the chance/order placement is stated rather than enacted.",
+    "craft": "Zero JavaScript, a strict CSP, and a counter tally that correctly sums sibling :empty matches into a later element. Almost nothing could be removed, beyond a few stray style rules and the shadow decoration on the panels.",
+    "wit": "The ‘my kid could do that’ comment counting as empty is a good gag, but the viewer only knows which panel holds it by reading the label, so it lands once and partly through the text."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Robert Rauschenberg, White Painting [seven panel] (1951)",
+    "John Cage, Experimental Music (1957)",
+    "John Cage, On Robert Rauschenberg, Artist, and His Work (1961)",
+    "John Cage, 4'33\" (1952)",
+    "W3C Selectors, the :empty pseudo-class",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Silencio (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A clean, zero-JS piece where the browser's selector engine really adjudicates emptiness across seven visually identical monochromes, and its verdicts (comment equals nothing, space equals something) carry a genuine Cage/Rauschenberg argument. It passes all gates and is well made and restrained. It is held back by belonging to an already crowded source-vs-render family in the catalogue, and by its best joke depending on the label's inventory.",
+  "reservations": "The source-vs-render invisible-content idiom is close to saturation in the 2026 catalogue. The chance element (vendor editor residue) is promised in text rather than made visible. The surface gag about the critic's comment needs the label to locate it.",
+  "revision_suggestion": "Make the chance pole legible without text. For example, let touched panels visibly retain a faint per-browser residue state, or show the vendor-dependent failure to re-empty in the verdict itself, so the order/chance tension is staged rather than described. Also consider letting the comment's presence be discoverable (e.g. via view-source framing) instead of only through the label.",
+  "jury_model": "claude-opus-5-5"
+}

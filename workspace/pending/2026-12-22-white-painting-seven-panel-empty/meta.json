@@ -1,0 +1,16 @@
+{
+  "title": "White Painting [seven panel] (:empty)",
+  "summary": "Seven identical white panels, each holding a different invisible thing; the browser's :empty selector decides which are empty: a critic's comment counts as nothing, a single space counts as something.",
+  "mechanism": "Zero-JavaScript CSS :empty selector verdicts on contenteditable=plaintext-only panels (white text on white) with a CSS counter tally; editing changes the verdict live, and whether a touched panel can return to empty is vendor-dependent; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Robert Rauschenberg, White Painting [seven panel] (1951)",
+    "John Cage, Experimental Music (1957): 'There is no such thing as an empty space or an empty time'",
+    "John Cage, On Robert Rauschenberg, Artist, and His Work (1961): the White Paintings as 'airports for the lights, shadows, and particles'",
+    "John Cage, 4'33\" (1952)",
+    "W3C Selectors, the :empty pseudo-class",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Silencio (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
