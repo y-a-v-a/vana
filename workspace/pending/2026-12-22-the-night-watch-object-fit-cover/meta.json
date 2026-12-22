@@ -1,0 +1,15 @@
+{
+  "title": "The Night Watch (object-fit: cover)",
+  "summary": "In 1715 Rembrandt's militia was cut down to fit a wall; here two sliding doors make the browser do it again, and the men it drops are still in the file.",
+  "mechanism": "CSS object-fit: cover crops an uncut early copy of The Night Watch live between two draggable doors, with object-position computed from the centimetres removed in 1715; a small script reads the browser's crop back and counts heads on the wall against heads in the file.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P10"],
+  "references": [
+    "Rembrandt van Rijn, The Night Watch (1642), trimmed for Amsterdam Town Hall in 1715",
+    "Gerrit Lundens (attributed), copy after The Night Watch, 17th century",
+    "Rijksmuseum, Operation Night Watch: neural-network reconstruction of the missing strips (2021)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Images Module, object-fit and object-position",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

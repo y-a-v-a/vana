@@ -2118,5 +2118,13 @@
     "source": "Edvard Munch, The Scream (1893); Charles Le Brun, lecture on expression to the Académie royale de peinture et de sculpture (1668); Expressionism; Catastrophic backtracking in regular expression engines (V8, JavaScriptCore); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "Catastrophic regex backtracking: /^(a+)+h$/ is run live in a Blob Web Worker on a growing string of a's, and the measured time per letter sets its width on canvas; adding the h matches almost instantly, engines with a backtracking limit are caught giving up, and the worker is stopped on visibilitychange; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-the-night-watch-object-fit-cover",
+    "title": "The Night Watch (object-fit: cover)",
+    "year": 2026,
+    "source": "Rembrandt van Rijn, The Night Watch (1642), trimmed for Amsterdam Town Hall in 1715; Gerrit Lundens (attributed), copy after The Night Watch, 17th century; Rijksmuseum, Operation Night Watch: neural-network reconstruction of the missing strips (2021); Marcel Duchamp / the readymade; W3C CSS Images Module, object-fit and object-position; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS object-fit: cover crops an uncut early copy of The Night Watch live between two draggable doors, with object-position computed from the centimetres removed in 1715; a small script reads the browser's crop back and counts heads on the wall against heads in the file.",
+    "status": "pending"
   }
 ]

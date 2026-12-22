@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-22-the-night-watch-object-fit-cover",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "object-fit: cover is a fresh found-object that the catalogue lacks, and pairing it with the documented 1715 trimming is apt; but the browser crop as curator is already well worked in la-trahison-des-images.be, 手卷, Non-finito, Hierarchy of Genres and Measurement: Viewport, and the twist of being present in the file but not shown repeats Département des Aigles and Linea, so it is a fresh object on a familiar mechanism.",
+    "nuance": "The object-position calc() is derived literally from the Rijksmuseum's centimetres (64.4/7, 23.3/11.3), so the browser spares and sacrifices the same sides as 1715. The surface (doors squeeze a militia off the wall) and the literate reading (cover versus fill, the institution fitting art to architecture, destruction versus non-display) are cleanly double-coded; the footer label is a tombstone, not an explanation of the joke.",
+    "narrative": "It explicitly and convincingly answers la-trahison-des-images.be as the cover counterpart to that work's fill, but it sits nowhere legible on the chance/order axis, and the P6 guilder footnote and P10 Operation Night Watch link live only in the motivation, not on the page, so the answer is real but the axis is absent.",
+    "craft": "The build is compact: one declaration does the cutting and a small script reads the crop back. Costs: decorative door styling (panels, gold knobs), a heads array of hand-placed approximate coordinates, and an image that renders after the footer until JS moves it into the wall, so the no-JS state is awkward. It is clean but slightly more than needed.",
+    "wit": "Doors that let you play Town Hall land at once, and the paired counter ‘Heads on the wall / Heads in the file’ lands again on re-reading, as do ‘Nobody is missing from this line’ and the fact that saving the image brings everybody back."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Rembrandt van Rijn, The Night Watch (1642), trimmed 1715",
+    "Gerrit Lundens (attributed), copy after The Night Watch",
+    "Rijksmuseum, Operation Night Watch (2021)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Images Module, object-fit / object-position",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8"
+  ],
+  "rationale": "All gates pass. The CSS keyword cover is the 1715 decision, with object-position computed from the actual centimetres removed, and the work rightly frames itself as the cover answer to the catalogue's fill-based Magritte. The wall-versus-file head count gives the work a genuine second reading. It is a tight, well-reasoned readymade, but it works a mechanism family (browser crop as institution, present-but-unrendered) that the catalogue has already explored heavily.",
+  "reservations": "P6 and P10 are claimed in the motivation but not enacted on the page: there are no prices and no model. The chance/order axis is absent. The head count relies on hand-estimated coordinates that the page treats as data. Without JavaScript, the image falls below the footer outside the wall. The cropping/not-rendered territory is crowded in the 2026 catalogue.",
+  "revision_suggestion": "Either drop the P6/P10 claims or bring one onto the wall. For example, the label could show a live per-head share of the roughly 100-guilder commissions that the cut erased, or the page could show the 2021 AI infill beside the file's own strips so that P10 is interrogated rather than cited. Place the image inside <main> in the markup so the no-JS state still hangs on the wall, and trim the decorative door ornament.",
+  "jury_model": "claude-opus-5-5"
+}
