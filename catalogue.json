@@ -1958,5 +1958,13 @@
     "source": "Immanuel Kant, Critique of the Power of Judgment (1790), §7-8: beauty spoken of 'as if it were a property of the thing'; Marcel Duchamp, Apropos of Readymades (1961): choice by 'visual indifference', 'a total absence of good or bad taste'; W3C CSS Text Module Level 4, text-wrap-style: pretty; y-a-v-a, Rivers (2026); y-a-v-a, Balance des Peintres (2026)",
     "mechanism": "CSS text-wrap: pretty (vendor-defined line-break heuristic) measured against text-wrap: wrap in one synchronous layout pass via per-word getClientRects; relocated words underlined, orphans and computed value reported live, re-judged on resize; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-body-pressure-0-5",
+    "title": "Body Pressure (0.5)",
+    "year": 2026,
+    "source": "Bruce Nauman, Body Pressure (1974); W3C Pointer Events specification (pressure default 0.5, width/height default 1); y-a-v-a, this way browser (2026); y-a-v-a, Not by AI (isTrusted) (2026)",
+    "mechanism": "W3C Pointer Events pressure / width / height / tilt / twist (with getCoalescedEvents) stamped literally onto a canvas, with a ledger that separates decreed (constant, spec-default 0.5) from measured pressure; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

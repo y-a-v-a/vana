@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Body Pressure (0.5) — y-a-v-a</title>
+<style>
+html,body{margin:0;height:100%;background:#e9e7e1;color:#1b1b1b;overflow:hidden}
+body{font:15px/1.4 Georgia,"Times New Roman",serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#wall{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.ui{position:fixed;pointer-events:none}
+#top{top:5vh;left:6vw;right:4vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2em 3em;align-items:flex-start}
+#score{max-width:30em}
+#score small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#77736a;margin-bottom:.6em}
+#score p{margin:0;font-size:clamp(17px,2.1vw,26px);line-height:1.3}
+#label{font-size:12px;line-height:1.5;color:#3a3833;border-left:1px solid #b9b5ab;padding-left:.9em;max-width:20em}
+#label b{font-weight:normal;font-style:italic}
+#read{left:6vw;right:6vw;bottom:4vh}
+#data{font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#3a3833;overflow:hidden}
+#verdict{font:italic clamp(15px,1.5vw,18px)/1.4 Georgia,serif;margin-top:.7em;max-width:34em}
+#mark{position:fixed;width:24px;height:24px;border:1px solid #b3261e;border-radius:50%;transform:translate(-50%,-50%);display:none;pointer-events:none}
+#mark span{position:absolute;left:20px;top:-15px;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;color:#b3261e}
+@media (max-width:640px){#data{font-size:10.5px}}
+</style>
+</head>
+<body>
+<canvas id="wall" aria-label="A wall. Press it. Each contact is recorded at the size and pressure your browser reports."></canvas>
+
+<div id="top" class="ui">
+  <div id="score">
+    <small>Instruction (after Bruce Nauman, 1974)</small>
+    <p>Press as much of your body against this wall as the screen allows. Press very hard. Concentrate on the pressure. The wall will tell you how hard you pressed.</p>
+  </div>
+  <div id="label">
+    y-a-v-a<br>
+    <b>Body Pressure (0.5)</b>, 2026<br>
+    after Bruce Nauman, <b>Body Pressure</b>, 1974<br>
+    W3C Pointer Events on screen; your body, as reported<br>
+    Nothing is stored or sent. Reloading washes the wall.<br>
+    CC BY-SA 4.0 — y-a-v-a
+  </div>
+</div>
+
+<div id="read" class="ui">
+  <div id="data"></div>
+  <div id="verdict">The wall is waiting.</div>
+</div>
+<div id="mark"><span></span></div>
+
+<script>
+(() => {
+  'use strict';
+  const cv = document.getElementById('wall');
+  const cx = cv.getContext('2d');
+  const dataEl = document.getElementById('data');
+  const verdictEl = document.getElementById('verdict');
+  const mark = document.getElementById('mark');
+  const markTxt = mark.firstChild;
+
+  const PX_CM = 2.54 / 96;          // the CSS reference pixel, in centimetres
+  const BODY_FRONT_CM2 = 9000;      // ~half of an adult's ~1.8 m² body surface
+  const MAX_KEEP = 40000;
+
+  let W = 0, H = 0, dpr = 1;
+  const prints = [];                // RAM only; for redraw on resize
+  const presses = new Map();        // pointerId -> press record
+  let last = null;                  // most recent press (live or finished)
+  const ledger = { presses: 0, decreed: 0, measured: 0 };
+  let dirty = true;
+
+  function size() {
+    dpr = window.devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.clearRect(0, 0, W, H);
+    for (const p of prints) stamp(p);
+  }
+
+  // Draw exactly what was reported: width × height CSS px, opacity = pressure.
+  function stamp(p) {
+    cx.fillStyle = 'rgba(27,27,27,' + p.p + ')';
+    if (p.w <= 1 && p.h <= 1) {
+      cx.fillRect(Math.floor(p.x), Math.floor(p.y), 1, 1);
+      return;
+    }
+    cx.save();
+    cx.translate(p.x, p.y);
+    if (p.tw) cx.rotate(p.tw * Math.PI / 180);
+    cx.beginPath();
+    cx.ellipse(0, 0, Math.max(p.w / 2, .5), Math.max(p.h / 2, .5), 0, 0, Math.PI * 2);
+    cx.fill();
+    cx.restore();
+  }
+
+  function newPress(e) {
+    return {
+      id: e.pointerId, type: e.pointerType || 'unknown',
+      t0: e.timeStamp, tEnd: null, lastT: null, lastP: 0,
+      vals: new Set(), min: Infinity, max: -Infinity,
+      sized: false, wMax: 1, hMax: 1, effort: 0, live: true, cur: null
+    };
+  }
+
+  function sample(pr, e) {
+    const p = typeof e.pressure === 'number' ? e.pressure : 0;
+    const t = e.timeStamp;
+    if (pr.lastT !== null) pr.effort += pr.lastP * Math.max(0, (t - pr.lastT) / 1000);
+    pr.lastT = t; pr.lastP = p;
+    const r = Math.round(p * 1e4) / 1e4;
+    pr.vals.add(r);
+    if (r < pr.min) pr.min = r;
+    if (r > pr.max) pr.max = r;
+    const w = e.width || 1, h = e.height || 1;
+    if (!(w === 1 && h === 1)) pr.sized = true;
+    if (w * h > pr.wMax * pr.hMax) { pr.wMax = w; pr.hMax = h; }
+    pr.cur = {
+      p: r, w, h, tiltX: e.tiltX || 0, tiltY: e.tiltY || 0,
+      twist: e.twist || 0, tan: e.tangentialPressure || 0, x: e.clientX, y: e.clientY
+    };
+    const imp = { x: e.clientX, y: e.clientY, w, h, p, tw: e.twist || 0 };
+    if (prints.length < MAX_KEEP) prints.push(imp);
+    stamp(imp);
+    last = pr; dirty = true;
+  }
+
+  function events(e) {
+    const c = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
+    return c && c.length ? c : [e];
+  }
+
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    const pr = newPress(e);
+    presses.set(e.pointerId, pr);
+    ledger.presses++;
+    sample(pr, e);
+  });
+
+  cv.addEventListener('pointermove', e => {
+    const pr = presses.get(e.pointerId);
+    if (!pr) return;
+    for (const ev of events(e)) sample(pr, ev);
+  });
+
+  function end(e) {
+    const pr = presses.get(e.pointerId);
+    if (!pr) return;
+    if (pr.lastT !== null) pr.effort += pr.lastP * Math.max(0, (e.timeStamp - pr.lastT) / 1000);
+    pr.tEnd = e.timeStamp; pr.live = false;
+    if (pr.vals.size === 1) ledger.decreed += pr.effort; else ledger.measured += pr.effort;
+    presses.delete(e.pointerId);
+    last = pr; dirty = true;
+  }
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  const f4 = v => v.toFixed(4);
+  const pct = v => {
+    const s = v.toPrecision(2);
+    return s.indexOf('e') > -1 ? v.toExponential(1) : s;
+  };
+
+  function verdict(pr) {
+    let v;
+    if (pr.vals.size === 1) {
+      const c = pr.min;
+      if (c === 0.5) {
+        v = 'Pressure: 0.5, constant. Not measured but decreed: the Pointer Events specification says any device that cannot sense pressure MUST report exactly 0.5 while pressed. However hard you concentrate, you press precisely half.';
+      } else if (c === 0) {
+        v = 'Pressure: 0, constant. Your device reports contact but no force at all. The wall does not know you are there.';
+      } else if (c === 1) {
+        v = 'Pressure: 1, constant. Your device rounds every touch up to the maximum. Everyone presses as hard as possible; no one presses harder.';
+      } else {
+        v = 'Pressure: ' + f4(c) + ', constant. Your device felt nothing and filled in ' + f4(c) + '; the specification would have said 0.5.';
+      }
+    } else {
+      v = 'Pressure measured: ' + f4(pr.min) + ' to ' + f4(pr.max) + '. Something under the glass actually felt you.';
+      v += pr.max >= 1
+        ? ' You reached 1.0. The scale ends there; the concentration does not.'
+        : ' The remaining ' + f4(1 - pr.max) + ' is yours to find.';
+    }
+    v += pr.sized
+      ? ' Largest contact: ' + Math.round(pr.wMax) + ' × ' + Math.round(pr.hMax) + ' px.'
+      : ' Contact 1 × 1 px: the specification’s default body.';
+    return v;
+  }
+
+  function render(now) {
+    const live = presses.size > 0;
+    if (!dirty && !live) return;
+    dirty = false;
+    if (!last || !last.cur) {
+      dataEl.textContent = 'pointerType      —\npressure         —            (0 = none, 1 = maximum)\ncontact          —\neffort           0.00 pressure·s recorded';
+      return;
+    }
+    const c = last.cur;
+    const held = ((last.live ? now : last.tEnd) - last.t0) / 1000;
+    const areaPx = c.w * c.h;
+    const areaCm = areaPx * PX_CM * PX_CM;
+    const share = areaCm / BODY_FRONT_CM2 * 100;
+    const tot = ledger.decreed + ledger.measured + [...presses.values()].reduce((s, p) => s + p.effort, 0);
+    const lines = [
+      'pointerType      ' + last.type.padEnd(12) + ' contacts now: ' + presses.size + '   presses: ' + ledger.presses,
+      'pressure         ' + f4(c.p).padEnd(12) + ' (0 = none, 1 = maximum)   distinct values this press: ' + last.vals.size,
+      'contact          ' + (Math.round(c.w * 10) / 10 + ' × ' + Math.round(c.h * 10) / 10 + ' px').padEnd(12) +
+        ' = ' + areaCm.toPrecision(2) + ' cm² = ' + pct(share) + ' % of a body front (≈ 9 000 cm²)',
+      'tilt / twist     ' + (c.tiltX + '° ' + c.tiltY + '° / ' + c.twist + '°').padEnd(12) + ' tangential: ' + c.tan,
+      'held             ' + (held.toFixed(1) + ' s').padEnd(12) + ' effort ' + last.effort.toFixed(2) + ' pressure·s',
+      'ledger           ' + tot.toFixed(2) + ' pressure·s recorded, of which decreed ' + ledger.decreed.toFixed(2) + ', measured ' + ledger.measured.toFixed(2)
+    ];
+    dataEl.textContent = lines.join('\n');
+    verdictEl.textContent = verdict(last);
+    mark.style.display = 'block';
+    mark.style.left = c.x + 'px';
+    mark.style.top = c.y + 'px';
+    markTxt.textContent = 'you · ' + Math.round(c.w * 10) / 10 + ' × ' + Math.round(c.h * 10) / 10 + ' px · ' + c.p;
+  }
+
+  function loop(now) { render(now); requestAnimationFrame(loop); }
+
+  addEventListener('resize', () => { size(); dirty = true; });
+  size();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

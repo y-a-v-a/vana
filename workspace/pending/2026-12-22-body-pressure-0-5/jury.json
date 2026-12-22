@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-22-body-pressure-0-5",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The spec-mandated 0.5 pressure default and 1 × 1 px default body are a genuinely fresh found object, but the vehicle (Pointer Events stamped onto a RAM-only canvas) repeats a pairing the catalogue already runs in this way browser, Bicho, An Arena in Which to Act and Not by AI, so it is a fresh found object on a familiar mechanism.",
+    "nuance": "Concept and execution are one object, since the browser’s own reading is the evidence, but the verdict line spells out the joke (‘the Pointer Events specification says any device that cannot sense pressure MUST report exactly 0.5’), so the page explains its own argument rather than letting it land unaided.",
+    "narrative": "It names Nauman and answers this way browser and Not by AI, but the labour-as-value (P6) and order-erases-chance (P5) readings are asserted in the motivation more than enacted on the page, so the lineage is stated rather than extended.",
+    "craft": "The core build is clean, with CSP default-src 'none', no storage and coalesced events, but the tilt/twist/tangential readout, the body-front percentage and the pressure-seconds ledger are slightly more than the thought needs.",
+    "wit": "A full-body press yielding one half-grey pixel lands on the surface, and on re-reading it lands again: a standards body books everyone’s effort at a flat rate of one half, and ‘you press precisely half’ carries the idea."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Bruce Nauman, Body Pressure (1974)",
+    "W3C Pointer Events specification (pressure default 0.5, width/height default 1)",
+    "y-a-v-a, this way browser (2026)",
+    "y-a-v-a, Not by AI (isTrusted) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work turns the Pointer Events default of exactly 0.5 into a readymade verdict on Nauman’s instruction, and the browser’s own data is the critique, so all gates pass. The found object is sharp, but it rides on a pointer-to-canvas mechanism the catalogue has used many times. The page explains its punchline in its own verdict text. Solid and competent, but not exceptional.",
+  "reservations": "The joke is delivered by the verdict sentence rather than by the mark itself: a single 50%-alpha pixel is nearly invisible, so a mouse user depends on the text to see the work. The tilt/twist/tangential and body-share readouts dilute the minimal gesture. The P5 and P6 readings live mainly in the motivation.",
+  "revision_suggestion": "Strip the readout to pressure and contact only, and drop the explanatory spec citation from the verdict. Let a bare ‘0.5000’ beside a giant-instruction/one-pixel result carry the joke, and if needed put the spec clause only in view-source or the console.",
+  "jury_model": "claude-opus-5-5"
+}
