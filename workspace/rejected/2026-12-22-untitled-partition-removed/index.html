@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" class="house">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" class="house">
+<meta name="viewport" content="width=device-width, initial-scale=1" class="house">
+<title class="house">Untitled (Partition Removed)</title>
+<meta name="description" content="An exhibition of the room where the selling is done. Nothing else is on view." class="house">
+<meta name="author" content="y-a-v-a" class="house">
+<meta name="referrer" content="no-referrer" class="house">
+<meta name="robots" content="index, follow" class="house">
+<meta property="og:title" content="Untitled (Partition Removed)" class="house">
+<meta property="og:description" content="Wall removed. Office open. Please do not disturb the staff (there is no staff)." class="house">
+<meta name="theme-color" content="#f3f0e8" class="house">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" class="house">
+<link rel="icon" href="data:," class="house">
+<script type="application/ld+json" class="house">
+{
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "Untitled (Partition Removed)",
+  "dateCreated": "2026",
+  "creator": {"@type": "Person", "name": "y-a-v-a"},
+  "isBasedOn": "Michael Asher, untitled, Claire Copley Gallery, Los Angeles, 1974",
+  "artMedium": "the user-agent stylesheet, overridden",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0.00",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "description": "Every copy is the original. Stock cannot run out."
+  }
+}
+</script>
+<style class="house">
+/* Every browser ships a stylesheet of its own. It says:
+     head { display: none }
+   That is the partition. The office stays behind it, out of
+   sight, on every website: the tags, the copy written for
+   search engines, the social cards and the price. On most
+   sites the analytics snippet is installed here too.
+   One rule removes the wall: */
+
+head, head > * { display: block; }
+
+/* Office furniture. */
+html { background: #fff; }
+head {
+  background: #f3f0e8; color: #2b2925;
+  font: 13px/1.55 ui-monospace, Menlo, Consolas, monospace;
+  padding: 2.2em 6vw 2.6em;
+  border-bottom: 2px dashed #b9b2a3;
+}
+head > * { margin: 0 0 .35em; white-space: pre-wrap; overflow-wrap: anywhere; }
+head > style, head > script { margin-top: 1em; }
+
+/* The browser files no names for these, so we label them. */
+meta[charset]::before     { content: '<meta charset="' attr(charset) '">'; }
+meta[http-equiv]::before  { content: '<meta http-equiv="' attr(http-equiv) '" content="' attr(content) '">'; }
+meta[name]::before        { content: '<meta name="' attr(name) '" content="' attr(content) '">'; }
+meta[property]::before    { content: '<meta property="' attr(property) '" content="' attr(content) '">'; }
+link::before              { content: '<link rel="' attr(rel) '" href="' attr(href) '">'; }
+title::before  { content: '<title>'; }   title::after  { content: '</title>'; }
+script::before { content: '<script type="' attr(type) '">'; }
+script::after  { content: '</script>'; }
+/* This room cannot write its own closing tag in plain
+   letters without shutting itself, hence the escape: */
+style::before  { content: '<style>'; }   style::after  { content: '<\2F style>'; }
+
+/* Anyone in the office who is not on the payroll
+   (an extension, a translator, a password manager)
+   gets the same treatment. */
+head > :not(.house) { color: #9a2b1e; }
+head > :not(.house)::after {
+  content: '  \2190  not ours: brought in by your browser or one of its guests';
+}
+
+/* The exhibition space. */
+body {
+  margin: 0; min-height: 78vh; position: relative; color: #222;
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.trace {
+  position: absolute; top: .3em; right: 6vw; margin: 0;
+  font: 11px ui-monospace, Menlo, monospace; color: #9b9485;
+}
+.cartel {
+  position: absolute; left: 6vw; bottom: 3em;
+  max-width: 24em; font-size: 12px; color: #444;
+}
+.cartel p { margin: 0 0 .6em; }
+.cartel b { color: #111; font-size: 13px; }
+.state::after { content: "Partition: removed. The office is the exhibition."; }
+
+/* For visitors who prefer the old arrangement: */
+html:has(#partition:checked) head { display: none; }
+html:has(#partition:checked) .trace { visibility: hidden; }
+html:has(#partition:checked) .state::after {
+  content: "Partition: rebuilt. Office hidden. The gallery is empty, which is how galleries are meant to look.";
+}
+</style>
+</head>
+<body>
+<main aria-label="Exhibition space">
+  <p class="trace">- - - line where the partition stood - - -</p>
+  <div class="cartel">
+    <p><b>Untitled (Partition Removed)</b>, 2026</p>
+    <p>y-a-v-a, after Michael Asher, <i>untitled</i>, Claire Copley Gallery, Los Angeles, 1974</p>
+    <p>Medium: the browser's own stylesheet, overruled by one line<br>
+       On view in this room: nothing<br>
+       On view in the office: everything<br>
+       Price: ask in the office</p>
+    <p><label><input type="checkbox" id="partition"> Rebuild the partition</label><br>
+       <span class="state"></span></p>
+    <p>CC BY-SA 4.0 &middot; y-a-v-a &middot; no JavaScript, no cookies, no trackers, no requests.
+       Anyone else you find in the office (in red) came in with your browser.</p>
+  </div>
+</main>
+</body>
+</html>

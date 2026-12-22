@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-22-untitled-partition-removed",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Overriding the user-agent ‘head { display: none }’ rule to show the head (and an editable style block) is a known CSS-Tricks-era trope. Pairing it with Asher’s office/exhibition partition, and with a JSON-LD Offer as the sales desk, is a fresh found-object and reading. The mechanism itself is not new, and the piece stays in the source-vs-render family the catalogue already mines heavily (Silencio, Statement of Esthetic Withdrawal, Scripting: None).",
+    "nuance": "The head-as-back-office metaphor is genuinely enacted: the real CSP, the robots and og sales copy, and a real schema.org price are what is on view. But the displayed stylesheet comments (‘That is the partition… One rule removes the wall’) and the cartel lines (‘On view in this room: nothing / On view in the office: everything’) narrate the metaphor rather than letting the mechanism carry it, so this is concept = execution with a single, spelled-out reading.",
+    "narrative": "It names and plausibly answers Three Ball Total Equilibrium Slot Machine (apparatus without work) and mirrors Statement of Esthetic Withdrawal (vendor sheet vs author sheet). The chance/order placement is only a ‘hint’ via injected extension elements, so the lineage is stated more than extended.",
+    "craft": "This is a zero-JS, single-file build. attr()-rebuilt tags, a :has() checkbox partition, and the self-referential \\2F escape for the style element’s own closing tag (a detail where the code is part of the idea) make it close to the smallest build. The long explanatory comments, exhibited as content, are slight excess.",
+    "wit": "‘Not on the payroll’ red flags for extension-injected elements, ‘Price: ask in the office’, and the rebuilt ‘empty, which is how galleries are meant to look’ land on the surface and again once the Asher reference is known."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Michael Asher, untitled, Claire Copley Gallery, Los Angeles (1974)",
+    "Institutional critique",
+    "Brian O'Doherty, Inside the White Cube (1976)",
+    "WHATWG HTML Standard, user-agent rendering rules (head { display: none })",
+    "schema.org VisualArtwork / Offer (JSON-LD)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "Asher’s removed partition maps cleanly onto the browser’s hidden <head>, the page’s literal back office of sales copy, policy and price. Revealing it with one author rule is an honest P1 move with good P8 integration, since the CSP and the licence are exhibits. The weaknesses are a well-known CSS trick underneath, a fairly crowded source-vs-render corner of the catalogue, and exhibited comments that explain the joke. Overall it is competent and witty, not exceptional.",
+  "reservations": "Showing the head via display:block is a familiar developer gag, and the motivation concedes the surface is a ‘familiar nerd gag’. The stylesheet comments and cartel lines spell out the partition metaphor, which weakens P7 restraint. P4 liveness (extension-injected elements in red) is incidental and may never appear for many visitors. The chance/order axis is barely engaged.",
+  "revision_suggestion": "Strip the explanatory CSS comments down to the single rule and let the head speak for itself. Ideally the exhibited office should be nothing but the mechanism and the real metadata. Consider making the uninvited-guest channel more central, so that each visitor’s office visibly differs (P4/P5 chance), rather than leaving it as a footnote.",
+  "jury_model": "claude-opus-5-5"
+}

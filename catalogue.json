@@ -2030,5 +2030,13 @@
     "source": "Thomas Hirschhorn, 'Energy = Yes! Quality = No!'; Clement Greenberg, Modernist Painting (1960); W3C Compute Pressure API (PressureObserver: nominal / fair / serious / critical); Kenneth Martin, Chance and Order; Best-of-N generation / the energy cost of generative AI; y-a-v-a, For the Love of Fame (2009); y-a-v-a, A Chance of Order (2021); y-a-v-a, Off the Main Thread (Spot Painting) (2026)",
     "mechanism": "W3C Compute Pressure API (PressureObserver on 'cpu') states shown as star-rated reviews of gesture-gated Blob Web Workers (one per navigator.hardwareConcurrency core) that generate and discard Math.random compositions; capped at 120 s, stopped on visibilitychange, 'withheld' where unsupported; CSP default-src 'none' (worker-src blob:), RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-untitled-partition-removed",
+    "title": "Untitled (Partition Removed)",
+    "year": 2026,
+    "source": "Michael Asher, untitled, Claire Copley Gallery, Los Angeles (1974); Institutional critique; Brian O'Doherty, Inside the White Cube (1976); WHATWG HTML Standard, user-agent rendering rules (head { display: none }); schema.org VisualArtwork / Offer (JSON-LD structured data); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Statement of Esthetic Withdrawal (Unpaid) (2026)",
+    "mechanism": "An author rule overrides the user-agent stylesheet's head { display: none } so every <head> element renders (attributes rebuilt with attr() generated content, unknown injected elements flagged in red); a zero-JS :has() checkbox rebuilds the partition; CSP default-src 'none', no JavaScript, no storage.",
+    "status": "rejected"
   }
 ]
