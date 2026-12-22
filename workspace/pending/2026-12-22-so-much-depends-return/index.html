@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>So Much Depends (return ↵)</title>
+<style>
+  :root { --ink: #16181a; --soft: #6b6f73; --red: #c8201a; --paper: #fbfbf9; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink);
+    display: flex; flex-direction: column;
+    padding: clamp(20px, 5vw, 64px);
+    font: 15px/1.5 Georgia, "Times New Roman", serif;
+  }
+  main {
+    flex: 1; display: grid; gap: 40px clamp(32px, 6vw, 96px);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start;
+  }
+  #source, #value {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: clamp(15px, 1.65vw, 24px); line-height: 1.6; margin: 0;
+  }
+  #value { white-space: pre-wrap; min-height: 14.4em; }
+  /* The gaps: an editor's "show invisibles", except that you can press them. */
+  #source button {
+    font: inherit; color: var(--soft); background: none; border: 0; border-radius: 3px;
+    margin: 0; padding: 0; min-width: 1ch; cursor: pointer; opacity: .6;
+  }
+  #source button.on { padding: 0 .45ch; opacity: 1; }
+  #source button:hover, #source button:focus-visible { background: var(--ink); color: var(--paper); opacity: 1; outline: 0; }
+  .supplied::after { content: ";"; color: var(--red); font-weight: 700; }
+  h2 { font: italic 15px/1.5 Georgia, serif; color: var(--soft); margin: 0 0 1em; }
+  #verdict { margin: 32px 0 0; max-width: 34em; min-height: 3em; }
+  footer { margin-top: 48px; color: var(--soft); font-size: 13px; max-width: 62em; }
+  footer p { margin: 0 0 .5em; }
+  footer b { color: var(--ink); font-weight: normal; font-style: italic; }
+  a { color: inherit; }
+  @media (max-width: 760px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    #value { min-height: 0; }
+    #source { line-height: 1.9; }
+    #source button { min-width: 1.6ch; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>Press any gap to break or join the line.</h2>
+    <div id="source"></div>
+  </section>
+  <section aria-live="polite">
+    <h2>It returns</h2>
+    <pre id="value"></pre>
+    <p id="verdict"></p>
+  </section>
+</main>
+<footer>
+  <p><b>So Much Depends (return ↵)</b>, 2026. y-a-v-a, after William Carlos Williams, “The Red Wheelbarrow” (<i>Spring and All</i>, 1923). JavaScript, line breaks, semicolons not included.</p>
+  <p>Code: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">CC BY 4.0</a>. The poem remains Williams’s and is not covered by it. No cookies, no tracking, nothing stored.</p>
+</footer>
+
+<script>
+// The poem, as words and the gaps between them. 0 is a space, 1 a line break, 2 a stanza break.
+// Every break inside the poem, and the one before it, is where Williams put it.
+const words = ['function', 'so_much_depends(upon)', '{', 'return',
+  '`a', 'red', 'wheel', 'barrow', 'glazed', 'with', 'rain', 'water', 'beside', 'the', 'white', 'chickens`', '}'];
+const williams = [0, 0, 0, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0];
+const gaps = [...williams];
+const RETURN = words.indexOf('return');
+const END = words.indexOf('chickens`');
+const $ = id => document.getElementById(id);
+
+const write = g => words.reduce((src, w, i) => src + (g[i - 1] ? '\n'.repeat(g[i - 1]) : ' ') + w);
+
+// Hand the text to the browser's own JavaScript engine and take whatever comes back.
+function run(src) {
+  const s = document.createElement('script');
+  s.textContent = 'window.poem = ' + src;
+  document.head.append(s);
+  s.remove();
+  return window.poem();
+}
+
+function render() {
+  const value = run(write(gaps));
+  const lost = value === undefined;
+  const typed = window.poem.toString().split(';').length - 1;
+
+  $('source').replaceChildren(...words.flatMap((w, i) => {
+    const word = document.createElement('span');
+    word.textContent = w;
+    // Drawn, not written: the semicolons the language inserts where the source has none.
+    if (i === END || (i === RETURN && lost)) word.className = 'supplied';
+    if (i === gaps.length) return [word];
+    const gap = document.createElement('button');
+    gap.type = 'button';
+    gap.className = gaps[i] ? 'on' : '';
+    gap.textContent = gaps[i] ? '↵' : '·';
+    gap.setAttribute('aria-label', (gaps[i] ? 'Join the line after ' : 'Break the line after ') + w.replace('`', ''));
+    gap.onclick = () => {
+      gaps[i] = gaps[i] ? 0 : williams[i] || 1;
+      render();
+      $('source').querySelectorAll('button')[i].focus({ focusVisible: false });
+    };
+    return [word, gap, ...Array.from({ length: gaps[i] }, () => document.createElement('br'))];
+  }));
+
+  $('value').textContent = String(value);
+  const faithful = gaps.every((g, i) => g === williams[i]);
+  $('verdict').textContent = (faithful ? 'The line breaks are Williams’s. ' : '') + `Semicolons in the source: ${typed}. ` + (
+    lost ? 'The red ones were supplied by the language. One ends the poem. The other ends it sooner.'
+    : value.includes('\n') ? 'The red one was supplied by the language, after the poem, where it does no harm.'
+    : 'No line breaks left in the poem either. It works perfectly, and it is a sentence about a wheelbarrow.');
+}
+render();
+</script>
+</body>
+</html>

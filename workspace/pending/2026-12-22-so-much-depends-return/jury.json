@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-22-so-much-depends-return",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 5
+  },
+  "score_notes": {
+    "novelty": "Automatic semicolon insertion after `return` is a mechanism the catalogue lacks. Poetic lineation as the found object is also new to it, and the page goes beyond the source-vs-render series by having whitespace change what executes rather than what is seen. Code-poetry as a genre and the ‘return-newline’ gotcha are both known, which keeps it short of opening a new ontology.",
+    "nuance": "Concept and execution are one object: Williams’s break after ‘upon’ is exactly where ASI kills the return. The signature so_much_depends(upon) takes a parameter it never uses, and the red semicolons are drawn by CSS rather than written in the source. The faithful-poem-fails versus joined-prose-works inversion gives a real second reading. The verdict sentences do a little explaining (‘supplied by the language’), so not every element carries both readings unaided.",
+    "narrative": "It credibly extends Silencio, moving from whitespace that changes what is seen to whitespace that changes what runs, and it claims the order pole. It is one more entry in an already long source-vs-render/parser-quirk run (Silencio, Non-finito, Rivers, The End of Art, The Lamp of Memory), and the lineage is stated in the motivation rather than enacted on the page, so it does not add a new move to the twenty-year argument.",
+    "craft": "A single small page with one real engine call per toggle, no decoration and no picture of a wheelbarrow, so it is close to the smallest build that completes the thought. The live semicolon count is a constant 0 every time (attestation rather than discovery), and Williams’s first break after ‘depends’ is folded into the function signature without comment.",
+    "wit": "The humour is the mechanism: ‘so much depends upon’ returns undefined. Pressing one gap restores the poem, and the fully joined version ‘works perfectly, and it is a sentence about a wheelbarrow’, so the joke lands on the surface and turns into an argument about form on re-reading."
+  },
+  "weighted_total": 39,
+  "verdict": "strong",
+  "references_named": [
+    "William Carlos Williams, The Red Wheelbarrow (Spring and All, 1923)",
+    "William Carlos Williams, introduction to The Wedge (1944)",
+    "ECMA-262, Automatic Semicolon Insertion / restricted productions",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, Silencio (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work sets ‘The Red Wheelbarrow’ as a live JavaScript function so that Williams’s own lineation triggers ASI after `return`. The faithful poem returns undefined, while the version with every line joined runs cleanly as prose. Each toggle is a real engine execution, not a simulation, so the browser’s parser literally enacts the claim that the line breaks are the poem. It is tight, funny and double-coded, though it joins a crowded run of spec-quirk/source-vs-render works.",
+  "reservations": "This is another entry in a dense series of parser and spec-quirk pieces, and its link to Silencio is argued in the text rather than felt on the page. The P4 ‘live’ claim is thin: the work is interactive but not a stream or regenerating system. The ‘Semicolons in the source’ counter is always 0. The verdict copy explains part of the joke. The value/market thread of the DNA is absent.",
+  "revision_suggestion": "Let the page show its own lineage less verbally. For example, restore Williams’s ‘depends / upon’ break as a toggleable gap inside the signature, perhaps via a parameter default, so the whole poem’s lineation is in play. Trim the verdict lines so the red semicolons and the undefined carry the argument without commentary.",
+  "jury_model": "claude-opus-5-5"
+}
