@@ -1,0 +1,15 @@
+{
+  "title": "White on White on Black on Black (z-fighting)",
+  "summary": "Malevich's White on White and Rodchenko's Black on Black hang in exactly the same plane, and your graphics card has to decide which is in front with nothing but rounding error to go on.",
+  "mechanism": "WebGL z-fighting: two coplanar quads at the paintings' catalogued sizes are depth-tested (gl.LESS) with no noise in the code, so depth-buffer rounding awards each pixel and changes with every step of the viewpoint; shares are counted live with readPixels, exact ties stay with the first drawn, and either picture can be moved 1 cm forward; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Kazimir Malevich, Suprematist Composition: White on White (1918)",
+    "Aleksandr Rodchenko, Non-Objective Painting no. 80 (Black on Black) (1918)",
+    "Tenth State Exhibition: Non-Objective Creation and Suprematism, Moscow (1919)",
+    "z-fighting / the depth buffer (Khronos WebGL specification, depthFunc)",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

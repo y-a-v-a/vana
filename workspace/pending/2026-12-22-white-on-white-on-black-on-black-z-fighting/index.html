@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>White on White on Black on Black</title>
+<style>
+  :root { --wall: #9b9a96; --ink: #161514; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto;
+    background: var(--wall); color: var(--ink);
+    font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  #wall { position: relative; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  #none { position: absolute; inset: 0; margin: auto; width: 26em; max-width: 86%; height: fit-content; }
+  footer {
+    display: grid; grid-template-columns: 1fr minmax(0, 27em) 1fr; gap: 1.5rem;
+    align-items: end; padding: 0 1.5rem 1.25rem;
+  }
+  section:last-of-type { justify-self: end; }
+  section { width: 13.5em; }
+  h2, p { margin: 0; font-size: inherit; }
+  h2 { font-weight: 700; }
+  i { font-style: italic; }
+  .share { font-size: 1.9rem; line-height: 1.2; font-variant-numeric: tabular-nums; margin-top: .3rem; }
+  button {
+    font: inherit; color: inherit; background: none; border: 1px solid var(--ink); border-radius: 0;
+    padding: .35rem .6rem; margin-top: .4rem; cursor: pointer; width: 100%; text-align: left;
+  }
+  button[aria-pressed="true"] { background: var(--ink); color: #f1efe9; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #text p + p { margin-top: .6rem; font-size: 12px; }
+  a { color: inherit; }
+  @media (max-width: 820px) {
+    footer { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 1rem 1rem; font-size: 13px; }
+    section { width: auto; }
+    section:last-of-type { justify-self: stretch; }
+    #text { grid-column: 1 / -1; order: 3; }
+  }
+</style>
+</head>
+<body>
+<main id="wall">
+  <canvas id="c" tabindex="0" role="img" aria-label="Two paintings hung in the same plane, one white and one black, each showing through the other in shreds that change as you walk. Use the arrow keys to walk."></canvas>
+  <p id="none" hidden>This browser offers no WebGL, so it has no depth, so there is no dispute. Both pictures are equally absent.</p>
+</main>
+<footer>
+  <section>
+    <h2>Kazimir Malevich</h2>
+    <p><i>White on White</i>, 1918<br>79.4 × 79.4 cm</p>
+    <p class="share" id="s0">–</p>
+    <button id="b0" aria-pressed="false">Bring 1 cm forward</button>
+  </section>
+  <div id="text">
+    <p>Both pictures hang exactly 0 cm from the wall. Your graphics card must decide, pixel by pixel, which one is in front, and all it has to go on is rounding error. Exact ties go to whoever was hung first: Malevich. Any squares or stripes are the card’s own. Walk past.</p>
+    <p>y-a-v-a, <i>White on White on Black on Black</i>, 2026, after Malevich and Rodchenko, Moscow, 1919. AI-generated. No cookies, no tracking. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noreferrer">CC BY-SA 4.0</a></p>
+  </div>
+  <section>
+    <h2>Aleksandr Rodchenko</h2>
+    <p><i>Black on Black</i>, 1918<br>81.9 × 79.4 cm</p>
+    <p class="share" id="s1">–</p>
+    <button id="b1" aria-pressed="false">Bring 1 cm forward</button>
+  </section>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('c');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Heights and widths in metres, as catalogued. z is the distance from the wall.
+const pictures = [
+  { w: .794, h: .794, z: 0 },   // Malevich
+  { w: .794, h: .819, z: 0 }    // Rodchenko
+];
+const DISTANCE = 1.5;           // where the visitor stands
+const NEAR = 1e-4;              // how close the visitor may come. The closer, the less the depth buffer can tell apart.
+
+const VERT = `
+attribute vec3 p; uniform mat4 m; varying vec2 v;
+void main() { v = p.xy / .397; gl_Position = m * vec4(p, 1.); }`;
+
+// No noise in here: each picture is painted plainly, and never told about the other.
+const FRAG = `
+precision highp float; varying vec2 v; uniform float who;
+void main() {
+  vec3 c;
+  if (who < .5) {
+    vec2 q = v - vec2(.2, .17);
+    float a = -.2; q = mat2(cos(a), sin(a), -sin(a), cos(a)) * q;
+    c = max(abs(q.x), abs(q.y)) < .56 ? vec3(.975, .975, .965) : vec3(.915, .9, .86);
+  } else {
+    c = vec3(.125, .115, .11);
+    if (length(v - vec2(-.1, .1)) < .78) c = vec3(.05);
+    if (length(v - vec2(.22, -.12)) < .6) c = vec3(.17, .155, .145);
+    if (length(v - vec2(.08, .16)) < .44) c = vec3(.075, .07, .07);
+  }
+  gl_FragColor = vec4(c, 1.);
+}`;
+
+let gl, uM, uWho, angle = -.72, lift = .12, goal = null, dirty = true, pixels;
+
+function init() {
+  gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: true });
+  if (!gl) { canvas.style.display = 'none'; $('none').hidden = false; return false; }
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
+  }
+  gl.linkProgram(prog); gl.useProgram(prog);
+  uM = gl.getUniformLocation(prog, 'm');
+  uWho = gl.getUniformLocation(prog, 'who');
+  const p = gl.getAttribLocation(prog, 'p');
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.enableVertexAttribArray(p);
+  gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LESS);        // strictly nearer wins; a tie stays with whoever was hung first
+  gl.clearColor(155 / 255, 154 / 255, 150 / 255, 1);
+  return dirty = true;
+}
+
+function camera() {
+  // Eye on an arc around the pictures, looking at their shared centre.
+  const e = [Math.sin(angle) * Math.cos(lift), Math.sin(lift), Math.cos(angle) * Math.cos(lift)];
+  const r = Math.hypot(e[0], e[2]);
+  const x = [e[2] / r, 0, -e[0] / r];
+  const y = [e[1] * x[2], e[2] * x[0] - e[0] * x[2], -e[1] * x[0]];
+  const aspect = canvas.width / canvas.height;
+  const f = 1.5 * DISTANCE / .819 * Math.min(1, aspect);
+  const row = (a, s, t) => [a[0] * s, a[1] * s, a[2] * s, t];
+  const X = row(x, f / aspect, 0), Y = row(y, f, 0);
+  const Z = row(e, -1, DISTANCE - 2 * NEAR), W = row(e, -1, DISTANCE);
+  const m = [];
+  for (let i = 0; i < 4; i++) m.push(X[i], Y[i], Z[i], W[i]);
+  return m;
+}
+
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.max(1, Math.round(canvas.clientWidth * k)), h = Math.max(1, Math.round(canvas.clientHeight * k));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(uM, false, camera());
+  pictures.forEach(({ w, h, z }, who) => {
+    const a = w / 2, b = h / 2;
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-a, -b, z, a, -b, z, -a, b, z, a, b, z]), gl.STREAM_DRAW);
+    gl.uniform1f(uWho, who);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  });
+}
+
+function count() {
+  // Read the finished picture back and see who got what.
+  const n = canvas.width * canvas.height * 4;
+  if (!pixels || pixels.length !== n) pixels = new Uint8Array(n);
+  gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  let white = 0, black = 0;
+  for (let i = 0; i < n; i += 4) pixels[i] > 200 ? white++ : pixels[i] < 80 && black++;
+  const share = 100 * white / (white + black || 1);
+  $('s0').textContent = share.toFixed(1) + ' %';
+  $('s1').textContent = (100 - share).toFixed(1) + ' %';
+}
+
+// One walks in steps: five a second at most, two when nobody is at the controls.
+// (The squares change sides between steps. Any faster and they would flash.)
+let last = -1e9;
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (gl.isContextLost() || t - last < 200) return;
+  if (goal) {
+    const da = goal[0] - angle, dl = goal[1] - lift;
+    if (Math.abs(da) + Math.abs(dl) > .002) { angle += da * .4; lift += dl * .4; dirty = true; }
+  } else if (!still.matches && t - last > 500) {
+    angle = -.72 * Math.cos(t / 14000); dirty = true;
+  }
+  if (dirty) { draw(); count(); dirty = false; last = t; }
+}
+
+const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+canvas.addEventListener('pointermove', e => {
+  const r = canvas.getBoundingClientRect();
+  goal = [clamp(((e.clientX - r.left) / r.width - .5) * 2.4, 1.2), clamp((.5 - (e.clientY - r.top) / r.height) * .9, .45)];
+});
+canvas.addEventListener('keydown', e => {
+  const d = { ArrowLeft: [-.06, 0], ArrowRight: [.06, 0], ArrowUp: [0, .04], ArrowDown: [0, -.04] }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  goal = goal || [angle, lift];
+  goal = [clamp(goal[0] + d[0], 1.2), clamp(goal[1] + d[1], .45)];
+});
+pictures.forEach((picture, i) => $('b' + i).addEventListener('click', e => {
+  picture.z = picture.z ? 0 : .01;
+  e.target.setAttribute('aria-pressed', !!picture.z);
+  e.target.textContent = picture.z ? 'Hang back flat' : 'Bring 1 cm forward';
+  dirty = true;
+}));
+addEventListener('resize', () => dirty = true);
+canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+canvas.addEventListener('webglcontextrestored', init);
+
+if (init()) requestAnimationFrame(frame);
+</script>
+</body>
+</html>

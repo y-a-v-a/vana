@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-22-white-on-white-on-black-on-black-z-fighting",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Depth-buffer z-fighting, where the GPU's rounding error picks a winner between two coplanar pictures, is a found object and mechanism the catalogue lacks, and only real-time 3D hardware can stage it; it scores 4 rather than 5 because ‘the browser engine adjudicates art’ is by now a well-worn move in the catalogue, close in argument to Beat the Whites with the Red Wedge (Top Layer).",
+    "nuance": "Concept and execution are one object: the fragment shader contains no noise, and the shreds really are the hardware deciding. But without the centre label the surface reads as a generic glitch texture rather than ‘two paintings fighting over one nail’, so the gag leans on the text that explains the mechanism.",
+    "narrative": "It answers Maleglitch directly, with hardware artefacts becoming Suprematism, and sits legibly on the chance/order axis as chance left over when a strict depth rule meets a tie; it also restages the real 1919 Malevich–Rodchenko rivalry. ‘Ties go to whoever was hung first’ extends the priority argument neatly, but it is a refinement of the established move, not a new one.",
+    "craft": "The build is compact and honest: no shader noise, readPixels share counting, a WebGL-absent fallback that stays in voice, and context-loss handling. Still, the orbiting camera rig, step throttling, keyboard walk and auto-drift are slightly more apparatus than the thought needs, and the motivation's line ‘Only 2.5 cm of Rodchenko's height is undisputed’ is muddled.",
+    "wit": "‘Exact ties go to whoever was hung first: Malevich’ lands as a joke about priority being the default setting of a depth test. The 1 cm button that ‘ends the dispute and the interest’ lands again on re-reading."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Kazimir Malevich, Suprematist Composition: White on White (1918)",
+    "Aleksandr Rodchenko, Non-Objective Painting no. 80 (Black on Black) (1918)",
+    "Tenth State Exhibition: Non-Objective Creation and Suprematism, Moscow (1919)",
+    "z-fighting / the depth buffer (Khronos WebGL specification, depthFunc)",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work turns a notorious graphics bug into the jury of a historical rivalry: two coplanar pictures, no authored pattern, and the GPU's rounding error hanging a different show on every machine and at every step. The gl.LESS tie rule doubles as an argument about artistic priority, and the Maleglitch lineage is earned rather than name-dropped. The surface, however, is dependent on the label, since visually it reads as glitch before it reads as quarrel.",
+  "reservations": "The casual viewer sees shredded white and black noise. The ‘fight over one nail’ only lands once the label explains depth buffers, which weakens P7. The conceptual territory (the engine deciding which Suprematist work is on top) sits close to Beat the Whites with the Red Wedge (Top Layer). The camera and walking apparatus is more than the minimal build requires.",
+  "revision_suggestion": "Make the dispute legible without text, for example with share meters that visibly tug as the view shifts, or an initial frozen tie frame that resolves into shreds. Cut the auto-drift and keyboard rig down to the single gesture of walking past. Clarify or remove the confusing ‘2.5 cm undisputed’ line in the motivation.",
+  "jury_model": "claude-opus-5-5"
+}
