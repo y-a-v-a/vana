@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Recent Acquisitions (utm_medium)</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #fff; color: #111; font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; padding: clamp(1.25rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  h1 { font-size: 1rem; margin: 0; }
+  h1 span { font-weight: 400; }
+
+  /* The work. Blue until delivered, violet after: the browser keeps the receipt. */
+  #work { display: block; width: fit-content; max-width: 100%; font-size: clamp(1.05rem, min(4.9vw, 6.4vh), 4rem); line-height: 1.22; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: none; }
+  #work:link { color: #00e; }
+  #work:visited { color: #551a8b; }
+  #work:focus-visible { outline: 3px solid; outline-offset: .3em; }
+  #work span { display: block; }
+  #work i { font-style: normal; color: #767676; }
+  #work:hover b { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+  #work b { font-weight: 500; }
+
+  fieldset { border: 0; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+  legend { float: left; padding: 0; margin-right: .2rem; font-weight: 700; }
+  label { cursor: pointer; white-space: nowrap; }
+  input { accent-color: #111; margin: 0 .3em 0 0; }
+
+  footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 2.5rem; max-width: 76rem; }
+  footer p { margin: 0; }
+  .small { font-size: .85rem; color: #555; }
+  .small a { color: inherit; }
+</style>
+</head>
+<body>
+
+<h1>Click the label to donate this work to a museum.</h1>
+
+<main>
+  <a id="work" rel="noreferrer"
+     href="https://www.tate.org.uk/?utm_source=y-a-v-a&amp;utm_medium=pixels+on+screen&amp;utm_campaign=Recent+Acquisitions&amp;utm_content=Gift+of+the+visitor&amp;utm_term=in+perpetuity"><span id="host">https://www.tate.org.uk/</span><span><i>?utm_source=</i><b>y-a-v-a</b></span><span><i>&amp;utm_medium=</i><b>pixels+on+screen</b></span><span><i>&amp;utm_campaign=</i><b>Recent+Acquisitions</b></span><span><i>&amp;utm_content=</i><b>Gift+of+the+visitor</b></span><span><i>&amp;utm_term=</i><b>in+perpetuity</b></span></a>
+
+  <fieldset>
+    <legend>Donate to</legend>
+    <label><input type="radio" name="m" value="https://www.tate.org.uk/" checked>Tate</label>
+    <label><input type="radio" name="m" value="https://www.guggenheim.org/">Guggenheim</label>
+    <label><input type="radio" name="m" value="https://whitney.org/">Whitney</label>
+    <label><input type="radio" name="m" value="https://www.sfmoma.org/">SFMOMA</label>
+    <label><input type="radio" name="m" value="https://www.stedelijk.nl/en">Stedelijk</label>
+    <label><input type="radio" name="m" value="https://www.rijksmuseum.nl/en">Rijksmuseum</label>
+  </fieldset>
+</main>
+
+<footer>
+  <p>You arrive carrying the label, and the museum’s own Google Analytics can read it at the door. It files new arrivals under a heading called <strong>Acquisition</strong>.</p>
+  <p>The committee is the cookie banner. Accept, and the work can enter the records. Reject, and it has been declined. Where there is no banner, there is no discussion. Come back and the link has turned violet. That is your receipt.</p>
+  <p>Google recognises banner, email and affiliate as mediums. Pixels on screen fits none of its rules, so the work is held as <strong>Unassigned</strong>.</p>
+  <p class="small"><em>Recent Acquisitions (utm_medium)</em>, 2026, y-a-v-a. After Cildo Meireles, <em>Insertions into Ideological Circuits</em> (1970). <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer">CC BY-SA 4.0</a>. No cookies or trackers here; the museum’s site has its own. The museums have not been asked.</p>
+</footer>
+
+<script>
+  // The label never changes. Only the address does.
+  const work = document.getElementById('work');
+  const host = document.getElementById('host');
+  const label = work.search;
+  const museums = [...document.querySelectorAll('input[name=m]')];
+
+  function address(m) {
+    m.checked = true;
+    host.textContent = m.value;
+    work.href = m.value + label;
+  }
+  museums.forEach(m => m.addEventListener('change', () => address(m)));
+  address(museums[Math.floor(Math.random() * museums.length)]);
+</script>
+</body>
+</html>

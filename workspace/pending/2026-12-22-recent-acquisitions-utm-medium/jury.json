@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-22-recent-acquisitions-utm-medium",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found objects are new to the catalogue: the five UTM campaign parameters and Google Analytics’ own ‘Acquisition’ and ‘Unassigned’ labels. The work’s location is new too, a third-party institution’s analytics database, reached by an ordinary outbound link, so it is clearly beyond the catalogue median; it stops short of 5 because the arrival can never be attested from the work’s side.",
+    "nuance": "The URL-as-wall-label does carry two readings: ‘click here to get into Tate’ on the surface, and Meireles-style circuit insertion with collector-versus-visitor documentation underneath. But the footer spends three paragraphs explaining the Acquisition, committee and Unassigned beats, so the strongest pun is delivered by wall text rather than discovered.",
+    "narrative": "It names Meireles and answers But is it art? and Three Ball Total Equilibrium Slot Machine by reducing the work to its label, which sits squarely in the P6 value and institution line. Those answers are stated in the rationale rather than enacted against the prior works, and the piece has no legible position on the chance/order axis apart from a decorative random choice of museum.",
+    "craft": "The build is small and tidy: one anchor whose query string is the label, radios that swap only the host, a CSP of default-src 'none', no-referrer, and the native :visited colour as the receipt, a choice that is itself part of the idea. Only the over-long footer stops it from being the minimal build.",
+    "wit": "‘utm_medium=pixels+on+screen’ and ‘utm_term=in+perpetuity’ land on sight as a deadpan wall label rendered in tracking syntax, and the Acquisition/Unassigned pun lands again on a second reading, although the second laugh leans on the footer to be found."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "Cildo Meireles, Insertions into Ideological Circuits (1970)",
+    "Marcel Duchamp / the readymade",
+    "Institutional critique / the museum wall label",
+    "UTM campaign parameters and the Google Analytics Acquisition report",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A clean and genuinely new move: the wall label is a working campaign link, and clicking it inserts the work into a real museum’s analytics under the found heading ‘Acquisition’. That makes it a credible Meireles-style circuit insertion and a sharp P6 piece. Concept and execution are one object, and the page stays honest about trackers. The work is weakened by a footer that explains its best joke, and by a weak placement on the chance/order axis.",
+  "reservations": "First, the footer pre-chews the Acquisition, committee and Unassigned readings, which goes against P7’s ‘no wall text needed’. Second, G4 passes only narrowly: the page itself is tracker-free and discloses everything, but the work’s completion depends on handing the visitor to a third-party tracker, and it writes unsolicited data into museums that were not asked. That sits uneasily with the anti-surveillance ethic, even though it is disclosed. Third, the ‘Unassigned’ verdict is asserted, not attested, and nothing on the page can confirm the donation landed.",
+  "revision_suggestion": "Cut the footer to the credit line plus a single sentence about the cookie banner. Let ‘Acquisition’ and ‘Unassigned’ surface only inside the label itself, for example as a utm_content or campaign value, so the literate reader finds the pun unaided. Consider dropping the random museum choice unless it is tied to an explicit chance/order argument.",
+  "jury_model": "claude-opus-5-5"
+}

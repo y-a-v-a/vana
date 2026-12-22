@@ -2054,5 +2054,13 @@
     "source": "Orson Welles, F for Fake (1973); Elmyr de Hory; Han van Meegeren; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); ECMA-262, Proxy exotic objects; WHATWG HTML Standard, structured clone (DataCloneError for exotic objects); y-a-v-a, The Original (2026); y-a-v-a, Je signe (===) (2026)",
     "mechanism": "An ECMAScript Proxy with a counting get trap forwards to a frozen object painted onto canvas; a live condition report (typeof, toString, prototype, keys, JSON, getImageData pixel diff) finds no difference; structuredClone throws DataCloneError for the exotic Proxy only, while a spread hand copy clones cleanly; crypto-random composition per visit; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-recent-acquisitions-utm-medium",
+    "title": "Recent Acquisitions (utm_medium)",
+    "year": 2026,
+    "source": "Cildo Meireles, Insertions into Ideological Circuits (1970); Marcel Duchamp / the readymade; Institutional critique / the museum wall label; UTM campaign parameters (Urchin Tracking Module) and the Google Analytics Acquisition report; y-a-v-a, But is it art? (2025); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "mechanism": "A user-clicked link to one of six museums carries artist, medium, title, credit line and term as utm_source/medium/campaign/content/term, to be read by the museum's own analytics subject to its cookie banner; native :visited colour is the only receipt; no referrer, CSP default-src 'none', no storage, no requests from the page itself.",
+    "status": "pending"
   }
 ]
