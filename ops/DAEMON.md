@@ -4,7 +4,7 @@
 - serves the approval dashboard continuously (`http://the-machine.taile14d0c.ts.net:4737`,
   fronted by HTTPS at `https://the-machine.taile14d0c.ts.net` — see below)
 - wakes on the configured schedule → generate → jury → (on pass) email you
-- is bounded each wake by the work-budget (20 min) and the $ fuse ($5/wake, $20/day)
+- is bounded each wake by the work-budget (20 min) and the $ fuse ($5/wake, $50/day)
 
 Run it under launchd so it survives crashes and reboots.
 

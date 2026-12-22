@@ -145,13 +145,13 @@ are computed deterministically in `jury.ts`, so the gate is testable and not at
 the mercy of a model doing weighted sums.
 
 Cost: generation is ~$0.37–0.79/work; a verdict is ~$0.23 on the Opus jury and
-~$0.02 on MiniMax. At one wake an hour the $20/day fuse can trip before the day is
+~$0.02 on MiniMax. At one wake an hour the $50/day fuse can trip before the day is
 out; later wakes then stop at once until the next UTC day.
 
 ## Budget, scheduling, resilience
 
 - **Time budget:** 20 min wall-clock per wake (loop-until-pass within it).
-- **$ fuse:** $5/wake and $20/day, computed from real token usage (`total_cost_usd`
+- **$ fuse:** $5/wake and $50/day, computed from real token usage (`total_cost_usd`
   for the generator, and for an `anthropic` jury, OpenRouter pricing × usage for an `openrouter` one). A trip stops the wake.
 - **Schedule:** every hour on the hour, local time (`schedule` in
   `vana.config.json`), via the daemon's own timer.
