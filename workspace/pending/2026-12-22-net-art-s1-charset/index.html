@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Net. Art{-^s1 (charset=?) — y-a-v-a</title>
+<style>
+  :root { --ink:#111; --paper:#f3f0e8; --dim:#8a857a; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:15px/1.5 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; padding:4vh 5vw 6vh; max-width:62rem; margin:auto; }
+  .hdr { color:var(--dim); white-space:pre-wrap; border-bottom:1px solid #ccc6b8; padding-bottom:.8em; margin-bottom:1.2em; }
+  .hdr b { color:var(--ink); font-weight:normal; }
+  #body { white-space:pre-wrap; word-break:break-all; font-size:17px; min-height:7em; }
+  mark { background:var(--ink); color:var(--paper); padding:0 .1em; }
+  #verdict { margin:2.2em 0 1.6em; }
+  #name { font:700 clamp(36px,9vw,104px)/1 ui-monospace, Menlo, Consolas, monospace; word-break:break-all; letter-spacing:-.02em; }
+  #cap { margin-top:.6em; max-width:44em; }
+  .ctl { display:flex; flex-wrap:wrap; gap:.6em 1.2em; align-items:center; margin:1.4em 0; }
+  button, select { font:inherit; background:var(--paper); color:var(--ink); border:1px solid var(--ink); padding:.25em .7em; cursor:pointer; }
+  label { cursor:pointer; }
+  textarea { font:inherit; width:100%; min-height:5.5em; background:transparent; color:var(--ink); border:1px solid #ccc6b8; padding:.6em; resize:vertical; }
+  h2 { font-size:inherit; font-weight:normal; color:var(--dim); margin:2.4em 0 .4em; }
+  #reg { margin:0; padding-left:2.2em; color:var(--dim); }
+  #reg li b { color:var(--ink); font-weight:normal; }
+  footer { margin-top:3em; color:var(--dim); font-size:13px; border-top:1px solid #ccc6b8; padding-top:1em; }
+  footer p { margin:.4em 0; }
+</style>
+</head>
+<body>
+
+<div class="hdr" id="hdr"></div>
+<div id="body" aria-live="polite"></div>
+
+<div id="verdict">
+  <div id="name"></div>
+  <div id="cap"></div>
+</div>
+
+<div class="ctl">
+  <button id="again">Receive again</button>
+  <button id="next">Another letter</button>
+  <label>Read as <select id="cs" aria-label="Character encoding"></select></label>
+  <label><input type="checkbox" id="gw"> via a 7-bit gateway</label>
+</div>
+
+<h2>Write to someone far away, in your own language (sent as utf-8, nothing leaves this tab)</h2>
+<textarea id="own" spellcheck="false" placeholder="…"></textarea>
+
+<h2>Movements founded in this tab</h2>
+<ol id="reg"></ol>
+
+<footer>
+  <p><b>Net. Art{-^s1 (charset=?)</b> — y-a-v-a, 2026. Medium: TextDecoder, the WHATWG Encoding Standard, the eighth bit. Edition: one per mismatch.</p>
+  <p>After the founding myth of net.art as told by Alexei Shulgin (nettime, 1997): in December 1995 Vuk Ćosić received an anonymous message that a software incompatibility had turned to “ascii abracadabra”; the only fragment that made any sense was <code>[…] J8~g#|\;Net. Art{-^s1 […]</code>. And after the Zurich legend of 1916, in which a paper knife stuck into a dictionary gave Dada its name. With thanks to KOI8-R (RFC 1489), designed so that Russian, robbed of its eighth bit, still reads as Latin.</p>
+  <p>The letters are encoded, damaged and decoded right here, by your browser. No cookies, no storage, no network requests, no tracking. Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noreferrer">CC BY-SA 4.0</a> — copy it, re-encode it, mis-decode it.</p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const LETTERS = [
+    { from: 'anonymous mailer (Moscow)', cs: 'koi8-r', text:
+'Привет!\nПишу ночью, модем опять рвёт связь. Ты видел новую страницу? Там всё, о чём мы говорили: искусство, которое живёт только в сети. У него ещё нет имени. Может быть, имя придёт само, по ошибке.\nОтветь на e-mail, если это дойдёт.' },
+    { from: 'anonymous mailer (Athens)', cs: 'iso-8859-7', text:
+'Γεια σου!\nΓράφω από ένα café, η σύνδεση πέφτει συνέχεια. Η τέχνη στο δίκτυο δεν έχει ακόμα όνομα. Ίσως το όνομα έρθει μόνο του, από λάθος.\nΑπάντησε, αν φτάσει αυτό το μήνυμα.' },
+    { from: 'anonymous mailer (Ljubljana)', cs: 'iso-8859-2', text:
+'Živjo!\nPišem iz Ljubljane, povezava je spet slaba. Umetnost na omrežju še nima imena. Morda se bo ime našlo samo, po pomoti.\nOdgovori, če sporočilo pride.' },
+    { from: 'anonymous mailer (Tokyo)', cs: 'shift_jis', text:
+'こんにちは。\n東京から書いています。回線がまた切れそうです。ネットの芸術には、まだ名前がありません。名前はたぶん、まちがいから来るでしょう。\n届いたら返事をください。' }
+  ];
+  const LABELS = ['utf-8','ibm866','iso-8859-2','iso-8859-3','iso-8859-4','iso-8859-5','iso-8859-6','iso-8859-7','iso-8859-8','iso-8859-10','iso-8859-13','iso-8859-14','iso-8859-15','iso-8859-16','koi8-r','koi8-u','macintosh','windows-874','windows-1250','windows-1251','windows-1252','windows-1253','windows-1254','windows-1255','windows-1256','windows-1257','windows-1258','x-mac-cyrillic','gbk','gb18030','big5','euc-jp','iso-2022-jp','shift_jis','euc-kr','utf-16be','utf-16le','x-user-defined'];
+  const POOL = LABELS.filter(l => { try { new TextDecoder(l); return true; } catch (e) { return false; } });
+
+  const $ = id => document.getElementById(id);
+  const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+
+  // Sender side: build a reverse table from the browser's own decoder.
+  const tables = {};
+  function table(cs) {
+    if (tables[cs]) return tables[cs];
+    const m = new Map(), d = new TextDecoder(cs);
+    for (let b = 0; b < 256; b++) {
+      const c = d.decode(Uint8Array.of(b));
+      if (c.length === 1 && c !== '�' && !m.has(c)) m.set(c, [b]);
+    }
+    if (cs === 'shift_jis') {
+      for (let l = 0x81; l <= 0xFC; l++) {
+        if (l > 0x9F && l < 0xE0) continue;
+        for (let t = 0x40; t <= 0xFC; t++) {
+          if (t === 0x7F) continue;
+          const c = d.decode(Uint8Array.of(l, t));
+          if (c.length === 1 && c !== '�' && !m.has(c)) m.set(c, [l, t]);
+        }
+      }
+    }
+    return tables[cs] = m;
+  }
+  function encode(str, cs) {
+    if (cs === 'utf-8') return new TextEncoder().encode(str);
+    const m = table(cs), out = [];
+    for (const ch of str) out.push(...(m.get(ch) || [0x3F])); // unencodable: '?', as 1995 software did
+    return Uint8Array.from(out);
+  }
+
+  const st = { li: rnd(LETTERS.length), own: '', wire: '8bit', R: 'windows-1252' };
+  const sender = () => st.own ? { from: 'you', cs: 'utf-8', text: st.own } : LETTERS[st.li];
+
+  function reroll() {
+    const s = sender().cs;
+    const others = POOL.filter(l => l !== s);
+    st.R = others[rnd(others.length)];
+    st.wire = rnd(2) ? '7bit' : '8bit';
+  }
+
+  const sel = $('cs');
+  POOL.forEach(l => { const o = document.createElement('option'); o.value = o.textContent = l; sel.appendChild(o); });
+
+  let lastName = null;
+  function render(register) {
+    const s = sender(), text = s.text.normalize('NFC');
+    let bytes = encode(text, s.cs);
+    if (st.wire === '7bit') bytes = bytes.map(b => b & 0x7F);
+    const decoded = new TextDecoder(st.R).decode(bytes);
+    const shown = decoded.replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g, '·');
+    const intact = decoded === text;
+    const route = s.cs + (st.wire === '7bit' ? ' → 7-bit gateway' : ' → 8-bit') + ' → read as ' + st.R;
+
+    $('hdr').innerHTML = '';
+    [['From', s.from], ['To', 'you'], ['Date', new Date().toUTCString()], ['Subject', '(none)'],
+     ['Content-Type', 'text/plain; charset=?'], ['X-Route', route]]
+      .forEach(([k, v]) => { const b = document.createElement('b'); b.textContent = v; $('hdr').append(k + ': ', b, '\n'); });
+
+    // The reader: only unbroken ASCII letters "make sense".
+    const re = /[A-Za-z]+(?:(?:\. ?|-)[A-Za-z]+)*/g;
+    const hits = [];
+    let m;
+    while ((m = re.exec(shown))) {
+      const n = m[0].replace(/[^A-Za-z]/g, '').length;
+      if (n >= 3) hits.push({ i: m.index, s: m[0], n });
+    }
+    let pick = null;
+    if (!intact && hits.length) {
+      const max = Math.max(...hits.map(h => h.n));
+      const top = hits.filter(h => h.n === max);
+      pick = top[rnd(top.length)];
+    }
+
+    const body = $('body');
+    body.textContent = '';
+    if (pick) {
+      const mk = document.createElement('mark');
+      mk.textContent = pick.s;
+      body.append(shown.slice(0, pick.i), mk, shown.slice(pick.i + pick.s.length));
+    } else body.textContent = shown;
+
+    const name = $('name'), cap = $('cap');
+    if (intact) {
+      name.textContent = '(intact)';
+      cap.textContent = 'Received intact. Nothing was lost, so nothing was found. No movement.';
+    } else if (!pick) {
+      name.textContent = '—';
+      cap.textContent = 'Nothing made sense. No movement this time.';
+    } else {
+      name.textContent = pick.s;
+      cap.textContent = 'The only fragment that made any sense. A movement is founded, by ' + s.cs +
+        (st.wire === '7bit' ? ' losing its eighth bit' : ' being read as ' + st.R) + '. Founders: none.';
+      if (register && pick.s !== lastName) {
+        const li = document.createElement('li'), b = document.createElement('b');
+        b.textContent = pick.s;
+        li.append(b, '  ' + new Date().toLocaleTimeString() + ', ' + route);
+        $('reg').prepend(li);
+        while ($('reg').children.length > 14) $('reg').lastChild.remove();
+        lastName = pick.s;
+      }
+    }
+    sel.value = st.R;
+    $('gw').checked = st.wire === '7bit';
+  }
+
+  $('again').onclick = () => { reroll(); render(true); };
+  $('next').onclick = () => { st.own = ''; $('own').value = ''; st.li = (st.li + 1) % LETTERS.length; reroll(); render(true); };
+  sel.onchange = () => { st.R = sel.value; render(true); };
+  $('gw').onchange = () => { st.wire = $('gw').checked ? '7bit' : '8bit'; render(true); };
+  $('own').oninput = e => { st.own = e.target.value; render(false); };
+  $('own').onchange = () => render(true);
+
+  reroll();
+  render(true);
+})();
+</script>
+</body>
+</html>

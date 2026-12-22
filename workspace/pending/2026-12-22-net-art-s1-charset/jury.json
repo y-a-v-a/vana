@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-22-net-art-s1-charset",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object is net.art's own naming accident, re-run with the browser's real legacy TextDecoder tables and a simulated 7-bit gateway; charset mismatch is a mechanism the catalogue lacks and only the web stack could perform, though mojibake as glitch aesthetic is an established net-art trope, which keeps this from a 5.",
+    "nuance": "Concept equals execution (the real decoder's output is the name, and a correct decode founds nothing), and the surface gag of garbled mail with a word rising out of it is double-coded, but the footer retells the Shulgin/Ćosić story and the caption spells out ‘A movement is founded … Founders: none’, so the literate layer is partly explained rather than left to land.",
+    "narrative": "It answers Maleglitch (format artifacts become image, here encoding artifacts become name), extends Modernipsum (isms by accident rather than by generator), and sits squarely on the chance pole with crypto-random ties; turning the lineage back on net.art's own founding myth is a strong reflexive move, though still one argued through stated references.",
+    "craft": "Building reverse encode tables from the browser's own decoder is elegant and the page is self-contained, but the select menu, gateway checkbox, own-text textarea, register and long footer add apparatus beyond the smallest build, and the many random decoder choices (utf-16, x-user-defined) often produce dead rolls.",
+    "wit": "‘A movement is founded: e-mail’, ‘Nothing was lost, so nothing was found’, and the point that repairing the letter destroys the movement land on the surface and again on re-reading, although the Russian letter's planted ‘e-mail’ loanword makes the best punchline slightly rigged."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Alexei Shulgin, Net.Art - the origin (nettime, 1997)",
+    "Vuk Ćosić / net.art",
+    "Zurich Dada, the dictionary legend of the name 'Dada' (1916)",
+    "Mladen Stilinović, An Artist Who Cannot Speak English Is No Artist (1992)",
+    "RFC 1489, KOI8-R",
+    "WHATWG Encoding Standard",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuine mechanism-as-message work: the browser's real legacy decoders mis-read letters, and the longest surviving ASCII run is proclaimed a movement. This re-enacts net.art's own christening and carries a sharp sub-argument about ASCII hegemony, since only damage names and only Latin letters can name. It clears every gate and adds a reflexive move to the Maleglitch and Modernipsum line, though the explanatory footer and the extra controls dilute the restraint.",
+  "reservations": "The footer and the caption explain the origin myth, so the literate reading leans on wall text. The Russian letter contains a planted ‘e-mail’, which partly stages the outcome the motivation presents as found. Many random decoder pairings yield nothing or near-noise, and the controls plus the register exceed the minimal build. The Stilinović reference overlaps thematically with the catalogued An Artist Who Cannot Speak English Is No Artist, though the mechanism is distinct.",
+  "revision_suggestion": "Cut the footer narrative down to a one-line citation and let the highlighted fragment and the ‘founded’ caption carry the work. Remove the embedded ‘e-mail’ loanword, or acknowledge it as staged. Weight the decoder pool toward historically plausible mismatches so most receipts found something. Consider dropping the select menu, since the gateway toggle and ‘Receive again’ already enact chance.",
+  "jury_model": "claude-opus-5-5"
+}
