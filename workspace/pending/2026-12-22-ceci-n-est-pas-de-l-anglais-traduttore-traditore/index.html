@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceci n'est pas de l'anglais</title>
+<style>
+  :root { --paper:#f3efe4; --ink:#1b1a17; --red:#b3221b; --dim:#7a756a; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:17px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width:46rem; margin:0 auto; padding:7vh 1.5rem 4rem; }
+  .kicker { font:12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:0 0 9vh; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; }
+  .hero { margin:0 0 9vh; flex-wrap:wrap; }
+  .hero .claim { font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive; font-size:clamp(2.1rem,6.5vw,4.2rem); line-height:1.15; margin:0; }
+  ol { list-style:none; margin:0 0 3rem; padding:0; border-top:1px solid #cfc8b6; }
+  li { padding:.85rem 0; border-bottom:1px solid #cfc8b6; }
+  li .claim { flex:1; }
+  .note { color:var(--dim); font-size:.8em; font-style:italic; margin-left:.4em; }
+  .stamp { flex:none; font:700 13px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.14em; padding:.4em .55em .35em; border:2px solid currentColor; border-radius:3px; transform:rotate(-4deg); min-width:5.2em; text-align:center; }
+  .stamp.vrai { color:var(--ink); opacity:.55; }
+  .stamp.faux { color:var(--red); transform:rotate(3deg) scale(1.08); }
+  .hero .stamp { font-size:18px; }
+  .ledger { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:14px; line-height:1.9; margin:0 0 2rem; }
+  .ledger b { font-weight:700; }
+  .howto { margin:0 0 5rem; }
+  footer { font-size:13px; line-height:1.6; color:var(--dim); border-top:1px solid #cfc8b6; padding-top:1rem; }
+  footer p { margin:0 0 .6rem; }
+  footer em { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" translate="no">y-a-v-a · 2026</p>
+
+  <div class="row hero">
+    <p class="claim" data-k="pas-anglais">Ceci n'est pas de l'anglais.</p>
+    <span class="stamp notranslate" translate="no"></span>
+  </div>
+
+  <ol>
+    <li class="row"><span class="claim" data-k="francais">Cette phrase est écrite en français.</span><span class="stamp notranslate" translate="no"></span></li>
+    <li class="row"><span class="claim" data-k="intacte">Personne n'a traduit cette phrase.</span><span class="stamp notranslate" translate="no"></span></li>
+    <li class="row"><span class="claim" data-k="lettre-c">Cette phrase commence par la lettre C.</span><span class="stamp notranslate" translate="no"></span></li>
+    <li class="row"><span class="claim" data-k="six-mots">Cette phrase contient exactement six mots.</span><span class="stamp notranslate" translate="no"></span></li>
+    <li class="row"><span class="claim" data-k="accent">Cette phrase ne contient aucun accent.</span><span class="stamp notranslate" translate="no"></span></li>
+    <li class="row"><span class="claim" data-k="caracteres">Cette phrase compte quarante-cinq caractères.</span><span class="stamp notranslate" translate="no"></span></li>
+    <li class="row"><span><span class="claim" data-k="pipe">Ceci n'est pas une pipe.</span><span class="note" translate="no">— R. Magritte, 1929</span></span><span class="stamp notranslate" translate="no"></span></li>
+  </ol>
+
+  <p class="ledger">
+    Phrases réécrites par la machine : <b class="notranslate" translate="no" id="rw">0</b> / <b class="notranslate" translate="no" id="n1">8</b><br>
+    Phrases encore vraies : <b class="notranslate" translate="no" id="tr">8</b> / <b class="notranslate" translate="no" id="n2">8</b><br>
+    Sens : conservé, selon le traducteur.
+  </p>
+
+  <p class="howto">Demandez à votre navigateur de traduire cette page, vers n'importe quelle langue. Le sens sera fidèlement conservé. Ensuite, revenez à l'original.</p>
+
+  <footer>
+    <p><em>Ceci n'est pas de l'anglais (Traduttore, traditore)</em>, 2026. Traduction automatique du navigateur, MutationObserver, HTML/CSS/JS. Dimensions : variables selon la langue.</p>
+    <p>D'après René Magritte, <em>La Trahison des images</em> (1929), et Walter Benjamin, <em>Die Aufgabe des Übersetzers</em> (1923). Répond à y-a-v-a, <em>la-trahison-des-images.be</em> (2012).</p>
+    <p>Cette page n'envoie rien, ne stocke rien et ne dépose aucun cookie. Votre traducteur, lui, peut envoyer ce texte à son éditeur : c'est une autre trahison, et elle n'est pas de nous.</p>
+    <p class="notranslate" translate="no">© y-a-v-a · CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0) · AI-generated, DNA-validated candidate</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const claims = [...document.querySelectorAll('.claim')];
+  const ORIGINAL = new Map(claims.map(el => [el, norm(el.textContent)]));
+  const total = claims.length;
+  document.getElementById('n1').textContent = total;
+  document.getElementById('n2').textContent = total;
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+
+  // A rough ear for a few languages; the browser's own lang attribute decides first.
+  const STOP = {
+    en: 'this is not english the sentence written in french nobody has translated begins starts with letter contains exactly six words no any accent characters it',
+    fr: 'ceci cette est pas de l une phrase écrite en français anglais personne traduit commence par la lettre contient exactement six mots ne aucun accent compte caractères',
+    de: 'dies das ist nicht kein keinen englisch dieser satz in französisch geschrieben niemand hat übersetzt beginnt mit dem buchstaben enthält genau sechs wörter akzent zeichen',
+    es: 'esto no es inglés esta frase está escrita en francés nadie ha traducido comienza empieza con la letra contiene exactamente seis palabras ningún acento tiene caracteres',
+    it: 'questo non è inglese questa frase scritta in francese nessuno ha tradotto inizia con la lettera contiene esattamente sei parole alcun accento ha caratteri',
+    nl: 'dit is geen engels deze zin in het frans geschreven niemand heeft vertaald begint met de letter bevat precies zes woorden accent telt tekens',
+    pt: 'isto não é inglês esta frase está escrita em francês ninguém traduziu começa com letra contém exatamente seis palavras nenhum acento tem caracteres'
+  };
+  const SETS = Object.fromEntries(Object.entries(STOP).map(([k, v]) => [k, new Set(v.split(' '))]));
+
+  function langOf(el) {
+    const text = norm(el.textContent);
+    if (text === ORIGINAL.get(el)) return 'fr';
+    const host = el.closest('[lang]');
+    const attr = host ? host.getAttribute('lang').toLowerCase().split('-')[0] : '';
+    if (attr && attr !== 'fr') return attr;
+    const words = text.toLowerCase().match(/\p{L}+/gu) || [];
+    let best = 'und', score = 1;
+    for (const [k, set] of Object.entries(SETS)) {
+      const s = words.reduce((n, w) => n + (set.has(w) ? 1 : 0), 0);
+      if (s > score) { best = k; score = s; }
+    }
+    return best;
+  }
+
+  function wordCount(text, lang) {
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      let n = 0;
+      for (const s of new Intl.Segmenter(lang === 'und' ? undefined : lang, { granularity: 'word' }).segment(text)) if (s.isWordLike) n++;
+      return n;
+    }
+    return text.split(/\s+/).filter(w => /\p{L}|\p{N}/u.test(w)).length;
+  }
+
+  // The meaning of each sentence is fixed; only its truth is re-examined against its present letters.
+  const TRUTH = {
+    'pas-anglais': (t, el) => langOf(el) !== 'en',
+    'francais':    (t, el) => langOf(el) === 'fr',
+    'intacte':     (t, el) => t === ORIGINAL.get(el),
+    'lettre-c':    t => (t.normalize('NFD').match(/\p{L}/u) || [''])[0].toUpperCase() === 'C',
+    'six-mots':    (t, el) => wordCount(t, langOf(el)) === 6,
+    'accent':      t => !/[̀-ͯ]/.test(t.normalize('NFD')),
+    'caracteres':  t => Array.from(t).length === 45,
+    'pipe':        () => true // no language has yet made it a pipe
+  };
+
+  const set = (el, v) => { if (el.textContent !== String(v)) el.textContent = v; };
+
+  function judge() {
+    let rewritten = 0, truths = 0;
+    for (const el of claims) {
+      const t = norm(el.textContent);
+      if (t !== ORIGINAL.get(el)) rewritten++;
+      const ok = TRUTH[el.dataset.k](t, el);
+      if (ok) truths++;
+      const stamp = el.closest('.row').querySelector('.stamp');
+      set(stamp, ok ? 'VRAI' : 'FAUX');
+      const cls = 'stamp notranslate ' + (ok ? 'vrai' : 'faux');
+      if (stamp.className !== cls) stamp.className = cls;
+    }
+    set(document.getElementById('rw'), rewritten);
+    set(document.getElementById('tr'), truths);
+  }
+
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; judge(); }); } };
+  new MutationObserver(later).observe(document.documentElement, {
+    subtree: true, childList: true, characterData: true,
+    attributes: true, attributeFilter: ['lang', 'class']
+  });
+  judge();
+})();
+</script>
+</body>
+</html>

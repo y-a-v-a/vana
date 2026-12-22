@@ -1,0 +1,16 @@
+{
+  "title": "Ceci n'est pas de l'anglais (Traduttore, traditore)",
+  "summary": "Eight self-describing French sentences that are all true until the browser's machine translation faithfully keeps their meaning and makes most of them false; only Magritte's pipe stays true in every language.",
+  "mechanism": "The browser's built-in page translation (Chrome Translate, Firefox Translations, Safari) rewrites the DOM, and a MutationObserver re-judges each sentence's fixed meaning against its new letters (language via the lang attribute and a stopword guess, words via Intl.Segmenter, characters, diacritics via NFD), stamping VRAI or FAUX live. No requests and no storage are made by the page itself.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "René Magritte, La Trahison des images (1929)",
+    "Walter Benjamin, Die Aufgabe des Übersetzers / The Task of the Translator (1923)",
+    "Traduttore, traditore (Italian proverb)",
+    "Douglas Hofstadter, self-referential sentences (Metamagical Themas, 1985)",
+    "Browser machine translation: Chrome Translate, Firefox Translations, Safari translation",
+    "W3C DOM Standard, MutationObserver; HTML translate attribute",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0 — y-a-v-a"
+}

@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-22-ceci-n-est-pas-de-l-anglais-traduttore-traditore",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The browser's built-in machine translator, a third-party model rewriting the DOM in place, is a found object and mechanism the catalogue lacks: Karawane only detects language, and none of the existing works lets a vendor model author the page. Only the web or AI could do this, although the underlying idea of translation breaking self-reference is an old philosophical move (Church's translation argument).",
+    "nuance": "The work is double-coded with restraint: on the surface you press Translate and the page starts lying, while the literate reading covers use versus mention and Benjamin's letter versus meaning. ‘FAUX’ also reads as ‘fake’ and ‘Sens : conservé, selon le traducteur’ is quietly dry. One reservation: the punchline sentence, the pipe, is hard-coded true rather than judged.",
+    "narrative": "It answers la-trahison-des-images.be explicitly (in 2012 layout betrayed the image, here translation betrays the caption) and holds strict predicates against vendor-model chance. However, the catalogue already has a self-referential-sentence work that answers the same 2012 piece against the layout engine (This Sentence Is N Pixels Wide), so the answer is stated more than it is newly earned.",
+    "craft": "The build is clean and small, but language attribution rests on hand-typed stopword lists for seven languages that will misfire on other targets. The pipe predicate is a constant ‘() => true’, so the one sentence the work celebrates is asserted, not tested.",
+    "wit": "The gag lands on the surface (a faithful translation makes the page false), and again on re-reading through the VRAI/FAUX-as-fake pun and the colophon's ‘une autre trahison, et elle n'est pas de nous’."
+  },
+  "weighted_total": 37,
+  "verdict": "borderline",
+  "references_named": [
+    "René Magritte, La Trahison des images (1929)",
+    "Walter Benjamin, Die Aufgabe des Übersetzers (1923)",
+    "Traduttore, traditore (proverb)",
+    "Douglas Hofstadter, self-referential sentences (Metamagical Themas)",
+    "Browser machine translation (Chrome Translate, Firefox Translations, Safari)",
+    "W3C/WHATWG DOM MutationObserver; HTML translate attribute",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "This is a genuinely web- and AI-native piece. The visitor invites the browser's translator in, and its faithful rewrite is computed into falsehood against fixed, artist-authored predicates; I checked the English case, and five of eight do flip. Concept and execution are the same object, the model is interrogated on truth versus meaning rather than merely used, and the ethics are disclosed honestly, including the vendor round-trip. The main limits are lineage overlap with the existing Kosuth/Hofstadter sentence work and some heuristic scaffolding in the code.",
+  "reservations": "The pipe's truth is hard-coded, so the work's own punchline is the one claim not evaluated. Language detection falls back on small stopword lists and may mis-stamp non-Latin or untested target languages. Self-referential sentences answering la-trahison-des-images.be already appear in the catalogue (This Sentence Is N Pixels Wide), which weakens the narrative claim. The piece depends on the visitor actively triggering translation, and the page has to instruct them to do it.",
+  "revision_suggestion": "Give the pipe a real predicate that translation cannot touch, for example checking that no <img> of a pipe exists in the document, so the surviving truth is computed like the others. Replace the stopword guesser with the document/element lang that translators set (plus Intl-based script detection), or drop the language-dependent claims to the ones that can be judged reliably. Distance the piece from the Kosuth work by leaning harder on what only translation adds, such as stamping use-versus-mention failures where the translator also translates quoted words.",
+  "jury_model": "claude-opus-5-5"
+}

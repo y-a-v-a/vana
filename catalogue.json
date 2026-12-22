@@ -1966,5 +1966,13 @@
     "source": "Bruce Nauman, Body Pressure (1974); W3C Pointer Events specification (pressure default 0.5, width/height default 1); y-a-v-a, this way browser (2026); y-a-v-a, Not by AI (isTrusted) (2026)",
     "mechanism": "W3C Pointer Events pressure / width / height / tilt / twist (with getCoalescedEvents) stamped literally onto a canvas, with a ledger that separates decreed (constant, spec-default 0.5) from measured pressure; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-ceci-n-est-pas-de-l-anglais-traduttore-traditore",
+    "title": "Ceci n'est pas de l'anglais (Traduttore, traditore)",
+    "year": 2026,
+    "source": "René Magritte, La Trahison des images (1929); Walter Benjamin, Die Aufgabe des Übersetzers / The Task of the Translator (1923); Traduttore, traditore (Italian proverb); Douglas Hofstadter, self-referential sentences (Metamagical Themas, 1985); Browser machine translation: Chrome Translate, Firefox Translations, Safari translation; W3C DOM Standard, MutationObserver; HTML translate attribute; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "The browser's built-in page translation (Chrome Translate, Firefox Translations, Safari) rewrites the DOM, and a MutationObserver re-judges each sentence's fixed meaning against its new letters (language via the lang attribute and a stopword guess, words via Intl.Segmenter, characters, diacritics via NFD), stamping VRAI or FAUX live. No requests and no storage are made by the page itself.",
+    "status": "pending"
   }
 ]
