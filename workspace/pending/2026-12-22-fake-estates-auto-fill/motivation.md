@@ -1,0 +1,11 @@
+# Fake Estates (auto-fill)
+
+In 1973 and 1974 Gordon Matta-Clark bought fifteen slivers of New York at city auctions, for $25 to $75 each. They were leftovers of surveying and planning: strips too thin to build on, some of them impossible to reach. He called the project *Reality Properties: Fake Estates*. After his death the land went back to the city.
+
+Web pages make the same leftovers. This one is a CSS grid with a single zoning law, `repeat(auto-fill, 170px)`: fit as many 170-pixel lots as the window allows. The browser does the survey, and whatever does not divide is left on the right, where no lot fits. The strip is not drawn. It is the bare background showing where the grid ran out. The page reads the size of the strip from the browser's own layout and puts it up for sale.
+
+The mechanism is the argument (P1). Property here is a remainder: something a rule fails to use, which becomes an asset once somebody writes a deed for it (P6). The strip cannot even hold its own "for sale" sign, so the paperwork takes up good lots while the land stays empty. Resize the window and the strip you bought stops existing, though you keep the deed. At some widths, 850 pixels for example, the division comes out even and there is nothing to sell. Every window has its own waste land, so there is no edition and no fixed version to print (P4). Reload and everything goes back to the city.
+
+The casual visitor gets a website trying to sell them its own useless edge. The literate one gets Matta-Clark's point about ownership without use, moved to the place where people say "screen real estate" with a straight face (P7, P9). Nothing is illustrated: no houses, no map, only an ordinary layout and its ordinary waste (P3).
+
+It answers *la-trahison-des-images.be* (2012), where the responsive layout stretched the picture. Here the layout refuses to stretch, and the work is what it leaves behind. It also follows *Three Ball Total Equilibrium Slot Machine* (2020), with the same red dot on far cheaper goods. It sits at the order end of the chance and order axis (P5): one strict rule, applied to a window size nobody planned. Creative Commons BY-SA 4.0, no cookies, no tracking, no money taken (P8).

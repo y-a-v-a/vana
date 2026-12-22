@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-22-fake-estates-auto-fill",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Gordon Matta-Clark is a found object new to the catalogue, and so is the grid's undividable remainder, but viewport size as art material is heavily mined already (Measurement: Viewport, Skied, Hierarchy of Genres, What You See Is What You See, In Situ), and Skied already pairs window geometry with a price and a red sold dot, so the pairing is familiar.",
+    "nuance": "The remainder of repeat(auto-fill, 170px) is literally the unbuildable sliver, and the deed sits on a good lot while the green land stays empty, which is double-coded: a site selling its own useless edge on the surface, Matta-Clark's ownership-without-use and ‘screen real estate’ underneath; the survey and about panels do some explaining, which keeps it from the top mark.",
+    "narrative": "It names la-trahison-des-images.be and the Koons slot machine and inverts the first coherently (a layout that refuses to stretch), and it sits clearly at the order end of the axis, but Skied and Hammer Price already brought market apparatus to browser geometry, so the move restates the argument rather than extending it.",
+    "craft": "The code is clean and the resolved tracks are read back honestly from getComputedStyle, but the filler loop that adds empty lots (span-parsing every child to pad the block) is more build than the thought strictly needs.",
+    "wit": "The joke lands on the surface (buy your window's leftover edge for $25 to $75) and again on re-reading: the deed survives as ‘Yours, but not in this window’, and at 850 pixels there is nothing to sell."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Gordon Matta-Clark, Reality Properties: Fake Estates (1973-74)",
+    "W3C CSS Grid Layout Module, repeat(auto-fill)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass: the auto-fill remainder is a real, browser-computed leftover, and selling it makes the mechanism the argument. The Matta-Clark transposition is apt and dry, and the pricing that maps strip width onto his $25 to $75 auction range is a precise detail. The work is held back by how crowded viewport-as-material already is in the catalogue, with Skied especially close in its market staging.",
+  "reservations": "Market critique driven by viewport geometry overlaps Skied (window position sets the price and red dot) and Measurement: Viewport. The explanatory survey and about panels partly narrate what the green strip could show on its own. The padding of empty lots is decorative scaffolding.",
+  "revision_suggestion": "Cut the empty-lot filler and most of the survey prose so the bare green strip and a single deed carry the piece. Consider making the purchased strip's coordinates the deed's only content, so the lapse on resize is felt without being described.",
+  "jury_model": "claude-opus-5-5"
+}

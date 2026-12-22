@@ -1,0 +1,13 @@
+{
+  "title": "Fake Estates (auto-fill)",
+  "summary": "A page zoned into 170-pixel lots sells you the green strip your window has left over, until you resize and it stops existing.",
+  "mechanism": "CSS Grid repeat(auto-fill, 170px) divides the window into whole lots and leaves a remainder no lot can occupy; the script reads the resolved tracks back with getComputedStyle, prices the strip and issues deeds that lapse on resize; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Gordon Matta-Clark, Reality Properties: Fake Estates (1973-74)",
+    "W3C CSS Grid Layout Module, repeat(auto-fill)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

@@ -2134,5 +2134,13 @@
     "source": "Marina Abramović & Ulay, Imponderabilia (Galleria Comunale d'Arte Moderna, Bologna, 1977); Marcel Duchamp / the readymade; W3C CSS 2.1, section 8.3.1: Collapsing margins; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS margin collapsing (CSS 2.1, 8.3.1) turned sideways with writing-mode: vertical-lr: the margins of two blocks collapse through an empty visitor element and stop collapsing when the pointer, a tap or a button gives it 1 px of width; all numbers are read back live from the layout; CSP default-src 'none', no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-fake-estates-auto-fill",
+    "title": "Fake Estates (auto-fill)",
+    "year": 2026,
+    "source": "Gordon Matta-Clark, Reality Properties: Fake Estates (1973-74); W3C CSS Grid Layout Module, repeat(auto-fill); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "mechanism": "CSS Grid repeat(auto-fill, 170px) divides the window into whole lots and leaves a remainder no lot can occupy; the script reads the resolved tracks back with getComputedStyle, prices the strip and issues deeds that lapse on resize; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

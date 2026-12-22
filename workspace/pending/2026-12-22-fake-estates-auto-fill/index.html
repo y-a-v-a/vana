@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your window, divided into lots 170 pixels wide. The strip that is left over is for sale.">
+<title>Fake Estates (auto-fill)</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+
+  /* The ground. Nothing in this file draws the strip: it is what the lots fail to cover. */
+  html { background: #2fae3c; overflow-y: scroll }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 170px);   /* the zoning law */
+    grid-auto-rows: minmax(170px, auto);
+    grid-auto-flow: dense;
+    min-height: 100vh;
+    cursor: not-allowed;
+    font: 15px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #111;
+  }
+  main > * {
+    background: #fff;
+    border: solid #dcdcdc;
+    border-width: 0 1px 1px 0;
+    padding: 14px;
+    cursor: auto;
+    min-width: 0;
+  }
+  h1 { font-size: 15px; font-weight: 700; margin-bottom: 10px }
+  .lead p { font-size: 25px; line-height: 1.22; letter-spacing: -.01em }
+  .sale p { margin-bottom: 14px }
+  .about { font-size: 13px }
+  .about p + p { margin-top: 8px }
+
+  @media (min-width: 360px) {
+    .lead { grid-column: span 2; grid-row: span 2 }
+    .sale, .about { grid-column: span 2 }
+  }
+  @media (min-width: 720px) {
+    .lead { grid-column: span 4 }
+    .lead p { font-size: 38px; line-height: 1.12; letter-spacing: -.02em }
+  }
+
+  button {
+    font: inherit; font-weight: 700; color: #fff; background: #111;
+    border: 0; padding: 10px 16px; cursor: pointer;
+  }
+  button:hover { background: #2a7d33 }
+  button:focus-visible { outline: 3px solid #2fae3c; outline-offset: 2px }
+  button:disabled { background: #fff; color: #111; padding-left: 0; cursor: auto }
+
+  .dot::before {
+    content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px;
+    border-radius: 50%; vertical-align: -1px; background: #e3120b; border: 2px solid #e3120b;
+  }
+  .deed b { display: block; margin-bottom: 6px }
+  .gone { color: #6b6b6b }
+  .gone .dot::before { background: none }
+</style>
+</head>
+<body>
+<main id="city">
+  <section class="lead">
+    <h1>Fake Estates (auto-fill)</h1>
+    <p id="survey">This page builds in lots 170 pixels wide. The green strip is what your window has left over.</p>
+  </section>
+  <section class="sale" aria-live="polite">
+    <p id="offer">For sale: the green strip.</p>
+    <button id="buy" type="button" hidden></button>
+  </section>
+  <section class="about">
+    <p>After Gordon Matta-Clark, <i>Reality Properties: Fake Estates</i> (1973–74): fifteen slivers of New York, bought at city auctions for $25 to $75 each. After his death they went back to the city. Reload, and so do yours.</p>
+    <p>y-a-v-a, 2026. Creative Commons BY-SA 4.0. No cookies, no tracking, no money taken.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const city = $('city'), deeds = [];
+  let plot;
+
+  const n = x => String(Math.round(x * 10) / 10);
+  const px = x => n(x) + (n(x) === '1' ? ' pixel' : ' pixels');
+
+  // Ask the browser how it divided the land, and what it could not use.
+  function measure() {
+    const lots = getComputedStyle(city).gridTemplateColumns.split(' ').map(parseFloat);
+    const to = city.getBoundingClientRect().width;
+    const from = lots.reduce((a, b) => a + b, 0);
+    const wide = Math.max(0, to - from);
+    return { lots: lots.length, from, to, wide, price: Math.round(25 + 50 * wide / 170) };
+  }
+
+  const same = (a, b) => Math.abs(a.to - b.to) < .05;
+
+  function render() {
+    city.querySelectorAll('.empty').forEach(e => e.remove());
+    plot = measure();
+    const some = plot.wide >= .05, owned = deeds.some(d => same(d.plot, plot));
+
+    $('survey').textContent =
+      `Your window is ${px(plot.to)} wide. This page builds in lots of 170. That makes ${plot.lots}\u00a0` +
+      (plot.lots === 1 ? 'lot' : 'lots') +
+      (some ? `, and a green strip of ${px(plot.wide)} where nothing fits.` : ', and nothing is left over.');
+
+    $('offer').textContent = !some
+      ? 'Nothing for sale. Every pixel is in use. Resize the window, or turn the phone, to make some land.'
+      : owned
+        ? 'The green strip is yours. Resize the window, or turn the phone, and it stops existing.'
+        : `For sale: the green strip, ${px(plot.wide)} wide and as long as the page. No access.`;
+
+    const buy = $('buy');
+    buy.hidden = !some;
+    buy.disabled = owned;
+    buy.className = owned ? 'dot' : '';
+    buy.textContent = owned ? 'Sold' : `Buy it for $${plot.price}`;
+
+    for (const d of deeds) {
+      const here = same(d.plot, plot);
+      d.el.classList.toggle('gone', !here);
+      d.status.textContent = here ? 'Yours.' : 'Yours, but not in this window.';
+    }
+
+    // Fill the rest of the block with lots that could be used and are not.
+    const rows = Math.max(
+      getComputedStyle(city).gridTemplateRows.split(' ').length,
+      Math.floor(innerHeight / 170));
+    let used = 0;
+    for (const e of city.children) {
+      const s = getComputedStyle(e), span = v => +(/span (\d+)/.exec(v) || [, 1])[1];
+      used += span(s.gridColumnStart + s.gridColumnEnd) * span(s.gridRowStart + s.gridRowEnd);
+    }
+    for (let i = rows * plot.lots - used; i > 0; i--) {
+      const e = document.createElement('div');
+      e.className = 'empty';
+      city.append(e);
+    }
+  }
+
+  // The land cannot hold a sign, so the paperwork takes up a good lot instead.
+  $('buy').onclick = () => {
+    const el = document.createElement('section'), title = document.createElement('b'),
+          body = document.createElement('p'), status = document.createElement('p');
+    el.className = 'deed';
+    title.className = 'dot';
+    title.textContent = `Deed ${deeds.length + 1}`;
+    body.textContent = `${px(plot.wide)}, from ${n(plot.from)} to ${n(plot.to)}. $${plot.price}.`;
+    el.append(title, body, status);
+    city.append(el);
+    deeds.push({ plot, el, status });
+    render();
+  };
+
+  addEventListener('resize', render);
+  render();
+})();
+</script>
+</body>
+</html>
