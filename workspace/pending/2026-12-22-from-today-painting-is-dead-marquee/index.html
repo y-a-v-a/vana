@@ -1,0 +1,154 @@
+<!-- No doctype, no stylesheet, no style attribute. Every element in the painting is forbidden, and works. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>From Today, Painting Is Dead (&lt;marquee&gt;)</title>
+</head>
+<body bgcolor="white" text="black" link="black" vlink="black" alink="red" topmargin="0" leftmargin="0" marginwidth="0" marginheight="0">
+<font id="painting" size="1"><marquee behavior="alternate" direction="down" width="100%" height="70%" bgcolor="whitesmoke" scrollamount="1" scrolldelay="24" truespeed><marquee behavior="alternate" width="100%" height="190" scrollamount="1" scrolldelay="16" truespeed><marquee width="190" height="190" bgcolor="black"></marquee></marquee></marquee></font>
+<table width="100%" cellpadding="14" border="0"><tr><td><font face="Helvetica, Arial, sans-serif" size="3">
+<button id="declare"><font size="4">From today, painting is dead.</font></button>
+<button id="silence"><font size="4">Observe a minute’s silence</font></button>
+<p><font id="report" role="status">Declared dead in 1839. Still moving.</font></p>
+<p><b>From Today, Painting Is Dead (&lt;marquee&gt;)</b>, 2026<br>
+y-a-v-a, after Paul Delaroche, who probably never said it, and Kazimir Malevich’s <i>Black Square</i>, which is where it starts<br>
+<font id="count">3</font> marquees on screen, 0 permitted</p>
+<p><font size="2">HTML Standard, on the marquee: “entirely obsolete, and must not be used by authors”.<br>
+HTML Standard, also on the marquee: “When it is created, it is turned on.”</font></p>
+<p><font size="2"><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> y-a-v-a. No cookies, no trackers, no CSS.</font></p>
+</font></td></tr></table>
+<script>
+const $ = id => document.getElementById(id), painting = $('painting');
+const HEIGHT = 70, MOST = 40;                     // percent of the window; paintings on view
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+const pick = a => a[rnd(a.length)];
+
+// ground: the figures that may be put on it
+const PAINT = {
+  whitesmoke: ['black', 'red', 'mediumblue', 'gold'],
+  red: ['black', 'whitesmoke', 'gold'],
+  gold: ['black', 'red', 'mediumblue'],
+  black: ['whitesmoke', 'red', 'gold'],
+  mediumblue: ['whitesmoke', 'gold', 'red'],
+  silver: ['black', 'red', 'whitesmoke']
+};
+
+const marquees = () => [...document.querySelectorAll('marquee')];
+const rows = [{ h: HEIGHT, cells: [{ w: 100, el: painting.firstElementChild }] }];
+
+// The only thing this function knows how to make is a <marquee>.
+function marquee(attributes, ...inside) {
+  const m = document.createElement('marquee');
+  for (const k in attributes) m.setAttribute(k, attributes[k]);
+  m.append(...inside);
+  return m;
+}
+
+const pace = () => ({ scrollamount: 1, scrolldelay: 10 + rnd(30), truespeed: '' });
+
+function paint(w, h, neighbour) {                 // w, h in pixels
+  const ground = pick(Object.keys(PAINT).filter(c => c !== neighbour.getAttribute('bgcolor')));
+  const s = Math.min(w, h), long = 0.35 + rnd(40) / 100, thin = 0.08 + rnd(16) / 100;
+  const [fw, fh] = pick([[s * long, s * long], [w * long, h * thin], [w * thin, h * long]])
+    .map(n => Math.max(6, Math.round(n)));
+  return marquee({ behavior: 'alternate', direction: pick(['down', 'up']), bgcolor: ground, ...pace() },
+    marquee({ behavior: 'alternate', direction: pick(['left', 'right']), width: '100%', height: fh, ...pace() },
+      marquee({ width: fw, height: fh, bgcolor: pick(PAINT[ground]) })));
+}
+
+function pixels(row) {
+  const top = rows.slice(0, rows.indexOf(row)).reduce((n, r) => n + r.h, 0), H = innerHeight / 100;
+  return Math.round((top + row.h) * H) - Math.round(top * H);
+}
+
+// Marquees measure their track once. A painting that was moved or cut down is made again.
+function rehang(row, cell) {
+  const el = cell.el.cloneNode(true), strip = el.firstElementChild, figure = strip.firstElementChild;
+  const fw = figure.getAttribute('width'), fh = figure.getAttribute('height');
+  const k = Math.min(1, 0.75 * cell.w * innerWidth / 100 / fw, 0.75 * row.h * innerHeight / 100 / fh);
+  figure.setAttribute('width', Math.round(fw * k));
+  figure.setAttribute('height', Math.round(fh * k));
+  strip.setAttribute('height', Math.round(fh * k));
+  // WebKit only moves a marquee vertically when its content is taller than it is. Hence the vspace.
+  strip.setAttribute('vspace', Math.max(0, pixels(row) - Math.round(fh * k)));
+  el.setAttribute('width', cell.w + '%');
+  el.setAttribute('height', pixels(row));
+  cell.el.replaceWith(el);
+  cell.el = el;
+}
+const rehangAll = () => rows.forEach(r => r.cells.forEach(c => rehang(r, c)));
+
+function hang() {                                 // make room for one more
+  const W = innerWidth / 100, H = innerHeight / 100;
+  const row = rows.reduce((a, b) => b.h > a.h ? b : a);
+  const all = rows.flatMap(r => r.cells.map(c => ({ r, c })));
+  const { r, c } = all.reduce((a, b) => b.c.w > a.c.w ? b : a);
+  const share = pick([0.38, 0.5, 0.62]);
+
+  if (all.length >= MOST) {                       // full: hang it over an older one
+    const old = pick(all), next = paint(old.c.w * W, old.r.h * H, old.c.el);
+    old.c.el.replaceWith(next);
+    old.c.el = next;
+    rehang(old.r, old.c);
+  } else if (row.h * H * 1.7 > c.w * W) {         // a new row
+    const last = row.cells.at(-1).el, added = { h: row.h * share, cells: [{ w: 100 }] };
+    row.h -= added.h;
+    added.cells[0].el = paint(100 * W, added.h * H, last);
+    last.after(added.cells[0].el);
+    rows.splice(rows.indexOf(row) + 1, 0, added);
+    row.cells.forEach(x => rehang(row, x));
+    rehang(added, added.cells[0]);
+  } else {                                        // a new neighbour
+    const added = { w: Math.round(c.w * share) };
+    c.w -= added.w;
+    added.el = paint(added.w * W, r.h * H, c.el);
+    c.el.after(added.el);
+    r.cells.splice(r.cells.indexOf(c) + 1, 0, added);
+    rehang(r, c);
+    rehang(r, added);
+  }
+}
+
+let times = 0, mourning = 0, quiet = false, resized;
+const hush = () => marquees().forEach(m => m.stop());
+
+$('declare').onclick = () => {
+  hang();                                         // created, therefore turned on
+  if (still.matches) hush();
+  times++;
+  $('count').textContent = marquees().length;
+  $('report').textContent = `Declared dead in 1839, and ${times === 1 ? 'once' : times + ' times'} by you, last at ${new Date().toLocaleTimeString()}. ` +
+    (still.matches ? 'Your system asked for stillness, so it is only resting.' : 'Still moving.');
+};
+
+$('silence').onclick = () => {
+  clearTimeout(mourning);
+  quiet = true;
+  hush();
+  $('report').textContent = 'One minute’s silence.';
+  mourning = setTimeout(() => {
+    quiet = false;
+    if (still.matches) return;
+    marquees().forEach(m => m.start());
+    $('report').textContent = 'Thank you. Still moving.';
+  }, 60000);
+};
+
+let seen = [innerWidth, innerHeight];
+onresize = () => {                                // ignores a phone's sliding address bar
+  if (innerWidth === seen[0] && Math.abs(innerHeight - seen[1]) < 120) return;
+  clearTimeout(resized);
+  resized = setTimeout(() => { seen = [innerWidth, innerHeight]; rehangAll(); if (quiet || still.matches) hush(); }, 200);
+};
+
+rehangAll();
+if (still.matches) {
+  hush();
+  $('report').textContent = 'Declared dead in 1839. Your system asked for stillness, so it is only resting.';
+}
+</script>
+</body>
+</html>

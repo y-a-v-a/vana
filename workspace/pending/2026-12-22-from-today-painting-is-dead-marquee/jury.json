@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-22-from-today-painting-is-dead-marquee",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 2,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using a spec-obsolete element that browsers still honour is a fresh found-object, but <marquee> is one of net.art's most familiar Web 1.0 nostalgia tropes, and the ‘obsolete spec feature as readymade’ pairing already appears in the catalogue (The End of Art <plaintext>, Principe d'équivalence, Willful Violation), so the move has been seen.",
+    "nuance": "Concept and execution coincide: the motion comes from the browser obeying a standard that disowns the element, and the pressing that creates more is the joke. But the page prints both HTML Standard quotations and a ‘0 permitted’ counter, which explains the literate reading rather than leaving it to be found, and the death-breeds-painting logic is authored in script rather than in the spec, so it is competent single-reading unity.",
+    "narrative": "It names and answers The webpage going on and off, Maleglitch and The End of Art, and pairs Delaroche's end-of-painting line with Malevich, but the chance/order placement (random colours against standard-supplied motion) is stated in the rationale rather than legible on the page, and the end-of-painting argument largely repeats the catalogue's Danto/Hegel piece.",
+    "craft": "The attribute-only, no-CSS discipline is part of the idea, but the build carries a sizeable grid-subdivision and rehang engine, WebKit vspace workarounds, resize filtering and a 40-cell overhang rule, well beyond the smallest build that completes the thought.",
+    "wit": "A button reading ‘From today, painting is dead’ that only ever produces more moving painting lands on the surface. It lands again once you know the element is formally forbidden, and the minute's silence that expires after sixty seconds adds a dry coda."
+  },
+  "weighted_total": 30,
+  "verdict": "borderline",
+  "references_named": [
+    "Paul Delaroche (attributed), 'From today, painting is dead' (1839)",
+    "Kazimir Malevich, Black Square (1915)",
+    "WHATWG HTML Standard, obsolete features: the marquee element",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, The End of Art (<plaintext>) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work passes all gates. It turns the obsolete-but-still-implemented <marquee> into a picture that is pronounced dead and keeps moving, and declaring its death only generates more of it. The surface gag is clean and the attribute-only, CSS-free construction is a disciplined touch. Novelty is limited because marquee is a well-worn net.art trope and the catalogue already mines obsolete spec features and end-of-art rhetoric. Execution is heavier than the idea needs.",
+  "reservations": "The wall label quotes the standard and counts ‘0 permitted’, which explains the joke. The multiplication-on-declaration is scripted invention rather than spec behaviour. The Malevich start point is a reflexive catalogue habit. The layout engine bloats the build, and the piece sits close to The End of Art (<plaintext>) in argument.",
+  "revision_suggestion": "Cut the subdivision and rehang engine down to plain nested marquees appended in normal flow, and let the browser's own layout handle the crowding. Drop the printed spec quotations from the page, keeping them in the source comments. Consider having the declaration attempt a real removal or stop that the spec-mandated ‘turned on when created’ defeats, so the refusal to die comes from the standard rather than from authored button logic.",
+  "jury_model": "claude-opus-5-5"
+}

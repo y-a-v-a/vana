@@ -1,0 +1,15 @@
+{
+  "title": "From Today, Painting Is Dead (<marquee>)",
+  "summary": "A painting made only of <marquee>, the element the HTML Standard forbids and browsers still animate; every time you declare painting dead, it gains three more moving parts.",
+  "mechanism": "Nested <marquee behavior=alternate> elements, coloured and sized by obsolete HTML attributes with no CSS, are moved by the browser's own marquee implementation; a button bearing Delaroche's sentence creates new ones, which per the HTML Standard are turned on when created; crypto.getRandomValues composition, CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Paul Delaroche (attributed, probably apocryphal), 'From today, painting is dead' (1839)",
+    "Kazimir Malevich, Black Square (1915)",
+    "WHATWG HTML Standard, obsolete features: the marquee element ('must not be used by authors'; 'When it is created, it is turned on')",
+    "y-a-v-a, The webpage going on and off (2023)",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, The End of Art (<plaintext>) (2026)"
+  ],
+  "license": "CC BY 4.0"
+}
