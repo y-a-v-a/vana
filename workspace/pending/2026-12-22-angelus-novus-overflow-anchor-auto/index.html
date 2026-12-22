@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Angelus Novus (overflow-anchor: auto) — y-a-v-a</title>
+<style>
+  :root { --ink:#1c1b18; --paper:#eeebe3; --dust:#8d887d; }
+  html, body { overflow-anchor:auto; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:0; font:16px/1.45 Georgia, "Times New Roman", serif; }
+  #paradise { margin:0; padding:2.2rem 6vw 0; font:12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+              color:var(--dust); letter-spacing:.06em; text-transform:uppercase; }
+  #heap { position:relative; overflow-x:clip; padding-top:38vh; }
+  .wreck { position:relative; height:var(--h); }
+  .shard { position:absolute; left:var(--x); top:var(--y); white-space:pre; line-height:1;
+           font-family:ui-monospace, Menlo, Consolas, monospace; font-size:var(--s); color:var(--c);
+           transform:rotate(var(--r)); transform-origin:0 60%; }
+  #angel { min-height:100vh; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center;
+           padding:8vh 6vw 3vh; border-top:1px solid #cfcabd; background:var(--paper); position:relative; }
+  .kicker { margin:0 0 1.6rem; font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.06em;
+            text-transform:uppercase; color:var(--dust); }
+  blockquote { margin:0; max-width:40em; font-style:italic; font-size:clamp(17px,2.1vw,22px); }
+  .en { margin:.7rem 0 0; max-width:44em; color:#55524a; font-size:15px; }
+  .meter { margin:2.6rem 0 .3rem; display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+  .meter span { font:12px ui-monospace, Menlo, Consolas, monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--dust); }
+  #progress { font:clamp(34px,7vw,76px)/1 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .ledger { margin:.4rem 0 0; font:13px/1.6 ui-monospace, Menlo, Consolas, monospace; color:#4a473f; }
+  .ledger b { font-weight:normal; color:var(--ink); font-variant-numeric:tabular-nums; }
+  #verdict { margin:1.4rem 0 0; max-width:40em; font-size:15px; }
+  label { display:inline-block; margin-top:1.2rem; font:13px ui-monospace, Menlo, Consolas, monospace; cursor:pointer; }
+  footer { margin-top:auto; padding-top:3rem; font-size:12px; line-height:1.5; color:#6b675e; max-width:52em; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+
+<p id="paradise">Paradies — der Sturm weht von hier / the storm blows from here</p>
+<div id="heap" aria-hidden="true"></div>
+
+<section id="angel">
+  <p class="kicker">Angelus Novus (overflow-anchor: auto)</p>
+  <blockquote lang="de">Wo eine Kette von Begebenheiten vor uns erscheint, da sieht er eine einzige Katastrophe, die unablässig Trümmer auf Trümmer häuft und sie ihm vor die Füße schleudert. […] Das, was wir den Fortschritt nennen, ist dieser Sturm.</blockquote>
+  <p class="en">Where a chain of events appears before us, he sees one single catastrophe, which keeps piling wreckage upon wreckage and hurls it at his feet. […] What we call progress is this storm.</p>
+
+  <div class="meter"><span>progress (scroll depth)</span><output id="progress">—</output></div>
+  <p class="ledger">
+    carried by the storm: <b id="storm">0</b> px ·
+    moved by your own hand: <b id="hand">0</b> px ·
+    seconds on the heap: <b id="count">0</b>
+  </p>
+  <p id="verdict">Waiting for the present to pass.</p>
+  <label><input type="checkbox" id="anchor" checked> <code>overflow-anchor: auto</code> (the browser holds your gaze)</label>
+
+  <footer>
+    <strong>Angelus Novus (overflow-anchor: auto)</strong>, y-a-v-a, 2026. Pixels on screen, CSS scroll anchoring, every second that has passed since you arrived.
+    After Paul Klee, <em>Angelus Novus</em> (1920), and Walter Benjamin, <em>Über den Begriff der Geschichte</em>, Thesis IX (1940). The German text is in the public domain; the English rendering belongs to this work.
+    Licensed <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    No cookies, no storage, no trackers, no network requests. The heap exists only in this tab and is not kept. Reload and history begins again.
+  </footer>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const heap = document.getElementById('heap');
+  const angel = document.getElementById('angel');
+  const out = {
+    progress: document.getElementById('progress'),
+    storm: document.getElementById('storm'),
+    hand: document.getElementById('hand'),
+    count: document.getElementById('count'),
+    verdict: document.getElementById('verdict')
+  };
+  const box = document.getElementById('anchor');
+
+  const u32 = new Uint32Array(1);
+  const rnd = () => (crypto.getRandomValues(u32), u32[0] / 4294967296);
+  const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'short', timeStyle: 'medium' });
+  const nf = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+
+  let storm = 0, base = 0, count = 0;
+  let lastSec = Math.floor(Date.now() / 1000);
+
+  // One past second, smashed: its timestamp broken into shards and thrown onto the heap.
+  function wreck(sec) {
+    const text = when.format(new Date(sec * 1000));
+    const pieces = 2 + Math.floor(rnd() * 4);
+    const cuts = new Set();
+    while (cuts.size < pieces - 1) cuts.add(1 + Math.floor(rnd() * (text.length - 1)));
+    const idx = [0, ...[...cuts].sort((a, b) => a - b), text.length];
+    const el = document.createElement('div');
+    el.className = 'wreck';
+    el.style.setProperty('--h', (16 + Math.floor(rnd() * 46)) + 'px');
+    for (let i = 0; i < idx.length - 1; i++) {
+      const s = document.createElement('span');
+      s.className = 'shard';
+      s.textContent = text.slice(idx[i], idx[i + 1]);
+      const tilt = (rnd() - 0.5) * 170 * rnd();
+      s.style.setProperty('--x', (rnd() * 86).toFixed(2) + '%');
+      s.style.setProperty('--y', Math.floor(-34 + rnd() * 40) + 'px');
+      s.style.setProperty('--s', Math.floor(12 + rnd() * rnd() * 40) + 'px');
+      s.style.setProperty('--r', tilt.toFixed(1) + 'deg');
+      s.style.setProperty('--c', 'hsl(40 6% ' + Math.floor(10 + rnd() * 50) + '%)');
+      el.appendChild(s);
+    }
+    heap.appendChild(el); // always at the angel's feet
+    count++;
+  }
+
+  function render() {
+    const y = window.scrollY;
+    out.progress.textContent = nf.format(y) + ' px';
+    out.storm.textContent = nf.format(storm);
+    out.hand.textContent = nf.format(y - base - storm);
+    out.count.textContent = nf.format(count);
+  }
+
+  const say = {
+    held: 'Each second that passes is smashed and thrown onto the heap above this text. Your browser keeps your view perfectly still (scroll anchoring), so you are carried away from Paradise without moving. Your scroll depth, the web’s measure of engagement, rises. Scroll up to face the past.',
+    pushed: 'Your browser does not anchor scrolling. Your progress stays where it was, and the wreckage lands at your feet and pushes you down the page. Same storm, different vendor.',
+    off: 'You switched anchoring off. Nothing holds your gaze now: the wreckage lands in front of you and shoves the text down, and your progress stops.',
+    back: 'You are facing the past. The wreckage keeps landing below you, at the angel’s feet, and you can do nothing about it. Benjamin: he would like to stay, wake the dead and put the smashed pieces back together.'
+  };
+
+  function tick() {
+    const now = Math.floor(Date.now() / 1000);
+    if (now <= lastSec) return;
+    const r = angel.getBoundingClientRect();
+    const inView = r.top < window.innerHeight && r.bottom > 0;
+    const y0 = window.scrollY;
+    const top0 = angel.offsetTop;
+    for (let s = Math.max(lastSec + 1, now - 29); s <= now; s++) wreck(s);
+    lastSec = now;
+    const shift = angel.offsetTop - top0;
+    requestAnimationFrame(() => {
+      const dy = window.scrollY - y0;
+      let state = null;
+      if (!inView) state = 'back';
+      else if (!box.checked) state = 'off';
+      else if (shift > 0 && Math.abs(dy - shift) <= 2) { state = 'held'; storm += dy; }
+      else if (Math.abs(dy) <= 1) state = 'pushed';
+      if (state) out.verdict.textContent = say[state];
+      render();
+    });
+  }
+
+  box.addEventListener('change', () => {
+    const v = box.checked ? 'auto' : 'none';
+    document.documentElement.style.overflowAnchor = v;
+    document.body.style.overflowAnchor = v;
+  });
+  window.addEventListener('scroll', render, { passive: true });
+
+  // Prehistory: the catastrophe began before you arrived.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  for (let s = lastSec - 40; s <= lastSec; s++) wreck(s);
+  const settle = () => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    base = window.scrollY - storm;
+    render();
+  };
+  settle();
+  window.addEventListener('load', () => { if (storm === 0) settle(); });
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>

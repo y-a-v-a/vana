@@ -1,0 +1,15 @@
+{
+  "title": "Angelus Novus (overflow-anchor: auto)",
+  "summary": "Each passing second is smashed and piled above the viewer while the browser's scroll anchoring holds the view still, so 'progress' (scroll depth) climbs without anyone moving — Benjamin's storm as a layout algorithm.",
+  "mechanism": "CSS scroll anchoring (overflow-anchor: auto) compensates live for DOM wreckage inserted above the viewport; scrollY is shown as progress, split by rAF measurement into 'carried by the storm' versus 'by your own hand', with a vendor verdict and an overflow-anchor toggle; crypto.getRandomValues shards, CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Paul Klee, Angelus Novus (1920)",
+    "Walter Benjamin, Über den Begriff der Geschichte, Thesis IX (1940)",
+    "W3C CSS Scroll Anchoring Module (overflow-anchor)",
+    "Scroll depth as web engagement metric / the infinite feed",
+    "y-a-v-a, Poor (2026)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

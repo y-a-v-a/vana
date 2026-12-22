@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-22-angelus-novus-overflow-anchor-auto",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "CSS scroll anchoring (overflow-anchor), the browser silently moving your scroll position to keep your view still, is a found mechanism the catalogue has not touched; it is distinct from Poor's CLS meter, Sallie Gardner's scroll-read frames and Leap into the Void's overscroll, and only a layout engine could carry a viewer ‘into the future’ without their moving, though it stays within the catalogue's established browser-plumbing-as-material genre.",
+    "nuance": "Concept equals execution: the anchoring algorithm literally is the storm and scrollY literally is ‘progress’. But the #verdict paragraph spells the joke out (‘Your browser keeps your view perfectly still (scroll anchoring), so you are carried away… Scroll up to face the past’), so the surface leans on on-page explanation instead of letting the climbing number and the 0 px ‘by your own hand’ land unaided.",
+    "narrative": "The work answers Poor (2026) with an enacted inversion (the cure for layout shift becomes the catastrophe) and extends The webpage going on and off from render loop to layout engine; chance (crypto shards) against order (deterministic anchoring) is legible, if the chance side is mostly decorative scatter.",
+    "craft": "Clean, CSP-locked and RAM-only, with a sensible rAF measurement that separates storm from hand. It carries more than the thought needs, though: four verdict states, a 40-second ‘prehistory’, catch-up loops and an unbounded DOM heap that grows for the life of the tab.",
+    "wit": "The surface gag lands on its own, since the ‘progress’ number keeps rising while you sit still and ‘moved by your own hand: 0 px’ is dry. It lands again on re-reading, because Benjamin's ‘what we call progress is this storm’ becomes scroll depth, the web's engagement metric, inflated by the browser itself."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Paul Klee, Angelus Novus (1920)",
+    "Walter Benjamin, Über den Begriff der Geschichte, Thesis IX (1940)",
+    "W3C CSS Scroll Anchoring Module (overflow-anchor)",
+    "Scroll depth as web engagement metric / the infinite feed",
+    "y-a-v-a, Poor (2026)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuinely fresh browser mechanism is fused with a precise art-historical text. Scroll anchoring moves you while holding your gaze, which turns Benjamin's progress-as-storm into a literal readout, and the work extends the Poor/CLS line with an enacted inversion. It passes all gates. What holds it back is an over-explaining verdict text and a build heavier than the gesture requires.",
+  "reservations": "The on-page verdict paragraph explains the mechanism and the joke, which works against P7's ‘no wall text needed’. The chance side of the chance/order axis is mostly decorative shard scatter. The DOM heap grows without bound, and the multi-state verdict, prehistory seeding and catch-up logic exceed the smallest build (P3).",
+  "revision_suggestion": "Cut the explanatory verdict sentences down to a single dry line, or drop them and let the rising ‘progress’ number beside a frozen ‘by your own hand: 0’ carry the joke. Consider pruning heap nodes far above the viewport while keeping scrollHeight constant, so the build stays minimal and the tab does not degrade.",
+  "jury_model": "claude-opus-5-5"
+}

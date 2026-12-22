@@ -2006,5 +2006,13 @@
     "source": "Piero Manzoni, Sculture viventi (Living Sculptures), 1961; Piero Manzoni, Certificati di autenticità (red / yellow / green / purple stamps), 1961; George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); WHATWG HTML Standard, browsing context name reset on cross-site navigation; window.name transport / the cookie-less cookie (net.art: browser plumbing as material); y-a-v-a, Zone de Sensibilité Picturale Immatérielle (Web Series) (2026); y-a-v-a, The Unkept (2026)",
     "mechanism": "A gesture-gated write to window.name (the tab's own browsing-context name, not a cookie or storage) persists across reloads, counts reloads survived and is erased on cross-site navigation under the current HTML Standard; the live ledger shows cookie bytes, resource requests and the name's byte length. CSP default-src 'none'.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-angelus-novus-overflow-anchor-auto",
+    "title": "Angelus Novus (overflow-anchor: auto)",
+    "year": 2026,
+    "source": "Paul Klee, Angelus Novus (1920); Walter Benjamin, Über den Begriff der Geschichte, Thesis IX (1940); W3C CSS Scroll Anchoring Module (overflow-anchor); Scroll depth as web engagement metric / the infinite feed; y-a-v-a, Poor (2026); y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "CSS scroll anchoring (overflow-anchor: auto) compensates live for DOM wreckage inserted above the viewport; scrollY is shown as progress, split by rAF measurement into 'carried by the storm' versus 'by your own hand', with a vendor verdict and an overflow-anchor toggle; crypto.getRandomValues shards, CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]
