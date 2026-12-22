@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2591d">
+<title>Regular Expressionism</title>
+<!--
+  Regular Expressionism, y-a-v-a, 2026. CC BY 4.0.
+  Nothing here is timed, eased or animated by the artist. Each letter is as
+  wide as the time your browser needed to decide that it was not yet a scream.
+-->
+<style>
+  :root { --sky: #f2591d; --ink: #12142b; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+    background: var(--sky); color: var(--ink);
+    font: 500 1rem/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  canvas { display: block; width: 100%; height: 100%; min-height: 0; }
+  main {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+    gap: 1.25rem 3rem; align-items: start; padding: 1.5rem;
+  }
+  code { font: 700 clamp(1.6rem, 3.2vw, 2.8rem)/1.1 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+  code + p { margin-top: .5rem; max-width: 24rem; }
+  h1 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+  #now { margin-top: .5rem; font-weight: 700; }
+  #now, #last, #next { min-height: 1.4em; font-variant-numeric: tabular-nums; }
+  #next { min-height: 4.2em; max-width: 34rem; }
+  button {
+    display: grid; justify-items: center; gap: .4rem; width: 8.5rem; padding: .5rem .5rem .7rem;
+    border: 0; border-radius: 0; background: var(--ink); color: var(--sky); font: inherit; cursor: pointer;
+  }
+  button b { font-size: 3.5rem; line-height: 1; font-weight: 900; }
+  button:hover { background: #000; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  footer { grid-column: 1 / -1; font-size: .8125rem; }
+  a { color: inherit; }
+  @media (max-width: 46rem) {
+    main { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: 1rem; }
+    #reading { grid-column: 1 / -1; grid-row: 2; }
+    button { width: 7rem; }
+    button b { font-size: 2.5rem; }
+    code + p { font-size: .875rem; }
+  }
+</style>
+</head>
+<body>
+<canvas role="img" aria-label="A row of letter a's, each stretched to the width of the time the browser spent on it. The newest is always crushing the others."></canvas>
+<main>
+  <div>
+    <code id="rule"></code>
+    <p>The rule for a scream: one or more a’s, grouped any way you like, and then an h.</p>
+  </div>
+  <div id="reading">
+    <h1>Is it a scream?</h1>
+    <p id="now"></p>
+    <p id="last" role="status"></p>
+    <p id="next"></p>
+    <noscript>Without JavaScript nobody is asked, and nobody suffers.</noscript>
+  </div>
+  <button type="button"><b></b><span></span></button>
+  <footer>
+    <cite>Regular Expressionism</cite>, y-a-v-a, 2026. After Edvard Munch, <cite>The Scream</cite> (1893), and Charles Le Brun, who gave the Academy its rules for expression (1668).
+    <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No cookies, no tracking. It exhausts one processor core, and only while you watch.
+  </footer>
+</main>
+<script>
+const RULE = /^(a+)+h$/;            // the whole work
+
+const $ = q => document.querySelector(q);
+const canvas = $('canvas'), ctx = canvas.getContext('2d'), button = $('button');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+$('#rule').textContent = RULE;
+
+// The sufferer: a worker, so that the page can go on talking about it.
+const url = URL.createObjectURL(new Blob([`onmessage = e => {
+  const t = performance.now(), answer = ${RULE}.test('a'.repeat(e.data));
+  postMessage([answer, performance.now() - t]);
+}`], { type: 'text/javascript' }));
+
+let cost = [], worker, since = 0, ended = false, gaveUp = false, endCost = 0;
+
+function ask() { since = performance.now(); worker.postMessage(cost.length + 1); }
+
+function listen() {
+  worker = new Worker(url);
+  worker.onmessage = ({ data: [answer, ms] }) => {
+    // Two letters on, the work is fourfold. If the time is not, the engine did not do the work.
+    const before = cost.at(-2);
+    gaveUp = before > 1000 && ms < before * 1.5;
+    cost.push(ms);
+    if (ms > 300) $('#last').textContent = `${cost.length} letters: ${answer}, after ${span(ms)}.`;
+    ask();
+    if (calm.matches && ms > 300) draw();
+  };
+  ask();
+}
+function hush() { worker?.terminate(); worker = null; }
+
+function span(ms) {
+  const n = (v, u, d = 0) => v.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' ' + u;
+  if (ms < 1000) return n(ms, 'ms', 1);
+  if (ms < 6e4) return n(ms / 1000, 'seconds', 1);
+  if (ms < 36e5) return n(ms / 6e4, 'minutes', 1);
+  if (ms < 864e5) return n(ms / 36e5, 'hours', 1);
+  if (ms < 31557600000) return n(ms / 864e5, 'days');
+  return n(+(ms / 31557600000).toPrecision(2), 'years');
+}
+
+function draw() {
+  const dpr = devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#12142b';
+  ctx.font = '900 200px "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const letters = cost.map(ms => ['a', ms]);
+  if (ended) letters.push(['h', endCost]);
+  else if (!calm.matches) letters.push(['a', performance.now() - since]);
+  const total = letters.reduce((sum, l) => sum + l[1], 0);
+  let x = 0;
+  for (const [glyph, ms] of letters) {
+    const w = total ? ms / total * W : 0;
+    if (w > .3) {
+      const m = ctx.measureText(glyph), gap = Math.min(10, w * .1), top = 20;
+      const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+      const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      const sx = (w - gap) / inkW, sy = (H - top) / inkH;
+      ctx.setTransform(dpr * sx, 0, 0, dpr * sy,
+        dpr * (x + gap / 2 + m.actualBoundingBoxLeft * sx), dpr * (top + m.actualBoundingBoxAscent * sy));
+      ctx.fillText(glyph, 0, 0);
+    }
+    x += w;
+  }
+}
+
+function speak() {
+  const n = cost.length, last = cost[n - 1];
+  $('#now').textContent = `Reading ${n + 1} letters: ${span(performance.now() - since)} so far.`;
+  $('#next').textContent = gaveUp
+    ? 'This browser has a limit. It now says false without reading to the end, and every letter costs the same.'
+    : last > 300
+      ? `Every extra letter doubles the work. Munch heard an infinite scream; at this rate the 64th letter alone will take ${span(last * 2 ** (64 - n))}.`
+      : '';
+}
+
+function frame() {
+  if (ended) return;
+  if (worker) { speak(); if (!calm.matches) draw(); }
+  requestAnimationFrame(frame);
+}
+
+function scream() {
+  cost = []; ended = gaveUp = false;
+  button.innerHTML = '<b>h</b><span>End it properly</span>';
+  $('#last').textContent = '';
+  hush(); listen(); frame();
+}
+
+function end() {
+  hush(); ended = true;
+  const t = performance.now(), answer = RULE.test('a'.repeat(cost.length + 1) + 'h');
+  endCost = performance.now() - t;
+  cost.push(t - since);
+  $('#now').textContent = `${cost.length} letters and an h: ${answer}, after ${span(endCost)}.`;
+  $('#last').textContent = 'It ended the way screams are supposed to, so it was understood at once.';
+  const all = cost.reduce((a, b) => a + b, endCost);
+  $('#next').textContent = endCost / all * canvas.clientWidth < 1 ? 'The h cost next to nothing, so there is no room for it above.' : '';
+  button.innerHTML = '<b>a</b><span>Scream again</span>';
+  draw();
+}
+
+button.onclick = () => ended ? scream() : end();
+document.addEventListener('visibilitychange', () => {
+  if (ended) return;
+  if (document.hidden) hush(); else if (!worker) listen();   // back to the same letter, from its beginning
+});
+new ResizeObserver(draw).observe(canvas);
+scream();
+</script>
+</body>
+</html>

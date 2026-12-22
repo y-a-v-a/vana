@@ -2110,5 +2110,13 @@
     "source": "Kazimir Malevich, Suprematist Composition: White on White (1918); Aleksandr Rodchenko, Non-Objective Painting no. 80 (Black on Black) (1918); Tenth State Exhibition: Non-Objective Creation and Suprematism, Moscow (1919); z-fighting / the depth buffer (Khronos WebGL specification, depthFunc); y-a-v-a, Maleglitch (2010); y-a-v-a, A Chance of Order (2021)",
     "mechanism": "WebGL z-fighting: two coplanar quads at the paintings' catalogued sizes are depth-tested (gl.LESS) with no noise in the code, so depth-buffer rounding awards each pixel and changes with every step of the viewpoint; shares are counted live with readPixels, exact ties stay with the first drawn, and either picture can be moved 1 cm forward; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-regular-expressionism",
+    "title": "Regular Expressionism",
+    "year": 2026,
+    "source": "Edvard Munch, The Scream (1893); Charles Le Brun, lecture on expression to the Académie royale de peinture et de sculpture (1668); Expressionism; Catastrophic backtracking in regular expression engines (V8, JavaScriptCore); y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "Catastrophic regex backtracking: /^(a+)+h$/ is run live in a Blob Web Worker on a growing string of a's, and the measured time per letter sets its width on canvas; adding the h matches almost instantly, engines with a backtracking limit are caught giving up, and the worker is stopped on visibilitychange; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

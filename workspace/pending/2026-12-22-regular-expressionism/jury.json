@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-22-regular-expressionism",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Catastrophic regex backtracking (the ReDoS flaw), run live and drawn as width, is a found object and a mechanism the catalogue lacks; the drawing is the browser's own measured exponential suffering, which only a live engine could produce. It is not a new location or ontology, so it stops short of 5.",
+    "nuance": "Concept and execution are one object: the doubling cost is the deformation, and the cheap h has no room in the image. The surface scream and the Le Brun ‘regular expression’ reading are cleanly double-coded, but the page narrates its own argument (‘Every extra letter doubles the work. Munch heard an infinite scream…’, ‘There is no room for it above’), which leans toward wall-text explanation.",
+    "narrative": "It names The webpage going on and off as the prior work and sits legibly at the order pole (pure rule producing agony). The answer to Creed’s perfect loop is stated in the motivation rather than felt on the page, and the engine-limit theme closely neighbours RangeError and Critical rather than extending the argument with a new move.",
+    "craft": "The build is compact and purposeful: a one-line worker Blob, a measured live width for the in-progress letter, a visibilitychange stop, a reduced-motion path and CSP 'none'. The gave-up heuristic (compared with two letters back) and the readout copy are slightly more than the thought strictly needs, and the Safari backtrack-limit behaviour is asserted rather than robustly detected.",
+    "wit": "‘Regular Expressionism’ lands on the surface as a pun with a swelling ‘aaaaa’ and an ‘End it properly’ h button. It lands again on re-reading, when Le Brun’s 1668 rules turn out to be literally regular expression. The thousands-of-years estimate for the 64th letter is a dry cheerful-cynic touch."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "Edvard Munch, The Scream (1893)",
+    "Charles Le Brun, lecture on expression to the Académie royale (1668)",
+    "Expressionism",
+    "Catastrophic backtracking in regular expression engines (V8, JavaScriptCore)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass. The work turns a genuine engine pathology into the expressive deformation itself: each letter’s width is measured processor strain, and the correctly terminated scream is too cheap to be seen. The pun binding Le Brun’s rules of expression to Munch’s scream is precise and genuinely double-coded. It is held back by on-page narration that explains the joke and by a lineage that is stated more than enacted.",
+  "reservations": "The readout text explains the Munch reading and the doubling, which undercuts restraint (P7). The claim that Safari or JavaScriptCore silently returns false after a backtrack limit is unverified, and the gaveUp heuristic may misfire or flicker on noisy timings. Deliberately pinning a CPU core indefinitely while visible is defensible but sits uneasily with the delivery-ethics stance. Thematically it is close to RangeError and Critical (vendor limits and CPU strain as material).",
+  "revision_suggestion": "Cut the #next commentary to bare numbers (letters, ms, projected time for letter 64) and let the stretched glyphs carry the Munch reading. Verify each engine’s backtrack-limit behaviour and report it verbatim (a thrown error, false, or a timeout) rather than inferring it from a timing ratio. Consider capping the total run, or making the stop condition part of the piece.",
+  "jury_model": "claude-opus-5-5"
+}

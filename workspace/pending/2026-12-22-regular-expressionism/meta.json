@@ -1,0 +1,14 @@
+{
+  "title": "Regular Expressionism",
+  "summary": "A regular expression is asked, letter by letter, whether an unfinished \"aaaa\" is a scream; every letter is drawn as wide as the time your browser needed to say false, and each one takes twice as long as the last.",
+  "mechanism": "Catastrophic regex backtracking: /^(a+)+h$/ is run live in a Blob Web Worker on a growing string of a's, and the measured time per letter sets its width on canvas; adding the h matches almost instantly, engines with a backtracking limit are caught giving up, and the worker is stopped on visibilitychange; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Edvard Munch, The Scream (1893)",
+    "Charles Le Brun, lecture on expression to the Académie royale de peinture et de sculpture (1668)",
+    "Expressionism",
+    "Catastrophic backtracking in regular expression engines (V8, JavaScriptCore)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY 4.0"
+}
