@@ -1,0 +1,15 @@
+{
+  "title": "The Oldest Context Will Be Lost",
+  "summary": "A wall of pictures the browser can only partly remember: every new work makes it destroy the one nobody has turned to for longest.",
+  "mechanism": "Each picture is a separate WebGL context whose pixels exist nowhere else; exceeding the browser's limit on active contexts (16 in Chrome) makes it evict the least recently used one (webglcontextlost), while making a work after an older one reads its pixels, marks it and so keeps it alive; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "T. S. Eliot, Tradition and the Individual Talent (1919)",
+    "Marcel Duchamp / the readymade",
+    "Chromium console warning: 'Too many active WebGL contexts. Oldest context will be lost.'",
+    "Khronos WebGL specification, webglcontextlost",
+    "y-a-v-a, Permanent Collection (Best-Effort) (2026)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "license": "CC BY 4.0"
+}

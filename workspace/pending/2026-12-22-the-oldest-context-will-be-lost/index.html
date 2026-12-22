@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The Oldest Context Will Be Lost</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f3f0; color: #1b1b1b; font: 15px/1.45 Georgia, "Times New Roman", serif; }
+  header { position: sticky; top: 0; z-index: 1; background: #f4f3f0; padding: 22px 28px 16px; }
+  h1 { font-size: 21px; font-weight: normal; font-style: italic; margin: 0 0 6px; }
+  p { margin: 0; max-width: 46em; }
+  #news { min-height: 2.9em; }
+  #new { font: inherit; color: #f4f3f0; background: #1b1b1b; border: 0; padding: 8px 14px; margin: 10px 12px 0 0; cursor: pointer; }
+  #new:disabled { opacity: .35; cursor: default; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); align-items: start; gap: 24px 22px; padding: 12px 28px 40px; }
+  .work { all: unset; display: block; cursor: pointer; font-size: 12px; line-height: 1.35; scroll-margin: 200px 0 30px; }
+  .work span { white-space: pre-line; }
+  .work canvas { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: 6px; }
+  .work:hover canvas { outline: 1px solid #1b1b1b; outline-offset: 3px; }
+  .work:focus-visible, #new:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 4px; }
+  .work.lost { cursor: default; color: #77736b; }
+  .work.lost canvas { outline: 1px dotted #b9b5ab; outline-offset: -1px; }
+  footer { padding: 0 28px 30px; font-size: 12px; color: #5d5a53; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Oldest Context Will Be Lost</h1>
+  <p id="news" role="status">Hanging.</p>
+  <button id="new" disabled>Make a really new work</button>
+  <span>or pick one on the wall and make a work after it.</span>
+</header>
+<main id="wall"></main>
+<footer>
+  <p>y-a-v-a, 2026. Pixels on graphics memory, dimensions decided by your browser.
+  After T.&nbsp;S. Eliot, <cite>Tradition and the Individual Talent</cite> (1919): “the whole existing order must be, if ever so slightly, altered.”</p>
+  <p>Licence: Creative Commons CC BY 4.0. No cookies, no trackers, no storage, no backup.</p>
+</footer>
+<noscript><p style="padding:0 28px 30px">Without scripting there is no tradition here, and no individual talent either.</p></noscript>
+
+<script>
+// Every picture is its own WebGL context, and its pixels exist nowhere else.
+// Browsers keep only so many contexts alive. This page never destroys one, and
+// never calls preventDefault() on a loss: that would be asking for it back.
+const wall = document.getElementById('wall');
+const news = document.getElementById('news');
+const button = document.getElementById('new');
+const W = 240, H = 300;
+const living = new Set();
+let made = 0, clock = 0, full = false, refused = false, latest = null, gone = [];
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function invent() {
+  const h = rnd(0, 12), s = rnd(.1, .8), l = rnd(.12, .92), a = s * Math.min(l, 1 - l);
+  return [0, 8, 4].map(n => { const k = (n + h) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); });
+}
+
+function rect(gl, [r, g, b], x, y, w, h) {
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+  gl.clearColor(r, g, b, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+}
+
+// The present is directed by the past (its colours are read from the old work),
+// and the past is altered by the present (the old work receives a line of the new).
+function consult(work, colour) {
+  const gl = work.gl, px = new Uint8Array(4), found = [];
+  for (let i = 0; i < 24; i++) {
+    gl.readPixels(Math.floor(rnd(0, W)), Math.floor(rnd(0, H)), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    const c = [px[0] / 255, px[1] / 255, px[2] / 255];
+    if (!found.some(f => String(f) === String(c))) found.push(c);
+  }
+  Math.random() < .5 ? rect(gl, colour, 0, rnd(0, H - 7), W, 7) : rect(gl, colour, rnd(0, W - 7), 0, 7, H);
+  gl.flush();
+  work.used = ++clock;
+  return found;
+}
+
+function hang(parent) {
+  const fresh = invent();
+  const palette = parent ? consult(parent, fresh) : [invent(), invent(), invent()];
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const gl = canvas.getContext('webgl', { antialias: false, depth: false, preserveDrawingBuffer: true });
+  if (!gl) { refused = true; report(); return false; }
+
+  const work = { n: ++made, gl, used: ++clock };
+  rect(gl, palette[0], 0, 0, W, H);
+  for (let i = 0, k = 2 + Math.floor(rnd(0, 3)); i < k; i++) {
+    const w = rnd(.1, .8) * W, h = rnd(.05, .6) * H;
+    rect(gl, i === k - 1 ? fresh : pick(palette), rnd(0, W - w), rnd(0, H - h), w, h);
+  }
+  gl.flush();
+
+  const el = document.createElement('button');
+  const label = document.createElement('span');
+  el.className = 'work';
+  label.textContent = `No. ${work.n}\nafter ${parent ? 'No. ' + parent.n : 'nobody'}`;
+  el.append(canvas, label);
+  el.onclick = () => { if (full && living.has(work)) hang(work); };
+  wall.append(el);
+
+  canvas.addEventListener('webglcontextlost', () => {
+    const oldest = [...living].every(w => w.used >= work.used);
+    living.delete(work);
+    work.gl = null;
+    gone.push({ n: work.n, oldest });
+    el.classList.add('lost');
+    el.disabled = true;
+    label.textContent = `No. ${work.n}\nlost to No. ${latest.n}`;
+    report();
+  });
+
+  living.add(work);
+  latest = work;
+  gone = [];
+  if (full) { el.scrollIntoView({ block: 'nearest' }); report(); }
+  return true;
+}
+
+function report() {
+  if (refused) {
+    news.textContent = made
+      ? `The browser declines to admit another work. It keeps ${living.size} and considers the matter closed.`
+      : 'This browser admits no works at all (WebGL is off). A very pure position.';
+    return;
+  }
+  if (!full) return;
+  let text = `No. ${latest.n} has arrived. `;
+  if (gone.length) {
+    text += `The browser removed ${gone.map(g => 'No. ' + g.n).join(' and ')} to make room` +
+      (gone.every(g => g.oldest) ? ', the one nobody had turned to for longest. ' : ', and gave no reason. ');
+  }
+  news.textContent = text + `${made} made, ${living.size} remembered.`;
+}
+
+// Hang until the browser first forgets something. That is where its canon ends.
+(function open() {
+  if (made > living.size || made >= 64 || refused) {
+    full = true;
+    button.disabled = refused;
+    if (made >= 64 && made === living.size) news.textContent = `${made} works and nothing lost. This browser has no canon yet.`;
+    else report();
+    return;
+  }
+  hang();
+  setTimeout(open, 110);
+})();
+button.onclick = () => hang();
+</script>
+</body>
+</html>

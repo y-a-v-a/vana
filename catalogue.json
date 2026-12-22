@@ -2070,5 +2070,13 @@
     "source": "Paul Delaroche (attributed, probably apocryphal), 'From today, painting is dead' (1839); Kazimir Malevich, Black Square (1915); WHATWG HTML Standard, obsolete features: the marquee element ('must not be used by authors'; 'When it is created, it is turned on'); y-a-v-a, The webpage going on and off (2023); y-a-v-a, Maleglitch (2010); y-a-v-a, The End of Art (<plaintext>) (2026)",
     "mechanism": "Nested <marquee behavior=alternate> elements, coloured and sized by obsolete HTML attributes with no CSS, are moved by the browser's own marquee implementation; a button bearing Delaroche's sentence creates new ones, which per the HTML Standard are turned on when created; crypto.getRandomValues composition, CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-the-oldest-context-will-be-lost",
+    "title": "The Oldest Context Will Be Lost",
+    "year": 2026,
+    "source": "T. S. Eliot, Tradition and the Individual Talent (1919); Marcel Duchamp / the readymade; Chromium console warning: 'Too many active WebGL contexts. Oldest context will be lost.'; Khronos WebGL specification, webglcontextlost; y-a-v-a, Permanent Collection (Best-Effort) (2026); y-a-v-a, A Chance of Order (2021)",
+    "mechanism": "Each picture is a separate WebGL context whose pixels exist nowhere else; exceeding the browser's limit on active contexts (16 in Chrome) makes it evict the least recently used one (webglcontextlost), while making a work after an older one reads its pixels, marks it and so keeps it alive; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]
