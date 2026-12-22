@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-22-imprints-of-a-no-50-brush-javascript",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "It is the first catalogue work to leave its own page: a javascript: bookmarklet whose location is any host document, which only the web makes possible; it misses 5 because bookmarklet graffiti and overlays on other sites are an established net-art and net-craft trope (Shredder-era browser interventions, web-graffiti bookmarklets).",
+    "nuance": "Concept and execution are one object: a fixed method meets a variable support, and the link is minted from the very imprint() source that paints this page via Function.prototype.toString. But the page spells out its own joke (‘The work is the same everywhere. Only the wall changes.’), and the claim that a host's refusal ‘goes into the record’ has no mechanism behind it, so this is a single well-executed reading rather than restrained double-coding.",
+    "narrative": "It answers In Situ (8.7 cm) with Toroni's BMPT counter-position, partout against in situ, and it sits legibly on the chance/order axis: a strict 30-CSS-cm grid from scroll dimensions, with jittered radius, tilt and colour as the hand. Leaving the page makes the ‘from www to .com and back again’ line literal.",
+    "craft": "The build is small and mostly clean, and the toString self-carry is elegant. Against that, the imprints are generic border-radius blobs rather than anything brush-like, three explanatory notes repeat the motivation, and the copy overclaims twice: ‘nothing is read from the host’ although the script reads its dimensions, and ‘the refusal goes into the record’ when no record exists.",
+    "wit": "‘Edition: unlimited, uninvited’ and ‘Dimensions: determined by the support’ land on the label. Blots of paint over your bank's homepage are funny without any explanation, and the joke returns on re-reading when dark sites swallow the multiplied paint and ‘the support has had its say’."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Niele Toroni, Empreintes de pinceau n° 50 répétées à intervalles réguliers de 30 cm (1967– )",
+    "BMPT (Buren, Mosset, Parmentier, Toroni), Manifestation 1 (1967)",
+    "Daniel Buren, in situ works",
+    "Marcel Duchamp, infrathin",
+    "The bookmarklet / javascript: URL",
+    "y-a-v-a, In Situ (8.7 cm) (2026)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The bookmarklet is a strong found mechanism for Toroni's fixed-method, variable-support proposition, and the toString-built link makes the carried code literally the work. It is the first catalogue piece to act on other people's pages, and it pairs credibly with In Situ (8.7 cm) as the BMPT counter-position. It is held back by explanatory copy that pre-chews the joke, by overclaims in the text, and by imprints that only gesture at a brush.",
+  "reservations": "The page says a host's CSP refusal ‘goes into the record’, but nothing records it. It says ‘nothing is read from the host page’, but the script reads scrollWidth and scrollHeight. The notes explain the concept that the label already delivers. On sites with internal scroll containers or transformed roots, the absolutely positioned overlay may miss the visible support entirely.",
+  "revision_suggestion": "Cut the second and third notes down to a single line and let ‘unlimited, uninvited’ carry the joke. Either implement the refusal record (for example, the bookmarklet reports failure in place) or delete the claim. Reword the privacy line to ‘reads only the wall's dimensions’. Consider deriving the imprint shape from a fixed No. 50 contour rather than random border-radius blobs, so the method is visibly the same mark everywhere.",
+  "jury_model": "claude-opus-5-5"
+}

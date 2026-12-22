@@ -1,0 +1,16 @@
+{
+  "title": "Imprints of a No. 50 Brush (javascript:)",
+  "summary": "Toroni's 1967 method as a draggable bookmarklet: the same brush imprints at 30 CSS-cm intervals, applied uninvited to any website you visit.",
+  "mechanism": "A javascript: bookmarklet built live from the page's own imprint() source (Function.prototype.toString) that overlays or removes brush imprints at 30 CSS-centimetre intervals, sized to any host document's scroll dimensions; it reads, stores and sends nothing.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Niele Toroni, Empreintes de pinceau n° 50 répétées à intervalles réguliers de 30 cm (1967– )",
+    "BMPT (Buren, Mosset, Parmentier, Toroni), Manifestation 1, Salon de la Jeune Peinture, Paris (1967)",
+    "Daniel Buren, in situ works",
+    "Marcel Duchamp, infrathin (inframince)",
+    "The bookmarklet / javascript: URL (net.art: the browser as studio)",
+    "y-a-v-a, In Situ (8.7 cm) (2026)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

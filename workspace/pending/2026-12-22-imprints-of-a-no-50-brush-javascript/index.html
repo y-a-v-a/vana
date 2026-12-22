@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Imprints of a No. 50 Brush (javascript:)</title>
+<style>
+  html { overflow-x: hidden; background: #f4f2ee; }
+  body { margin: 0; color: #1a1a1a; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 38rem; padding: 12vh 1.5rem 18vh; margin: 0 auto; }
+  h1 { font-size: 1rem; font-weight: 600; margin: 0 0 .2rem; }
+  .label p { margin: 0; }
+  .label .small { font-size: .85rem; color: #555; }
+  .tool { margin: 3rem 0 1rem; }
+  a.bm { display: inline-block; padding: .35rem .8rem; border: 1px solid #1a1a1a; color: #1a1a1a; text-decoration: none; font-weight: 600; background: #fff; cursor: grab; }
+  .note { font-size: .9rem; margin: .8rem 0 0; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; font-size: .85rem; margin: 2.5rem 0; font-variant-numeric: tabular-nums; }
+  dt { color: #555; } dd { margin: 0; }
+  details { margin: 2rem 0; font-size: .85rem; }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-all; font: 11px/1.45 ui-monospace, Menlo, Consolas, monospace; background: #fff; padding: 1rem; border: 1px solid #ddd; }
+  footer { font-size: .78rem; color: #555; border-top: 1px solid #ccc; padding-top: 1rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="label">
+    <h1>Imprints of a No. 50 Brush (javascript:)</h1>
+    <p>y-a-v-a, 2026</p>
+    <p class="small">After Niele Toroni, <i>Empreintes de pinceau n° 50 répétées à intervalles réguliers de 30 cm</i> (1967– )</p>
+    <p class="small">Medium: a javascript: URL, CSS centimetres, any website</p>
+    <p class="small">Dimensions: determined by the support</p>
+    <p class="small">Edition: unlimited, uninvited</p>
+  </section>
+
+  <section class="tool">
+    <a class="bm" id="bm" href="#" title="Drag me to your bookmarks bar">Toroni n° 50</a>
+    <p class="note">Drag this link to your bookmarks bar. Then click it on any page: a newspaper, a shop, your bank, a museum's website. The imprints arrive at regular intervals of 30 cm. Click it again to take them down.</p>
+    <p class="note">The work is the same everywhere. Only the wall changes. Toroni has been making this painting since 1967, and now your browser can make it too.</p>
+    <p class="note">Nothing is read from the host page and nothing is sent anywhere. The host is not consulted. If a site's own policy refuses the bookmarklet, that refusal goes into the record too.</p>
+  </section>
+
+  <dl>
+    <dt>Imprints on this wall</dt><dd id="n">–</dd>
+    <dt>Colour of this application</dt><dd id="c">–</dd>
+    <dt>Interval</dt><dd id="i">–</dd>
+    <dt>Applications this visit</dt><dd id="a">0</dd>
+  </dl>
+
+  <details>
+    <summary>The method (this is the whole work; the link above carries it, URL-encoded)</summary>
+    <pre id="src"></pre>
+  </details>
+
+  <footer>
+    <p>A web work by y-a-v-a, after Niele Toroni (BMPT, 1967: Buren, Mosset, Parmentier, Toroni; <i>“nous ne sommes pas peintres”</i>). The brush imprints are an homage to Toroni's method. They are not reproductions of his work.</p>
+    <p>Licence: <b>Creative Commons BY-SA 4.0</b>. You may copy the method, change it and pass it on. No cookies, no storage, no trackers and no network requests, on this page or on any page the bookmarklet visits.</p>
+  </footer>
+</main>
+
+<script>
+function imprint() {
+  var id = 'toroni-n50';
+  var old = document.getElementById(id);
+  if (old) { old.remove(); return 0; }
+  var cm = 96 / 2.54, step = 30 * cm, w = 5 * cm, h = 5.6 * cm;
+  var de = document.documentElement, b = document.body || de;
+  var W = Math.max(de.scrollWidth, b.scrollWidth, de.clientWidth);
+  var H = Math.max(de.scrollHeight, b.scrollHeight, de.clientHeight);
+  var colours = ['#c8102e', '#1b4f9c', '#1e7b45', '#e3a900', '#1a1a1a'];
+  var c = colours[Math.floor(Math.random() * colours.length)];
+  var nx = Math.max(1, Math.floor((W - w) / step) + 1);
+  var ny = Math.max(1, Math.floor((H - h) / step) + 1);
+  var ox = (W - (nx - 1) * step) / 2, oy = (H - (ny - 1) * step) / 2;
+  var r = function (a) { return a + Math.round(Math.random() * 12 - 6); };
+  var layer = document.createElement('div');
+  layer.id = id;
+  layer.dataset.colour = c;
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;pointer-events:none;z-index:2147483647;overflow:hidden;mix-blend-mode:multiply;margin:0;padding:0;border:0';
+  for (var i = 0; i < nx; i++) {
+    for (var j = 0; j < ny; j++) {
+      var m = document.createElement('div');
+      m.style.cssText = 'position:absolute;left:' + (ox + i * step - w / 2).toFixed(1) + 'px;top:' + (oy + j * step - h / 2).toFixed(1) + 'px;width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;background:' + c + ';opacity:.9;border-radius:' + r(42) + '% ' + r(46) + '% ' + r(40) + '% ' + r(44) + '% / ' + r(30) + '% ' + r(34) + '% ' + r(48) + '% ' + r(50) + '%;transform:rotate(' + (Math.random() * 4 - 2).toFixed(2) + 'deg)';
+      layer.appendChild(m);
+    }
+  }
+  de.appendChild(layer);
+  return nx * ny;
+}
+
+(function () {
+  var bm = document.getElementById('bm');
+  var src = imprint.toString();
+  bm.href = 'javascript:' + encodeURIComponent('void((' + src + ')())');
+  document.getElementById('src').textContent = src;
+
+  var apps = 0;
+  var names = { '#c8102e': 'red', '#1b4f9c': 'blue', '#1e7b45': 'green', '#e3a900': 'yellow', '#1a1a1a': 'black' };
+  var px = (30 * 96 / 2.54).toFixed(2);
+  document.getElementById('i').textContent = '30 cm = ' + px + ' CSS px. Whether that is 30 cm on your glass is up to your screen.';
+
+  function apply() {
+    var n = imprint();
+    var layer = document.getElementById('toroni-n50');
+    if (layer) apps++;
+    document.getElementById('n').textContent = n ? String(n) : '0 (taken down; the wall is just a wall again)';
+    document.getElementById('c').textContent = layer ? names[layer.dataset.colour] : '–';
+    document.getElementById('a').textContent = String(apps);
+  }
+
+  bm.addEventListener('click', function (e) { e.preventDefault(); apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

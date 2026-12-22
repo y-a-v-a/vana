@@ -2014,5 +2014,13 @@
     "source": "Paul Klee, Angelus Novus (1920); Walter Benjamin, Über den Begriff der Geschichte, Thesis IX (1940); W3C CSS Scroll Anchoring Module (overflow-anchor); Scroll depth as web engagement metric / the infinite feed; y-a-v-a, Poor (2026); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "CSS scroll anchoring (overflow-anchor: auto) compensates live for DOM wreckage inserted above the viewport; scrollY is shown as progress, split by rAF measurement into 'carried by the storm' versus 'by your own hand', with a vendor verdict and an overflow-anchor toggle; crypto.getRandomValues shards, CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-imprints-of-a-no-50-brush-javascript",
+    "title": "Imprints of a No. 50 Brush (javascript:)",
+    "year": 2026,
+    "source": "Niele Toroni, Empreintes de pinceau n° 50 répétées à intervalles réguliers de 30 cm (1967– ); BMPT (Buren, Mosset, Parmentier, Toroni), Manifestation 1, Salon de la Jeune Peinture, Paris (1967); Daniel Buren, in situ works; Marcel Duchamp, infrathin (inframince); The bookmarklet / javascript: URL (net.art: the browser as studio); y-a-v-a, In Situ (8.7 cm) (2026); y-a-v-a, A Chance of Order (2021)",
+    "mechanism": "A javascript: bookmarklet built live from the page's own imprint() source (Function.prototype.toString) that overlays or removes brush imprints at 30 CSS-centimetre intervals, sized to any host document's scroll dimensions; it reads, stores and sends nothing.",
+    "status": "pending"
   }
 ]
