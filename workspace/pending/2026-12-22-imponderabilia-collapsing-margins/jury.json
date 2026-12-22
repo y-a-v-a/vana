@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-22-imponderabilia-collapsing-margins",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Margin collapse-through an empty element is a genuinely fresh layout mechanism and Imponderabilia is new to the catalogue, but the pairing ‘obscure CSS spec clause as readymade for a canonical artwork’ is now the catalogue’s dominant template (Rivers, Non-finito, In Situ, Absolute Creation), so this is a fresh found-object inside a well-worn format.",
+    "nuance": "Concept and execution are one: no script moves the bodies and the layout engine’s own collapse produces the inversion of the 1977 piece. The surface gag ‘160 + 160 = 160’ carries itself, but the aria-live state line (‘They have stopped sharing. You have touched no one.’) and the footer gloss (‘the narrow gap is there until you use it’) narrate the punchline the mechanism already delivers.",
+    "narrative": "It names la-trahison-des-images.be as its precedent, layout as the enactor of a canonical work. That link is stated rather than extended, and the piece does not legibly position itself on the chance/order axis beyond implicit spec-determinism.",
+    "craft": "The build is small and honest: one writing-mode turn, two margins, a zero-block-size visitor, and every number read back from getComputedStyle and getBoundingClientRect. The responsive --m breakpoints and some typographic dressing are slightly more than the thought needs, but the core is close to minimal.",
+    "wit": "The arithmetic that refuses to add up lands at first sight. It lands again for anyone who knows Bologna: the squeeze is reversed into a 1 px intruder that makes the couple step politely apart. Tiny as the visitor is, it doubles the doorway."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Marina Abramović & Ulay, Imponderabilia (Bologna, 1977)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS 2.1, section 8.3.1: Collapsing margins",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work correctly exploits margin collapse-through an empty block, turned sideways with vertical-lr, to invert Imponderabilia. Two bodies share one margin until a 1 px visitor makes them each claim their full distance, and all values are attested live from layout. It is a clean, apt readymade with a good arithmetic gag. However, it follows a now-saturated catalogue template, and its on-page copy over-explains the reversal.",
+  "reservations": "The ‘CSS spec clause plus canonical artwork’ formula is heavily represented in the 2026 catalogue, which limits novelty. The state text and footer spell out the punchline (‘You have touched no one’), weakening the double-coding. The chance/order position is not legible. Reducing the bodies to flat colours sidesteps the original’s charged physical proximity; this is defensible restraint, but it also flattens the stakes.",
+  "revision_suggestion": "Cut the explanatory state sentences and let the sum line (‘160 + 160 = 160’ becoming ‘160 + 1 + 160 = 321’) carry the joke alone. Consider making the visitor’s collapse-breaking count across distinct entries, or wiring it to the original’s duration, so the piece extends la-trahison-des-images.be rather than merely citing it.",
+  "jury_model": "claude-opus-5-5"
+}

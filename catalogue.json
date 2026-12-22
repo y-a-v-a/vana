@@ -2126,5 +2126,13 @@
     "source": "Rembrandt van Rijn, The Night Watch (1642), trimmed for Amsterdam Town Hall in 1715; Gerrit Lundens (attributed), copy after The Night Watch, 17th century; Rijksmuseum, Operation Night Watch: neural-network reconstruction of the missing strips (2021); Marcel Duchamp / the readymade; W3C CSS Images Module, object-fit and object-position; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS object-fit: cover crops an uncut early copy of The Night Watch live between two draggable doors, with object-position computed from the centimetres removed in 1715; a small script reads the browser's crop back and counts heads on the wall against heads in the file.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-imponderabilia-collapsing-margins",
+    "title": "Imponderabilia (Collapsing Margins)",
+    "year": 2026,
+    "source": "Marina Abramović & Ulay, Imponderabilia (Galleria Comunale d'Arte Moderna, Bologna, 1977); Marcel Duchamp / the readymade; W3C CSS 2.1, section 8.3.1: Collapsing margins; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS margin collapsing (CSS 2.1, 8.3.1) turned sideways with writing-mode: vertical-lr: the margins of two blocks collapse through an empty visitor element and stop collapsing when the pointer, a tap or a button gives it 1 px of width; all numbers are read back live from the layout; CSP default-src 'none', no storage, no network.",
+    "status": "pending"
   }
 ]

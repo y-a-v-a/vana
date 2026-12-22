@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imponderabilia (Collapsing Margins)</title>
+<style>
+  /* the work */
+  #pair    { writing-mode: vertical-lr; }        /* so that margins collapse sideways */
+  #marina  { margin-block-end: var(--m); }
+  #ulay    { margin-block-start: var(--m); }
+  #visitor { block-size: 0; }                    /* already there, with nothing in it */
+  #visitor.in { block-size: 1px; background: #000; }
+
+  /* the building */
+  :root { --m: 72px; }
+  @media (min-width: 700px)  { :root { --m: 120px; } }
+  @media (min-width: 1200px) { :root { --m: 160px; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #fff; color: #111;
+         font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  #door { container-type: size; display: flex; justify-content: center; overflow: hidden; min-height: 240px; }
+  #pair { flex: none; height: 100%; cursor: none; }
+  .body { position: relative; height: 100%; block-size: 100vw; cursor: default; }
+  #marina { background: #e6b79d; }
+  #ulay   { background: #c98d70; }
+  .body span { position: absolute; top: 0; height: 100%; padding: 20px 0; white-space: nowrap;
+               font-size: min(5.6cqh, 44px); line-height: 1; letter-spacing: -.01em; }
+  #marina span { right: 14px; transform: rotate(180deg); text-align: right; }
+  #ulay span   { left: 14px; }
+
+  footer { display: grid; grid-template-columns: auto minmax(0, 34em); gap: 12px 48px; justify-content: space-between;
+           padding: 18px 20px 20px; border-top: 1px solid #111; }
+  #sum { font-size: clamp(34px, 5.4vw, 76px); line-height: 1; letter-spacing: -.03em; white-space: nowrap;
+         font-variant-numeric: tabular-nums; margin: 0 0 10px; }
+  #state { margin: 0 0 12px; max-width: 30em; min-height: 2.9em; }
+  button { font: inherit; padding: 8px 16px; background: #fff; color: #111; border: 1px solid #111; border-radius: 0; cursor: pointer; }
+  h1 { font-size: inherit; margin: 0; }
+  footer p { margin: 0 0 8px; }
+  small { font-size: 12.5px; color: #555; display: block; }
+  a { color: inherit; }
+  @media (max-width: 760px) { footer { grid-template-columns: minmax(0, 1fr); } body { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<main id="door">
+  <div id="pair">
+    <div class="body" id="marina"><span>Marina Abramović needs <b></b> px</span></div>
+    <div id="visitor"></div>
+    <div class="body" id="ulay"><span>Ulay needs <b></b> px</span></div>
+  </div>
+</main>
+
+<footer>
+  <div>
+    <p id="sum"></p>
+    <p id="state" aria-live="polite"></p>
+    <button id="go" type="button"></button>
+  </div>
+  <div>
+    <h1>Imponderabilia (Collapsing Margins)</h1>
+    <p>y-a-v-a, 2026. Two margins and a visitor, dimensions variable.</p>
+    <p>In 1977 Marina Abramović and Ulay stood naked, face to face, in the entrance of a museum in Bologna. To get in, you had to squeeze between them. Here the narrow gap is there until you use it.</p>
+    <small>After Abramović/Ulay, <i>Imponderabilia</i>, Galleria Comunale d’Arte Moderna, Bologna, 1977. Spacing by your browser, according to CSS 2.1, section 8.3.1, “Collapsing margins”.
+    <a rel="license noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> y-a-v-a. No cookies, no trackers, nobody counted.</small>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const marina = $('marina'), ulay = $('ulay'), visitor = $('visitor'), door = $('door');
+
+// Every number is read back from the layout. Nothing here moves the two bodies.
+function measure() {
+  const a = parseFloat(getComputedStyle(marina).marginRight);
+  const b = parseFloat(getComputedStyle(ulay).marginLeft);
+  const you = visitor.getBoundingClientRect().width;
+  const gap = ulay.getBoundingClientRect().left - marina.getBoundingClientRect().right;
+  const n = x => String(Math.round(x));
+  marina.querySelector('b').textContent = n(a);
+  ulay.querySelector('b').textContent = n(b);
+  const inside = you > 0;
+  $('sum').textContent = [a, ...(inside ? [you] : []), b].map(n).join(' + ') + ' = ' + n(gap);
+  $('state').textContent = inside
+    ? `You are in, ${n(you)} px wide. They have stopped sharing. You have touched no one.`
+    : `Nobody is between them, so they share the same ${n(gap)} px.`;
+  $('go').textContent = inside ? 'Come out' : 'Go in between';
+}
+
+function enter(yes) {
+  if (visitor.classList.contains('in') === yes) return;
+  visitor.classList.toggle('in', yes);
+  measure();
+}
+
+const between = e => !e.target.closest('.body');
+door.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') enter(between(e)); });
+door.addEventListener('pointerdown', e => enter(between(e)));
+door.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') enter(false); });
+$('go').addEventListener('click', () => enter(!visitor.classList.contains('in')));
+addEventListener('resize', measure);
+measure();
+</script>
+</body>
+</html>
