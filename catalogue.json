@@ -1998,5 +1998,13 @@
     "source": "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); ECMA-262, JSON.stringify / SerializeJSONProperty; ECMA-404, The JSON Data Interchange Syntax (Douglas Crockford); y-a-v-a, Maleglitch (2010), JSON API; y-a-v-a, The Original (2026)",
     "mechanism": "JSON.stringify serialisation rules (ECMA-262) applied live to an object holding a Symbol, a Date, a getter, a function, Infinity, a Map and an undefined key; JSON.parse round-trips of copies compared byte for byte; optional navigator.clipboard.writeText of the copy; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-scultura-vivente-window-name",
+    "title": "Scultura vivente (window.name)",
+    "year": 2026,
+    "source": "Piero Manzoni, Sculture viventi (Living Sculptures), 1961; Piero Manzoni, Certificati di autenticità (red / yellow / green / purple stamps), 1961; George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); WHATWG HTML Standard, browsing context name reset on cross-site navigation; window.name transport / the cookie-less cookie (net.art: browser plumbing as material); y-a-v-a, Zone de Sensibilité Picturale Immatérielle (Web Series) (2026); y-a-v-a, The Unkept (2026)",
+    "mechanism": "A gesture-gated write to window.name (the tab's own browsing-context name, not a cookie or storage) persists across reloads, counts reloads survived and is erased on cross-site navigation under the current HTML Standard; the live ledger shows cookie bytes, resource requests and the name's byte length. CSP default-src 'none'.",
+    "status": "pending"
   }
 ]

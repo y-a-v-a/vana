@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-22-scultura-vivente-window-name",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "window.name is a found object the catalogue lacks, and it gives the catalogue a move it never had: persistence across reload with zero storage, held by the tab ‘body’ rather than the origin, which only the browser makes possible.",
+    "nuance": "Concept equals execution, since the tab's survival is the signature, but the green stamp's small print and the note (‘Reload: nothing was saved…’) explain the joke on the page; the cross-site ruling is also asserted as static text rather than demonstrated live, so the institutional reading is stated, not enacted.",
+    "narrative": "It explicitly answers Zone de Sensibilité and The Unkept by inverting the die-on-reload ethic, and it sits in the Manzoni and Duchamp nomination line, but its place on the chance/order axis is not legible, and the ‘vendor privacy fix as verdict’ beat repeats I Went, Vanitas and With Signature.",
+    "craft": "A clean, small build with sensible handling of foreign names and bfcache, though it carries decorative certificate styling (box-shadow, cursive hand) and a reload counter that also increments on non-persisted back/forward and same-site returns, so ‘reloads survived’ overstates.",
+    "wit": "‘This tab is a body. Unsigned. Like any body, it is not yet art.’ and the struck-through red stamp land once, but the Dickie-as-standards-body joke depends on the small-print label to arrive."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Piero Manzoni, Sculture viventi (1961)",
+    "Piero Manzoni, Certificati di autenticità (1961)",
+    "George Dickie, Art and the Aesthetic (1974)",
+    "WHATWG HTML Standard, browsing context name reset on cross-site navigation",
+    "window.name transport (cookie-less cookie)",
+    "y-a-v-a, Zone de Sensibilité Picturale Immatérielle (2026)",
+    "y-a-v-a, The Unkept (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "A genuine new found object: window.name lets the work persist through reload without storage, so the tab literally becomes Manzoni's signed body and the catalogue's no-storage ethic gains an exception that is not a cheat. The mechanism enacts the signature's lifespan. The institutional half, the HTML Standard downgrading red to green, is printed on the certificate rather than performed, and it repeats a privacy-mitigation-as-verdict trope the catalogue already uses heavily.",
+  "reservations": "The green stamp's ruling is hard-coded text; the page never witnesses the cross-site erasure, and vendor behaviour differs. The certificate's small print explains the gag. The reload counter also counts back/forward and same-site navigations. Some of the certificate styling is decoration. The work does not touch the chance/order axis.",
+  "revision_suggestion": "Let the stamp be earned rather than printed. On load, compare document.referrer's origin with the previous origin stored inside the name payload, so the page can show whether the signature survived a same-site trip or arrived blank after a cross-site one. Drop the explanatory small print and the shadows, and count only true reloads using PerformanceNavigationTiming.type === 'reload'.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Scultura vivente (window.name)</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; background: #d8d4cb; color: #1d1b18; }
+  body { font: 16px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  header { width: min(42rem, 92vw); margin: 2.2rem 0 1rem; font-size: .8rem; letter-spacing: .04em; color: #5b564d; }
+  h1 { font: 400 1.9rem/1.15 Georgia, "Times New Roman", serif; margin: .3rem 0 0; color: #1d1b18; letter-spacing: 0; }
+  main { width: min(42rem, 92vw); }
+  .body-plain { padding: 3rem 0 2rem; }
+  .body-plain p.big { font: 400 2.4rem/1.1 Georgia, serif; margin: 0 0 .6rem; }
+  .body-plain p { margin: .3rem 0; }
+  .foreign { font-size: .85rem; background: #ebe7de; padding: .5rem .7rem; word-break: break-all; margin: 1rem 0; }
+  button { font: inherit; font-size: .95rem; padding: .55rem 1.1rem; margin-top: 1.4rem; background: #1d1b18; color: #f4efe2; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #b3261e; outline-offset: 3px; }
+  .cert { position: relative; background: #f4efe2; border: 1px solid #b9b2a3; box-shadow: 0 1px 0 #fff inset, 0 12px 30px -18px rgba(0,0,0,.5); padding: 2.2rem 2.2rem 1.8rem; margin: 1rem 0 0; overflow: hidden; }
+  .cert h2 { font: 400 1.05rem/1.2 Georgia, serif; letter-spacing: .18em; text-transform: uppercase; margin: 0; text-align: center; }
+  .cert .no { text-align: center; font-size: .85rem; margin: .2rem 0 1.4rem; color: #5b564d; }
+  .cert .text { font: italic 400 1.12rem/1.55 Georgia, serif; margin: 0 0 1.4rem; }
+  .sig { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; font-size: .85rem; }
+  .sig .hand { font: italic 400 1.7rem/1 "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive; border-bottom: 1px solid #1d1b18; padding: 0 1.5rem .2rem 0; }
+  .stamps { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 1.8rem 0 .4rem; }
+  .stamp { border: 3px double currentColor; padding: .35rem .6rem; font-size: .72rem; line-height: 1.3; text-transform: uppercase; letter-spacing: .06em; mix-blend-mode: multiply; max-width: 15rem; }
+  .stamp b { display: block; font-size: .95rem; letter-spacing: .14em; }
+  .stamp.red { color: #b3261e; transform: rotate(-4deg); opacity: .55; position: relative; }
+  .stamp.red::after { content: ""; position: absolute; left: -6%; right: -6%; top: 50%; border-top: 2px solid #1d1b18; transform: rotate(-9deg); }
+  .stamp.green { color: #1f6b3a; transform: rotate(3deg); }
+  .stamp small { display: block; text-transform: none; letter-spacing: 0; font-size: .7rem; margin-top: .25rem; color: #1d1b18; opacity: .8; }
+  .facts { font-size: .85rem; margin: 1.3rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; }
+  .facts dt { color: #5b564d; }
+  .facts dd { margin: 0; word-break: break-all; }
+  .note { font-size: .85rem; color: #3e3a33; margin: 1.4rem 0 0; }
+  .note a, footer a { color: inherit; }
+  .actions { display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; margin-top: 1rem; font-size: .85rem; }
+  .linkish { background: none; color: inherit; padding: 0; margin: 0; text-decoration: underline; font-size: .85rem; }
+  .ledger { width: min(42rem, 92vw); font-size: .75rem; color: #5b564d; margin: 2rem 0 0; border-top: 1px solid #b9b2a3; padding-top: .6rem; }
+  footer { width: min(42rem, 92vw); font-size: .75rem; color: #5b564d; margin: .8rem 0 2.5rem; }
+</style>
+</head>
+<body>
+<header>
+  y-a-v-a &middot; after Piero Manzoni, <i>Sculture viventi</i> (1961)
+  <h1>Scultura vivente (window.name)</h1>
+</header>
+
+<main id="stage" aria-live="polite"></main>
+
+<p class="ledger" id="ledger"></p>
+
+<footer>
+  &copy; y-a-v-a, 2026. Licensed <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  After Piero Manzoni, <i>Sculture viventi</i> and their <i>Certificati di autenticità</i> (1961).
+  No cookies, no trackers, no requests. One string is written to this tab's <code>window.name</code>, only when you ask. It is read by this page and sent nowhere.
+  AI-generated, DNA-validated, confirmed by Vincent Bruijn.
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'scultura-vivente:';
+  const stage = document.getElementById('stage');
+  const ledger = document.getElementById('ledger');
+  const enc = new TextEncoder();
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'long', timeStyle: 'short' });
+
+  function el(tag, props, kids) {
+    const n = document.createElement(tag);
+    if (props) for (const k in props) {
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'on') for (const e in props.on) n.addEventListener(e, props.on[e]);
+      else n.setAttribute(k, props[k]);
+    }
+    (kids || []).forEach(c => n.append(c));
+    return n;
+  }
+
+  function read() {
+    const s = String(window.name || '');
+    if (!s) return { state: 'empty' };
+    if (s.startsWith(KEY)) {
+      try {
+        const o = JSON.parse(s.slice(KEY.length));
+        if (Number.isInteger(o.n) && Number.isFinite(o.t) && Number.isInteger(o.r)) return { state: 'signed', o };
+      } catch (e) {}
+    }
+    return { state: 'foreign', raw: s };
+  }
+
+  function write(o) { window.name = KEY + JSON.stringify(o); }
+
+  function sign() {
+    const n = 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % 9999);
+    write({ n, t: Date.now(), r: 0 });
+    render();
+  }
+
+  function erase() { window.name = ''; render(); }
+
+  function bytes() { return enc.encode(String(window.name || '')).length; }
+
+  function updateLedger() {
+    let cookie = 0;
+    try { cookie = enc.encode(document.cookie || '').length; } catch (e) {}
+    const req = (performance.getEntriesByType ? performance.getEntriesByType('resource').length : 0);
+    ledger.textContent =
+      'document.cookie: ' + cookie + ' bytes · localStorage: never touched · network requests: ' + req +
+      ' · window.name: ' + bytes() + ' bytes (the whole artwork)';
+  }
+
+  function renderPlain(foreign) {
+    document.title = 'Scultura vivente (window.name)';
+    const kids = [
+      el('p', { class: 'big', text: 'This tab is a body.' }),
+      el('p', { text: 'Unsigned. Like any body, it is not yet art.' })
+    ];
+    if (foreign != null) {
+      kids.push(el('p', { text: 'It arrived already carrying a name nobody here gave it:' }));
+      kids.push(el('div', { class: 'foreign', text: foreign.length > 240 ? foreign.slice(0, 240) + '…' : foreign }));
+      kids.push(el('button', { type: 'button', text: 'Sign over it', on: { click: sign } }));
+    } else {
+      kids.push(el('button', { type: 'button', text: 'Sign this tab', on: { click: sign } }));
+    }
+    stage.replaceChildren(el('section', { class: 'body-plain' }, kids));
+  }
+
+  function renderCert(o) {
+    const no = String(o.n).padStart(4, '0');
+    document.title = 'Signed · Scultura vivente n. ' + no;
+    const cert = el('article', { class: 'cert' }, [
+      el('h2', { text: 'Certificato di autenticità' }),
+      el('p', { class: 'no', text: 'n. ' + no }),
+      el('p', { class: 'text', text:
+        'This is to certify that this browser tab has been signed by my hand and is therefore to be considered, from this date, an authentic and true work of art for all purposes.' }),
+      el('div', { class: 'sig' }, [
+        el('span', { text: fmt.format(new Date(o.t)) }),
+        el('span', { class: 'hand', text: 'y-a-v-a' })
+      ]),
+      el('div', { class: 'stamps' }, [
+        el('div', { class: 'stamp red' }, [
+          el('b', { text: 'Rosso' }),
+          'The whole body, for life',
+          el('small', { text: 'requested by the artist' })
+        ]),
+        el('div', { class: 'stamp green' }, [
+          el('b', { text: 'Verde' }),
+          'Valid only in one attitude: remaining on this site',
+          el('small', { text: 'applied by the HTML Standard: the name is erased when the tab crosses to another site' })
+        ])
+      ]),
+      el('dl', { class: 'facts' }, [
+        el('dt', { text: 'Reloads survived' }), el('dd', { text: String(o.r) }),
+        el('dt', { text: 'Kept in' }), el('dd', { text: 'window.name. Not a cookie, not storage: a property of the tab itself.' }),
+        el('dt', { text: 'The work, in full' }), el('dd', null, [el('code', { text: String(window.name) })])
+      ])
+    ]);
+    const note = el('p', { class: 'note', text:
+      'Reload: nothing was saved, and the tab is still signed. Open this page in another tab: that body is unsigned. Close this one: the sculpture dies with it.' });
+    const actions = el('div', { class: 'actions' }, [
+      el('a', { href: location.href.split('#')[0], target: '_blank', rel: 'noopener', text: 'Open another body ↗' }),
+      el('button', { type: 'button', class: 'linkish', text: 'Erase the signature', on: { click: erase } })
+    ]);
+    stage.replaceChildren(cert, note, actions);
+  }
+
+  function render() {
+    const s = read();
+    if (s.state === 'signed') renderCert(s.o);
+    else renderPlain(s.state === 'foreign' ? s.raw : null);
+    updateLedger();
+  }
+
+  // Each fresh document in a signed body counts as one more life survived.
+  const first = read();
+  if (first.state === 'signed') { first.o.r += 1; write(first.o); }
+  render();
+  window.addEventListener('pageshow', e => { if (e.persisted) render(); });
+})();
+</script>
+</body>
+</html>
