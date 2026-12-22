@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-22-less-is-more-math-min-math-max",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Math.min() > Math.max() is already a well-worn wtfjs programmer meme, and the catalogue already mines IEEE 754 and Infinity (0.30000000000000004, Priceless); pairing it with Mies's slogan is fresh, but the found object is familiar, so this is a fresh pairing on a seen mechanism.",
+    "nuance": "Concept and execution are one object: the sentence is selected by the live comparison with no special case for emptiness, and it reads at two depths (add a block and the slogan breaks; vacuous truth over the empty set mirrors minimalism's emptiness); the readout and label lean slightly toward explaining what the room already shows, so it is double-coded but not every element is indispensable.",
+    "narrative": "Mies, Browning and Venturi are named and the pairing with But is it art? (YES to everything vs. agreeing only with nothing) is a real answer, but it is stated in the motivation rather than enacted, and the work sits only loosely on the chance/order axis.",
+    "craft": "Compact single file with a CSP lock, no storage, a reduced-motion fallback and lines that clamp Infinity just outside the room; the random block widths and transition easing are mild extras, but nothing apologises and nothing is bloated.",
+    "wit": "The surface gag (the room is perfect until you furnish it) lands immediately and lands again on re-reading through the vacuous-truth proof and the 'Labels never are' aside, though the core joke is borrowed from JS folklore rather than invented."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "Ludwig Mies van der Rohe, 'Less is more'",
+    "Robert Browning, Andrea del Sarto (1855)",
+    "Robert Venturi, Complexity and Contradiction in Architecture (1966)",
+    "ECMA-262, Math.min / Math.max without arguments",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight, honest mechanism-as-message piece: the language's empty-set identities for min and max make 'Less is more' literally true only in an empty room, and any furnishing falsifies it. All gates pass and the build is small and clean. Its weakness is that the found object is a famous JavaScript joke rather than a discovery, and it sits in a catalogue already dense with spec-quirk readymades.",
+  "reservations": "The core quirk is common programmer folklore and close in kind to the catalogue's existing IEEE/Infinity works. The code readout partly narrates what the room already enacts. The chance/order position is weak.",
+  "revision_suggestion": "Push the found object past the meme. For example, let the room itself be the argument set (DOM elements counted by the browser, label excluded by selector rather than by declaration), or stage Venturi's 'bore' as a measurable state, so the work extends the empty-set joke instead of reciting it.",
+  "jury_model": "claude-opus-5-5"
+}

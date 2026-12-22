@@ -1,0 +1,14 @@
+{
+  "title": "Less Is More (Math.min() > Math.max())",
+  "summary": "An empty room in which the browser proves that less is more, until you put something in it.",
+  "mechanism": "Math.min() of no arguments is Infinity and Math.max() of no arguments is -Infinity, so the live comparison less > more is true only while the room is empty; each thing the visitor adds or removes re-evaluates it, rewrites the sentence and moves the two lines; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Ludwig Mies van der Rohe, 'Less is more'",
+    "Robert Browning, Andrea del Sarto (1855)",
+    "Robert Venturi, Complexity and Contradiction in Architecture (1966): 'Less is a bore'",
+    "ECMA-262, Math.min and Math.max without arguments",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "license": "CC BY 4.0"
+}

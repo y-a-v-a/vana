@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Less Is More (Math.min() > Math.max())</title>
+<style>
+  :root { --bg: #e8ebea; --ink: #101211; --less: #d92b12; --more: #1c44d6; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  h1 {
+    margin: 0; padding: 2.2vw 3vw 0;
+    font-size: clamp(1.75rem, 7.4vw, 7.5rem); line-height: 1.05;
+    font-weight: 500; letter-spacing: -.045em;
+  }
+  .less { color: var(--less); }
+  .more { color: var(--more); }
+
+  #room {
+    position: relative; flex: 1; min-height: 260px; margin: 0 3vw;
+    overflow: hidden; border-bottom: 2px solid var(--ink);
+    cursor: crosshair; touch-action: manipulation;
+  }
+  .thing {
+    position: absolute; bottom: 0;
+    background: var(--ink); outline: 1px solid var(--bg); cursor: pointer;
+  }
+  .line {
+    position: absolute; left: 0; right: 0; height: 2px;
+    background: currentColor; pointer-events: none;
+    transition: bottom 1.1s cubic-bezier(.5, 0, .3, 1);
+  }
+  .line::after {
+    content: attr(data-name); position: absolute; bottom: 3px;
+    padding: 0 5px; background: var(--bg); font-size: 14px; line-height: 1.3;
+  }
+  #less::after { left: 0; }
+  #more::after { right: 0; }
+  #more { margin-bottom: 2px; }          /* when they are equal, both stay visible */
+  @media (prefers-reduced-motion: reduce) { .line { transition: none; } }
+
+  footer {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.4rem 4vw; padding: 1.3rem 3vw 1.6rem;
+  }
+  pre {
+    margin: 0 0 1rem; font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace;
+  }
+  pre div { display: flex; gap: 1.2em; }
+  pre span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  pre b { font-weight: 600; white-space: nowrap; }
+  button {
+    font: inherit; color: inherit; background: none; cursor: pointer;
+    border: 1px solid; border-radius: 0; padding: .45em .8em; margin: 0 .4em .4em 0;
+  }
+  button:hover:enabled { background: var(--ink); color: var(--bg); }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid var(--more); outline-offset: 2px; }
+  p { margin: 0 0 .6rem; max-width: 60ch; }
+  a { color: inherit; }
+  @media (max-width: 720px) { footer { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<h1 id="sentence" aria-live="polite"></h1>
+
+<div id="room">
+  <div class="line less" id="less" data-name="less"></div>
+  <div class="line more" id="more" data-name="more"></div>
+</div>
+
+<footer>
+  <div>
+    <pre id="proof"></pre>
+    <button id="add">Add something</button><button id="take">Take something away</button>
+  </div>
+  <div>
+    <p><strong>Less Is More (Math.min() &gt; Math.max())</strong>, 2026. An empty room, evaluated by your browser. Click in the room to put something there. Click it again to think better of it.</p>
+    <p>After Ludwig Mies van der Rohe, who made the sentence famous; Robert Browning, who had it in a poem about a painter in 1855; and Robert Venturi, who in 1966 found less a bore.</p>
+    <p>This label is not counted as a thing in the room. Labels never are.</p>
+    <p>y-a-v-a, <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No cookies, no tracking, nothing kept.</p>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const room = $('room');
+const things = [];                       // the room is empty. That is all the setup there is.
+
+function judge() {
+  const sizes = things.map(t => t.size);
+  const less = Math.min(...sizes);       // of nothing: Infinity
+  const more = Math.max(...sizes);       // of nothing: -Infinity
+
+  const L = '<span class="less">Less</span>', M = '<span class="more">more</span>';
+  $('sentence').innerHTML =
+    less > more   ? `${L} is ${M}.` :
+    less === more ? `${L} is the same as ${M}.` :
+                    `${L} is <span class="less">less</span>.`;
+
+  const list = sizes.join(', ');
+  $('proof').innerHTML = [
+    [`Math.min(${list})`, less, 'less'],
+    [`Math.max(${list})`, more, 'more'],
+    ['less > more', less > more, '']
+  ].map(([code, value, c]) => `<div><span>${code}</span><b class="${c}">${value}</b></div>`).join('');
+
+  // The lines go where the numbers say. Infinity is cut off just outside the room.
+  const shown = n => Math.max(-40, Math.min(room.clientHeight + 40, n)) + 'px';
+  $('less').style.bottom = shown(less);
+  $('more').style.bottom = shown(more);
+  $('take').disabled = !things.length;
+}
+
+function add(x, size) {                  // x: 0 to 1 along the wall; size: CSS pixels, floor to top
+  const el = document.createElement('div');
+  el.className = 'thing';
+  const width = Math.round(16 + room.clientWidth * .2 * Math.random() ** 2);
+  el.style.width = width + 'px';
+  el.style.height = size + 'px';
+  el.style.left = Math.max(0, Math.min(1 - width / room.clientWidth, x - width / room.clientWidth / 2)) * 100 + '%';
+  const thing = { el, size };
+  el.onclick = e => { e.stopPropagation(); take(thing); };
+  room.prepend(el);
+  things.push(thing);
+  judge();
+}
+
+function take(thing) {
+  thing.el.remove();
+  things.splice(things.indexOf(thing), 1);
+  judge();
+}
+
+room.onclick = e => {
+  const r = room.getBoundingClientRect();
+  const size = Math.round(r.top + room.clientHeight - e.clientY);
+  add((e.clientX - r.left) / r.width, Math.max(4, size));
+};
+$('add').onclick = () =>
+  add(Math.random(), Math.round(room.clientHeight * (.12 + .74 * Math.random())));
+$('take').onclick = () => take(things.at(-1));
+addEventListener('resize', judge);
+
+judge();
+</script>
+</body>
+</html>

@@ -2150,5 +2150,13 @@
     "source": "Sigmar Polke, Höhere Wesen befahlen: rechte obere Ecke schwarz malen! (1969); W3C CSS Cascading and Inheritance, important declarations and cascade origins; WHATWG HTML Standard, user-agent rendering rules (input[type=hidden] { display: none !important }); y-a-v-a, The Agreeing Internet (2009)",
     "mechanism": "CSS !important: clicks write real inline colours that the cascade overrules in the corner, and clicking the painted '!' removes the priority from the live stylesheet rule through the CSSOM; a hidden input tests live whether the browser's own !important outranks the artist's; CSP default-src 'none', no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-less-is-more-math-min-math-max",
+    "title": "Less Is More (Math.min() > Math.max())",
+    "year": 2026,
+    "source": "Ludwig Mies van der Rohe, 'Less is more'; Robert Browning, Andrea del Sarto (1855); Robert Venturi, Complexity and Contradiction in Architecture (1966): 'Less is a bore'; ECMA-262, Math.min and Math.max without arguments; y-a-v-a, But is it art? (2025)",
+    "mechanism": "Math.min() of no arguments is Infinity and Math.max() of no arguments is -Infinity, so the live comparison less > more is true only while the room is empty; each thing the visitor adds or removes re-evaluates it, rewrites the sentence and moves the two lines; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

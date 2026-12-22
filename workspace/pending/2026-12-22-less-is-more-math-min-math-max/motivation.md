@@ -1,0 +1,9 @@
+# Less Is More (Math.min() > Math.max())
+
+"Less is more" is the most repeated sentence in modern design, and nobody ever checks it. JavaScript can. Ask a browser for the smallest of no things and it answers `Infinity`; ask for the largest of no things and it answers `-Infinity`. So in an empty room `Math.min() > Math.max()` is true: less is more, by an infinite margin. The page shows an empty room and prints the sentence that the comparison returns.
+
+The visitor can put things in the room. With one thing, the smallest and the largest are the same thing, so less is the same as more. With two different sizes, less is less. A red line marks the smallest and a blue line the largest. When the last thing is taken away they cross: "less" leaves through the ceiling and "more" through the floor. The slogan holds only where there is nothing to apply it to, and every attempt to furnish it, however tasteful, makes it false.
+
+The mechanism is the argument (P1). The sentence is chosen by the live comparison and by nothing else, and no special case is written for the empty room: the result comes from the language's own rule for `Math.min` and `Math.max` without arguments. It is a readymade found in the standard library (P2), shown with very little around it (P3), and it has to be evaluated and broken by a visitor to work, which a print cannot offer (P4). The gag needs no code to follow: add something and the famous sentence stops being true. Readers of code get the proof underneath (P7, P9).
+
+It answers Ludwig Mies van der Rohe, who made the phrase famous, Robert Browning, who used it in "Andrea del Sarto" (1855), a poem about a painter whose work is faultless and lacks something, and Robert Venturi's reply, "Less is a bore" (1966). Within the catalogue it is the counterpart of *But is it art?* (2025). That page says YES to everything. This one agrees only with nothing.
