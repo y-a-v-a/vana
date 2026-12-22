@@ -2022,5 +2022,13 @@
     "source": "Niele Toroni, Empreintes de pinceau n° 50 répétées à intervalles réguliers de 30 cm (1967– ); BMPT (Buren, Mosset, Parmentier, Toroni), Manifestation 1, Salon de la Jeune Peinture, Paris (1967); Daniel Buren, in situ works; Marcel Duchamp, infrathin (inframince); The bookmarklet / javascript: URL (net.art: the browser as studio); y-a-v-a, In Situ (8.7 cm) (2026); y-a-v-a, A Chance of Order (2021)",
     "mechanism": "A javascript: bookmarklet built live from the page's own imprint() source (Function.prototype.toString) that overlays or removes brush imprints at 30 CSS-centimetre intervals, sized to any host document's scroll dimensions; it reads, stores and sends nothing.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-critical-pressureobserver",
+    "title": "Critical (PressureObserver)",
+    "year": 2026,
+    "source": "Thomas Hirschhorn, 'Energy = Yes! Quality = No!'; Clement Greenberg, Modernist Painting (1960); W3C Compute Pressure API (PressureObserver: nominal / fair / serious / critical); Kenneth Martin, Chance and Order; Best-of-N generation / the energy cost of generative AI; y-a-v-a, For the Love of Fame (2009); y-a-v-a, A Chance of Order (2021); y-a-v-a, Off the Main Thread (Spot Painting) (2026)",
+    "mechanism": "W3C Compute Pressure API (PressureObserver on 'cpu') states shown as star-rated reviews of gesture-gated Blob Web Workers (one per navigator.hardwareConcurrency core) that generate and discard Math.random compositions; capped at 120 s, stopped on visibilitychange, 'withheld' where unsupported; CSP default-src 'none' (worker-src blob:), RAM only.",
+    "status": "pending"
   }
 ]

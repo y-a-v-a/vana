@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-22-critical-pressureobserver",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Compute Pressure API's four-word vocabulary (nominal / fair / serious / critical) is a fresh found object the catalogue lacks, but the labour engine it reviews (one Blob Worker per navigator.hardwareConcurrency core) repeats Off the Main Thread (Spot Painting), so this is a fresh found object paired with a mechanism already seen.",
+    "nuance": "The CPU reviewing its own heat is a genuine concept-equals-execution move, but the hand-written BLURB strings (‘a triumph of expenditure; the machine is throttling’), the hard-coded ‘quality: No!’ and ‘shown: 0’ cells, and the label quoting Hirschhorn and Greenberg explain the joke rather than letting the vendor's single word carry it; the best-of-N AI reading also rests on throwaway Math.random arrays labelled ‘compositions’.",
+    "narrative": "It names Hirschhorn, Greenberg, For the Love of Fame and Off the Main Thread and plausibly extends the studio-assistant thread into energy economics, but the claimed ‘order side’ of the axis sits uneasily with labour that is pure Math.random, so the lineage is stated more than enacted.",
+    "craft": "The build is clean, CSP-tight, gesture-gated, capped at 120 s and honestly ‘withheld’ where the API is unsupported, but it carries slightly more than needed: a star row, authored blurbs and a history list all restate the one vendor word.",
+    "wit": "‘Your laptop gives your laptop four stars’ lands on the surface, and lands again on re-reading, since the highest praise, critical, is reserved for thermal throttling: the work is rewarded for damaging its own support."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Thomas Hirschhorn, 'Energy = Yes! Quality = No!'",
+    "Clement Greenberg, Modernist Painting (1960)",
+    "W3C Compute Pressure API (PressureObserver)",
+    "Kenneth Martin, Chance and Order",
+    "Best-of-N generation / energy cost of generative AI",
+    "y-a-v-a, For the Love of Fame (2009)",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Off the Main Thread (Spot Painting) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, ethically careful piece that finds a real readymade: a browser API whose privacy-coarsened states already read as a critic's vocabulary. The verdict is authentically vendor-supplied and the heat is real, so mechanism and idea coincide. It is weakened by reusing the per-core worker labour from Off the Main Thread and by authored captions that over-explain the gag. The P10 and best-of-N claim is asserted rather than interrogated.",
+  "reservations": "The per-core Blob Worker engine materially overlaps Off the Main Thread (Spot Painting). The BLURB captions and hard-coded ledger cells dilute the purity of ‘the vendor is the critic’. The chance/order placement is contradicted by the Math.random labour. The 120 s cap makes ‘critical’ nearly unreachable, so most viewers will never see the punchline state. The API is Chromium-only, so many visitors get ‘withheld’.",
+  "revision_suggestion": "Cut the authored blurbs and star row so the vendor's single word alone is the review. Make the labour itself the distinct move rather than reprising Off the Main Thread, for example a strict rule-system composition engine whose output is discarded, so the order claim is enacted. Consider letting the edition and price figures derive live from observed pressure rather than from fixed text.",
+  "jury_model": "claude-opus-5-5"
+}

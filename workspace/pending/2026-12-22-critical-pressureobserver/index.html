@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Critical (PressureObserver) — y-a-v-a</title>
+<style>
+  :root { --ink:#111; --paper:#f7f6f2; --dim:#8a8780; --red:#c8102e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { min-height:100vh; display:grid; grid-template-rows:1fr auto; }
+  .stage { display:grid; place-content:center; text-align:center; padding:6vh 4vw 2vh; }
+  .stars { font-size:clamp(1.4rem,4vw,2.4rem); letter-spacing:.25em; color:var(--ink); min-height:1.2em; }
+  .verdict { margin:.1em 0 0; font:italic 400 clamp(3.6rem,17vw,13rem)/.95 Georgia,"Times New Roman",serif;
+    letter-spacing:-.02em; transition:color .6s; }
+  .verdict.nominal { color:var(--dim); }
+  .verdict.critical { color:var(--red); }
+  .critic { margin:.6em 0 0; font-size:clamp(.9rem,2vw,1.1rem); color:var(--dim); }
+  .critic b { color:var(--ink); font-weight:600; }
+  .controls { margin:2.2em 0 0; display:flex; gap:.6em; justify-content:center; flex-wrap:wrap; }
+  button { font:600 1rem/1 system-ui,sans-serif; padding:.8em 1.3em; border:2px solid var(--ink);
+    background:var(--ink); color:var(--paper); cursor:pointer; border-radius:0; }
+  button.secondary { background:transparent; color:var(--ink); }
+  button:disabled { opacity:.3; cursor:default; }
+  .ledger { margin:1.8em auto 0; display:grid; grid-template-columns:auto auto; gap:.15em 1.4em;
+    font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:left; width:max-content; max-width:92vw; }
+  .ledger dt { color:var(--dim); }
+  .ledger dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+  .ledger dd.zero { color:var(--red); }
+  .history { margin:1.2em auto 0; padding:0; list-style:none; font:12px/1.6 ui-monospace,Menlo,monospace;
+    color:var(--dim); min-height:1.6em; }
+  .history li b { color:var(--ink); font-weight:400; font-style:italic; font-family:Georgia,serif; font-size:14px; }
+  footer { display:flex; flex-wrap:wrap; gap:1.5em 3em; justify-content:space-between; align-items:flex-end;
+    padding:1.6em 4vw 2em; border-top:1px solid #dedbd3; font-size:12.5px; color:#55524c; }
+  .label { max-width:34em; }
+  .label .t { font-weight:600; color:var(--ink); }
+  .label i { font-style:italic; }
+  .legal { max-width:30em; text-align:right; }
+  .note { color:var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <section class="stage" aria-live="polite">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <p class="verdict nominal" id="verdict">…</p>
+    <p class="critic" id="critic">— awaiting review</p>
+
+    <div class="controls">
+      <button id="go" type="button">Energy: Yes!</button>
+      <button id="stop" type="button" class="secondary" disabled>Energy: No.</button>
+    </div>
+
+    <dl class="ledger">
+      <dt>labourers engaged (cores)</dt><dd id="cores">0</dd>
+      <dt>seconds of labour</dt><dd id="secs">0</dd>
+      <dt>compositions made</dt><dd id="made">0</dd>
+      <dt>compositions shown</dt><dd class="zero">0</dd>
+      <dt>quality</dt><dd class="zero">No!</dd>
+    </dl>
+    <ol class="history" id="history"></ol>
+  </section>
+
+  <footer>
+    <div class="label">
+      <span class="t">y-a-v-a, <i>Critical (PressureObserver)</i>, 2026</span><br>
+      Medium: electricity, heat, every core of the viewer's processor; reviewed by the
+      W3C Compute Pressure API, whose only words are <i>nominal</i>, <i>fair</i>, <i>serious</i> and <i>critical</i>.<br>
+      After Thomas Hirschhorn, <i>“Energy = Yes! Quality = No!”</i>, and Clement Greenberg,
+      <i>Modernist Painting</i> (1960): “the use of characteristic methods of a discipline to criticize the discipline itself.”<br>
+      Edition: one per core. Price: your power bill.<br>
+      <span class="note">Labour runs at most 120 s per commission and stops when the tab is hidden.</span>
+    </div>
+    <div class="legal">
+      Creative Commons BY-SA 4.0 — y-a-v-a.<br>
+      No cookies, no storage, no trackers, no network. The review stays on your machine, and so does the heat.
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const RANK = { nominal: 1, fair: 2, serious: 3, critical: 4 };
+  const BLURB = {
+    nominal: 'unremarkable; the machine was barely moved',
+    fair: 'competent, if a little warm',
+    serious: 'ambitious, laboured, audibly fanned',
+    critical: 'a triumph of expenditure; the machine is throttling'
+  };
+  const MAX_SECONDS = 120;
+  const fmt = new Intl.NumberFormat();
+  const t0 = performance.now();
+  const stamp = t => {
+    const s = Math.max(0, Math.round((t - t0) / 1000));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  };
+
+  let workers = [], made = 0, startedAt = 0, tick = null, last = null;
+
+  function review(state, time) {
+    if (state === last) return;
+    last = state;
+    const v = $('verdict');
+    v.textContent = '“' + state + '”';
+    v.className = 'verdict ' + state;
+    $('stars').textContent = '★'.repeat(RANK[state]) + '☆'.repeat(4 - RANK[state]);
+    $('critic').innerHTML = '— <b>your CPU</b>, via PressureObserver: ' + BLURB[state];
+    const li = document.createElement('li');
+    li.innerHTML = stamp(time ?? performance.now()) + ' — <b></b>';
+    li.querySelector('b').textContent = state;
+    const h = $('history');
+    h.prepend(li);
+    while (h.children.length > 8) h.lastChild.remove();
+  }
+
+  function withheld(reason) {
+    $('verdict').textContent = '“withheld”';
+    $('verdict').className = 'verdict nominal';
+    $('stars').textContent = '';
+    $('critic').innerHTML = '— <b>your browser</b> does not review its own labour (' + reason + '). Energy: yes. Verdict: none.';
+  }
+
+  // The critic: the browser's own coarse, privacy-bucketed verdict on the machine.
+  if ('PressureObserver' in window) {
+    try {
+      const obs = new PressureObserver(records => {
+        const r = records[records.length - 1];
+        if (r && RANK[r.state]) review(r.state, r.time);
+      });
+      obs.observe('cpu', { sampleInterval: 1000 }).catch(e => withheld(e.name));
+    } catch (e) { withheld(e.name); }
+  } else {
+    withheld('PressureObserver unsupported');
+  }
+
+  // The labour: compositions made and discarded, unseen, on every core.
+  const SRC = `
+    let n = 0;
+    function labour() {
+      const until = performance.now() + 250;
+      while (performance.now() < until) {
+        const composition = [Math.random(), Math.random(), Math.random(), Math.random(),
+                             Math.random() * 360, Math.random(), Math.random(), Math.random()];
+        composition.length = 0; n++;
+      }
+      postMessage(n); n = 0;
+      setTimeout(labour, 0);
+    }
+    labour();`;
+  const url = URL.createObjectURL(new Blob([SRC], { type: 'text/javascript' }));
+
+  function start() {
+    if (workers.length) return;
+    const cores = Math.min(navigator.hardwareConcurrency || 4, 32);
+    for (let i = 0; i < cores; i++) {
+      const w = new Worker(url);
+      w.onmessage = e => { made += e.data; };
+      workers.push(w);
+    }
+    startedAt = performance.now();
+    $('cores').textContent = cores;
+    $('go').disabled = true; $('stop').disabled = false;
+    tick = setInterval(() => {
+      const s = (performance.now() - startedAt) / 1000;
+      $('secs').textContent = s.toFixed(0);
+      $('made').textContent = fmt.format(made);
+      if (s >= MAX_SECONDS) stop();
+    }, 250);
+  }
+
+  function stop() {
+    workers.forEach(w => w.terminate());
+    workers = [];
+    clearInterval(tick); tick = null;
+    $('cores').textContent = 0;
+    $('made').textContent = fmt.format(made);
+    $('go').disabled = false; $('stop').disabled = true;
+  }
+
+  $('go').addEventListener('click', start);
+  $('stop').addEventListener('click', stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  addEventListener('pagehide', stop);
+})();
+</script>
+</body>
+</html>

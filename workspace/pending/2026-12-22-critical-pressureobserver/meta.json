@@ -1,0 +1,17 @@
+{
+  "title": "Critical (PressureObserver)",
+  "summary": "Every core makes and discards unseen compositions while the browser's Compute Pressure API, whose only words are nominal, fair, serious and critical, reviews the labour: Energy = Yes! Quality = No!",
+  "mechanism": "W3C Compute Pressure API (PressureObserver on 'cpu') states shown as star-rated reviews of gesture-gated Blob Web Workers (one per navigator.hardwareConcurrency core) that generate and discard Math.random compositions; capped at 120 s, stopped on visibilitychange, 'withheld' where unsupported; CSP default-src 'none' (worker-src blob:), RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P8", "P9", "P10"],
+  "references": [
+    "Thomas Hirschhorn, 'Energy = Yes! Quality = No!'",
+    "Clement Greenberg, Modernist Painting (1960)",
+    "W3C Compute Pressure API (PressureObserver: nominal / fair / serious / critical)",
+    "Kenneth Martin, Chance and Order",
+    "Best-of-N generation / the energy cost of generative AI",
+    "y-a-v-a, For the Love of Fame (2009)",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Off the Main Thread (Spot Painting) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
