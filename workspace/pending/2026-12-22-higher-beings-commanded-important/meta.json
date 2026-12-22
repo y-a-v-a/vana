@@ -1,0 +1,13 @@
+{
+  "title": "Higher Beings Commanded (!important)",
+  "summary": "Polke's black corner, held black by CSS !important: it ignores every colour you order until you remove the exclamation mark from the painted sentence.",
+  "mechanism": "CSS !important: clicks write real inline colours that the cascade overrules in the corner, and clicking the painted '!' removes the priority from the live stylesheet rule through the CSSOM; a hidden input tests live whether the browser's own !important outranks the artist's; CSP default-src 'none', no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Sigmar Polke, Höhere Wesen befahlen: rechte obere Ecke schwarz malen! (1969)",
+    "W3C CSS Cascading and Inheritance, important declarations and cascade origins",
+    "WHATWG HTML Standard, user-agent rendering rules (input[type=hidden] { display: none !important })",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

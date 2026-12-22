@@ -2142,5 +2142,13 @@
     "source": "Gordon Matta-Clark, Reality Properties: Fake Estates (1973-74); W3C CSS Grid Layout Module, repeat(auto-fill); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
     "mechanism": "CSS Grid repeat(auto-fill, 170px) divides the window into whole lots and leaves a remainder no lot can occupy; the script reads the resolved tracks back with getComputedStyle, prices the strip and issues deeds that lapse on resize; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-higher-beings-commanded-important",
+    "title": "Higher Beings Commanded (!important)",
+    "year": 2026,
+    "source": "Sigmar Polke, Höhere Wesen befahlen: rechte obere Ecke schwarz malen! (1969); W3C CSS Cascading and Inheritance, important declarations and cascade origins; WHATWG HTML Standard, user-agent rendering rules (input[type=hidden] { display: none !important }); y-a-v-a, The Agreeing Internet (2009)",
+    "mechanism": "CSS !important: clicks write real inline colours that the cascade overrules in the corner, and clicking the painted '!' removes the priority from the live stylesheet rule through the CSSOM; a hidden input tests live whether the browser's own !important outranks the artist's; CSP default-src 'none', no storage, no network.",
+    "status": "pending"
   }
 ]

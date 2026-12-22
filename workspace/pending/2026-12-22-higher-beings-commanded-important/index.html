@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higher Beings Commanded (!important)</title>
+<style>
+/* The work. */
+.corner { background-color: black !important; }
+
+/* The artist, trying the same "!" on the browser. */
+#higher { display: block !important; }
+
+/* The rest is carpentry. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 5vh 6vw;
+  display: flex; flex-wrap: wrap; gap: 5vh 5vw; align-items: flex-end; justify-content: center;
+  background: #dcdbd6; color: #1b1b1a;
+  font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+button { appearance: none; border: 0; border-radius: 0; margin: 0; padding: 0; font: inherit; color: inherit; background: none; cursor: pointer; }
+#painting {
+  position: relative; flex: none;
+  width: min(88vw, 72vh); aspect-ratio: 125.5 / 150;
+  container-type: inline-size;
+  box-shadow: 0 1px 2px #0004, 0 14px 30px -12px #0006;
+}
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; background-color: #f6f4ec; }
+#corner { position: absolute; top: 0; right: 0; width: 56%; height: 31%; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+#painting:has(#corner:focus-visible) { outline: 3px solid #1b1b1a; outline-offset: 5px; }
+#painting p {
+  position: absolute; left: 7%; right: 5%; bottom: 7%; margin: 0;
+  font: 5.3cqw/1.45 "American Typewriter", "Courier New", Courier, monospace;
+  color: #000; pointer-events: none;
+}
+#bang { pointer-events: auto; padding: .35em .5em; margin: -.35em -.5em; }
+#bang[aria-pressed="false"] { color: transparent; background: linear-gradient(#000, #000) center 74% / .45em 1px no-repeat; }
+
+#label { width: min(88vw, 25rem); }
+h1 { font-size: 1.05rem; margin: 0; }
+#label p { margin: 0 0 1em; }
+#said { min-height: 4.5em; font-size: 1.05rem; }
+dl { margin: 0 0 1.3em; font-size: 13px; }
+dt { color: #55544f; }
+dd { margin: 0 0 .5em; font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+small { display: block; font-size: 12.5px; color: #4b4a46; }
+</style>
+</head>
+<body>
+
+<div id="painting">
+  <button id="canvas" aria-label="Paint the canvas another colour"></button>
+  <button id="corner" class="corner" aria-label="Paint the upper right corner another colour"></button>
+  <p>Higher beings commanded: paint the upper right corner black<button id="bang" aria-pressed="true" aria-label="The exclamation mark">!</button></p>
+</div>
+
+<main id="label">
+  <p id="said" aria-live="polite">Click the canvas to repaint it. Click the corner to repaint that. Then try the exclamation mark.</p>
+
+  <dl>
+    <dt>The artist says</dt><dd id="artist"></dd>
+    <dt>You say</dt><dd id="you"></dd>
+    <dt>The corner is</dt><dd id="is"></dd>
+  </dl>
+
+  <h1>Higher Beings Commanded (<span id="mark">!</span>important)</h1>
+  <p>y-a-v-a, 2026. Pixels on screen, one exclamation mark.</p>
+
+  <input type="hidden" id="higher">
+  <small>
+    <p id="above"></p>
+    <p>After Sigmar Polke, <i lang="de">Höhere Wesen befahlen: rechte obere Ecke schwarz malen!</i>, 1969, lacquer on canvas.</p>
+    <p>CC BY-SA 4.0. No cookies, no tracking, nothing stored. Reload and the order stands.</p>
+  </small>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), corner = $('corner'), bang = $('bang');
+const rule = [...document.styleSheets[0].cssRules].find(r => r.selectorText === '.corner');
+const paints = ['tomato', 'gold', 'hotpink', 'skyblue', 'yellowgreen', 'orange', 'orchid', 'turquoise', 'khaki', 'salmon'];
+
+// What the browser calls each paint, so the corner's colour is read back and not assumed.
+const names = {};
+for (const n of ['black', ...paints]) {
+  $('higher').style.color = n;
+  names[getComputedStyle($('higher')).color] = n;
+}
+$('higher').removeAttribute('style');
+
+const colour = () => { const c = getComputedStyle(corner).backgroundColor; return names[c] || c; };
+const commanded = () => rule.style.getPropertyPriority('background-color') === 'important';
+let ignored = 0;
+
+function order(el) {
+  const free = paints.filter(p => p !== canvas.style.backgroundColor && p !== corner.style.backgroundColor);
+  return el.style.backgroundColor = free[Math.floor(Math.random() * free.length)];
+}
+function report(text) {
+  if (text) $('said').textContent = text;
+  $('artist').textContent = rule.cssText;
+  $('you').textContent = corner.getAttribute('style') || 'nothing yet';
+  $('is').textContent = colour();
+}
+
+canvas.onclick = () => report(`You commanded: canvas ${order(canvas)}. The canvas obeyed.`);
+
+corner.onclick = () => {
+  const wish = order(corner);
+  if (colour() === wish) return report(`You commanded: corner ${wish}. The corner obeyed. You are a higher being now.`);
+  ignored++;
+  report(`You commanded: corner ${wish}. The corner wrote it down and stayed ${colour()}. Orders ignored: ${ignored}.`);
+};
+
+bang.onclick = () => {
+  const on = !commanded();
+  rule.style.setProperty('background-color', 'black', on ? 'important' : '');
+  bang.setAttribute('aria-pressed', on);
+  $('mark').textContent = on ? '!' : '';
+  document.title = `Higher Beings Commanded (${on ? '!' : ''}important)`;
+  const wish = corner.style.backgroundColor;
+  report(on ? `The exclamation mark is back. The corner is ${colour()}.`
+    : wish ? `Without the exclamation mark it was only a suggestion. The corner carries out your last order: ${wish}.`
+    : `Without the exclamation mark it is only a suggestion. Nobody has suggested anything else, so the corner stays ${colour()}.`);
+};
+
+const shown = getComputedStyle($('higher')).display;
+$('above').textContent = 'There are beings above the artist. In the CSS cascade an exclamation mark in your own user stylesheet outranks the one in this painting, and the browser’s outranks both. '
+  + (shown === 'none'
+    ? 'Tested just now: the artist commanded a hidden field on this page to appear, with an exclamation mark. The browser answered “none”.'
+    : `Tested just now: the artist commanded a hidden field on this page to appear, with an exclamation mark. This browser answered “${shown}”, which is unusually polite.`);
+
+// A system that forces its own colours is a higher being too.
+const forced = matchMedia('(forced-colors: active)');
+const heed = () => report(forced.matches ? 'Your system forces its own colours on every page. It outranks the painting, and the corner is whatever it says.' : '');
+forced.addEventListener('change', heed);
+heed();
+</script>
+</body>
+</html>

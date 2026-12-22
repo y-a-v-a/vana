@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-22-higher-beings-commanded-important",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object is fresh: Polke's command sentence mapped onto the literal ‘!’ of !important, with a real UA-origin !important test on input[type=hidden]. But cascade precedence as a contest over who controls the image is already in the catalogue as The Artist's Reserved Rights (Unlayered), so the pairing has been seen.",
+    "nuance": "Concept and execution are one object, and the exact feature that earns the extra point is that the painted sentence's exclamation mark is itself the button that strips the priority from the live CSSOM rule, so the punctuation and the working code are the same mark. The live label paragraph about user and browser stylesheets explains the second reading rather than leaving it to land, so this stays a 4.",
+    "narrative": "It answers Polke legibly and names The Agreeing Internet (2009) as the prior work, but that link is stated in the motivation rather than enacted on the page. It sits only loosely on the order side of the chance/order axis, and it extends the existing cascade-authority thread (Reserved Rights, Statement of Esthetic Withdrawal) more than it opens a new move.",
+    "craft": "Clean, CSP-locked and storage-free, and the refusal is genuinely the cascade rather than a script guard. It carries slightly more than needed: a colour-name lookup table, a forced-colors branch and three live readout fields.",
+    "wit": "The surface gag, a corner that writes your order down and ignores it, lands immediately. It lands again on re-reading with ‘the artist is a middle manager’ and the browser's own !important beating the artist's, but the second laugh leans on label text, which keeps it below 5."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Sigmar Polke, Höhere Wesen befahlen: rechte obere Ecke schwarz malen! (1969)",
+    "W3C CSS Cascading and Inheritance, important declarations and cascade origins",
+    "WHATWG HTML Standard, user-agent rendering rules (input[type=hidden] { display: none !important })",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight, honest P1 piece: Polke's commanded corner is held black by a real author !important that outranks the viewer's real inline styles. The painted exclamation mark is the toggle that removes the priority through the CSSOM. The self-test against the user-agent's own !important on a hidden input turns Polke's anonymous higher beings into the spec's ranked origins. It passes all gates, but its ontology overlaps the catalogue's existing cascade-authority works.",
+  "reservations": "Cascade precedence as a fight over who controls the image closely neighbours The Artist's Reserved Rights (Unlayered) and Statement of Esthetic Withdrawal, which limits novelty. The label paragraph spells out the user/UA hierarchy rather than letting the mechanism carry it. The Agreeing Internet link is asserted, not enacted.",
+  "revision_suggestion": "Cut the explanatory #above paragraph down to the bare verdict (for example ‘browser: none’) so the hierarchy is discovered rather than told. Consider dropping the colour-name table and the forced-colors branch to reach the smallest build. To differentiate it from Reserved Rights, lean harder on the sentence-as-code identity, for example letting the viewer delete other characters of the painted command with no effect, so that only the ‘!’ has any power.",
+  "jury_model": "claude-opus-5-5"
+}
