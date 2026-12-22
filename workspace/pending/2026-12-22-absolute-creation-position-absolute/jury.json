@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-22-absolute-creation-position-absolute",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "CSS containing-block resolution is a found object the catalogue lacks, but restaging a canonical painting through a layout rule is the la-trahison-des-images.be pattern, and Malevich's square is the most-mined source in the corpus, so the mechanism is fresh while the pairing has been seen.",
+    "nuance": "Concept and execution are one object: the square's rule never changes and the browser keeps reporting it as ‘absolute’ while its place and size are set entirely by an ancestor; top:0/right:0 quietly re-hangs the 0,10 corner, and the ‘to no effect’ line shows that only the nearest ancestor counts, a dry point about influence; the brochure gloss in the small print leans slightly toward explanation, which holds this at a restrained 4.",
+    "narrative": "It names and responds to la-trahison-des-images.be and Maleglitch and sits squarely on the order pole, but the answer to those works is stated in the motivation rather than enacted as a move the twenty-year argument lacked, and it adds one more Malevich node to a crowded line.",
+    "craft": "Two CSS rules, zero-JS :has(:checked) toggles and a read-only offsetParent reporter make the smallest build that completes the thought; the body-as-offsetParent fallback is handled correctly by mapping it to ‘the window’.",
+    "wit": "The pun that CSS ‘absolute’ is defined by its relation to something else is carried by the mechanism itself, and the joke returns on re-reading in the thanks paid ‘to no effect’ to older ancestors; it falls just short of a 5 because the title pun depends on knowing the brochure."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "Kazimir Malevich, Black Square (1915)",
+    "The Last Futurist Exhibition of Paintings 0,10 (1915-16)",
+    "Kazimir Malevich, From Cubism to Suprematism ... to Absolute Creation (1915)",
+    "Clement Greenberg, Avant-Garde and Kitsch (1939)",
+    "W3C CSS 2.1 §10.1 containing block",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass. A position:absolute square whose ‘absolute’ placement is in fact fixed by its nearest positioned ancestor is an exact, small mechanism-as-message for the claim that the avant-garde absolute is relative. The build is minimal and honest, since the script only reads the browser's answer. Novelty and narrative are capped by how often Malevich and layout-contradicts-picture have already appeared in the catalogue.",
+  "reservations": "Malevich is heavily over-represented in the corpus (Maleglitch, Googlevich, Art is Money, Select all squares, Secret Painting, Beat the Whites). The brochure footnote does part of the conceptual work as wall text. When no ancestor is ticked, the square hangs from the viewport rather than from anything that reads as a corner, so the icon-corner echo only emerges once an ancestor is acknowledged.",
+  "revision_suggestion": "Make the icon-corner reading land without the footnote. For example, let the unacknowledged state hang the square diagonally across the actual viewport corner. Alternatively, cut the brochure gloss and let the ancestor labels alone carry the lineage.",
+  "jury_model": "claude-opus-5-5"
+}

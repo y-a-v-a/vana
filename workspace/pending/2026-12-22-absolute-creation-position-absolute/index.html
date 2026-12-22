@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absolute Creation (position: absolute)</title>
+<!--
+  y-a-v-a, 2026. CC BY-SA 4.0. No cookies, no trackers, no requests.
+  The work is two rules. The browser does the rest.
+-->
+<style>
+  /* the work */
+  #square {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    aspect-ratio: 1;
+    background: #0b0b0b;
+    pointer-events: none;
+  }
+  section:has(> label > input:checked) {
+    position: relative;
+  }
+
+  /* the room */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(15rem, 24vw) 1fr;
+    background: #f4f1ea;
+    color: #0b0b0b;
+    font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  main { margin: 4.5rem 5vw 2.5rem 1vw; }
+  section { border: 1px solid #a9a498; }
+  section > section { margin: 0 4vw 1.6rem 2vw; }
+  #futurism { min-height: 24vw; }
+  section:has(> label > input:checked) { border-color: #0b0b0b; }
+
+  label {
+    display: block;
+    min-height: 3.6rem;
+    padding: .6rem 42% .6rem .8rem;
+    cursor: pointer;
+  }
+  input { accent-color: #0b0b0b; margin: 0 .35rem 0 0; }
+  label code { display: block; color: #5f5b52; }
+  label code::after { content: "position: static"; }
+  label:has(:checked) code { color: #b3200e; }
+  label:has(:checked) code::after { content: "position: relative"; }
+  code { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+
+  aside {
+    align-self: end;
+    padding: 2rem 1rem 2.5rem 2vw;
+    max-width: 21rem;
+  }
+  h1 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 .1rem; }
+  p { margin: 0 0 .9rem; }
+  #hang { min-height: 7.25em; }
+  #size { white-space: nowrap; }
+  small { display: block; font-size: 12px; color: #5f5b52; }
+  a { color: inherit; }
+
+  @media (max-width: 700px) {
+    body { display: flex; flex-direction: column; }
+    main { margin: 6rem 6vw 0 4vw; }
+    label { padding-right: 43%; }
+    #futurism { min-height: 45vw; }
+    aside { order: 1; align-self: start; padding: 2rem 6vw 2.5rem 4vw; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <h1>Absolute Creation</h1>
+  <p>y-a-v-a, 2026<br>after Kazimir Malevich, <i>Black Square</i>, 1915</p>
+  <p><code>position: <span id="position">absolute</span>;<br>top: 0; right: 0;</code></p>
+  <p id="hang" aria-live="polite">Hangs from <b id="from">the window</b>.<br>
+    <span id="note"></span><br>
+    40% of whatever it hangs from: <span id="size"></span></p>
+  <p>Acknowledge an ancestor.</p>
+  <small>Malevich's brochure of 1915 runs <i>From Cubism to Suprematism in Art, to New Realism in Painting, to Absolute Creation</i>. Futurism was thanked in a later edition.
+  <br><br><a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No cookies, no trackers.</small>
+</aside>
+
+<main>
+  <section id="icon" data-name="the icon">
+    <label><input type="checkbox" autocomplete="off"> The icon, whose corner it took<code></code></label>
+    <section id="cubism" data-name="Cubism">
+      <label><input type="checkbox" autocomplete="off"> Cubism<code></code></label>
+      <section id="futurism" data-name="Futurism">
+        <label><input type="checkbox" autocomplete="off"> Futurism<code></code></label>
+        <div id="square" role="img" aria-label="A black square"></div>
+      </section>
+    </section>
+  </section>
+</main>
+
+<script>
+  // Only reads. The square is moved by the rules above, not from here.
+  const $ = id => document.getElementById(id), square = $('square');
+
+  function read() {
+    const parent = square.offsetParent;               // the browser's own answer
+    const known = [...document.querySelectorAll('section')]
+      .filter(s => getComputedStyle(s).position !== 'static');
+    const others = known.filter(s => s !== parent).map(s => s.dataset.name);
+
+    $('position').textContent = getComputedStyle(square).position;
+    $('from').textContent = parent.dataset.name || 'the window';
+    $('note').textContent =
+      !known.length ? 'No ancestor acknowledged.' :
+      others.length ? 'Also acknowledged, to no effect: ' + others.join(', ') + '.' :
+      'Its nearest acknowledged ancestor.';
+    const side = Math.round(square.getBoundingClientRect().width);
+    $('size').textContent = side + ' × ' + side + ' px';
+  }
+
+  addEventListener('change', read);
+  addEventListener('resize', read);
+  read();
+</script>
+</body>
+</html>

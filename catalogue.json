@@ -2094,5 +2094,13 @@
     "source": "Clement Greenberg, Modernist Painting (1960); Diego Velázquez, Las Meninas (1656); Samuel van Hoogstraten, View of a Corridor (1662); ECMA-262, Array.prototype.flat (ES2019); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "Pictures are nested arrays (colour = stripe, bracket = receding room) and Array.prototype.flat() is run on them live: the nested corridor loses its depth level by level, while the self-containing array stays infinitely deep and .flat(Infinity) throws the engine's own error, shown verbatim; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-absolute-creation-position-absolute",
+    "title": "Absolute Creation (position: absolute)",
+    "year": 2026,
+    "source": "Kazimir Malevich, Black Square (1915); The Last Futurist Exhibition of Paintings 0,10, Petrograd (1915-16): the square hung in the icon corner; Kazimir Malevich, From Cubism to Suprematism in Art, to New Realism in Painting, to Absolute Creation (1915); Clement Greenberg, Avant-Garde and Kitsch (1939); W3C CSS 2.1, section 10.1: definition of 'containing block'; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Maleglitch (2010)",
+    "mechanism": "CSS containing-block resolution: a position:absolute square is placed and sized by its nearest positioned ancestor, which the viewer sets with zero-JS :has(:checked) toggles between static and relative; offsetParent is only read back into the wall label; CSP default-src 'none', no storage, no network.",
+    "status": "pending"
   }
 ]
