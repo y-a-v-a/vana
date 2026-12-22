@@ -1990,5 +1990,13 @@
     "source": "Morris Weitz, The Role of Theory in Aesthetics (1956): art as an open concept; George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Marcel Duchamp / the readymade (nomination); WHATWG HTML Standard, custom elements: valid custom element name and CustomElementRegistry.define(); W3C Selectors Level 4, the :defined pseudo-class; y-a-v-a, But is it art? (2025); y-a-v-a, Modernipsum (2012)",
     "mechanism": "customElements.define() attempts with fresh empty classes, judged live by the WHATWG valid-custom-element-name grammar (SyntaxError) and the irrevocable registry (NotSupportedError), with the :defined pseudo-class as the only styling decision; CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-the-work-of-art-in-the-age-of-json-stringify",
+    "title": "The Work of Art in the Age of JSON.stringify",
+    "year": 2026,
+    "source": "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); ECMA-262, JSON.stringify / SerializeJSONProperty; ECMA-404, The JSON Data Interchange Syntax (Douglas Crockford); y-a-v-a, Maleglitch (2010), JSON API; y-a-v-a, The Original (2026)",
+    "mechanism": "JSON.stringify serialisation rules (ECMA-262) applied live to an object holding a Symbol, a Date, a getter, a function, Infinity, a Map and an undefined key; JSON.parse round-trips of copies compared byte for byte; optional navigator.clipboard.writeText of the copy; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

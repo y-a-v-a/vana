@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-22-the-work-of-art-in-the-age-of-json-stringify",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "JSON.stringify's ECMA-262 serialisation rules are a fresh found object, but the pairing with Benjamin's aura-loss is among the most worked arguments in the catalogue (The Original, Je signe, Tzanck Check, Certificate of Authenticity, Incipit), and Je signe already stages Symbol identity versus its copy, so the pairing has been seen.",
+    "nuance": "Concept equals execution: the serialiser itself drops the Symbol, function and undefined, nulls Infinity, empties the Map and freezes the getter, so nothing is illustrated. But the lede ('the specification does'), the Benjamin blockquote and ledger lines such as 'Lost on the way: the presence, the behaviour and the infinite value' spell out the literate reading, which leaves one explained reading rather than a restrained double code.",
+    "narrative": "Answering Maleglitch's JSON API, and setting this beside The Original, is an apt self-citation, but the work states that link on the label rather than enacting it; the order-side placement is likewise asserted, and Benjamin is already the catalogue's most cited patron.",
+    "craft": "The build is clean and correct: the fate classification accurately yields dropped, Date → string, number → null, Map → Object and 'stopped' for the getter. It carries slightly more than needed: a 200 ms full-table re-render, a redundant 'current' variable, innerHTML ledger strings and an explanatory quote block.",
+    "wit": "'Value: Infinity' with a red sold dot against 'null' in the copy lands on the surface, and it lands again on re-reading: 'meaning: undefined' is the one thing silently dropped, and copies of copies turn out perfect because there is nothing left to lose."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "ECMA-262, JSON.stringify / SerializeJSONProperty",
+    "ECMA-404, The JSON Data Interchange Syntax (Douglas Crockford)",
+    "y-a-v-a, Maleglitch (2010), JSON API",
+    "y-a-v-a, The Original (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "In this work the specification's own lossy serialisation performs Benjamin's inventory of what a reproduction lacks, key by key, and the second button's byte-identical copies-of-copies is a genuine extra turn. It passes every gate and is competent throughout. It is undercut by how much the page explains itself, and by how saturated the catalogue already is with Benjamin-and-uniqueness pieces, including a Symbol-identity work.",
+  "reservations": "Benjamin and aura-loss is the catalogue's most repeated argument, and Je signe already uses Symbol uniqueness against the copy. The lede, blockquote and ledger narrate the reading instead of letting the table carry it. The Maleglitch link and the order-side placement are asserted on the label, not enacted.",
+  "revision_suggestion": "Cut the blockquote and the interpretive ledger prose so the two tables and the 'fate' column carry the argument alone. Make the Maleglitch answer operative, for example by serialising a live generated composition whose rendering dies in the JSON, instead of citing it on the label.",
+  "jury_model": "claude-opus-5-5"
+}

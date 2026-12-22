@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Work of Art in the Age of JSON.stringify — y-a-v-a</title>
+<style>
+  :root { --ground:#f3f0e8; --ink:#161616; --mute:#77736a; --rule:#d6d1c4; --red:#c8102e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--ground); color:var(--ink); }
+  body { font:16px/1.45 Georgia, "Times New Roman", serif; }
+  main { max-width:1080px; margin:0 auto; padding:5vh 5vw 8vh; }
+  h1 { font-weight:normal; font-size:clamp(1.5rem,3.6vw,2.4rem); line-height:1.15; margin:0 0 .4em; }
+  code, td, pre, .mono { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  h1 code { font-size:.92em; }
+  .lede { color:var(--mute); margin:0 0 2.2em; max-width:44em; }
+  .pair { display:grid; grid-template-columns:1fr; gap:2.4em; }
+  @media (min-width:860px){ .pair { grid-template-columns:1fr 1fr; } }
+  h2 { font-weight:normal; font-size:1.15rem; margin:0 0 .6em; border-bottom:1px solid var(--ink); padding-bottom:.3em; }
+  h2 span { display:block; font-size:.78rem; color:var(--mute); letter-spacing:.06em; text-transform:uppercase; }
+  table { width:100%; border-collapse:collapse; font-size:.8rem; }
+  th { text-align:left; font-weight:normal; color:var(--mute); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.2em .4em .4em 0; }
+  td { border-top:1px solid var(--rule); padding:.42em .5em .42em 0; vertical-align:top; word-break:break-word; }
+  td.k { color:var(--mute); width:7.5em; }
+  td.t { color:var(--mute); width:5.5em; }
+  td.absent { color:var(--rule); }
+  td.f { width:7.5em; font-size:.72rem; }
+  td.f.kept { color:var(--mute); }
+  td.f.lost { color:var(--red); }
+  pre { white-space:pre-wrap; word-break:break-all; font-size:.72rem; background:#fffdf7; border:1px solid var(--rule); padding:.7em; margin:1em 0 .5em; }
+  .foot { font-size:.8rem; color:var(--mute); margin:.6em 0 0; }
+  nav { margin:2.2em 0 .8em; display:flex; flex-wrap:wrap; gap:.6em; }
+  button { font:inherit; font-size:.9rem; background:transparent; color:var(--ink); border:1px solid var(--ink); padding:.45em .9em; cursor:pointer; }
+  button:hover, button:focus-visible { background:var(--ink); color:var(--ground); }
+  #ledger { font-size:.85rem; min-height:2.6em; margin:0 0 2.4em; }
+  #ledger b { font-weight:normal; color:var(--red); }
+  blockquote { margin:0 0 2.4em; padding-left:1em; border-left:2px solid var(--ink); max-width:40em; font-style:italic; }
+  blockquote cite { display:block; font-style:normal; font-size:.8rem; color:var(--mute); margin-top:.4em; }
+  .label { font-size:.78rem; color:var(--mute); border-top:1px solid var(--rule); padding-top:1em; max-width:44em; }
+  .label strong { color:var(--ink); font-weight:normal; }
+  .dot { display:inline-block; width:.6em; height:.6em; border-radius:50%; background:var(--red); vertical-align:baseline; margin-left:.3em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Work of Art in the Age of <code>JSON.stringify</code></h1>
+  <p class="lede">Left: one JavaScript object, alive in this tab's memory. Right: what the web's standard reproduction process makes of it. Nobody here decides what gets lost; the specification does.</p>
+
+  <section class="pair">
+    <article>
+      <h2>Original <span>one object · this tab's heap · unique</span></h2>
+      <table>
+        <thead><tr><th>key</th><th>value</th><th>typeof</th></tr></thead>
+        <tbody id="ot"></tbody>
+      </table>
+      <p class="foot" id="ofoot"></p>
+    </article>
+    <article>
+      <h2>Reproduction <span id="gen">—</span></h2>
+      <table>
+        <thead><tr><th>key</th><th>value</th><th>typeof</th><th>fate</th></tr></thead>
+        <tbody id="ct"></tbody>
+      </table>
+      <pre id="raw"></pre>
+      <p class="foot" id="cfoot"></p>
+    </article>
+  </section>
+
+  <nav>
+    <button id="ro" type="button">Reproduce the original</button>
+    <button id="rr" type="button">Reproduce the reproduction</button>
+    <button id="take" type="button">Take a reproduction home</button>
+  </nav>
+  <p id="ledger" aria-live="polite"></p>
+
+  <blockquote>“Even the most perfect reproduction of a work of art is lacking in one element: its presence in time and space, its unique existence at the place where it happens to be.”<cite>Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction, 1935</cite></blockquote>
+
+  <footer class="label">
+    <strong>y-a-v-a</strong>, <em>The Work of Art in the Age of JSON.stringify</em>, 2026.<br>
+    Medium: one object on the JavaScript heap; reproductions in application/json (ECMA-404), made by <code>JSON.stringify</code> (ECMA-262).<br>
+    After Walter Benjamin, <em>The Work of Art in the Age of Mechanical Reproduction</em> (1935). Answers y-a-v-a, <em>Maleglitch</em> (2010), served as JSON since 2010.<br>
+    Value: Infinity<span class="dot" title="sold"></span><br>
+    License: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. No cookies, no storage, no network. The original dies with this tab; the copies don't mind.
+  </footer>
+</main>
+
+<script>
+'use strict';
+(function () {
+  const t0 = performance.now();
+  const born = new Date();
+
+  // The artwork. Nothing else on this page is the artwork.
+  const original = {
+    title: 'The Work of Art',
+    artist: 'y-a-v-a',
+    here: Symbol('here'),
+    born: born,
+    get age() { return Math.round(performance.now() - t0); },
+    aura: function aura() { return 'here, now'; },
+    value: Infinity,
+    provenance: new Map([['owner', 'this tab'], ['since', born.toISOString()]]),
+    meaning: undefined,
+    license: 'CC BY-SA 4.0'
+  };
+  const KEYS = Object.keys(original);
+  const isGetter = k => typeof Object.getOwnPropertyDescriptor(original, k).get === 'function';
+
+  const kind = v =>
+    v === null ? 'null' :
+    v instanceof Date ? 'Date' :
+    v instanceof Map ? 'Map' :
+    Array.isArray(v) ? 'Array' :
+    typeof v === 'object' ? 'Object' : typeof v;
+
+  function show(v) {
+    if (v === undefined) return 'undefined';
+    if (v === null) return 'null';
+    if (typeof v === 'symbol') return v.toString();
+    if (typeof v === 'function') return 'ƒ ' + (v.name || 'anonymous') + '()';
+    if (typeof v === 'string') return JSON.stringify(v);
+    if (v instanceof Date) return 'Date(' + v.toISOString() + ')';
+    if (v instanceof Map) return 'Map(' + v.size + ') {' + [...v].map(([a, b]) => JSON.stringify(a) + ' => ' + JSON.stringify(b)).join(', ') + '}';
+    if (typeof v === 'object') return Object.keys(v).length ? JSON.stringify(v) : '{}';
+    return String(v);
+  }
+
+  function fate(k, c) {
+    if (!(k in c)) return 'dropped';
+    const a = original[k], b = c[k];
+    if (kind(a) !== kind(b)) return kind(a) + ' → ' + kind(b);
+    if (isGetter(k)) return 'stopped';
+    return 'kept';
+  }
+
+  const $ = id => document.getElementById(id);
+  const td = (text, cls) => { const e = document.createElement('td'); e.textContent = text; if (cls) e.className = cls; return e; };
+
+  const gens = [];   // strings only: the reproductions
+  let current = null;
+
+  function renderOriginal() {
+    const tb = $('ot'); tb.textContent = '';
+    for (const k of KEYS) {
+      const v = original[k];
+      const tr = document.createElement('tr');
+      tr.append(td(k + (isGetter(k) ? ' (live)' : ''), 'k'), td(show(v)), td(typeof v, 't'));
+      tb.append(tr);
+    }
+    $('ofoot').textContent = 'Reproductions made: ' + gens.length + '. Reload mints a different, equally unique original.';
+  }
+
+  function renderCopy() {
+    const s = gens[gens.length - 1];
+    const c = JSON.parse(s);
+    const tb = $('ct'); tb.textContent = '';
+    const lost = [];
+    for (const k of KEYS) {
+      const tr = document.createElement('tr');
+      const f = fate(k, c);
+      if (f !== 'kept') lost.push(k);
+      if (k in c) tr.append(td(k, 'k'), td(show(c[k])), td(typeof c[k], 't'));
+      else tr.append(td(k, 'k'), td('—', 'absent'), td('(no key)', 'absent'));
+      tr.append(td(f, 'f ' + (f === 'kept' ? 'kept' : 'lost')));
+      tb.append(tr);
+    }
+    $('gen').textContent = 'generation ' + gens.length + ' · application/json · ' + s.length + ' characters';
+    $('raw').textContent = s;
+    $('cfoot').textContent = 'Lost in reproduction: ' + lost.join(', ') + '. Everything else arrived intact.';
+  }
+
+  function reproduce(fromOriginal) {
+    const src = fromOriginal || !gens.length ? original : JSON.parse(gens[gens.length - 1]);
+    const s = JSON.stringify(src);
+    const prev = gens[gens.length - 1];
+    gens.push(s);
+    current = s;
+    renderCopy(); renderOriginal();
+    const n = gens.length;
+    if (n === 1) {
+      $('ledger').innerHTML = 'Generation 1, from the original. Lost on the way: the presence, the behaviour and the infinite value.';
+    } else {
+      const same = s === prev;
+      $('ledger').innerHTML = 'Generation ' + n + ', from the ' + (fromOriginal ? 'original' : 'reproduction') +
+        '. Byte-identical to generation ' + (n - 1) + ': <b>' + same + '</b>. ' +
+        (fromOriginal
+          ? (same ? 'Same millisecond, same copy.' : 'Copies of the original differ only by the moment the original stopped being alive in them.')
+          : 'Once the aura is gone there is nothing left to lose: copies of copies are perfect.');
+    }
+  }
+
+  $('ro').addEventListener('click', () => reproduce(true));
+  $('rr').addEventListener('click', () => reproduce(false));
+  $('take').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(current);
+      $('ledger').textContent = 'A reproduction (' + current.length + ' characters) is on your clipboard. The original stays here: a Symbol cannot be written down.';
+    } catch (e) {
+      $('ledger').textContent = 'The clipboard refused: ' + (e && e.name ? e.name : 'unknown') + '. Select the text under the reproduction instead; it is the same copy.';
+    }
+  });
+
+  reproduce(true);
+  setInterval(renderOriginal, 200);
+})();
+</script>
+</body>
+</html>

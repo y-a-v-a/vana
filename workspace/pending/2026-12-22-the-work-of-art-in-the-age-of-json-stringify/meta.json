@@ -1,0 +1,14 @@
+{
+  "title": "The Work of Art in the Age of JSON.stringify",
+  "summary": "A unique JavaScript object beside its JSON reproduction: the specification itself drops its presence, time, behaviour and infinite value, and after that one loss every copy of a copy is perfect.",
+  "mechanism": "JSON.stringify serialisation rules (ECMA-262) applied live to an object holding a Symbol, a Date, a getter, a function, Infinity, a Map and an undefined key; JSON.parse round-trips of copies compared byte for byte; optional navigator.clipboard.writeText of the copy; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "ECMA-262, JSON.stringify / SerializeJSONProperty",
+    "ECMA-404, The JSON Data Interchange Syntax (Douglas Crockford)",
+    "y-a-v-a, Maleglitch (2010), JSON API",
+    "y-a-v-a, The Original (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
