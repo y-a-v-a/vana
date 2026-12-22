@@ -23,7 +23,7 @@ DNA  →  generate (Claude Opus)  →  jury (a separate model call)  →  hard h
                                                                   phone over Tailscale
 ```
 
-- **Generator** — Claude Opus writes a single self-contained `index.html` (plus a
+- **Generator** — Claude Opus 5.6 writes a single self-contained `index.html` (plus a
   motivation), in the DNA, with zero external requests.
 - **Jury** — a separate model call grades it against the DNA's rubric: currently
   Claude Opus 5.5 at medium effort, switchable to a different vendor via OpenRouter
@@ -81,8 +81,8 @@ Restart between wakes (`npm run status`), since a restart kills one in progress.
 - **Keys:** `anthropic` uses `VANA_ANTHROPIC_API_KEY`, the generator's key;
   `openrouter` needs `OPENROUTER_API_KEY`.
 - **Cost:** roughly $0.23 per verdict on Opus 5.5 medium, $0.02 on MiniMax M3.
-- **Independence:** on `anthropic`, the same model makes and judges the work. The jury
-  still runs in a fresh session and never sees the generator's reasoning, but only
+- **Independence:** on `anthropic`, two versions of the same model family make and
+  judge the work (Opus 5.6 and Opus 5.5). The jury runs in a fresh session and never sees the generator's reasoning, but only
   `openrouter` gives a second vendor's opinion.
 - **Scores:** the `thresholds` were tuned on MiniMax M3, so another jury may pass more
   or fewer works. `jury_model` in each `jury.json` records who judged.

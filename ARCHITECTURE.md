@@ -130,7 +130,7 @@ A cross-process lockfile would make this airtight but was judged unnecessary.
 
 ## The two agents (division of labour)
 
-The generator is Claude Opus (via the Agent SDK, which gives it a real
+The generator is `claude-opus-5-6` (via the Agent SDK, which gives it a real
 file-writing tool loop). The jury is one structured call with no tools, to the
 provider selected by `models.jury.provider` in `vana.config.json`:
 
@@ -139,8 +139,8 @@ provider selected by `models.jury.provider` in `vana.config.json`:
 - `openrouter`: `minimax/minimax-m3`, a different vendor.
 
 The original design was **two vendors, always**, so no model grades its own
-output. The `anthropic` jury suspends that: generator and jury are then the same
-model. See [Switching the jury](README.md#switching-the-jury). Crucially the jury only supplies *judgements*; all arithmetic and the pass/fail decision
+output. The `anthropic` jury suspends that: generator and jury then come from the
+same vendor and model family (Opus 5.6 and Opus 5.5). See [Switching the jury](README.md#switching-the-jury). Crucially the jury only supplies *judgements*; all arithmetic and the pass/fail decision
 are computed deterministically in `jury.ts`, so the gate is testable and not at
 the mercy of a model doing weighted sums.
 

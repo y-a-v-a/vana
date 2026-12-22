@@ -11,7 +11,7 @@
   "workBudget": { "minutes": 20 },
   "costFuse": { "perWakeUsd": 5, "perDayUsd": 20 },
   "models": {
-    "generator": "claude-opus-5-5",
+    "generator": "claude-opus-5-6",
     "generatorEffort": "high",
     "jury": {
       "provider": "anthropic",
