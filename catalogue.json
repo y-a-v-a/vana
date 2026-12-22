@@ -2046,5 +2046,13 @@
     "source": "Alexei Shulgin, Net.Art - the origin (nettime, 1997): Vuk Ćosić's garbled anonymous message, December 1995; Vuk Ćosić / net.art; Zurich Dada, the dictionary legend of the name 'Dada' (1916); Mladen Stilinović, An Artist Who Cannot Speak English Is No Artist (1992); RFC 1489, KOI8-R (A. Chernov, 1993); WHATWG Encoding Standard (TextDecoder legacy encodings); y-a-v-a, Maleglitch (2010); y-a-v-a, Modernipsum (2012)",
     "mechanism": "Sender charsets (KOI8-R, ISO-8859-7, ISO-8859-2, Shift_JIS, utf-8) encoded via reverse tables built from TextDecoder, an optional 7-bit gateway (byte & 0x7F), and decoding by a crypto-randomly chosen WHATWG encoding; the longest surviving ASCII letter run is nominated, while a correct decode founds nothing. CSP default-src 'none', RAM only.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-22-f-for-fake-new-proxy",
+    "title": "F for Fake (new Proxy)",
+    "year": 2026,
+    "source": "Orson Welles, F for Fake (1973); Elmyr de Hory; Han van Meegeren; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); ECMA-262, Proxy exotic objects; WHATWG HTML Standard, structured clone (DataCloneError for exotic objects); y-a-v-a, The Original (2026); y-a-v-a, Je signe (===) (2026)",
+    "mechanism": "An ECMAScript Proxy with a counting get trap forwards to a frozen object painted onto canvas; a live condition report (typeof, toString, prototype, keys, JSON, getImageData pixel diff) finds no difference; structuredClone throws DataCloneError for the exotic Proxy only, while a spread hand copy clones cleanly; crypto-random composition per visit; CSP default-src 'none', RAM only.",
+    "status": "pending"
   }
 ]

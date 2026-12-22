@@ -1,0 +1,17 @@
+{
+  "title": "F for Fake (new Proxy)",
+  "summary": "Two indistinguishable paintings, one a frozen object and one an ECMAScript Proxy that forwards every read; every connoisseur test agrees, and only the request for a reproduction exposes the forgery, which turns out to be the only thing in the room that cannot be copied.",
+  "mechanism": "An ECMAScript Proxy with a counting get trap forwards to a frozen object painted onto canvas; a live condition report (typeof, toString, prototype, keys, JSON, getImageData pixel diff) finds no difference; structuredClone throws DataCloneError for the exotic Proxy only, while a spread hand copy clones cleanly; crypto-random composition per visit; CSP default-src 'none', RAM only.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P10"],
+  "references": [
+    "Orson Welles, F for Fake (1973)",
+    "Elmyr de Hory",
+    "Han van Meegeren",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "ECMA-262, Proxy exotic objects",
+    "WHATWG HTML Standard, structured clone (DataCloneError for exotic objects)",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Je signe (===) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

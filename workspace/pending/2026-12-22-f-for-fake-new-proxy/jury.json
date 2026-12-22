@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-22-f-for-fake-new-proxy",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The ECMAScript Proxy as forger is a genuinely new found-object for the catalogue, but the verdict mechanism (a structured-clone DataCloneError as the authenticity ruling) was already used in Tzanck Check (Transferable), and the identity-versus-copy pairing echoes Je signe (===) and The Work of Art in the Age of JSON.stringify, so this is a fresh object on a seen pairing.",
+    "nuance": "Concept equals execution: the transparency of a Proxy really does defeat every connoisseur test, and structured clone really does refuse it, but the on-page summary spells out the punchline (‘the aura goes to the fake’), and the metaphor strains because a forwarding Proxy is closer to a dealer or mask than a forgery, so the second reading is stated rather than left to land.",
+    "narrative": "It explicitly answers Je signe (===) and The Original by inverting Benjamin, which is legible, but the chance/order axis is only asserted through a decorative crypto-random composition and is not enacted, so the prior work is answered in argument more than in mechanism.",
+    "craft": "Clean and self-contained with a sound CSP and correct mechanics, but it carries more than needed: a clunky pixel-diff row with mismatched columns, an apologetic anti-fingerprinting fallback string, a structuredClone-missing guard, and a defensive catch branch on the hand copy.",
+    "wit": "The red-dot ‘FORGERY. Unique (1/1)’ beside an ‘AUTHENTIC. Edition of ∞’ lands on the surface, and the hand-copy laundering (‘Provenance: forgery → hand copy’) lands again as a second turn, while the glance counter and the noscript line add dry asides."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Orson Welles, F for Fake (1973)",
+    "Elmyr de Hory",
+    "Han van Meegeren",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "ECMA-262, Proxy exotic objects",
+    "WHATWG HTML Standard, structured clone (DataCloneError for exotic objects)",
+    "y-a-v-a, The Original (2026)",
+    "y-a-v-a, Je signe (===) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "The work is a technically honest piece. A Proxy is indistinguishable from its target by every script test, structuredClone refuses exotic objects, and the spread copy launders the Proxy into an ordinary object. Together these make a real, web-native authenticity argument with a neat Benjamin inversion. It passes all gates. However, its verdict mechanism (DataCloneError) is already in the catalogue via Tzanck Check, and its identity theme sits close to Je signe and the JSON.stringify piece. The page also over-explains its own joke.",
+  "reservations": "A forwarding Proxy is less a forgery than a transparent intermediary, because it shows the same pixels since it literally reads the original, so the ‘forger’ framing is imposed by label rather than earned by mechanism. The summary paragraph narrates the Benjamin reversal, which works against P7. The chance/order claim rests on a decorative random composition. The pixel-diff row is awkwardly laid out and carries an apologetic fallback.",
+  "revision_suggestion": "Cut the summary paragraphs and let the two verdict labels (Edition of ∞ / Unique 1/1 with red dot) carry the reversal alone. Make the forger earn its name, for example with a get trap that alters something no script test inspects (such as a subtle mis-transcription caught only when the copy is rendered), so that forgery is a mechanism and not a label. Drop the pixel-diff row or simplify it to a single clean line.",
+  "jury_model": "claude-opus-5-5"
+}

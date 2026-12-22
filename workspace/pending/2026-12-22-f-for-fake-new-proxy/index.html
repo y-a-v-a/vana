@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>F for Fake (new Proxy) — y-a-v-a</title>
+<style>
+  :root { --wall:#f2f0eb; --ink:#1d1d1b; --mute:#77736b; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--wall); color:var(--ink); font:15px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width:880px; margin:0 auto; padding:2.5rem 1.25rem 3rem; }
+  h1 { font-weight:normal; font-size:1.9rem; margin:0 0 .4rem; letter-spacing:.01em; }
+  h1 span { color:var(--mute); }
+  h2 { font-weight:normal; font-size:1.05rem; text-transform:uppercase; letter-spacing:.12em; color:var(--mute); margin:2.4rem 0 .6rem; }
+  code, .mono { font:12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  .lede { max-width:38rem; margin:0; }
+  .lots { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:2rem; }
+  @media (max-width:640px) { .lots { grid-template-columns:1fr; } }
+  figure { margin:0; }
+  canvas { display:block; width:100%; aspect-ratio:4/5; box-shadow:0 1px 0 #0002, 0 12px 28px -18px #0006; background:#ddd; }
+  figcaption { margin-top:.8rem; font-size:13px; }
+  figcaption b { font-weight:normal; letter-spacing:.08em; text-transform:uppercase; }
+  .verdict { margin-top:.5rem; min-height:1.5em; }
+  .verdict .err { color:var(--red); display:block; }
+  .verdict .ok { color:#2c5e2e; display:block; }
+  .dot { display:inline-block; width:.7em; height:.7em; border-radius:50%; background:var(--red); vertical-align:baseline; margin-right:.35em; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; vertical-align:top; padding:.35rem .5rem .35rem 0; border-top:1px solid #0001; }
+  th { font-weight:normal; color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+  td.eq { color:var(--mute); white-space:nowrap; }
+  button { font:inherit; background:var(--ink); color:var(--wall); border:0; padding:.6rem 1rem; cursor:pointer; }
+  button:disabled { opacity:.35; cursor:default; }
+  .thumb { width:120px; margin-top:.6rem; }
+  #summary p, #launder p { max-width:40rem; }
+  #launder figure { max-width:200px; }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid #0002; font-size:12.5px; color:var(--mute); }
+  footer p { margin:.3rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>F for Fake <span>(new Proxy)</span></h1>
+    <p class="lede">Two lots. One is a painting. The other is an ECMAScript <code>Proxy</code>: it owns nothing and sends every glance on to the first. The hanging order is reshuffled on every visit. Examine them.</p>
+  </header>
+
+  <section class="lots">
+    <figure id="lot0"><canvas width="300" height="375"></canvas><figcaption></figcaption><div class="verdict"></div></figure>
+    <figure id="lot1"><canvas width="300" height="375"></canvas><figcaption></figcaption><div class="verdict"></div></figure>
+  </section>
+
+  <h2>Condition report</h2>
+  <table>
+    <thead><tr><th>Examination</th><th>Lot I</th><th>Lot II</th><th></th></tr></thead>
+    <tbody id="exam"></tbody>
+  </table>
+
+  <h2>Reproduction department</h2>
+  <p><button id="repro">Request a reproduction of each lot</button></p>
+  <div id="summary" hidden></div>
+
+  <div id="launder" hidden>
+    <h2>Workshop</h2>
+    <p><button id="hand">Commission a hand copy of the forgery</button></p>
+    <div id="handOut"></div>
+  </div>
+
+  <noscript><p>The forger needs JavaScript. Without it, both lots are equally absent, and therefore equally authentic.</p></noscript>
+
+  <footer>
+    <p><b>y-a-v-a</b>, <i>F for Fake (new Proxy)</i>, 2026. Medium: pixels on screen, a frozen object, a forwarding handler.</p>
+    <p>After Orson Welles, <i>F for Fake</i> (1973); Elmyr de Hory; Walter Benjamin, <i>The Work of Art in the Age of Mechanical Reproduction</i> (1935). Mechanism: ECMAScript <code>Proxy</code>; WHATWG HTML structured clone, which throws <code>DataCloneError</code> for exotic objects.</p>
+    <p>Your browser's developer console may name the forger. Nothing on this page can, until it asks for a copy.</p>
+    <p>Licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). No cookies, no storage, no trackers, no network requests. Everything here is held in RAM, and reload hangs a new pair.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const rnd = () => { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] / 4294967296; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const W = 300, H = 375;
+
+  // The painting: a frozen object, composed once per visit.
+  const hue = Math.floor(rnd() * 360);
+  const forms = [];
+  const n = 5 + Math.floor(rnd() * 4);
+  for (let i = 0; i < n; i++) {
+    forms.push(Object.freeze({
+      kind: pick(['rect', 'disc', 'leaf', 'bar']),
+      x: +rnd().toFixed(3), y: +rnd().toFixed(3),
+      w: +(0.12 + rnd() * 0.42).toFixed(3), h: +(0.08 + rnd() * 0.36).toFixed(3),
+      turn: +(rnd() * Math.PI).toFixed(3),
+      colour: `hsl(${(hue + pick([0, 25, 160, 185, 210, 330])) % 360} ${55 + Math.floor(rnd() * 35)}% ${30 + Math.floor(rnd() * 40)}%)`
+    }));
+  }
+  const original = Object.freeze({
+    title: 'Untitled (Composition)',
+    artist: 'y-a-v-a',
+    date: '2026',
+    medium: 'pixels on screen',
+    ground: `hsl(${(hue + 180) % 360} 30% 88%)`,
+    forms: Object.freeze(forms),
+    signature: 'y-a-v-a'
+  });
+
+  // The forger: no paint of its own. Every read is a glance at the original.
+  let glances = 0;
+  const forgery = new Proxy(original, {
+    get(target, key, receiver) { glances++; return Reflect.get(target, key, receiver); }
+  });
+
+  const forgeryIndex = rnd() < 0.5 ? 0 : 1;
+  const lots = forgeryIndex === 0 ? [forgery, original] : [original, forgery];
+  const names = ['Lot I', 'Lot II'];
+
+  function paint(canvas, work) {
+    const ctx = canvas.getContext('2d');
+    canvas.width = W; canvas.height = H;
+    ctx.fillStyle = work.ground; ctx.fillRect(0, 0, W, H);
+    for (const f of work.forms) {
+      ctx.save();
+      ctx.translate(f.x * W, f.y * H); ctx.rotate(f.turn);
+      ctx.fillStyle = f.colour;
+      const w = f.w * W, h = f.h * H;
+      ctx.beginPath();
+      if (f.kind === 'rect') ctx.rect(-w / 2, -h / 2, w, h);
+      else if (f.kind === 'bar') ctx.rect(-w / 2, -h / 12, w, h / 6);
+      else if (f.kind === 'disc') ctx.arc(0, 0, Math.min(w, h) / 2, 0, Math.PI * 2);
+      else { ctx.moveTo(-w / 2, 0); ctx.quadraticCurveTo(0, -h, w / 2, 0); ctx.quadraticCurveTo(0, h, -w / 2, 0); }
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle = '#0009';
+    ctx.font = 'italic 12px Georgia, serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(work.signature, W - 12, H - 12);
+  }
+
+  const figs = [0, 1].map(i => document.getElementById('lot' + i));
+  lots.forEach((lot, i) => {
+    paint(figs[i].querySelector('canvas'), lot);
+    figs[i].querySelector('figcaption').innerHTML =
+      `<b>${names[i]}</b><br>${lot.artist}, <i>${lot.title}</i>, ${lot.date}<br>${lot.medium}. Signed lower right.<br>Estimate: on request.`;
+  });
+
+  // Condition report: everything a connoisseur script can ask.
+  const exams = [
+    ['typeof lot', x => typeof x],
+    ['Object.prototype.toString.call(lot)', x => Object.prototype.toString.call(x)],
+    ['Object.getPrototypeOf(lot) === Object.prototype', x => String(Object.getPrototypeOf(x) === Object.prototype)],
+    ['lot instanceof Object', x => String(x instanceof Object)],
+    ['Object.isFrozen(lot)', x => String(Object.isFrozen(x))],
+    ['Object.keys(lot)', x => Object.keys(x).join(', ')],
+    ['JSON.stringify(lot).length', x => String(JSON.stringify(x).length)],
+    ['lot.signature', x => JSON.stringify(x.signature)],
+    ['Array.isArray(lot.forms)', x => String(Array.isArray(x.forms))]
+  ];
+  const tbody = document.getElementById('exam');
+  const row = (label, a, b) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="eq">${a === b ? '≡ indistinguishable' : '≠'}</td>`;
+    tr.children[0].textContent = label; tr.children[1].textContent = a; tr.children[2].textContent = b;
+    tbody.appendChild(tr);
+  };
+  for (const [label, fn] of exams) row(label, fn(lots[0]), fn(lots[1]));
+
+  const px = figs.map(f => f.querySelector('canvas').getContext('2d').getImageData(0, 0, W, H).data);
+  let diff = 0;
+  for (let i = 0; i < px[0].length; i += 4) {
+    if (px[0][i] !== px[1][i] || px[0][i + 1] !== px[1][i + 1] || px[0][i + 2] !== px[1][i + 2] || px[0][i + 3] !== px[1][i + 3]) diff++;
+  }
+  row('pixels differing (getImageData)', '—', diff === 0 ? '0' : diff + ' (anti-fingerprinting noise: your browser cannot tell either)');
+  tbody.lastChild.children[1].textContent = String(W * H) + ' examined';
+  tbody.lastChild.children[3].textContent = '≡ indistinguishable';
+
+  console.log('Lot I', lots[0]);
+  console.log('Lot II', lots[1]);
+
+  // The only test that works: ask for a copy.
+  const reproduce = x => {
+    if (typeof structuredClone !== 'function') throw new Error('this browser has no reproduction department (structuredClone missing)');
+    return structuredClone(x);
+  };
+
+  const summary = document.getElementById('summary');
+  document.getElementById('repro').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    lots.forEach((lot, i) => {
+      const v = figs[i].querySelector('.verdict');
+      try {
+        const copy = reproduce(lot);
+        const c = document.createElement('canvas'); c.className = 'thumb';
+        paint(c, copy);
+        v.innerHTML = '<span class="ok">Reproduced without objection.<br>AUTHENTIC. Edition of ∞.</span>';
+        v.appendChild(c);
+      } catch (err) {
+        const s = document.createElement('span'); s.className = 'err mono';
+        s.textContent = `${err.name}: ${err.message}`;
+        v.appendChild(s);
+        v.insertAdjacentHTML('beforeend', '<span class="err"><span class="dot"></span>FORGERY. Refuses reproduction. Unique (1/1).</span>');
+      }
+    });
+    summary.hidden = false;
+    summary.innerHTML =
+      `<p>Every examination agreed. Only the copier could tell: the HTML structured-clone algorithm refuses exotic objects, and a Proxy is one.</p>
+       <p>So the authentic lot is the one that copies freely, and the forgery is the only object in this room that cannot be reproduced. In the age of mechanical reproduction, the aura goes to the fake.</p>
+       <p class="mono">While you were looking, the forger glanced at the original <span id="g">${glances}</span> times.</p>`;
+    document.getElementById('launder').hidden = false;
+  });
+
+  document.getElementById('hand').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    const hand = { ...forgery };          // copied by eye, property by property
+    const out = document.getElementById('handOut');
+    const fig = document.createElement('figure');
+    const c = document.createElement('canvas');
+    fig.appendChild(c);
+    let line;
+    try {
+      paint(c, reproduce(hand));
+      line = 'Reproduced without objection. AUTHENTIC. Provenance: forgery → hand copy.';
+    } catch (err) {
+      paint(c, hand);
+      line = `${err.name}: ${err.message}`;
+    }
+    out.appendChild(fig);
+    out.insertAdjacentHTML('beforeend',
+      `<p>${line}</p><p>Copied by hand (<code>{ ...forgery }</code>), the forgery becomes an ordinary object, and the copier passes it. The forger glanced at the original <span class="mono">${glances}</span> times in total.</p>`);
+    const g = document.getElementById('g'); if (g) g.textContent = glances;
+  });
+})();
+</script>
+</body>
+</html>
