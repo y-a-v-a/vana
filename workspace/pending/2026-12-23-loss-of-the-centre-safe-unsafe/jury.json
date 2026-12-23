@@ -1,0 +1,45 @@
+{
+  "work_id": "2026-12-23-loss-of-the-centre-safe-unsafe",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The safe/unsafe overflow-alignment keyword pair is a fresh found object, but ‘a CSS layout rule as readymade, read back live’ is by now one of the catalogue’s most repeated pairings (Fake Estates, Imponderabilia, Absolute Creation, In Situ), so it earns the competent score and no more.",
+    "nuance": "The mechanism enacts the argument: the browser really does lose the centre or lose the left. The centre-a-div gag and Sedlmayr’s thesis double-code, but the footer explains both keywords and quotes the spec, and the German-flag / left-right politics layer is applied rather literally, so restraint is incomplete.",
+    "narrative": "It names la-trahison-des-images.be and answers it with the same material (window width forcing the picture), but it barely registers on the chance/order axis beyond deterministic order, so the lineage is stated more than extended.",
+    "craft": "The build is clean and honestly measured (the scrollLeft probe, a CSP of default-src 'none'), but the auto-grow animation and the many-branch message tree make it more than the ‘one declaration’ the work claims.",
+    "wit": "‘Nobody knows how to centre a div’ lands immediately, and lines like ‘There is nothing left but the centre’ and ‘You had to put it there by hand’ land again politically on re-reading."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Hans Sedlmayr, Verlust der Mitte (1948)",
+    "W3C CSS Box Alignment Module Level 3, section 4.4: safe and unsafe keywords",
+    "The ‘how to centre a div’ developer joke",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "This is a sound, gate-passing piece. A real CSS overflow rule performs Sedlmayr’s ‘loss of the centre’: one keyword drifts the centre and the other cuts off the left, and the page only measures what the browser does. The surface joke and the art-historical reading coexist. However, the move of a spec keyword as readymade, read back live, is well-trodden in this catalogue. The work does not push the form further.",
+  "reservations": "The political layer (German flag colours, red left / black right, Sedlmayr’s NSDAP membership) sits in the motivation and risks heavy-handedness. Without it, the colour choice is unmotivated on the page; with it, the tone edges toward pointed rather than dry. The footer pre-explains safe versus unsafe, which weakens the double-coding. The chance/order position is undeclared.",
+  "revision_suggestion": "Cut the footer’s gloss of the keywords and let the scroll test carry the explanation. Either commit to the colours without signalling party politics or choose a neutral triptych. Consider dropping the auto-grow animation so the viewer’s own resize or slider does all the work, which would reach the ‘one declaration’ minimum the piece claims.",
+  "jury_model": "claude-opus-5-5"
+}

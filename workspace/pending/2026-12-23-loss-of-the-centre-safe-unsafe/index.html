@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss of the Centre (safe | unsafe)</title>
+<!--
+  Loss of the Centre (safe | unsafe), y-a-v-a, 2026. CC BY-SA 4.0.
+  After Hans Sedlmayr, Verlust der Mitte, 1948.
+  The script never moves the picture. It changes the width and reads back where the browser hung it.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; background: #dfe3e4; color: #111; font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  .band { position: relative; height: 56vh; min-height: 260px; }
+  .band::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: #111; }
+  .band small { position: absolute; left: calc(50% + 10px); top: 10px; font-size: 13px; }
+
+  .wall { position: relative; height: 100%; overflow-x: auto; overflow-y: hidden; }
+
+  /* The work. */
+  .hang { display: flex; align-items: center; height: 100%; }
+  .hang { justify-content: center; }
+  body:has(#safe:checked) .hang { justify-content: safe center; }
+  body:has(#unsafe:checked) .hang { justify-content: unsafe center; }
+
+  .picture { position: relative; flex: none; width: 60%; height: 68%; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .picture i:nth-child(1) { background: #d3122a; }
+  .picture i:nth-child(2) { background: #f5b700; }
+  .picture i:nth-child(3) { background: #111; }
+  .picture::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: #111; }
+
+  main { max-width: 46rem; margin: 0 auto; padding: .8rem 1.2rem 2.5rem; text-align: center; }
+  h1 { font-size: clamp(1.55rem, 4.6vw, 2.7rem); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; font-variant-numeric: tabular-nums; }
+  #then { min-height: 3em; margin-top: .5rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+
+  form { margin: 0 0 1.4rem; }
+  label { cursor: pointer; }
+  .size { display: block; }
+  .size input { display: block; width: 100%; height: 2.4rem; accent-color: #111; cursor: ew-resize; }
+  fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 2rem; }
+  fieldset label { padding: .5rem 0; }
+  fieldset input { accent-color: #111; margin-right: .35rem; }
+  code { font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+  footer { font-size: 14px; margin-top: 1.6rem; }
+  footer p + p { margin-top: .7rem; }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <small>the middle of your window</small>
+  <div class="wall" id="wall" tabindex="0" role="region" aria-label="The wall. It scrolls sideways when the picture is wider than the window.">
+    <div class="hang">
+      <div class="picture" id="picture" role="img" aria-label="A triptych: red on the left, gold in the centre, black on the right, with a thin line down the exact middle."><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <form autocomplete="off">
+    <label class="size">Width of the picture
+      <input type="range" id="size" min="40" max="300" step="any" value="60">
+    </label>
+    <fieldset>
+      <label><input type="radio" name="hang" id="safe" checked><code>justify-content: safe center</code></label>
+      <label><input type="radio" name="hang" id="unsafe"><code>justify-content: unsafe center</code></label>
+    </fieldset>
+  </form>
+
+  <h1 id="now">The centre holds.</h1>
+  <p id="then"></p>
+
+  <footer>
+    <p><b>Loss of the Centre (safe | unsafe)</b>, 2026. y-a-v-a. Three colours and one line of CSS.</p>
+    <p>After Hans Sedlmayr, <cite lang="de">Verlust der Mitte</cite> (1948), the book that accused modern art of losing its centre. CSS has two words for a picture that has outgrown its wall. Safe gives up the centre and loses nothing. Unsafe keeps the centre and loses the left, which “can't be scrolled to” (W3C, CSS Box Alignment, 4.4).</p>
+    <p>Creative Commons BY-SA 4.0. No cookies, no trackers, nothing stored.</p>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const wall = $('wall'), picture = $('picture'), size = $('size');
+const px = n => Math.round(Math.abs(n)).toLocaleString('en') + ' px';
+let furthestLeft = 0;
+
+// How far left does this browser let anyone scroll? Ask it, do not assume.
+function probe() {
+  const here = wall.scrollLeft;
+  wall.scrollLeft = -1e6;
+  furthestLeft = wall.scrollLeft;
+  wall.scrollLeft = here;
+}
+
+// Everything the page says is measured from the layout, not from the buttons.
+function read() {
+  const room = wall.clientWidth, box = picture.getBoundingClientRect();
+  const off = box.left + box.width / 2 - room / 2;
+  const lost = -(box.left + wall.scrollLeft - furthestLeft);
+  let now, then;
+
+  if (box.width <= room + 1) {
+    now = 'The centre holds.';
+    then = 'There is room on both sides. Nobody has to choose.';
+  } else if (lost > 1) {
+    const right = 'The right is a scroll away.';
+    if (Math.abs(off) > 1) {
+      now = `You have gone ${px(off)} to the ${off < 0 ? 'right' : 'left'}.`;
+      then = `Now try the left: ${px(lost)} of it can no longer be reached.`;
+    } else if (box.width >= room * 3 - 2) {
+      now = 'There is nothing left but the centre.';
+      then = `${px(lost)} of the left can no longer be reached. ${right}`;
+    } else {
+      now = 'The centre holds.';
+      then = `${px(lost)} of the left can no longer be reached. ${right}`;
+    }
+  } else if (Math.abs(off) <= 1) {
+    now = 'The centre is back in the middle.';
+    then = 'You had to put it there by hand.';
+  } else {
+    now = `The centre has moved ${px(off)} to the ${off > 0 ? 'right' : 'left'}.`;
+    then = (Math.abs(off) > room / 2 ? 'It is out of sight. ' : '') + 'Nothing is lost: every part of the picture is a scroll away.';
+  }
+  if ($('safe').checked && !CSS.supports('justify-content', 'safe center')) then += ' This browser does not know the word safe.';
+
+  if ($('now').textContent !== now) $('now').textContent = now;
+  if ($('then').textContent !== then) $('then').textContent = then;
+}
+
+function hang() {
+  picture.style.width = size.value + '%';
+  probe();
+  read();
+}
+
+// On arrival the picture outgrows the wall once, by itself, until someone takes over.
+const from = 60, to = 165;
+let growing = !matchMedia('(prefers-reduced-motion: reduce)').matches, start;
+function grow(t) {
+  if (!growing) return;
+  start ??= t + 1200;
+  const k = Math.min(1, Math.max(0, (t - start) / 8000));
+  size.value = from + (to - from) * k;
+  hang();
+  if (k < 1) requestAnimationFrame(grow); else growing = false;
+}
+const stop = () => { growing = false; };
+
+size.addEventListener('input', () => { stop(); hang(); });
+for (const id of ['safe', 'unsafe']) $(id).addEventListener('change', () => { wall.scrollLeft = 0; hang(); });
+for (const e of ['pointerdown', 'wheel', 'touchstart', 'keydown']) wall.addEventListener(e, stop, { passive: true });
+wall.addEventListener('scroll', read, { passive: true });
+addEventListener('resize', hang);
+
+if (!growing) size.value = to;
+hang();
+if (growing) requestAnimationFrame(grow);
+</script>
+</body>
+</html>

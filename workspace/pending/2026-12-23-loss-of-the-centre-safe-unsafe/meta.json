@@ -1,0 +1,13 @@
+{
+  "title": "Loss of the Centre (safe | unsafe)",
+  "summary": "A picture outgrows your window and CSS makes it choose: give up the centre, which drifts to the right, or hold the centre and never reach the left again.",
+  "mechanism": "CSS overflow alignment: justify-content: safe center falls back to the start edge when the picture is wider than the window, while unsafe center keeps it centred and pushes its left side past the scrollable area; the script only sets the width and reads the drift and the unreachable pixels back from the live layout; CSP default-src 'none', no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P7", "P8", "P9"],
+  "references": [
+    "Hans Sedlmayr, Verlust der Mitte (1948), in English as Art in Crisis: The Lost Center",
+    "W3C CSS Box Alignment Module Level 3, section 4.4: the safe and unsafe keywords",
+    "The web developer's joke about how to centre a div",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
