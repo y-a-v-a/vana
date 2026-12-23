@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-23-the-harz-with-a-map-of-london-usemap",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The usemap attribute and Debord's dérive are both new to the catalogue, but the move itself has been seen several times: a browser attribute that rebinds a picture to the wrong names, as in An Oak Tree (Accessible Name), Cartel and la-trahison-des-images.be. That is a fresh found-object in a familiar pairing.",
+    "nuance": "Concept and execution are one object: the browser's own hit test resolves each click against #london without checking the picture, which is exactly what Debord's friend did. But the footer spells out the joke ('In HTML, any picture can use any map. The browser does not check'), and the AI-model reading is asserted only in the motivation, not on the page, so this lands as a single strong reading rather than a double-coded one.",
+    "narrative": "It names la-trahison-des-images.be as the prior work and extends the Magritte picture/name argument to a whole city of names, and it brings Debord into the lineage for the first time. Its claim to the chance↔order axis rests only on randomised goals, which is thin, so the lineage is stated more than enacted.",
+    "craft": "It is clean and accessible: careful hand-drawn polygons for 43 London places at scale, a working #harz control map, scaling on resize, and no network calls. It carries more than the thought strictly needs, though: an SVG route with arrowheads, hover ghost plates, compass and distance prose, and a nine-step history.",
+    "wit": "The surface gag works with no context, since a cloud reads King's Cross and the oak reads Baker Street. It lands again on re-reading, because Genelli's couple on their log are standing on Lambeth Bridge over the Thames and the man is pointing the way."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Guy Debord, Introduction to a Critique of Urban Geography (1955)",
+    "Situationist dérive / psychogeography",
+    "Janus Genelli, Harzlandschaft (1802)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, image maps (usemap, map, area)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A precise literalisation of Debord's anecdote: the browser follows the wrong map because HTML never checks which map belongs to which picture, so mechanism and concept coincide. The London placement over the painting is witty and carefully made. Against that, the page explains its own joke, the chance/order axis is barely present, and the found-object belongs to a now crowded family of 'one HTML attribute renames the picture' works.",
+  "reservations": "The footer states the conceit outright, which undercuts P7. The route-drawing and direction-prose layer makes the piece larger than the minimal gesture. The AI-hallucination reading exists only in the motivation, not on the page.",
+  "revision_suggestion": "Cut the explanatory footer sentence and let the London street plates carry the joke. Consider dropping the SVG route and history to bring the build closer to P3. If the AI reading matters, enact it on the page (for example, confident directions that never admit the mismatch) rather than asserting it in the rationale.",
+  "jury_model": "claude-opus-5-5"
+}

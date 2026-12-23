@@ -1,0 +1,15 @@
+{
+  "title": "The Harz, with a Map of London (usemap)",
+  "summary": "A painting of the Harz mountains uses an image map of London, so you find your way through the forest by following correct directions to Trafalgar Square.",
+  "mechanism": "The HTML usemap attribute ties an <img> to any <map> without checking that they belong together: the browser's own hit test names each spot in an 1802 Harz landscape after the real London place at those coordinates, and one switch swaps #london for #harz; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Guy Debord, Introduction to a Critique of Urban Geography (Les Lèvres nues no. 6, 1955)",
+    "The Situationist dérive / psychogeography",
+    "Janus Genelli, Harzlandschaft (1802), Alte Nationalgalerie, Berlin",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, image maps: the usemap attribute, map and area elements",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
