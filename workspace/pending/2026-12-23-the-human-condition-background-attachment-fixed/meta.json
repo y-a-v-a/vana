@@ -1,0 +1,15 @@
+{
+  "title": "The Human Condition (background-attachment: fixed)",
+  "summary": "A painting on an easel shows exactly the view it hides, wherever you drag it, except for the man standing there; tilt it by one degree and it is only a picture.",
+  "mechanism": "CSS background-attachment: fixed: the page and the painting share one background rule, so the canvas always shows the part of the view it covers, while rotate(1deg) makes the browser treat fixed as scroll and the match is lost; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "René Magritte, La Condition humaine (1933)",
+    "John Constable, Wivenhoe Park, Essex (1816), National Gallery of Art, Washington",
+    "The painting as a window (Leon Battista Alberti, Della Pittura, 1435)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Backgrounds and Borders, background-attachment; W3C CSS Transforms, fixed backgrounds on transformed elements",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

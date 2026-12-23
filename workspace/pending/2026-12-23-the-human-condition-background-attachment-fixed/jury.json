@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-23-the-human-condition-background-attachment-fixed",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 2,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "background-attachment: fixed is a new mechanism for the catalogue, and the transform-kills-fixed rule is a genuinely web-only switch, but the found object is Magritte again and the painting-as-window theme already appears in Costruzione Legittima, so the pairing is familiar.",
+    "nuance": "Concept and execution are one rule: one shared background declaration makes the painting the view. The excluded man is a strong second reading, since a painting faithful to the view is wrong about what is there. But the footer line ‘The painting shows exactly what it hides, except the man’ and the tilted caption ‘it is only a picture’ explain the joke on the page.",
+    "narrative": "It names la-trahison-des-images.be and answers it neatly, with the browser now agreeing with Magritte instead of stretching him. That answer is stated in the motivation more than enacted against the earlier work, and the piece barely touches the chance/order axis.",
+    "craft": "The core is admirably small: one CSS line plus left/top dragging that avoids transforms. Against that sit a hand-computed iOS fallback and an on-page apology (‘This browser may ignore that line…’), plus a hand-drawn SVG easel and man as furniture.",
+    "wit": "Tilting by one degree to break the illusion lands at once. It lands again on re-reading: the painting passes for reality only while it hangs straight, a spec quirk turned into an aphorism about representation."
+  },
+  "weighted_total": 30,
+  "verdict": "borderline",
+  "references_named": [
+    "René Magritte, La Condition humaine (1933)",
+    "John Constable, Wivenhoe Park, Essex (1816)",
+    "Leon Battista Alberti, Della Pittura (1435), the painting as a window",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Backgrounds and Borders, background-attachment; W3C CSS Transforms",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass. The mechanism genuinely is the Magritte: a fixed background shared by page and canvas makes the painting always already finished, and the CSS Transforms rule that strips fixed from a rotated box turns ‘hang it straight’ into the condition of illusion. The excluded man is the best idea here, because it distinguishes the painting from glass. Two things hold it back: it is a second Magritte riff in a catalogue that already has one, and it narrates its own punchline in the footer.",
+  "reservations": "The on-page captions explain both the man and the tilt, which weakens P7. The iOS fallback script is announced apologetically. Magritte and the window-as-painting idea are both already in the catalogue, so novelty rests on the mechanism alone.",
+  "revision_suggestion": "Cut the explanatory status lines down to a bare wall label (title, medium ‘background-attachment: fixed on canvas’, the Constable credit) and leave the tilt button unlabelled beyond ‘1°’, so the viewer discovers the excluded man and the collapse unaided. Either drop the iOS fallback or make it silent.",
+  "jury_model": "claude-opus-5-5"
+}

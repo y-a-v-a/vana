@@ -2174,5 +2174,13 @@
     "source": "The empty frames of the Isabella Stewart Gardner Museum, Boston (theft of 18 March 1990); Isabella Stewart Gardner's will; Rembrandt van Rijn, Christ in the Storm on the Sea of Galilee (1633); Rembrandt van Rijn, A Lady and Gentleman in Black (1633); Rembrandt van Rijn, Self-Portrait, Age 23 (1629); Johannes Vermeer, The Concert (c. 1664); Govaert Flinck, Landscape with an Obelisk (1638); Sophie Calle, Last Seen... (1991); W3C CSS, visibility and display; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS visibility: hidden stops painting a picture but keeps its box, while display: none removes the box; the frames have no size of their own, so they stay open or collapse with the hidden picture, and a small script reads the occupied wall space back from the live layout; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-the-human-condition-background-attachment-fixed",
+    "title": "The Human Condition (background-attachment: fixed)",
+    "year": 2026,
+    "source": "René Magritte, La Condition humaine (1933); John Constable, Wivenhoe Park, Essex (1816), National Gallery of Art, Washington; The painting as a window (Leon Battista Alberti, Della Pittura, 1435); Marcel Duchamp / the readymade; W3C CSS Backgrounds and Borders, background-attachment; W3C CSS Transforms, fixed backgrounds on transformed elements; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS background-attachment: fixed: the page and the painting share one background rule, so the canvas always shows the part of the view it covers, while rotate(1deg) makes the browser treat fixed as scroll and the match is lost; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
