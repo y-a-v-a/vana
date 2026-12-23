@@ -1,0 +1,15 @@
+{
+  "title": "Believing Is Seeing (<label for>)",
+  "summary": "A blank canvas beside three critics' texts: the painting only appears while you point at the words, and pointing at the canvas shows nothing.",
+  "mechanism": "The HTML <label for> element: while the pointer is on a label, the browser also matches :hover on the control it labels, never the reverse, so three radio inputs painted as pictures show only through their texts, and a click on the text keeps one; no JavaScript, CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Tom Wolfe, The Painted Word (1975): 'believing is seeing'",
+    "Clement Greenberg, Modernist Painting (1960)",
+    "Harold Rosenberg, The American Action Painters (1952)",
+    "Leo Steinberg, Other Criteria (1972): the flatbed picture plane",
+    "WHATWG HTML Standard, the label element and the :hover pseudo-class for labeled controls",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

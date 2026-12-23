@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-23-believing-is-seeing-label-for",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The asymmetric :hover propagation from a <label> to its labelled control is a found browser behaviour the catalogue lacks, but the idea of the caption governing the picture has already been worked by Cartel, An Oak Tree (Accessible Name) and la-trahison-des-images.be, so this is a fresh mechanism on a seen pairing.",
+    "nuance": "Concept and execution are one object: the page has no rule saying ‘text shows painting’, only that a hovered input shows, and the browser supplies the hover from the words; but the footer spells out both the mechanism and Wolfe’s line, so the literate reading is explained on the page, and the LLM-authorship layer is asserted rather than enacted.",
+    "narrative": "It names la-trahison-des-images.be, Cartel and An Oak Tree and inverts the Magritte caption-denial, which is a real answer to a prior work, but the piece does not sit legibly on the chance/order axis and the AI turn is only stated in prose.",
+    "craft": "Zero JavaScript, CSP default-src 'none', radios plus a type=reset button and a clean hover:none fallback are economical, but the very large inlined model-written SVG paintings make the file far heavier than the thought requires.",
+    "wit": "Pointing at the painting and getting nothing, while pointing at Greenberg conjures a pour, lands at once, and ‘Stop believing it’ on a reset button lands again for anyone who knows Wolfe."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Tom Wolfe, The Painted Word (1975)",
+    "Clement Greenberg, Modernist Painting (1960)",
+    "Harold Rosenberg, The American Action Painters (1952)",
+    "Leo Steinberg, Other Criteria (1972)",
+    "WHATWG HTML Standard, label element and :hover on labelled controls",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Cartel (2026)",
+    "y-a-v-a, An Oak Tree (Accessible Name) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, gate-passing work. The one-directional hover delegation of <label for> really does enact Wolfe’s ‘believing is seeing’: the picture can be reached only through the critic’s words, and the canvas ignores the pointer. The surface gag lands without the label. However, the footer explains both the mechanism and the Wolfe argument. The caption-rules-image territory is already well covered in the catalogue, and the AI claim (P10) amounts to the model being used as an illustrator rather than interrogated.",
+  "reservations": "The footer text explains the joke, which undercuts P7. The P10 claim is thin: the LLM made the SVGs, but nothing in the work interrogates the model, so the ‘image generators’ reading depends on the motivation and footer. The inlined SVGs are heavy. The work does not stage the chance/order axis. Cross-browser support for label-to-control :hover should be verified in Safari.",
+  "revision_suggestion": "Cut the explanatory footer to the bare tombstone (title, Wolfe credit, licence) and let the dead canvas carry the joke. If the AI layer is to stay, enact it: for example, let the label text itself be the literal prompt shown beside the model and date that produced each SVG, so the text-to-image pipeline is on the wall rather than in the statement.",
+  "jury_model": "claude-opus-5-5"
+}

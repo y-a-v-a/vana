@@ -2190,5 +2190,13 @@
     "source": "Gertrude Stein, Sacred Emily (1913), published in Geography and Plays (1922); Gertrude Stein, on the rose being red 'for the first time in English poetry for a hundred years' (Four in America, 1947, introduction by Thornton Wilder); Marcel Duchamp / the readymade; ECMA-262, the == operator (left associativity and IsLooselyEqual type coercion); y-a-v-a, But is it art? (2025)",
     "mechanism": "The == operator reads from the left and keeps only each answer: the visible sentence is built into \"rose\" == \"rose\" == \"rose\" == \"rose\" and evaluated live at every length, colouring each rose red while the result is true; visitors change the length or the word (1 holds forever, 0 alternates); CSP default-src 'none', no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-believing-is-seeing-label-for",
+    "title": "Believing Is Seeing (<label for>)",
+    "year": 2026,
+    "source": "Tom Wolfe, The Painted Word (1975): 'believing is seeing'; Clement Greenberg, Modernist Painting (1960); Harold Rosenberg, The American Action Painters (1952); Leo Steinberg, Other Criteria (1972): the flatbed picture plane; WHATWG HTML Standard, the label element and the :hover pseudo-class for labeled controls; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "The HTML <label for> element: while the pointer is on a label, the browser also matches :hover on the control it labels, never the reverse, so three radio inputs painted as pictures show only through their texts, and a click on the text keeps one; no JavaScript, CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
