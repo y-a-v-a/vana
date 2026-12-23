@@ -1,0 +1,19 @@
+{
+  "title": "Why Have There Been No Great Women Artists? (<fieldset disabled>)",
+  "summary": "Press a painter to call them great: only the one in the legend works, because the frame around the other five is disabled and the painters are not.",
+  "mechanism": "HTML <fieldset disabled> switches off every button inside it without changing the buttons, except those in its first <legend>; visitors can move a painter into the legend or take the disabled attribute off the frame, and the browser alone decides which clicks arrive; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Linda Nochlin, Why Have There Been No Great Women Artists? (ARTnews, 1971)",
+    "Catharina van Hemessen, Self-Portrait (1548), Kunstmuseum Basel",
+    "Sofonisba Anguissola, Self-Portrait at the Easel (c. 1556), Łańcut Castle",
+    "Judith Leyster, Self-Portrait (c. 1630), National Gallery of Art, Washington",
+    "Artemisia Gentileschi, Self-Portrait as the Allegory of Painting (c. 1638-39), Royal Collection",
+    "Élisabeth Vigée Le Brun, Self-Portrait (1790), Uffizi, Florence",
+    "Vincent van Gogh, Self-Portrait as a Painter (1887-88), Van Gogh Museum, Amsterdam",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, the fieldset element: the disabled attribute and the first legend exception",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

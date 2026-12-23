@@ -1,0 +1,9 @@
+In HTML, a `<fieldset>` is a frame around a group of buttons. Put the word `disabled` on the frame and every button inside it stops working, although no button has been changed. The HTML Standard makes one exception: buttons inside the fieldset's first `<legend>` keep working. Here the buttons are six self-portraits of painters at their easels. You are asked to press a painter to call them great. Van Gogh works. Van Hemessen, Anguissola, Leyster, Gentileschi and Vigée Le Brun do not, because he is in the legend and they are in the field.
+
+The work answers Linda Nochlin's essay "Why Have There Been No Great Women Artists?" (ARTnews, 1971). Nochlin said the fault lay in the institutions and not in the women, and distrusted the legend of the Great Artist that kept the question alive. The browser holds the same position. Ask any of the five buttons whether it is disabled and it answers `false`. Only the frame says `true`. (P2, P6)
+
+The page gives you two ways out. You can put a woman in the legend: she works at once, Van Gogh goes grey, and the other four are no better off. Or you can take one word off the frame, and all six work. The first is how museums usually correct themselves. The second is what Nochlin asked for.
+
+The mechanism is the argument (P1). The script never checks who may be pressed; each painter has the same click handler, and the browser decides whether it runs. The grey comes from the `:disabled` selector, which matches the five without anything being set on them. The gold frame is the fieldset's own `groove` border, made thicker, and the legend breaks through it because that is where browsers put a legend. As a print it would be six pictures and an accusation. Here you press a painter and nothing happens. (P3, P7)
+
+It follows *But is it art?* (2025), which said YES to everything. This one says yes to whoever is in the legend.

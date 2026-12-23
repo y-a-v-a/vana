@@ -1,0 +1,52 @@
+{
+  "work_id": "2026-12-23-why-have-there-been-no-great-women-artists-fieldset-disabled",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The fieldset-disabled first-legend exception is a fresh mechanism the catalogue lacks. But treating an HTML form-control rule as the art world's gatekeeper is already well worn here: Turner Prize (type=radio), Believing Is Seeing (<label for>), Manufactures of Metal and Balance des Peintres all do it. The pairing is familiar even though the specific spec clause is new.",
+    "nuance": "Concept and execution are one object. `button.disabled === false` while the frame is `true` is exactly Nochlin's institutions-not-individuals argument, and the <legend> / 'legend of the Great Artist' pun is genuinely double-coded. The live #out readout undercuts this by spelling out the argument on the page ('None of the painters is disabled. The frame around them is, and the browser makes an exception…'). That turns the literate reading into wall text.",
+    "narrative": "Nochlin is answered through the mechanism. The only y-a-v-a lineage offered is a stated link to But is it art? ('said YES to everything'). The work does not name its closest relative, Turner Prize (type=radio), and has no legible position on the chance/order axis.",
+    "craft": "The build is small and clean: one click handler with no permission check, :disabled styling the browser decides, and a native groove border thickened into the gold frame. The six inline WebP self-portraits are heavy but required under the CSP. The words[] array and the explanatory report() prose are more than the thought needs.",
+    "wit": "Pressing a woman and getting nothing while Van Gogh, the archetypal unrecognised genius, alone earns 'Great' lands on the surface. On re-reading the moves land again: swapping a woman into the legend greys Van Gogh, and 'the frame lost one word'. The over-explaining readout slightly dulls the second hit."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Linda Nochlin, Why Have There Been No Great Women Artists? (ARTnews, 1971)",
+    "Catharina van Hemessen, Self-Portrait (1548)",
+    "Sofonisba Anguissola, Self-Portrait at the Easel (c. 1556)",
+    "Judith Leyster, Self-Portrait (c. 1630)",
+    "Artemisia Gentileschi, Self-Portrait as the Allegory of Painting (c. 1638-39)",
+    "Élisabeth Vigée Le Brun, Self-Portrait (1790)",
+    "Vincent van Gogh, Self-Portrait as a Painter (1887-88)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, fieldset disabled and the first legend exception",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The fieldset-disabled rule enacts Nochlin's thesis exactly: the frame, not the painters, carries the disability, and only whoever sits in the <legend> may be called great. All gates pass: it is web-native, the mechanism is the argument, it is CC BY-SA with no tracking, and the attribution is complete. It is a competent, well-aimed entry in a catalogue already crowded with 'spec clause as institutional rule' works. Its own readout explains the joke it should let the viewer find.",
+  "reservations": "The live #out paragraph is on-page wall text that states the argument (P7). The work sits very close to Turner Prize (type=radio), which also uses form-control grouping rules to decide who may win, and does not acknowledge it. There is no legible chance/order position.",
+  "revision_suggestion": "Cut the explanatory readout down to bare attested facts: for example `button.disabled: false` beside each painter and `fieldset.disabled: true` on the frame, with no prose. The viewer then infers Nochlin's point from the browser's own answers. Name Turner Prize (type=radio) as the prior work this one answers, and state what the legend exception adds that the radio group could not.",
+  "jury_model": "claude-opus-5-5"
+}
