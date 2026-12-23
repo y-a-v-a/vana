@@ -1,0 +1,13 @@
+{
+  "title": "Shedboatshed (append)",
+  "summary": "A shed becomes a boat and then a shed in a museum, using the same 23 page elements, while the code only ever adds planks and never removes one.",
+  "mechanism": "DOM append(): an element can have only one parent, so adding a plank to the boat makes the browser take it out of the shed, and each parent's CSS decides where its planks go; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Simon Starling, Shedboatshed (Mobile Architecture No 2) (2005)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG DOM Standard, append() and the single parent of a node",
+    "y-a-v-a, The Original (2026)"
+  ],
+  "license": "CC BY 4.0"
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Shedboatshed (append)</title>
+<!-- y-a-v-a, 2026. CC BY 4.0. After Simon Starling, Shedboatshed (Mobile Architecture No 2), 2005. -->
+<style>
+  :root { --u: calc(100vw / 1420); --ink: #1d2322; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #f4f3ee; color: var(--ink);
+         font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+         display: flex; flex-direction: column; overflow-x: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  main { display: grid; grid-template-columns: 400fr 620fr 400fr; }
+  section { display: flex; flex-direction: column; min-width: 0; }
+
+  .stage { position: relative; height: max(calc(400 * var(--u)), 52vh); }
+  #west .stage, #mid .stage { background: linear-gradient(#cfdcde, #e6ebe6); }
+  #east .stage { background: #fff; box-shadow: inset 1px 0 #d5d5d0; }
+  .floor { position: absolute; inset: auto 0 0; height: calc(38 * var(--u)); }
+  #west .floor { background: #7e8f5c; }
+  #east .floor { background: #c9c8c3; }
+  .water { position: absolute; inset: auto 0 0; height: calc(92 * var(--u)); z-index: 9;
+           background: #41707ad9; border-top: 2px solid #a9c6c8; pointer-events: none; }
+
+  .word { margin: .08em 0 0; font-size: calc(158 * var(--u)); line-height: 1; font-weight: 700;
+          letter-spacing: -.055em; text-align: center; transition: opacity .5s; }
+  section p { margin: .4em 1em 0; text-align: center; }
+
+  /* A place is only a parent. It holds planks and tells them where to be. */
+  .shed, .boat { position: absolute; left: 50%; bottom: calc(14 * var(--u)); width: 0; height: calc(340 * var(--u)); }
+
+  /* A plank knows how long and how thick it is. It does not know where it is. */
+  .plank { position: absolute; padding: 0; border: 0; border-radius: 1px; cursor: pointer;
+    width: calc(var(--l) * var(--u)); height: calc(var(--t, 20) * var(--u));
+    left: calc((var(--x) - var(--l) / 2) * var(--u)); top: calc((var(--y) - var(--t, 20) / 2) * var(--u));
+    rotate: var(--a, 0deg); z-index: var(--z, 1);
+    background: var(--grain) var(--gx, 0) var(--gy, 0) var(--c, #b58a5c);
+    background-blend-mode: multiply;
+    box-shadow: inset 0 0 0 .5px #0006, inset 0 -1.5px 1px #0004, inset 0 1px #fff3; }
+  .plank:hover { filter: brightness(1.18); }
+  .plank:focus-visible { outline: 3px solid #e0431b; outline-offset: 2px; z-index: 10; }
+
+  .p1,.p2 { --l:170 } .p3,.p4 { --l:184 } .p5,.p6 { --l:198 }
+  .p7,.p8 { --l:212 } .p9,.p10 { --l:226 } .p11,.p12 { --l:240 }
+  .p13 { --l:262; --t:12; --c:#7d6248 }
+  .p14,.p15 { --l:190; --c:#8b4a37 }
+  .p16,.p17,.p18,.p19 { --l:150; --c:#5f9183 }
+  .p20,.p21 { --l:76; --t:12; --c:#d9c49a } .p22 { --l:96; --t:12; --c:#d9c49a }
+  .p23 { --l:150; --t:7; --c:#e8cf94 }
+  .p23::after { content: ""; position: absolute; right: 0; top: 50%; translate: 0 -50%;
+    width: 30%; height: calc(24 * var(--u)); border-radius: 30% 12% 12% 30%; background: #e8cf94; box-shadow: inset 0 0 0 .5px #0006; }
+
+  .shed > .p1  { --x:-110; --y:225; --a:90deg }   .shed > .p2  { --x:110; --y:225; --a:90deg }
+  .shed > .p3  { --x:-90;  --y:218; --a:90deg }   .shed > .p4  { --x:90;  --y:218; --a:90deg }
+  .shed > .p5  { --x:-70;  --y:211; --a:90deg }   .shed > .p6  { --x:70;  --y:211; --a:90deg }
+  .shed > .p7  { --x:-50;  --y:204; --a:90deg }   .shed > .p8  { --x:50;  --y:204; --a:90deg }
+  .shed > .p9  { --x:-30;  --y:197; --a:90deg }   .shed > .p10 { --x:30;  --y:197; --a:90deg }
+  .shed > .p11 { --x:-10;  --y:190; --a:90deg }   .shed > .p12 { --x:10;  --y:190; --a:90deg }
+  .shed > .p13 { --x:0;    --y:315 }
+  .shed > .p14 { --x:-74;  --y:115; --a:-35deg; --z:2 }   .shed > .p15 { --x:74; --y:115; --a:35deg; --z:2 }
+  .shed > .p16 { --x:-30;  --y:233; --a:90deg; --z:2 }    .shed > .p17 { --x:-10; --y:233; --a:90deg; --z:2 }
+  .shed > .p18 { --x:10;   --y:233; --a:90deg; --z:2 }    .shed > .p19 { --x:30;  --y:233; --a:90deg; --z:2 }
+  .shed > .p20 { --x:0;    --y:184; --z:4 }               .shed > .p21 { --x:0;   --y:282; --z:4 }
+  .shed > .p22 { --x:0;    --y:233; --a:-53deg; --z:3 }
+  .shed > .p23 { --x:84;   --y:226; --a:-90deg; --z:4 }
+
+  .boat > .p11 { --x:-120; --y:200 }   .boat > .p12 { --x:120; --y:200 }
+  .boat > .p9  { --x:-113; --y:220 }   .boat > .p10 { --x:113; --y:220 }
+  .boat > .p7  { --x:-106; --y:240 }   .boat > .p8  { --x:106; --y:240 }
+  .boat > .p5  { --x:-99;  --y:260 }   .boat > .p6  { --x:99;  --y:260 }
+  .boat > .p3  { --x:-92;  --y:280 }   .boat > .p4  { --x:92;  --y:280 }
+  .boat > .p1  { --x:-85;  --y:300 }   .boat > .p2  { --x:85;  --y:300 }
+  .boat > .p13 { --x:0;    --y:315 }
+  .boat > .p14 { --x:-219; --y:230; --a:55deg; --z:2 }    .boat > .p15 { --x:219; --y:230; --a:-55deg; --z:2 }
+  .boat > .p16 { --x:-88;  --y:180 }                      .boat > .p17 { --x:-82; --y:160 }
+  .boat > .p18 { --x:72;   --y:180 }                      .boat > .p19 { --x:66;  --y:160 }
+  .boat > .p20 { --x:-84;  --y:144 }                      .boat > .p21 { --x:64;  --y:144 }
+  .boat > .p22 { --x:-80;  --y:132 }
+  .boat > .p23 { --x:176;  --y:206; --a:118deg; --z:4 }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .boat:has(> :nth-child(23)) { animation: bob 3s ease-in-out infinite alternate; }
+    @keyframes bob { to { translate: 0 calc(7 * var(--u)); } }
+  }
+
+  footer { padding: 1.6rem max(1.2rem, 3vw) 1.4rem; margin-top: auto; display: grid;
+           grid-template-columns: 1.1fr 1fr auto; gap: 1rem 3rem; align-items: start; font-size: .92rem; }
+  footer p { margin: 0; max-width: 58ch; }
+  footer button { font: inherit; padding: .5em 1em; border: 1.5px solid var(--ink); background: none; color: inherit; cursor: pointer; white-space: nowrap; }
+  footer button:hover, footer button:focus-visible { background: var(--ink); color: #f4f3ee; outline: none; }
+  output { font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 760px) {
+    :root { --u: calc(100vw / 640); }
+    main { grid-template-columns: 1fr; }
+    .stage { height: calc(345 * var(--u)); }
+    .word { font-size: calc(96 * var(--u)); }
+    section p { margin: 0 1em .7em; }
+    footer { grid-template-columns: 1fr; }
+    footer button { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+<h1 class="sr">Shedboatshed (append)</h1>
+<main>
+  <section id="west">
+    <div class="stage"><div class="floor"></div>
+      <div class="shed"><button class="plank p1"></button><button class="plank p2"></button><button class="plank p3"></button><button class="plank p4"></button><button class="plank p5"></button><button class="plank p6"></button><button class="plank p7"></button><button class="plank p8"></button><button class="plank p9"></button><button class="plank p10"></button><button class="plank p11"></button><button class="plank p12"></button><button class="plank p13"></button><button class="plank p14"></button><button class="plank p15"></button><button class="plank p16"></button><button class="plank p17"></button><button class="plank p18"></button><button class="plank p19"></button><button class="plank p20"></button><button class="plank p21"></button><button class="plank p22"></button><button class="plank p23"></button></div>
+    </div>
+    <div class="word" aria-hidden="true">Shed</div>
+    <p>a shed, <output aria-live="off">23</output> planks</p>
+  </section>
+  <section id="mid">
+    <div class="stage"><div class="boat"></div><div class="water"></div></div>
+    <div class="word" aria-hidden="true">boat</div>
+    <p>the same planks, <output aria-live="off">0</output> of 23</p>
+  </section>
+  <section id="east">
+    <div class="stage"><div class="floor"></div><div class="shed"></div></div>
+    <div class="word" aria-hidden="true">shed</div>
+    <p>the same planks, now art, <output aria-live="off">0</output> of 23</p>
+  </section>
+</main>
+<footer>
+  <p>Every plank exists once. The code only adds it to the next place. The browser takes it away from the last one, because an element can have only one parent. Planks added: <output id="added" aria-live="off">0</output>. Lines of code that remove a&nbsp;plank:&nbsp;0. Press a plank to move it yourself.</p>
+  <p>y-a-v-a, <cite>Shedboatshed (append)</cite>, 2026. After Simon Starling, <cite>Shedboatshed (Mobile Architecture No 2)</cite>, 2005: a shed by the Rhine, made into a boat, taken downriver to Basel and rebuilt in the museum. License: CC BY 4.0. No cookies, no tracking.</p>
+  <button id="work" type="button">Stop the work</button>
+</footer>
+<script>
+const places = [...document.querySelectorAll('.shed, .boat')];   // riverbank, river, museum
+const planks = [...document.querySelectorAll('.plank')];
+const words = document.querySelectorAll('.word'), counts = document.querySelectorAll('section output');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let way = 1, added = 0, rest = 2, working = !still.matches;
+
+const where = el => {
+  const box = el.parentNode.getBoundingClientRect();
+  return { x: box.left + el.offsetLeft, y: box.top + el.offsetTop, a: getComputedStyle(el).rotate };
+};
+
+function add(plank, place) {
+  const from = where(plank), focused = document.activeElement === plank;
+
+  place.append(plank);                       // the whole work: nothing here takes the shed apart
+
+  const to = where(plank);
+  if (focused) plank.focus({ preventScroll: true });
+  if (!still.matches) plank.animate(
+    { translate: [`${from.x - to.x}px ${from.y - to.y}px`, '0px 0px'], rotate: [from.a, to.a] },
+    { duration: 850, easing: 'cubic-bezier(.45,0,.2,1)' });
+  document.getElementById('added').value = ++added;
+  count();
+}
+
+function count() {
+  places.forEach((p, i) => {
+    counts[i].value = p.childElementCount;
+    words[i].style.opacity = .1 + .9 * p.childElementCount / planks.length;
+  });
+  if (places[2].childElementCount === planks.length) way = -1, rest = 7;
+  if (places[0].childElementCount === planks.length) way = 1, rest = 7;
+  if (places[1].childElementCount === planks.length) rest = 7;
+}
+
+const next = plank => {
+  const i = places.indexOf(plank.parentNode);
+  return places[i === 1 ? 1 + way : 1];
+};
+
+planks.forEach((plank, i) => {
+  plank.type = 'button';
+  plank.setAttribute('aria-label', `Plank ${i + 1}`);
+  plank.style.setProperty('--gx', `${-Math.random() * 300}px`);
+  plank.style.setProperty('--gy', `${-Math.random() * 180}px`);
+  if (i < 12) plank.style.setProperty('--c', `hsl(${27 + Math.random() * 9} ${26 + Math.random() * 16}% ${52 + Math.random() * 14}%)`);
+  plank.onclick = () => add(plank, next(plank));
+});
+
+setInterval(() => {
+  if (!working || document.hidden || rest-- > 0) return;
+  const start = places[1 - way];
+  const plank = planks.find(p => p.parentNode === start) || planks.find(p => p.parentNode === places[1]);
+  if (plank) add(plank, next(plank));
+}, 480);
+
+const work = document.getElementById('work');
+const label = () => work.textContent = working ? 'Stop the work' : 'Start the work';
+work.onclick = () => { working = !working; rest = 0; label(); };
+label();
+
+// Weather the wood, once per visit.
+const c = document.createElement('canvas'), g = c.getContext('2d');
+c.width = 480; c.height = 200; g.fillStyle = '#fff'; g.fillRect(0, 0, 480, 200);
+for (let n = 0; n < 420; n++) {
+  const y = Math.random() * 200, w = 40 + Math.random() * 260, x = Math.random() * 480 - 60;
+  g.strokeStyle = `rgba(50,35,20,${.05 + Math.random() * .2})`; g.lineWidth = .4 + Math.random() * 1.1;
+  g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y + Math.random() * 5 - 2.5, x + w, y); g.stroke();
+}
+document.body.style.setProperty('--grain', `url(${c.toDataURL()})`);
+count(); rest = 2;
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-23-shedboatshed-append",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 2,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "Using the DOM's single-parent rule, where append() moves an element instead of copying it, is a fresh found mechanism, but the argument that this web object can only move and not copy was already made by Tzanck Check (transfer detaches the buffer) and “Untitled” (dropEffect: copy). The idea that the parent's layout decides what a thing is was already made by Absolute Creation and In Situ, so the pairing has been seen.",
+    "nuance": "The east shed reuses the identical .shed rule, so 'only the place changed' is enacted rather than claimed, which is the strongest touch. But the defining fact, that the browser silently removes the plank, cannot be perceived on screen: the same animation could be made with class toggles. The footer has to spell it out ('The browser takes it away… Lines of code that remove a plank: 0'), which gives a single reading supported by a label.",
+    "narrative": "Starling's Shedboatshed is a well-chosen and accurately restaged source, and the piece explicitly answers The Original (copy vs. move). That answer is stated in the motivation more than it extends the argument past Tzanck Check. Its place on the chance/order axis is negligible: the random weathering is surface, not structure.",
+    "craft": "It runs cleanly and handles reduced-motion, focus and accessibility labels. But it carries a hand-tuned two-table coordinate choreography, a per-visit canvas wood-grain generator, a bobbing hull, fading captions and a start/stop control. The weathering in particular is decoration with no conceptual job, well beyond the smallest build (P3).",
+    "wit": "A shed rowing itself into a boat and back into a museum shed, captioned 'now art', lands once on the surface. The 'Lines of code that remove a plank: 0' counter gives the literate viewer a dry second laugh, but it only works because the label states it."
+  },
+  "weighted_total": 29,
+  "verdict": "reject",
+  "references_named": [
+    "Simon Starling, Shedboatshed (Mobile Architecture No 2) (2005)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG DOM Standard, append() and the single parent of a node",
+    "y-a-v-a, The Original (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, ethically clean restaging of Starling in which DOM append()'s implicit removal plausibly is the transformation: the same 23 elements change meaning only by parent and place. The east shed shares the riverbank's CSS rule exactly, which neatly enacts the readymade's 'only the context changed'. However, the mechanism that carries the concept is invisible in the render and must be declared in the footer, and the move-not-copy argument repeats ground already covered by Tzanck Check and the drag-and-drop candy piece. Execution is heavier than the thought requires.",
+  "reservations": "The single-parent rule is asserted, not shown: visually the work is indistinguishable from a scripted shed-to-boat animation, so P1 rests on the label and the source. The move-vs-copy thesis overlaps strongly with Tzanck Check (Transferable) and “Untitled” (dropEffect: copy). Per-visit wood weathering, the bobbing animation and the caption fades are decoration (P3), and the chance/order axis is barely engaged.",
+  "revision_suggestion": "Make the single parent perceptible without wall text. For example, let a visitor's attempt to append a plank to two places at once visibly fail, or expose a live childElementCount/parentNode readout that is the only caption, so the impossibility of a plank being in shed and boat simultaneously is witnessed rather than stated. Cut the canvas weathering and bobbing so the build is just three parents, 23 elements and append().",
+  "jury_model": "claude-opus-5-5"
+}

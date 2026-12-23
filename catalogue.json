@@ -2230,5 +2230,13 @@
     "source": "Théodore Géricault, The Raft of the Medusa (Le Radeau de la Méduse), 1818-19, Louvre, Paris; Salon of 1819, Paris: the painting listed as Scène de naufrage; W3C CSS 2, section 10.6.3: 'floating boxes ... are ignored'; Marcel Duchamp / the readymade; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS float collapse: a parent ignores its floated children when it works out its height, so the frame closes above the painting until display: flow-root makes it count them; both heights are read back from the live layout; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-23-shedboatshed-append",
+    "title": "Shedboatshed (append)",
+    "year": 2026,
+    "source": "Simon Starling, Shedboatshed (Mobile Architecture No 2) (2005); Marcel Duchamp / the readymade; WHATWG DOM Standard, append() and the single parent of a node; y-a-v-a, The Original (2026)",
+    "mechanism": "DOM append(): an element can have only one parent, so adding a plank to the boat makes the browser take it out of the shed, and each parent's CSS decides where its planks go; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "rejected"
   }
 ]
