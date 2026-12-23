@@ -1,0 +1,13 @@
+{
+  "title": "Cage Piece (sandbox)",
+  "summary": "Two identical cages hold the same letter I: one cannot leave and is a prison, the other can leave at any time and is a performance.",
+  "mechanism": "The iframe sandbox attribute: the same srcdoc page sits in a bare sandbox, where its script never runs, and in one with allow-scripts allow-same-origin, where a click lets it remove its own sandbox attribute and move itself into the outer document; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Tehching Hsieh, One Year Performance 1978-1979 (Cage Piece)",
+    "WHATWG HTML Standard, the iframe sandbox attribute and its warning about allow-scripts with allow-same-origin",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY 4.0"
+}

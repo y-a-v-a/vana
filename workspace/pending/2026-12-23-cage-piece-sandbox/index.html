@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Cage Piece (sandbox)</title>
+<!-- y-a-v-a, 2026. After Tehching Hsieh, One Year Performance 1978–1979 (Cage Piece). CC BY 4.0. -->
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body {
+    min-height: 100vh; padding: clamp(18px, 3vw, 44px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
+    background: #dcd9d2; color: #161514;
+    font: 17px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  main {
+    width: 100%; max-width: max(760px, min(1240px, 138vh)); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 72px);
+  }
+  h2 { font-size: clamp(26px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -.02em }
+  h2 + p { min-height: 3em; margin: 8px 0 14px; font-variant-numeric: tabular-nums }
+
+  /* The cage was 11.5 feet wide and 8 feet high. */
+  .cell { position: relative; aspect-ratio: 11.5 / 8; container-type: size }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+  .cell::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border: solid #b98a52; border-width: 12px 10px;
+    background: repeating-linear-gradient(90deg,
+      transparent 0 calc(6.25% - 4px), #8d6233 calc(6.25% - 4px) calc(6.25% - 3px),
+      #c99b62 calc(6.25% - 3px) calc(6.25% + 2px), #a87a45 calc(6.25% + 2px) calc(6.25% + 4px),
+      transparent calc(6.25% + 4px) 12.5%);
+    box-shadow: 0 14px 22px -14px #0009;
+  }
+
+  /* Only applies to an I that has got out. */
+  .cell > button {
+    all: unset; position: absolute; z-index: 1; left: 50%; bottom: 9%;
+    font: bold 62cqh/.72 Georgia, "Times New Roman", serif; color: #161514;
+    transform: translateX(-50%);
+    animation: out 1.8s .15s ease-in-out forwards;
+  }
+  @keyframes out { to { left: 84%; bottom: -27% } }
+  @media (prefers-reduced-motion: reduce) { .cell > button { animation-duration: 1ms } }
+
+  code { display: block; width: 68%; min-height: 5em; margin-top: 20px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace }
+  footer { width: 100%; max-width: max(760px, min(1240px, 138vh)); margin: 0 auto; font-size: 15px }
+  footer p { max-width: 46em }
+  footer p + p { margin-top: 10px }
+  a { color: inherit }
+  @media (max-width: 620px) { main { grid-template-columns: 1fr } h2 + p { min-height: 0 } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>Prison</h2>
+    <p></p>
+    <div class="cell"><iframe title="Prison" sandbox></iframe></div>
+    <code></code>
+  </section>
+  <section>
+    <h2>Performance</h2>
+    <p></p>
+    <div class="cell"><iframe title="Performance" sandbox="allow-scripts allow-same-origin"></iframe></div>
+    <code></code>
+  </section>
+</main>
+<footer>
+  <p><b>Click each I. It will try to leave.</b> Both cells hold exactly the same page. Only the sandbox attribute is different. The HTML standard warns that a page with these two permissions can “simply remove the sandbox attribute”, so the second cell can be opened from the inside.</p>
+  <p><i>Cage Piece (sandbox)</i>, y-a-v-a, 2026. After Tehching Hsieh, <i>One Year Performance 1978–1979 (Cage Piece)</i>, for which he shut himself in a cage in his New York studio for a year. CC BY 4.0. No cookies, no tracking.</p>
+</footer>
+
+<script>
+// One page, put in both cells. The prison never runs its script.
+const PAGE = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>I</title>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden }
+  body { background: linear-gradient(#f3f1ec 0 84%, #b9b4a9 84%) }
+  button {
+    all: unset; cursor: pointer; position: absolute; left: 50%; bottom: 9%;
+    font: bold 62vh/.72 Georgia, "Times New Roman", serif; color: #161514;
+    transform: translateX(-50%);
+  }
+  button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 6px }
+  /* It runs at the bars and bounces off. */
+  button { transition: margin-left .7s cubic-bezier(.3, -4, .5, 4) }
+  button:active { margin-left: 4vw; transition-duration: .05s }
+</style>
+<button>I</button>
+<script>
+  const I = document.querySelector('button');
+  I.onclick = () => {
+    const cell = frameElement;
+    cell.removeAttribute('sandbox');  // unlock the door
+    cell.parentNode.append(I);        // walk out
+    I.onclick = null;
+  };
+<\/script></html>`;
+
+const [prison, performance_] = [...document.querySelectorAll('section')].map(s => ({
+  text: s.querySelector('p'), cell: s.querySelector('.cell'),
+  frame: s.querySelector('iframe'), code: s.querySelector('code')
+}));
+const start = Date.now();
+
+function time() {
+  const s = Math.floor((Date.now() - start) / 1000);
+  const [n, unit] = s < 60 ? [s, 'second'] : s < 3600 ? [Math.floor(s / 60), 'minute']
+    : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day'];
+  return `${n} ${unit}${n === 1 ? '' : 's'}`;
+}
+
+// The label is read from the live element.
+function label({ frame, code }) {
+  const v = frame.getAttribute('sandbox');
+  code.textContent = v === null ? '<iframe>' : v === '' ? '<iframe sandbox>' : `<iframe sandbox="${v}">`;
+}
+
+let left = false;
+function tick() {
+  prison.text.textContent = `I cannot leave. I have been here for ${time()}.`;
+  if (!left) performance_.text.textContent = `I can leave. I have stayed for ${time()}.`;
+}
+
+new MutationObserver(() => {
+  if (left || !performance_.cell.querySelector('button')) return;
+  left = true;
+  performance_.text.innerHTML = `I left after ${time()}. The performance is over. <a href="">Start again</a>`;
+  label(performance_);
+}).observe(performance_.cell, { childList: true });
+
+for (const c of [prison, performance_]) { c.frame.srcdoc = PAGE; label(c); }
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-23-cage-piece-sandbox",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The iframe sandbox attribute, and the WHATWG warning that allow-scripts plus allow-same-origin defeats it, are a fresh found-object the catalogue lacks; but the move of turning a spec warning or security rule into a readymade is now one of the catalogue's most repeated pairings, and Not Your Backdrop and Print Gallery already make srcdoc frames the site.",
+    "nuance": "Concept equals execution: the same byte-identical page, two attributes, and one letter that can leave while the other cannot is a clean surface gag over Hsieh's real point that the voluntary is what makes it art; but the footer explains the trick (‘the second cell can be opened from the inside’), and removeAttribute('sandbox') does nothing to the document already loaded, since the escape actually comes from same-origin DOM access, so the ‘unlock the door’ line is partly theatre.",
+    "narrative": "Hsieh's Cage Piece is answered precisely, but the stated catalogue link to The webpage going on and off is a loose ‘performance carried out by the browser’ kinship, and there is no legible place on the chance/order axis.",
+    "craft": "The build is small and readable, with one PAGE string, a MutationObserver, a live label and a CSS-only bounce that works without script in the prison; but the symbolic removeAttribute and the outer animation styling an escaped button add a step of staging beyond the mechanism.",
+    "wit": "The prisoner who holds the key lands at once, and lands again on re-reading: the counter reads ‘I have stayed for…’, and the visitor's own click is what ends the performance."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Tehching Hsieh, One Year Performance 1978-1979 (Cage Piece)",
+    "WHATWG HTML Standard, iframe sandbox attribute (allow-scripts + allow-same-origin warning)",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, well-aimed piece: two identical frames differing only in the sandbox attribute stage Hsieh's distinction between imprisonment and performance, and the visitor ends the work by clicking. All gates pass: it is web-native, licensed, has no network and no storage, and the sandbox mechanism is new to the catalogue. It does not rise above the catalogue median, because the spec-warning-as-readymade formula is heavily used, the footer explains the joke, and the attribute removal is symbolic rather than causal.",
+  "reservations": "removeAttribute('sandbox') has no effect on the current document; the breakout really happens through same-origin frameElement and parent DOM access, so the code's ‘unlock the door’ claim is staged. The footer's quotation of the spec warning does the explaining the mechanism should do. The narrative link to The webpage going on and off is thin, and the work does not sit on the chance/order axis.",
+  "revision_suggestion": "Make the escape enacted by the actual permission: let the performer I leave through frameElement/parent access, drop the decorative removeAttribute or have it re-navigate so the change really takes effect, and cut the footer sentence that explains the warning, so the live <iframe sandbox=…> label alone carries the literate reading.",
+  "jury_model": "claude-opus-5-5"
+}
