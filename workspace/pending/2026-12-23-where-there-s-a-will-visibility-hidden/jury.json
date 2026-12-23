@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-23-where-there-s-a-will-visibility-hidden",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Gardner empty frames are a fresh found object, and the visibility:hidden vs display:none distinction is a new mechanism for the catalogue. The underlying move, though (present in the file but not rendered), is already well worn: Département des Aigles uses <template>, Linea never renders, Inert Gas uses the inert attribute, Cerca Trova uses hidden=until-found. So it is a fresh pairing on a seen trope.",
+    "nuance": "Concept equals execution with real elegance. The frames are given no size of their own, so only the invisible painting holds each one open, and the CSS keyword literally is the clause in the will. It reads two ways at once: empty gilt frames as the surface, keep-its-place versus rehang-the-room as the argument. The radio sublabels (‘Keep its place.’ / ‘Close the gap.’) do slightly pre-chew the mapping.",
+    "narrative": "It explicitly answers la-trahison-des-images.be (layout deforming a visible picture, versus layout keeping faith with invisible ones) and cites Calle’s Last Seen with a precise inversion. It sits only faintly on the chance/order axis: this is pure order with no tension staged against chance.",
+    "craft": "Clean three-rule core, and the measuring script only reads the layout, never writes it; the 4.34 m² figure checks out against the catalogued dimensions. The heavy inline WebP payloads are justified by the claim that the paintings really are in the file. The textured wall gradients and the bevelled frame shadows are decoration beyond the smallest build.",
+    "wit": "The disabled visibility:visible option, priced at the real $10,000,000 reward and undoable by anyone with the inspector, lands on the surface. It lands again on re-reading: restitution is a one-attribute edit that no one will pay for, and the collapse to ‘four gold studs’ beside the left-behind Rembrandt is dry and exact."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Isabella Stewart Gardner Museum empty frames (theft of 18 March 1990)",
+    "Isabella Stewart Gardner’s will",
+    "Rembrandt, Christ in the Storm on the Sea of Galilee (1633)",
+    "Rembrandt, A Lady and Gentleman in Black (1633)",
+    "Rembrandt, Self-Portrait, Age 23 (1629)",
+    "Vermeer, The Concert (c. 1664)",
+    "Govaert Flinck, Landscape with an Obelisk (1638)",
+    "Sophie Calle, Last Seen... (1991)",
+    "W3C CSS visibility and display",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "rationale": "The work passes every gate. Its strongest move is structural: the frames have no intrinsic size, so the invisible painting is what keeps the institutional absence open, and switching to display:none performs the deaccession through layout rather than animation. The museum-will / CSS-keyword equivalence is witty and precise, and the disabled ‘visible’ option with the reward is a good market sting. It lands as a competent-to-good entry rather than an exceptional one, because the present-but-unrendered vocabulary is already crowded in the catalogue.",
+  "reservations": "The present-in-DOM-but-unseen ontology is close kin to Département des Aigles, Linea, Inert Gas and Cerca Trova, so novelty rests mainly on the Gardner found object. The radio sublabels partly explain the mapping. The chance pole of P5 is absent. The decorative wall texture exceeds the minimal build.",
+  "revision_suggestion": "Cut the radio sublabels to the bare CSS keywords so the viewer infers ‘keep its place / close the gap’ from the collapsing frames alone. Strip the wall gradients and frame shading down to the minimum. Consider letting the m² readout persist as the work’s only ‘value’ line (price per square metre of absence) to sharpen the P6 reading without adding text.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -2166,5 +2166,13 @@
     "source": "Hans Sedlmayr, Verlust der Mitte (1948), in English as Art in Crisis: The Lost Center; W3C CSS Box Alignment Module Level 3, section 4.4: the safe and unsafe keywords; The web developer's joke about how to centre a div; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS overflow alignment: justify-content: safe center falls back to the start edge when the picture is wider than the window, while unsafe center keeps it centred and pushes its left side past the scrollable area; the script only sets the width and reads the drift and the unreachable pixels back from the live layout; CSP default-src 'none', no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-where-there-s-a-will-visibility-hidden",
+    "title": "Where There's a Will (visibility: hidden)",
+    "year": 2026,
+    "source": "The empty frames of the Isabella Stewart Gardner Museum, Boston (theft of 18 March 1990); Isabella Stewart Gardner's will; Rembrandt van Rijn, Christ in the Storm on the Sea of Galilee (1633); Rembrandt van Rijn, A Lady and Gentleman in Black (1633); Rembrandt van Rijn, Self-Portrait, Age 23 (1629); Johannes Vermeer, The Concert (c. 1664); Govaert Flinck, Landscape with an Obelisk (1638); Sophie Calle, Last Seen... (1991); W3C CSS, visibility and display; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS visibility: hidden stops painting a picture but keeps its box, while display: none removes the box; the frames have no size of their own, so they stay open or collapse with the hidden picture, and a small script reads the occupied wall space back from the live layout; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

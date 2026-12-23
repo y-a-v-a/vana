@@ -1,0 +1,19 @@
+{
+  "title": "Where There's a Will (visibility: hidden)",
+  "summary": "Four paintings stolen from the Gardner Museum in 1990 are in the page but not shown, and only their hidden presence holds their empty frames open; choose display: none and the frames collapse.",
+  "mechanism": "CSS visibility: hidden stops painting a picture but keeps its box, while display: none removes the box; the frames have no size of their own, so they stay open or collapse with the hidden picture, and a small script reads the occupied wall space back from the live layout; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P6", "P7"],
+  "references": [
+    "The empty frames of the Isabella Stewart Gardner Museum, Boston (theft of 18 March 1990)",
+    "Isabella Stewart Gardner's will",
+    "Rembrandt van Rijn, Christ in the Storm on the Sea of Galilee (1633)",
+    "Rembrandt van Rijn, A Lady and Gentleman in Black (1633)",
+    "Rembrandt van Rijn, Self-Portrait, Age 23 (1629)",
+    "Johannes Vermeer, The Concert (c. 1664)",
+    "Govaert Flinck, Landscape with an Obelisk (1638)",
+    "Sophie Calle, Last Seen... (1991)",
+    "W3C CSS, visibility and display",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}
