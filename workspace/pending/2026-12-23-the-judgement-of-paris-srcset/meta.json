@@ -1,0 +1,15 @@
+{
+  "title": "The Judgement of Paris (srcset)",
+  "summary": "Three goddesses by Rubens each claim a width, and the browser gives one of them the apple before it has seen any of the pictures; it never checks the claims.",
+  "mechanism": "HTML srcset with width descriptors: the browser compares the stated widths with the space and screen it has to fill, opens only the smallest claim that is big enough (the first in line if claims are equal), and never checks them against the real 480 pixels; the script only passes on the claims and reads currentSrc back; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Peter Paul Rubens, The Judgement of Paris (probably 1632-5), National Gallery, London",
+    "The Greek myth of the Judgement of Paris: the golden apple and the three bribes",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, selecting an image source from a source set (srcset and sizes)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "license": "CC BY 4.0"
+}

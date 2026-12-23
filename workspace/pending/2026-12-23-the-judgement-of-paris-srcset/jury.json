@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-23-the-judgement-of-paris-srcset",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "srcset width descriptors are a fresh found object the catalogue has not used, but the pairing (canon painting re-staged through a browser layout or selection rule) is the catalogue's most familiar move, seen in la-trahison, Hierarchy of Genres, Fake Estates and many others, so it does not open a new location.",
+    "nuance": "The mechanism genuinely is the argument: the browser awards the apple on a declared, unchecked claim measured against its own need, and the script only reads currentSrc. But the intro, the long verdict sentence and the footer about the three bribes spell out the joke and the myth, so it is concept = execution with a single, explained reading rather than restrained double-coding.",
+    "narrative": "It names and answers la-trahison-des-images.be (the window changes which picture, not its shape) and But is it art? (a verdict that depends on the form filled in), but the link is stated in the motivation rather than enacted, and the chance/order axis is barely present: the selection is deterministic and the work does not stage that tension.",
+    "craft": "Compact, honest code: fresh blob URLs each round so no cached winner gets an advantage, a rAF-debounced resize, a truthful readout of need versus claim. Against that, the ornamental code line showing the srcset and four large inlined JPEGs make it somewhat more than the smallest build that completes the thought.",
+    "wit": "The surface gag, a beauty contest where the judge never looks, lands at once, and it lands again on reading: the biggest liar does not win, the best-fitting one does, and if all three tell the truth the result is just a queue."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Peter Paul Rubens, The Judgement of Paris (probably 1632-5), National Gallery, London",
+    "The Greek myth of the Judgement of Paris: the golden apple and the three bribes",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, selecting an image source from a source set (srcset and sizes)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work turns the browser's srcset selection algorithm into Paris's judgement. Each goddess declares a width, the browser picks the smallest claim that covers its need without ever checking the real 480px, and window size and screen density decide the winner. The mechanism–idea fit is clean and the 'honesty makes it a queue' twist gives it a second reading on value-by-declaration. It stays a competent canon-remix of the familiar kind, though. The on-page verdict text over-explains, and its place on the chance/order axis is thin.",
+  "reservations": "The verdict paragraph, intro and footer explain both the myth and the joke, which works against P7's no-wall-text standard. The visible srcset code line reads as decoration. The work leans on the catalogue's well-worn 'browser behaviour as canon painting' template, and the chance/order axis is largely absent.",
+  "revision_suggestion": "Cut the explanatory verdict down to the bare result ('The apple: Venus. Claimed 720. Actual 480.') and drop the footer gloss on the bribes, so the surface gag carries itself. Remove the source-code readout unless it does real work. To strengthen the narrative, show the outcome shifting across devicePixelRatio or zoom, so the judge's 'taste' visibly depends on the viewer's hardware.",
+  "jury_model": "claude-opus-5-5"
+}

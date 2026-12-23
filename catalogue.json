@@ -2286,5 +2286,13 @@
     "source": "Duccio di Buoninsegna, Maestà (1308-11), back predella, Siena cathedral; sawn up in the 1770s, now in Siena, New York, Washington, Madrid, London and Fort Worth; Marcel Duchamp / the readymade; W3C CSS Fragmentation Module Level 3, box-decoration-break: 'Each box fragment is independently wrapped with the border, padding, and margin'; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS box-decoration-break: the eight pictures are one inline box that the browser breaks across lines; slice leaves the cut ends of the frame open, clone gives every fragment its own complete frame, and getClientRects() counts the pieces live; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-the-judgement-of-paris-srcset",
+    "title": "The Judgement of Paris (srcset)",
+    "year": 2026,
+    "source": "Peter Paul Rubens, The Judgement of Paris (probably 1632-5), National Gallery, London; The Greek myth of the Judgement of Paris: the golden apple and the three bribes; Marcel Duchamp / the readymade; WHATWG HTML Standard, selecting an image source from a source set (srcset and sizes); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, But is it art? (2025)",
+    "mechanism": "HTML srcset with width descriptors: the browser compares the stated widths with the space and screen it has to fill, opens only the smallest claim that is big enough (the first in line if claims are equal), and never checks them against the real 480 pixels; the script only passes on the claims and reads currentSrc back; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
