@@ -2278,5 +2278,13 @@
     "source": "Linda Nochlin, Why Have There Been No Great Women Artists? (ARTnews, 1971); Catharina van Hemessen, Self-Portrait (1548), Kunstmuseum Basel; Sofonisba Anguissola, Self-Portrait at the Easel (c. 1556), Łańcut Castle; Judith Leyster, Self-Portrait (c. 1630), National Gallery of Art, Washington; Artemisia Gentileschi, Self-Portrait as the Allegory of Painting (c. 1638-39), Royal Collection; Élisabeth Vigée Le Brun, Self-Portrait (1790), Uffizi, Florence; Vincent van Gogh, Self-Portrait as a Painter (1887-88), Van Gogh Museum, Amsterdam; Marcel Duchamp / the readymade; WHATWG HTML Standard, the fieldset element: the disabled attribute and the first legend exception; y-a-v-a, But is it art? (2025)",
     "mechanism": "HTML <fieldset disabled> switches off every button inside it without changing the buttons, except those in its first <legend>; visitors can move a painter into the legend or take the disabled attribute off the frame, and the browser alone decides which clicks arrive; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-sold-separately-box-decoration-break-clone",
+    "title": "Sold Separately (box-decoration-break: clone)",
+    "year": 2026,
+    "source": "Duccio di Buoninsegna, Maestà (1308-11), back predella, Siena cathedral; sawn up in the 1770s, now in Siena, New York, Washington, Madrid, London and Fort Worth; Marcel Duchamp / the readymade; W3C CSS Fragmentation Module Level 3, box-decoration-break: 'Each box fragment is independently wrapped with the border, padding, and margin'; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS box-decoration-break: the eight pictures are one inline box that the browser breaks across lines; slice leaves the cut ends of the frame open, clone gives every fragment its own complete frame, and getClientRects() counts the pieces live; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

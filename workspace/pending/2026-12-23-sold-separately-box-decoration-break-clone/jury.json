@@ -1,0 +1,45 @@
+{
+  "work_id": "2026-12-23-sold-separately-box-decoration-break-clone",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "box-decoration-break is a fresh found mechanism the catalogue lacks, but the pairing (an obscure CSS layout property mapped onto one historical old-master fact) repeats a formula the catalogue has already run many times: Night Watch/object-fit, Raft of the Medusa/float, Annunciation/dir, Gardner/visibility.",
+    "nuance": "Concept and execution are one object: clone literally hands each line fragment a complete frame, while the pictures stay byte-identical. But the header sentence ‘Give every piece its own frame, and each one is a painting’ and the footer gloss explain the joke before the viewer finds it, so the work reads singly rather than double-coded.",
+    "narrative": "It names Duccio's Maestà and la-trahison-des-images.be and points at P6 (framing as value-creation), but the lineage is stated more than enacted, and the piece barely touches the chance/order axis.",
+    "craft": "Clean and working: getClientRects honestly reports the browser's fragments, and the base64 panels are justified by the CSP. The font-size recalculation trick that sizes the inline box is slightly more machinery than the thought needs.",
+    "wit": "The live counter flipping between ‘1 painting by Duccio, sawn into 3’ and ‘3 paintings by Duccio’ lands on the surface. It lands again on re-reading as a market critique, and the narrowest setting is captioned ‘8 paintings by Duccio, as they hang today’."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Duccio di Buoninsegna, Maestà (1308-11), back predella",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Fragmentation Module Level 3, box-decoration-break",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A competent, honest P1 piece: the browser's line-breaking saws the predella, and the clone/slice switch shows that only the frame turns damage into multiple saleable masterpieces. The counter text carries a real market critique without spectacle. It sits squarely inside the catalogue's now-familiar ‘CSS property × old-master provenance anecdote’ series, though, and the on-page copy pre-explains the punchline.",
+  "reservations": "Formulaic relative to the many 2026 layout-property-plus-painting works. The header and footer explain the joke, which weakens P7. The link to the chance/order axis is negligible.",
+  "revision_suggestion": "Cut the explanatory header line and let the counter and the open or closed frame ends do the talking. Consider tying the fragment count to the real dispersal, for example the scattered museums' wall labels or prices appearing per fragment, so the move goes beyond the catalogue's established formula.",
+  "jury_model": "claude-opus-5-5"
+}
