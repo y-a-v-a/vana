@@ -1,0 +1,14 @@
+{
+  "title": "The Raft of the Medusa (float: left)",
+  "summary": "Géricault's raft floats inside its gilt frame, and the frame, which does not count what floats, reports a height of 0 px and falls flat.",
+  "mechanism": "CSS float collapse: a parent ignores its floated children when it works out its height, so the frame closes above the painting until display: flow-root makes it count them; both heights are read back from the live layout; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P7", "P8", "P9"],
+  "references": [
+    "Théodore Géricault, The Raft of the Medusa (Le Radeau de la Méduse), 1818-19, Louvre, Paris",
+    "Salon of 1819, Paris: the painting listed as Scène de naufrage",
+    "W3C CSS 2, section 10.6.3: 'floating boxes ... are ignored'",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

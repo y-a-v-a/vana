@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-23-the-raft-of-the-medusa-float-left",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "CSS float collapse is a mechanism the catalogue has not used, but the pairing of a CSS layout quirk with a canonical painting is now a crowded series (Imponderabilia, Where There's a Will, Loss of the Centre, The Human Condition). The gesture of a frame collapsing on its picture closely echoes Where There's a Will, so this is a familiar move with a new label.",
+    "nuance": "Concept and execution are one: the browser's ordinary height calculation does the abandoning, and the live readout of both heights attests it. But the page tells the joke outright: it explains float, quotes section 10.6.3 and spells out the frame/rope parallel. So it reads at one depth rather than being silently double-coded.",
+    "narrative": "It names la-trahison-des-images.be and states the contrast ('there the layout proved a picture wrong, here it disowns one'). That is a stated answer, not an enacted one. The work sits nowhere legible on the chance/order axis, and the institutional reading is asserted rather than tied to P6.",
+    "craft": "The work proper is two CSS rules plus a short read-back script with a ResizeObserver, which is clean. The room styling, the full-resolution inlined WebP and the responsive overrides make it slightly more than the thought needs.",
+    "wit": "'float: left' carries a real double meaning: the painting floats, and the boats left it. The toggle between 'Take it in tow' and 'Let go of the rope' lands again on re-reading, as the rope becomes a CSS rule."
+  },
+  "weighted_total": 28,
+  "verdict": "reject",
+  "references_named": [
+    "Théodore Géricault, The Raft of the Medusa (1818-19)",
+    "Salon of 1819, Scène de naufrage",
+    "W3C CSS 2, section 10.6.3",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A sound mechanism-as-message piece: float collapse really does make the gilt frame report 0 px and drop the painting, and display: flow-root really is the rule that makes it hold on. The 'float: left' pun is the strongest element. The work passes all gates, but it adds one more entry to an already saturated series of CSS-layout-plus-old-master works. It also explains its own joke on the page.",
+  "reservations": "The work sits very close to Where There's a Will (frames collapsing around a hidden picture) and the wider CSS-layout run, so the novelty is thin. The body text explains the float behaviour and quotes the specification, which undercuts P7. The institutional critique is declared in the motivation rather than staged on the page. A real mass-casualty event is handled dryly enough, but the work leans on its gravity.",
+  "revision_suggestion": "Cut the explanatory paragraph and the spec quotation from the page. Leave only the frame, the two live heights and the Salon catalogue line, so the collapse lands without commentary. To earn the institutional reading, bind it to the apparatus: for example, a wall label or inventory count whose 'works held' figure reads from the frame's computed height and records 0 until the rule is added.",
+  "jury_model": "claude-opus-5-5"
+}

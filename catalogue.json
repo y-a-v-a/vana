@@ -2222,5 +2222,13 @@
     "source": "Pieter Bruegel the Elder (early copy after), Landscape with the Fall of Icarus (c. 1560), Royal Museums of Fine Arts of Belgium, Brussels; Ovid, Metamorphoses, Book VIII: the angler, the shepherd and the ploughman; Marcel Duchamp / the readymade; WHATWG DOM Standard, passive event listeners and preventDefault(); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "Passive event listeners: three wheel/touchmove/keydown listeners call preventDefault() on every downward scroll and the browser ignores them while { passive: true }; unticking one makes the same call really stop the page, read back live from event.defaultPrevented; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-the-raft-of-the-medusa-float-left",
+    "title": "The Raft of the Medusa (float: left)",
+    "year": 2026,
+    "source": "Théodore Géricault, The Raft of the Medusa (Le Radeau de la Méduse), 1818-19, Louvre, Paris; Salon of 1819, Paris: the painting listed as Scène de naufrage; W3C CSS 2, section 10.6.3: 'floating boxes ... are ignored'; Marcel Duchamp / the readymade; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS float collapse: a parent ignores its floated children when it works out its height, so the frame closes above the painting until display: flow-root makes it count them; both heights are read back from the live layout; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "rejected"
   }
 ]
