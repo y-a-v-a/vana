@@ -2214,5 +2214,13 @@
     "source": "Hubert and Jan van Eyck, Ghent Altarpiece (closed), the Annunciation (1432), St Bavo's Cathedral, Ghent; Heinrich Wölfflin, Über das Rechts und Links im Bilde (1928); Marcel Duchamp / the readymade; WHATWG HTML Standard, the dir attribute; Unicode Bidirectional Algorithm (UAX #9); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "The HTML dir attribute: inline images are direction-neutral characters to the browser's bidirectional text layout, so switching the page between ltr and rtl reorders the four panels without moving them in the source or mirroring them; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-landscape-with-the-fall-of-icarus-passive-true",
+    "title": "Landscape with the Fall of Icarus (passive: true)",
+    "year": 2026,
+    "source": "Pieter Bruegel the Elder (early copy after), Landscape with the Fall of Icarus (c. 1560), Royal Museums of Fine Arts of Belgium, Brussels; Ovid, Metamorphoses, Book VIII: the angler, the shepherd and the ploughman; Marcel Duchamp / the readymade; WHATWG DOM Standard, passive event listeners and preventDefault(); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "Passive event listeners: three wheel/touchmove/keydown listeners call preventDefault() on every downward scroll and the browser ignores them while { passive: true }; unticking one makes the same call really stop the page, read back live from event.defaultPrevented; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

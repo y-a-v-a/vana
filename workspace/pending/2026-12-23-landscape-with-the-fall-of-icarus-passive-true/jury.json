@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-23-landscape-with-the-fall-of-icarus-passive-true",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Passive event listeners whose preventDefault() is ignored are a fresh found mechanism the catalogue lacks, and only the browser makes this possible, but the pairing follows the catalogue's well-worn formula of an Old Master canvas plus one browser primitive, so it opens no new location or ontology.",
+    "nuance": "The mechanism does enact the subject: the bystanders hear every event and are structurally barred from intervening. Unticking one of them saves you by breaking the page, which adds a real second reading. Against that, the header announces the joke ('three people can hear you, and all three will say stop') and the footer explains the passive flag, so the page tells you what the mechanism already shows.",
+    "narrative": "It cites la-trahison-des-images.be as its precedent ('the browser's event model carries out Bruegel's composition'), but the link is stated, not built into the work. Its place on the chance/order axis is not legible, and it omits Auden's 'Musée des Beaux Arts', the obvious art-historical lineage for indifference-to-the-fall.",
+    "craft": "The single-file build is clean: images are inlined to keep a no-network CSP, defaultPrevented is read back honestly, and there are no trackers. Still, there is slightly more than needed, with a 700vh scroll track, three-row counters per figure, altitude bookkeeping and touch/key edge cases. Dragging the scrollbar also bypasses every listener without comment.",
+    "wit": "The surface gag (three people shout stop, you fall anyway, 'You are the legs') lands without code knowledge. It lands again on re-reading with 'You are safe and the page is broken', where rescue reads as a bug report."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Pieter Bruegel the Elder (early copy after), Landscape with the Fall of Icarus (c. 1560)",
+    "Ovid, Metamorphoses, Book VIII",
+    "Marcel Duchamp / the readymade",
+    "WHATWG DOM Standard, passive event listeners and preventDefault()",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, gate-passing work. The browser's passive-listener rule makes Bruegel's composition literal: witnesses hear the fall, and the browser by design ignores their objection. The broken-page rescue is a sharp second beat. It loses points for explaining itself on the page and for following the catalogue's familiar canvas-plus-API template without extending the argument.",
+  "reservations": "Header and footer text pre-explain the mechanism, which weakens P7. Auden, the canonical reading of this painting as indifference, is missing from the references. There is no chance/order positioning. The scrollbar route around all listeners goes unaddressed.",
+  "revision_suggestion": "Cut the explanatory footer and the 'all three will say stop' header, so the counters and the unticking discovery carry the idea alone. Cite Auden's 'Musée des Beaux Arts' and let the closing line echo it, for example by showing the ship that 'sailed calmly on' as a final readout. Consider acknowledging the scrollbar, the one fall no listener can hear at all, as a deliberate third tier.",
+  "jury_model": "claude-opus-5-5"
+}

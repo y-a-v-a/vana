@@ -1,0 +1,14 @@
+{
+  "title": "Landscape with the Fall of Icarus (passive: true)",
+  "summary": "Scrolling down is the fall: Bruegel's ploughman, shepherd and angler all hear you and all say stop, but they are passive listeners, so the browser ignores them and you end up as the legs in the sea.",
+  "mechanism": "Passive event listeners: three wheel/touchmove/keydown listeners call preventDefault() on every downward scroll and the browser ignores them while { passive: true }; unticking one makes the same call really stop the page, read back live from event.defaultPrevented; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Pieter Bruegel the Elder (early copy after), Landscape with the Fall of Icarus (c. 1560), Royal Museums of Fine Arts of Belgium, Brussels",
+    "Ovid, Metamorphoses, Book VIII: the angler, the shepherd and the ploughman",
+    "Marcel Duchamp / the readymade",
+    "WHATWG DOM Standard, passive event listeners and preventDefault()",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}
