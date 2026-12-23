@@ -1,0 +1,15 @@
+{
+  "title": "Madonna and :only-child",
+  "summary": "Georges de La Tour's newborn gets a halo from the browser for as long as it is an only child: copy it and both lose the halo, take the original away and the copy gets it.",
+  "mechanism": "The CSS :only-child selector draws the halo: it matches an element only while it has no siblings, so cloning or removing a child in the DOM takes the halo away or gives it back, whichever child is the original; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Georges de La Tour, The Newborn (Le Nouveau-né), c. 1645-48, Musée des Beaux-Arts, Rennes",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "Walter Benjamin, On Some Motifs in Baudelaire (1939)",
+    "Charles Baudelaire, Perte d'auréole (Le Spleen de Paris, 1869)",
+    "W3C Selectors, the :only-child pseudo-class",
+    "y-a-v-a, The Original (2026)"
+  ],
+  "license": "CC BY 4.0"
+}

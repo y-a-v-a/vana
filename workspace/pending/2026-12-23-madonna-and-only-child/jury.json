@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-23-madonna-and-only-child",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The :only-child pseudo-class and La Tour's haloless Newborn are a fresh pairing, but a CSS selector issuing the verdict is now a house trope (:empty, :has, :target, :defined, :visited), and ‘a copy ends the aura’ is the catalogue's most worn Benjamin argument, so this is a fresh mechanism inside a familiar pairing.",
+    "nuance": "Concept is execution: the halo is a ::before that the script never touches, and the browser grants it purely by sibling count. But the side panel prints the rule and then explains it (‘It counts them. It does not ask who was first’), so the literate reading is handed over as wall text instead of being left to the mechanism.",
+    "narrative": "The work names The Original and Benjamin, and it adds a real twist: the copy inherits the aura once the original is removed. It does not sit on the chance/order axis, and its link to the prior work is stated in the motivation rather than enacted on the page.",
+    "craft": "Clean: a single selector, a tiny clone/remove script, nth-child placement, a cap of eight children, CSP, and inlined layers. It still carries more than needed, with verbose status permutations, an explanatory paragraph and an elaborate gradient halo.",
+    "wit": "A baby losing its halo to a twin lands at once. The second laugh comes when the orphaned copy gets crowned, and the title pun is also the code, so the joke works on the surface and again on re-reading."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Georges de La Tour, The Newborn (Le Nouveau-né), c. 1645-48",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "Walter Benjamin, On Some Motifs in Baudelaire (1939)",
+    "Charles Baudelaire, Perte d'auréole (1869)",
+    "W3C Selectors, :only-child",
+    "y-a-v-a, The Original (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, honest P1 piece: a CSS pseudo-class literally adjudicates sanctity by headcount, and the La Tour source is well chosen because its missing halo is the very doubt the browser settles. The ‘aura is only a headcount, so a copy can hold it’ coda is a genuine addition to the Benjamin line. That line is, however, heavily saturated in this catalogue, and the selector-as-verdict form is now routine.",
+  "reservations": "There are already dozens of Benjamin/copy works and many CSS-selector-verdict works, so this one risks reading as a template. The on-page text explains the joke and prints the rule, which undercuts P7. There is no chance/order positioning.",
+  "revision_suggestion": "Drop the explanatory paragraph and let the visible rule or the title carry the reading. Consider making the tie-break part of the mechanism itself, for example letting the viewer discover that removing the original crowns whichever copy survives, with no status text announcing it.",
+  "jury_model": "claude-opus-5-5"
+}

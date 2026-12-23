@@ -2238,5 +2238,13 @@
     "source": "Simon Starling, Shedboatshed (Mobile Architecture No 2) (2005); Marcel Duchamp / the readymade; WHATWG DOM Standard, append() and the single parent of a node; y-a-v-a, The Original (2026)",
     "mechanism": "DOM append(): an element can have only one parent, so adding a plank to the boat makes the browser take it out of the shed, and each parent's CSS decides where its planks go; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-23-madonna-and-only-child",
+    "title": "Madonna and :only-child",
+    "year": 2026,
+    "source": "Georges de La Tour, The Newborn (Le Nouveau-né), c. 1645-48, Musée des Beaux-Arts, Rennes; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Walter Benjamin, On Some Motifs in Baudelaire (1939); Charles Baudelaire, Perte d'auréole (Le Spleen de Paris, 1869); W3C Selectors, the :only-child pseudo-class; y-a-v-a, The Original (2026)",
+    "mechanism": "The CSS :only-child selector draws the halo: it matches an element only while it has no siblings, so cloning or removing a child in the DOM takes the halo away or gives it back, whichever child is the original; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
