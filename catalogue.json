@@ -2182,5 +2182,13 @@
     "source": "René Magritte, La Condition humaine (1933); John Constable, Wivenhoe Park, Essex (1816), National Gallery of Art, Washington; The painting as a window (Leon Battista Alberti, Della Pittura, 1435); Marcel Duchamp / the readymade; W3C CSS Backgrounds and Borders, background-attachment; W3C CSS Transforms, fixed backgrounds on transformed elements; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS background-attachment: fixed: the page and the painting share one background rule, so the canvas always shows the part of the view it covers, while rotate(1deg) makes the browser treat fixed as scroll and the match is lost; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-rose-is-a-rose-is-a-rose-is-a-rose",
+    "title": "Rose Is a Rose Is a Rose Is a Rose (==)",
+    "year": 2026,
+    "source": "Gertrude Stein, Sacred Emily (1913), published in Geography and Plays (1922); Gertrude Stein, on the rose being red 'for the first time in English poetry for a hundred years' (Four in America, 1947, introduction by Thornton Wilder); Marcel Duchamp / the readymade; ECMA-262, the == operator (left associativity and IsLooselyEqual type coercion); y-a-v-a, But is it art? (2025)",
+    "mechanism": "The == operator reads from the left and keeps only each answer: the visible sentence is built into \"rose\" == \"rose\" == \"rose\" == \"rose\" and evaluated live at every length, colouring each rose red while the result is true; visitors change the length or the word (1 holds forever, 0 alternates); CSP default-src 'none', no storage, no network.",
+    "status": "pending"
   }
 ]

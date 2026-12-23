@@ -1,0 +1,45 @@
+{
+  "work_id": "2026-12-23-rose-is-a-rose-is-a-rose-is-a-rose",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Stein’s line as a literal == chain is a fresh found-object and a fresh mechanism for the catalogue. But ‘a spec quirk of ECMA-262 as readymade’ is now a heavily mined genre: Math.min() > Math.max(), typeof document.all, ASI, .flat(), 0.30000000000000004. JS loose-equality absurdity is also a known developer trope (the ‘wat’ lineage), so the pairing feels seen.",
+    "nuance": "Concept and execution are one object: the visible sentence is the evaluated expression, and even the capital R is deferred to CSS ::first-letter so the code stays honest. However, the ‘How the browser got there’ steps list and the explanatory #note (‘The browser reads from the left and keeps only the answer…’) explain the joke on the page, which caps it at a single, spelled-out reading.",
+    "narrative": "It explicitly answers But is it art? (2025) with ‘YES, once’, and the art button enacts this rather than just naming it. The chance/order axis is barely legible, though: the order of evaluation is mentioned but not staged as a tension. The P6 claim (the 1 as value that survives repetition) is asserted in the motivation rather than felt on the page.",
+    "craft": "The build is compact and correct: true/false coercion, 1 holding, 0 alternating and the empty string alternating all behave as claimed, and CSP is tight apart from a necessary unsafe-eval. The steps panel, the multi-branch note and the binary-search font fitter are more apparatus than the thought strictly needs.",
+    "wit": "The surface gag lands immediately: a computer denies that a rose is a rose, and the second rose is the last red one. It lands again on re-reading with ‘art is art’ failing after one YES, and with 1 as the only thing that can repeat itself without loss."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Gertrude Stein, Sacred Emily (1913)",
+    "Gertrude Stein, on the rose being red (Four in America, 1947)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, the == operator (left associativity, IsLooselyEqual)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A clean digital readymade: Stein’s tautology, with ‘is a’ swapped for ==, is evaluated live, and left-associative coercion makes the browser deny it after the first claim. Mechanism and idea are genuinely one object, and the ‘art’ variant neatly answers But is it art? with ‘YES, once’. It is a competent, honest piece, but it joins a long run of ECMA-262-quirk works in the catalogue, and the side panel narrates its own punchline.",
+  "reservations": "The steps list and the explanatory note act as on-page wall text, so the literate reading is handed over rather than discovered (P7). The work extends a now-crowded series of spec-quirk readymades, and JS == absurdity is a familiar developer joke. The P6 framing of the 1 as ‘value’ is a stretch, and there is no legible chance/order tension.",
+  "revision_suggestion": "Cut the #note prose and most of the steps panel. Let the red-to-black colouring and the single true/false verdict carry the argument, so the visitor discovers that the agreement replaced the rose. If value is to be claimed (P6), make it visible on the page: for example, tie a price or a sold dot to which words survive repetition, instead of asserting it in the motivation.",
+  "jury_model": "claude-opus-5-5"
+}

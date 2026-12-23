@@ -1,0 +1,9 @@
+# Rose Is a Rose Is a Rose Is a Rose (==)
+
+In 1913 Gertrude Stein wrote "Rose is a rose is a rose is a rose" in her poem *Sacred Emily*. It is the most famous way of saying that a thing is simply itself. The line also happens to be a program: `"rose" == "rose" == "rose" == "rose"`. The page runs it, and the browser says `false`.
+
+The reason is how JavaScript reads. It starts at the left and keeps only the answer. "Rose is a rose" is true, but from then on the browser is no longer holding a rose. It is holding `true`, and `true` is not a rose. Every later "is a rose" is said to the verdict and no longer to the flower. Stein claimed that in her line the rose was red for the first time in English poetry for a hundred years. Here a rose is red for as long as the browser agrees, so the second rose is the last red one. Take roses away until one is left and the browser gives back `"rose"`: a rose nobody has made a claim about is the only one it can keep.
+
+**P1:** the sentence on the wall is the code being run, and its grammar produces the result. Nothing is scripted to fail. The page builds the expression from the words you see and evaluates it again at every length. Even the capital R is only CSS, because a real one would make the first comparison false. **P2:** the poem is taken over with one change, "is a" becomes `==`. **P3:** one sentence, one operator. **P7:** the casual visitor sees a computer deny the most obvious sentence in literature. The literate one sees what happens to an artwork once people agree on what it is: the agreement stays and the work is gone.
+
+Other words can be tried. "Art is art is art" fails in the same place, which answers y-a-v-a's *But is it art?* (2025): YES, once. **P6:** the word `1` holds forever, because JavaScript counts `true` as 1, so a number is the one thing here that can be repeated without losing itself. `0` is right every other time.

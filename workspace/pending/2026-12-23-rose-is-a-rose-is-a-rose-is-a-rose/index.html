@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose Is a Rose Is a Rose Is a Rose (==)</title>
+<style>
+  :root { --ground: #dde4da; --ink: #17231b; --rose: #c8102e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; grid-template-rows: 1fr auto auto;
+    background: var(--ground); color: var(--ink);
+    font: 16px/1.45 Charter, "Bitstream Charter", Cambria, "Times New Roman", serif;
+    font-variant-numeric: lining-nums;
+  }
+  main {
+    display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 3rem;
+    padding: 2rem 2.25rem 1.5rem;
+  }
+  #line {
+    margin: 0; height: 66vh; height: 66svh; overflow: auto;
+    font-weight: 400; line-height: 1.02; letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  #line .word { white-space: pre-wrap; }
+  #line .word:first-child { display: inline-block; }
+  #line .word:first-child::first-letter { text-transform: uppercase; }
+  #line .word:empty { display: inline-block; width: .7em; }
+  #line .red { color: var(--rose); }
+
+  aside { display: flex; flex-direction: column; height: 66vh; height: 66svh; min-height: 0; }
+  #answer { display: block; font-size: 3.25rem; line-height: 1; margin: .2rem 0 1.25rem; overflow-wrap: anywhere; }
+  #answer.red { color: var(--rose); }
+  #steps {
+    list-style: none; margin: 0; padding: 0; overflow: auto; min-height: 0;
+    font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace;
+  }
+  #steps li { display: flex; justify-content: space-between; gap: 1rem; }
+  #steps li span { overflow-wrap: anywhere; }
+  #note { margin: 1.25rem 0 0; }
+
+  form {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+    padding: 0 2.25rem 1.5rem;
+  }
+  button, input {
+    font: inherit; font-variant-numeric: inherit; color: inherit; background: none; border: 1px solid var(--ink);
+    border-radius: 0; padding: .55rem .9rem; min-height: 44px;
+  }
+  button { cursor: pointer; }
+  button:hover:enabled { background: var(--ink); color: var(--ground); }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+  label { margin-left: 1.5rem; }
+  input { width: 9rem; margin-left: .5rem; }
+
+  footer { border-top: 1px solid var(--ink); margin: 0 2.25rem; padding: 1rem 0 1.5rem; font-size: 14px; }
+  footer p { margin: 0; max-width: 62rem; }
+  footer p + p { margin-top: .35rem; }
+  a { color: inherit; }
+
+  @media (max-width: 820px) {
+    main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem 1.25rem 1rem; }
+    #line { height: 40vh; height: 40svh; }
+    aside { height: auto; }
+    #answer { font-size: 2.5rem; margin-bottom: .75rem; }
+    #steps { height: 6.2rem; }
+    form { padding: 0 1.25rem 1.25rem; }
+    label { margin-left: 0; }
+    footer { margin: 0 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <h1 id="line"></h1>
+  <aside>
+    <div>The browser says</div>
+    <output id="answer" aria-live="polite"></output>
+    <ol id="steps" tabindex="0" aria-label="How the browser got there"></ol>
+    <p id="note"></p>
+  </aside>
+</main>
+
+<form id="form">
+  <button type="button" id="more">One more</button>
+  <button type="button" id="less">One less</button>
+  <label>Another word<input id="word" value="rose" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <button type="button" data-word="rose">rose</button>
+  <button type="button" data-word="art">art</button>
+  <button type="button" data-word="1">1</button>
+  <button type="button" data-word="0">0</button>
+</form>
+
+<footer>
+  <p><strong>Rose Is a Rose Is a Rose Is a Rose (==)</strong>, 2026. y-a-v-a, after Gertrude Stein, “Sacred Emily” (1913). A sentence, run as JavaScript.</p>
+  <p><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No cookies, no tracking, nothing stored. AI-generated.</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let word = "rose";
+let count = 4;                                  // as many as Stein wrote
+
+// The sentence is the program: "rose" == "rose" == "rose" == "rose"
+const run = n => (0, eval)(Array(n).fill(JSON.stringify(word)).join(" == "));
+
+function note() {
+  if (count === 1) return "Nothing has been claimed yet. This is the only length at which the browser still has the " +
+    (word === "rose" ? "rose." : "word.");
+  if (run(3)) return "JavaScript counts true as 1. So this one stays true for as long as you like.";
+  if (run(4)) return "JavaScript counts true as 1 and false as 0. So this one is right every other time.";
+  if (count === 2) return "So far, it agrees.";
+  return "The browser reads from the left and keeps only the answer. After the first “is” it is no longer holding " +
+    (word === "rose" ? "a rose" : "“" + word + "”") + ". It is holding true, and true is not " +
+    (word === "rose" ? "a rose." : "“" + word + "”.");
+}
+
+function fit() {
+  const line = $("line");
+  let low = 14, high = 200;
+  while (high - low > 1) {
+    const size = (low + high) / 2;
+    line.style.fontSize = size + "px";
+    if (line.scrollHeight > line.clientHeight || line.scrollWidth > line.clientWidth) high = size;
+    else low = size;
+  }
+  line.style.fontSize = low + "px";
+}
+
+function draw() {
+  const answers = [];
+  for (let n = 1; n <= count; n++) answers.push(run(n));
+  const answer = answers[count - 1];
+
+  $("line").replaceChildren(...answers.flatMap((a, i) => {
+    const w = document.createElement("span");
+    w.className = a === false ? "word" : "word red";
+    w.textContent = word;
+    return i ? [word === "rose" ? " is a " : " is ", w] : [w];
+  }), ".");
+
+  $("steps").replaceChildren(...answers.slice(1).map((a, i) => {
+    const li = document.createElement("li");
+    const sum = document.createElement("span");
+    const result = document.createElement("span");
+    sum.textContent = JSON.stringify(answers[i]) + " == " + JSON.stringify(word);
+    result.textContent = a;
+    li.append(sum, result);
+    return li;
+  }));
+
+  $("answer").textContent = JSON.stringify(answer);
+  $("answer").className = answer === false ? "" : "red";
+  $("note").textContent = note();
+  $("less").disabled = count === 1;
+  fit();
+  $("steps").scrollTop = $("steps").scrollHeight;
+}
+
+$("more").onclick = () => { count++; draw(); };
+$("less").onclick = () => { count--; draw(); };
+$("word").oninput = e => { word = e.target.value; draw(); };
+$("form").onsubmit = e => e.preventDefault();
+document.querySelectorAll("[data-word]").forEach(b => b.onclick = () => {
+  word = $("word").value = b.dataset.word;
+  draw();
+});
+addEventListener("resize", fit);
+draw();
+</script>
+</body>
+</html>
