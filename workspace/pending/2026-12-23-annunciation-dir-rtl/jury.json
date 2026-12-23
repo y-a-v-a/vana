@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-23-annunciation-dir-rtl",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "Using inline images as direction-neutral characters under the dir attribute is a fresh technical angle, but bidirectional text as material is already in the catalogue (Window Sign, Scrittura Speculare, Il pleut); the found object is new, the mechanism family is familiar.",
+    "nuance": "Concept and execution are one object: a single attribute reorders the Annunciation without mirroring it. The wall label, however, spells out the mechanism (‘To the browser these four panels are four characters…’) and the button names the action, so the double reading is partly explained rather than left to land on its own.",
+    "narrative": "It names la-trahison-des-images.be and Wölfflin and stays in the Pop/Duchamp readymade line. The answer to the 2012 piece (width there, reading direction here) is stated in the motivation more than enacted, and the work does not sit legibly on the chance/order axis.",
+    "craft": "A tiny script toggles one attribute and the button text; the CSS is lean and the page is self-contained under a strict CSP. The prose label is the only excess, and the heavy inlined images are what the work requires.",
+    "wit": "The surface gag of Gabriel announcing to the page edge lands, and van Eyck’s own boustrophedon inscription being cut behind the angel’s back rewards a second look. That second layer only works if the viewer reads the Latin or the label."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Hubert and Jan van Eyck, Ghent Altarpiece (closed), the Annunciation (1432)",
+    "Heinrich Wölfflin, Über das Rechts und Links im Bilde (1928)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, the dir attribute",
+    "Unicode Bidirectional Algorithm (UAX #9)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work passes all gates. The dir attribute reorders the altarpiece as if it were text, which enacts Wölfflin’s claim that pictures are read like writing and turns a cultural habit into a browser setting. It is a competent, clean, web-native readymade. It sits close to the catalogue’s existing bidi and source-versus-render pieces, and its wall label explains more than the gag needs.",
+  "reservations": "The label and button text explain the mechanism, which works against P7. Bidirectional text as material is already well represented in the catalogue. There is no chance/order dimension. The ‘would die as a print’ claim is thin, since a print could show the two orderings side by side; the live toggle is the only difference.",
+  "revision_suggestion": "Strip the label down to tombstone data and let the page’s own dir follow the viewer’s locale (navigator.language: ar, he, fa) with no button at all. The Annunciation would then arrive already reordered for right-to-left readers, which makes the reading habit the viewer’s own rather than a demonstration.",
+  "jury_model": "claude-opus-5-5"
+}

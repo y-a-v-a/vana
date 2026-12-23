@@ -1,0 +1,9 @@
+# Annunciation (dir="rtl")
+
+On the outside of the Ghent Altarpiece (1432), Hubert and Jan van Eyck spread one Annunciation over four separate panels: Gabriel on the left, two narrow panels of empty room, Mary on the right. Here the four panels stand in one line of text. A button sets the page to read from right to left, as an Arabic or Hebrew page does. The panels change places, but nobody turns around. Gabriel now announces to the edge of the page, and Mary answers the other edge.
+
+The mechanism is the HTML `dir` attribute (P1). An image inside a line of text counts as a character with no direction of its own, so the browser places it in the reading order of the paragraph. The script changes that one attribute. It does not move or mirror a picture, and Gabriel stays first in the source. The sentence under the altarpiece, "The angel speaks first, so he stands where reading starts", is true in both states. The painting only works in one of them.
+
+In 1928 Heinrich Wölfflin published "Über das Rechts und Links im Bilde", on what happens to a picture when left and right are exchanged. He noticed that we read pictures the way we read writing, from left to right. On the web that habit is a setting. Van Eyck was already working with both directions: Gabriel's gold words run from left to right, across the frame into the next panel, and Mary's answer comes back from right to left, painted upside down. When the page turns, the angel's sentence is cut in two: "plena dominus tecum" ends up behind his back.
+
+The work takes an existing masterpiece as a readymade (P2) and adds one button (P3). The joke is visible without the label, and the argument about reading direction is there for whoever wants it (P7). It answers *la-trahison-des-images.be* (2012), where the width of the window changed what a painting said. Here it is the direction of reading. On paper the panels would have to be cut apart and hung again.

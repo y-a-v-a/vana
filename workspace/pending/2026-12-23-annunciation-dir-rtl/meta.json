@@ -1,0 +1,15 @@
+{
+  "title": "Annunciation (dir=\"rtl\")",
+  "summary": "The four Annunciation panels of the Ghent Altarpiece stand in one line of text; set the page to read from right to left and they change places, so the angel announces to the edge of the page.",
+  "mechanism": "The HTML dir attribute: inline images are direction-neutral characters to the browser's bidirectional text layout, so switching the page between ltr and rtl reorders the four panels without moving them in the source or mirroring them; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P7", "P8", "P9"],
+  "references": [
+    "Hubert and Jan van Eyck, Ghent Altarpiece (closed), the Annunciation (1432), St Bavo's Cathedral, Ghent",
+    "Heinrich Wölfflin, Über das Rechts und Links im Bilde (1928)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, the dir attribute",
+    "Unicode Bidirectional Algorithm (UAX #9)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

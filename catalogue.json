@@ -2206,5 +2206,13 @@
     "source": "Titian, Noli me tangere (c. 1514), National Gallery, London; Gospel of John 20:17 ('Touch me not') and 20:27 ('Reach hither thy finger'); Marcel Duchamp, Prière de toucher (1947); CSS pointer-events property and browser hit testing; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS pointer-events: none takes the cut-out figure of Christ out of the browser's hit test while he stays visible, so clicks land on the painting behind him; switching the rule to auto makes him touchable; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-annunciation-dir-rtl",
+    "title": "Annunciation (dir=\"rtl\")",
+    "year": 2026,
+    "source": "Hubert and Jan van Eyck, Ghent Altarpiece (closed), the Annunciation (1432), St Bavo's Cathedral, Ghent; Heinrich Wölfflin, Über das Rechts und Links im Bilde (1928); Marcel Duchamp / the readymade; WHATWG HTML Standard, the dir attribute; Unicode Bidirectional Algorithm (UAX #9); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "The HTML dir attribute: inline images are direction-neutral characters to the browser's bidirectional text layout, so switching the page between ltr and rtl reorders the four panels without moving them in the source or mirroring them; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
