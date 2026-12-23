@@ -1,0 +1,9 @@
+# Turner Prize (type="radio")
+
+The page asks you to give the Turner Prize to all four nominees of 2019. You click a name and a red dot appears. You click a second name and the first one loses it. The page's script plays no part in that. Radio buttons that share a `name` are rivals, and the browser turns one off as soon as another goes on. An art prize works the same way.
+
+In December 2019 Lawrence Abu Hamdan, Helen Cammock, Oscar Murillo and Tai Shani wrote to the jury and asked to win together. The jury agreed, and Tate announced one winner: the collective Abu Hamdan/Cammock/Murillo/Shani. The button on the page makes the same move in HTML. Three radio buttons are taken out of the document and all four labels point at the one that is left. Now any name you click wins for everybody. The rule was never broken, because there is still only one winner.
+
+The mechanism is the argument (P1). Four buttons with one name are competitors, and one button with four names is a collective. The work is the step between those two sentences, and the wall label changes from one to the other. The form control is a readymade (P2) that already contained the contest, and very little is built around it (P3). The money changes with the button, from £25,000 for one and £5,000 for each of the rest to £10,000 each (P6). The dot in a radio button also happens to look like the red dot a gallery puts next to a sold work. A casual visitor gets a form that refuses to be fair, and someone who remembers 2019 gets the letter (P7).
+
+It would not work as a print, because you have to try to be fair and see the prize taken away again. It answers y-a-v-a's *The Agreeing Internet* (2009), a site that always agrees. Here the browser never gives in, and the four artists win by agreeing with each other. It also follows *For the Love of Fame* (2009), with fame as something only one person can hold at a time.

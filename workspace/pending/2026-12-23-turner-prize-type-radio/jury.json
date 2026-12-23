@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-23-turner-prize-type-radio",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using radio-group exclusivity as a prize is a fresh pairing, but the native form control as readymade is crowded ground in the catalogue (meter, progress, range, checkbox, and <label for> radios in Believing Is Seeing), so this earns a fresh mechanism without opening a new location.",
+    "nuance": "The two states ‘four buttons with one name’ and ‘one button with four names’ make concept and execution genuinely one object, but the #rule line and footer state the browser rule and the 2019 story outright, so the joke is explained on the page rather than left double-coded.",
+    "narrative": "It names The Agreeing Internet and For the Love of Fame and adds a sound P6 money ledger (£25k/£5k against £10k each), but the lineage is stated in the motivation rather than enacted, and the work hardly touches the chance/order axis.",
+    "craft": "Small and clean: native radio semantics do the exclusion, and the merge is one remove() plus a htmlFor repoint, with winners read back from on.labels; only the previous-winner bookkeeping and the responsive styling go beyond the minimum.",
+    "wit": "‘All four have won, and there is still only one winner’ lands on the surface and again when the viewer sees that the HTML rule was obeyed rather than broken; the prose spelling out the rule keeps it from being pure mechanism-humour."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Turner Prize 2019 (collective award to Abu Hamdan/Cammock/Murillo/Shani)",
+    "Lawrence Abu Hamdan, Helen Cammock, Oscar Murillo and Tai Shani, letter to the jury (2019)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, radio button groups and the label element",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, For the Love of Fame (2009)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tidy P1 piece: the browser's mutual exclusion of same-name radios is the competitive logic of a prize, and collapsing four inputs into one input with four labels restages the 2019 collective award without breaking the rule. It is clean, ethical and correctly sourced. It sits in an already saturated vein of form-control readymades, and it narrates its own rule in on-page text, which flattens the double-coding.",
+  "reservations": "The decisive move is made by a scripted button, not by the visitor working within the browser rule, so the ‘collective’ is granted by the artist rather than discovered. The #rule and footer text explain the joke, which goes against P7. The comparison of the radio dot to a sold dot is asserted rather than earned. The mechanism family (<label for> on radios) is close to Believing Is Seeing.",
+  "revision_suggestion": "Remove the explanatory #rule sentence and let the wall label's medium line (‘Four radio buttons with one name’ against ‘One radio button with four names’) carry the argument alone. Consider letting the visitor perform the merge, for example by dragging labels onto one button, so the collective is enacted by the viewer and not handed down by a toggle.",
+  "jury_model": "claude-opus-5-5"
+}

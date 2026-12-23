@@ -1,0 +1,15 @@
+{
+  "title": "Turner Prize (type=\"radio\")",
+  "summary": "Try to give the 2019 Turner Prize to all four nominees: radio buttons allow only one winner, until the four names share one button.",
+  "mechanism": "HTML radio button groups: buttons with the same name switch each other off, so only one artist can win; removing three buttons and pointing all four <label for> elements at the one that is left lets all four win without breaking the rule; CSP default-src 'none', no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Turner Prize 2019, awarded to the collective Abu Hamdan/Cammock/Murillo/Shani",
+    "Lawrence Abu Hamdan, Helen Cammock, Oscar Murillo and Tai Shani, letter to the Turner Prize jury (2019)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, radio button groups and the label element",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, For the Love of Fame (2009)"
+  ],
+  "license": "CC BY 4.0"
+}

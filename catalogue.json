@@ -2254,5 +2254,13 @@
     "source": "Tehching Hsieh, One Year Performance 1978-1979 (Cage Piece); WHATWG HTML Standard, the iframe sandbox attribute and its warning about allow-scripts with allow-same-origin; Marcel Duchamp / the readymade; y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "The iframe sandbox attribute: the same srcdoc page sits in a bare sandbox, where its script never runs, and in one with allow-scripts allow-same-origin, where a click lets it remove its own sandbox attribute and move itself into the outer document; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-turner-prize-type-radio",
+    "title": "Turner Prize (type=\"radio\")",
+    "year": 2026,
+    "source": "Turner Prize 2019, awarded to the collective Abu Hamdan/Cammock/Murillo/Shani; Lawrence Abu Hamdan, Helen Cammock, Oscar Murillo and Tai Shani, letter to the Turner Prize jury (2019); Marcel Duchamp / the readymade; WHATWG HTML Standard, radio button groups and the label element; y-a-v-a, The Agreeing Internet (2009); y-a-v-a, For the Love of Fame (2009)",
+    "mechanism": "HTML radio button groups: buttons with the same name switch each other off, so only one artist can win; removing three buttons and pointing all four <label for> elements at the one that is left lets all four win without breaking the rule; CSP default-src 'none', no storage, no network.",
+    "status": "pending"
   }
 ]
