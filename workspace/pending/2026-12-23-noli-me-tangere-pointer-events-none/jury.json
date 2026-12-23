@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-23-noli-me-tangere-pointer-events-none",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "pointer-events: none as a found object is fresh in name, but the catalogue already has 'present but unreachable by the pointer' in Inert Gas (the inert attribute) and dozens of single-CSS-property-as-artwork pieces, so this is a familiar move pointed at a new painting rather than a new location or ontology.",
+    "nuance": "The pairing is exact: Titian's withdrawn Christ becomes an element the hit test passes through. Prints sticking out from under his cloak, and a 'Went through him' tally derived honestly from elementFromPoint, carry a surface gag and a literate reading about museum no-touch rules and the glass of every screen; the on-page verse captions somewhat pre-explain the joke, which costs it the top mark.",
+    "narrative": "It names la-trahison-des-images.be and Duchamp's Prière de toucher and states the answer to Magritte's unsmokable pipe rather than extending it; the chance/order axis is barely legible beyond randomised fingerprints.",
+    "craft": "It works cleanly and the click handler genuinely defers to the browser's verdict, but a very large inline JPEG, a hand-traced 200-point clip-path and a procedural fingerprint synthesiser are more apparatus than the thought strictly needs.",
+    "wit": "The dirty garden around an immaculate Christ lands at once, and the Thomas toggle ('ten verses later') lands again on re-reading as the Bible's own edit of the CSS rule."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Titian, Noli me tangere (c. 1514), National Gallery, London",
+    "Gospel of John 20:17 and 20:27",
+    "Marcel Duchamp, Prière de toucher (1947)",
+    "CSS pointer-events / browser hit testing",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight concept-equals-execution piece: the CSS line that makes an element look-but-don't-touch is set on the one figure in the canon who says 'touch me not', and the accumulating prints make the exemption visible. Ethics, attribution and tone are in order. It is held back by a mechanism family the catalogue already covers (Inert Gas, many single-property works), and by a narrative claim that is stated rather than advanced.",
+  "reservations": "The pointer-unreachability idea is close to Inert Gas in kind. The verse panel and code comment explain more than the surface needs. The build is heavier than P3 would prefer, with an inline full painting, a traced polygon and a fingerprint generator.",
+  "revision_suggestion": "Cut the explanatory verse swap down to the rule toggle alone and let the tally carry the reading. Consider dropping the procedural fingerprint in favour of a single fixed mark to tighten the build. If possible, push the piece onto the chance/order axis, for example by letting the browser's own hit-test edge cases along the clip-path decide what counts as touching him.",
+  "jury_model": "claude-opus-5-5"
+}

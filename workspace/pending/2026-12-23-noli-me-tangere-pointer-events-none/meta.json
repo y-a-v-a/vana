@@ -1,0 +1,14 @@
+{
+  "title": "Noli me tangere (pointer-events: none)",
+  "summary": "Please touch the painting: your fingerprints stick to everything in Titian's garden except the risen Christ, because the browser lets every touch go through him.",
+  "mechanism": "CSS pointer-events: none takes the cut-out figure of Christ out of the browser's hit test while he stays visible, so clicks land on the painting behind him; switching the rule to auto makes him touchable; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P7", "P8", "P9"],
+  "references": [
+    "Titian, Noli me tangere (c. 1514), National Gallery, London",
+    "Gospel of John 20:17 ('Touch me not') and 20:27 ('Reach hither thy finger')",
+    "Marcel Duchamp, Prière de toucher (1947)",
+    "CSS pointer-events property and browser hit testing",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

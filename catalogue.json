@@ -2198,5 +2198,13 @@
     "source": "Tom Wolfe, The Painted Word (1975): 'believing is seeing'; Clement Greenberg, Modernist Painting (1960); Harold Rosenberg, The American Action Painters (1952); Leo Steinberg, Other Criteria (1972): the flatbed picture plane; WHATWG HTML Standard, the label element and the :hover pseudo-class for labeled controls; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "The HTML <label for> element: while the pointer is on a label, the browser also matches :hover on the control it labels, never the reverse, so three radio inputs painted as pictures show only through their texts, and a click on the text keeps one; no JavaScript, CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-23-noli-me-tangere-pointer-events-none",
+    "title": "Noli me tangere (pointer-events: none)",
+    "year": 2026,
+    "source": "Titian, Noli me tangere (c. 1514), National Gallery, London; Gospel of John 20:17 ('Touch me not') and 20:27 ('Reach hither thy finger'); Marcel Duchamp, Prière de toucher (1947); CSS pointer-events property and browser hit testing; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS pointer-events: none takes the cut-out figure of Christ out of the browser's hit test while he stays visible, so clicks land on the painting behind him; switching the rule to auto makes him touchable; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
