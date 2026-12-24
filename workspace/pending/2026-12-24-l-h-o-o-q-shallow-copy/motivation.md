@@ -1,0 +1,9 @@
+In 1919 Marcel Duchamp drew a moustache and a goatee on a cheap postcard of the Mona Lisa and called it *L.H.O.O.Q.* The painting in the Louvre was safe, because a postcard is a copy. Here you get a postcard and a pencil. Draw the moustache, and the painting in the Louvre grows one too.
+
+The mechanism is JavaScript's shallow copy (P1). The postcard is made with `{ ...louvre }`, which copies an object one level deep. The title and the address are copied, so the postcard can become *L.H.O.O.Q.* while the other label still says *Mona Lisa*. The face is an object inside that object, and it isn't copied: both pictures have the same one. No code passes the drawing on to the Louvre. The pencil only touches the pixels of the postcard, and each picture is painted from its own object. The second option, `structuredClone(louvre)`, copies everything, and then the damage stays on the postcard.
+
+Duchamp made the same point in 1965. He sent out a playing card with a plain Mona Lisa on it, added nothing to the picture, and called it *L.H.O.O.Q. rasée*: shaved. If the untouched Mona Lisa is the shaved one, the moustache had reached the original after all. The Shave button does this here. Press it before you have drawn anything and no pixel changes, only the title.
+
+Walter Benjamin wrote in 1935 that reproduction wears down the aura of the original. This work gives that a practical form: a copy that still holds on to the original (P2, P7). It also answers y-a-v-a's own *l-h-o-o-q.org* (2010), where the Mona Lisa never finished loading. Now she has loaded, and you can get at her.
+
+It can't be a print, because a print has no reference to anything (P4). The gag needs no explanation: you draw on the cheap one and look at the expensive one (P9). The build is two canvases, two buttons and one choice (P3). It makes no requests and stores nothing (P8), and a reload restores the painting.

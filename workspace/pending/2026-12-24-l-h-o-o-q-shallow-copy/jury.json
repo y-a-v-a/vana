@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-24-l-h-o-o-q-shallow-copy",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "JavaScript reference semantics (object spread sharing a nested ImageData) is a fresh found mechanism, but the original-versus-copy theme is already heavily covered in the catalogue (The Original, Tzanck Check, F for Fake, The Work of Art in the Age of JSON.stringify, Je signe), so the pairing is familiar.",
+    "nuance": "Concept and execution are one object: the pencil writes only to the postcard's pixels and the Louvre changes because they share them; but the verdict line and fieldset text spell out that 'the face was not copied', so the page explains its own joke instead of leaving it double-coded.",
+    "narrative": "It names and answers y-a-v-a's l-h-o-o-q.org (the loaded versus never-loading Mona Lisa), and the rasée button is a smart Duchamp-on-Duchamp move; it sits only faintly on the chance/order axis.",
+    "craft": "Clean, self-contained, CSP-locked build with an inlined image; the animated Bézier 'Do it for me' moustache and the mobile sizing heuristics are slightly more than the thought needs.",
+    "wit": "The surface gag of defacing the cheap copy and watching the masterpiece grow a moustache lands at once, and it lands again on re-reading through the rasée logic (an untouched Mona Lisa as the shaved one)."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Marcel Duchamp, L.H.O.O.Q. (1919)",
+    "Marcel Duchamp, L.H.O.O.Q. rasée (1965)",
+    "Leonardo da Vinci, Mona Lisa (c. 1503-19)",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "ECMA-262 object spread; WHATWG structuredClone()",
+    "y-a-v-a, l-h-o-o-q.org (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuinely web-native readymade: a shallow copy shares the original's pixel buffer, so the act of defacing the reproduction literally defaces the original, and structuredClone restores the 'safe' copy Duchamp relied on. The mechanism is honest, because each canvas paints only from its own object. The work passes all gates and has a strong surface joke with a clever rasée reading. It is held back by on-page explanation and by entering a copy/aura territory the catalogue has already mined heavily.",
+  "reservations": "The verdict paragraph and the fieldset text explain the shared-reference mechanism, which undercuts P7. The original/copy argument repeats several recent catalogue entries, and the automated moustache animation is decorative surplus.",
+  "revision_suggestion": "Delete the explanatory verdict sentences and let the two code labels and the Louvre's changing caption carry the reading. Consider cutting 'Do it for me' so that only the viewer's hand performs the vandalism.",
+  "jury_model": "claude-opus-5-5"
+}

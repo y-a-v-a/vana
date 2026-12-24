@@ -2310,5 +2310,13 @@
     "source": "Caravaggio, Narcissus (1597-99), Galleria Nazionale d'Arte Antica, Palazzo Barberini, Rome; Leon Battista Alberti, De pictura (1435), Book II: Narcissus as the inventor of painting; Ovid, Metamorphoses, Book III: 'si se non noverit'; WebKit, the non-standard CSS property -webkit-box-reflect; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS -webkit-box-reflect paints a mirror image below an element without adding an element, layout space or a click target, so the browser's own hit test finds nothing in the water; a switch shows Caravaggio's full canvas instead, where the reflection can be held, and browsers without the property show no reflection; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-24-l-h-o-o-q-shallow-copy",
+    "title": "L.H.O.O.Q. (Shallow Copy)",
+    "year": 2026,
+    "source": "Marcel Duchamp, L.H.O.O.Q. (1919); Marcel Duchamp, L.H.O.O.Q. rasée (1965); Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris (photo: C2RMF, public domain); Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); ECMA-262, object spread (shallow copy); WHATWG HTML Standard, structuredClone(); y-a-v-a, l-h-o-o-q.org (2010)",
+    "mechanism": "JavaScript object spread { ...louvre } copies the title and address but shares the nested ImageData, so pencil pixels written to the postcard's face also appear on the original; structuredClone(louvre) copies the face as well and keeps the damage on the postcard; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
