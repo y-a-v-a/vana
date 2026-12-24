@@ -2326,5 +2326,13 @@
     "source": "Piet Mondrian, New York City I (1941), Kunstsammlung Nordrhein-Westfalen, Düsseldorf; Susanne Meyer-Büser's finding that New York City I hangs upside down (2022); Marcel Duchamp / the readymade; Exif, the Orientation tag (0x0112); W3C CSS Images Module, image-orientation: from-image; y-a-v-a, Maleglitch (2010)",
     "mechanism": "The Exif orientation tag (0x0112) in a JPEG header: the browser turns the picture by this byte alone, and a click rewrites it between 3 and 1 in the file's own bytes while the image data and the CSS stay the same; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-the-blind-leading-the-blind-order-1",
+    "title": "The Blind Leading the Blind (order: -1)",
+    "year": 2026,
+    "source": "Pieter Bruegel the Elder, The Blind Leading the Blind (1568), Museo di Capodimonte, Naples; Gospel of Matthew 15:14: 'If the blind lead the blind, both shall fall into the ditch'; Marcel Duchamp / the readymade; W3C CSS Flexible Box Layout Module Level 1, the order property: reordering and accessibility; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS order changes the sequence of flex items on the screen only, while screen readers, the Tab key and the read-aloud button follow the unchanged source order; both leaders are read back live from the layout and the DOM; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "rejected"
   }
 ]

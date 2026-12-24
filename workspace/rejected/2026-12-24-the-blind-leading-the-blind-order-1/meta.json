@@ -1,0 +1,14 @@
+{
+  "title": "The Blind Leading the Blind (order: -1)",
+  "summary": "Click one of Bruegel's six blind men to put him in front: everyone who can see gets a new leader, while everyone who listens still follows the first man into the ditch.",
+  "mechanism": "CSS order changes the sequence of flex items on the screen only, while screen readers, the Tab key and the read-aloud button follow the unchanged source order; both leaders are read back live from the layout and the DOM; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Pieter Bruegel the Elder, The Blind Leading the Blind (1568), Museo di Capodimonte, Naples",
+    "Gospel of Matthew 15:14: 'If the blind lead the blind, both shall fall into the ditch'",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Flexible Box Layout Module Level 1, the order property: reordering and accessibility",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

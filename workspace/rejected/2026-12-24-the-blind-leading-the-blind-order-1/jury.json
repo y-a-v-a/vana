@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-24-the-blind-leading-the-blind-order-1",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 3
+  },
+  "score_notes": {
+    "novelty": "Splitting visual order from source and accessibility order is already well worked in the catalogue: Annunciation (dir=“rtl”) reorders panels on screen without touching the source, and Window Sign, Scrittura Speculare and Rubrica stage the same render-versus-DOM split for screen readers; Bruegel is a fresh readymade, but the mechanism is a familiar one with a new label.",
+    "nuance": "Concept and execution are genuinely one object, and the inversion (the blind visitor is the only one not fooled) is a real second reading; but the page explains its own mechanism in a ‘how’ paragraph and in the two-line score, so the joke arrives pre-explained.",
+    "narrative": "It names la-trahison-des-images.be and states a sharp extension (‘an image is not even the page’), but it does not enact a move the catalogue lacks, and it barely touches the chance/order axis or the value thread.",
+    "craft": "It is clean and accessible, with reduced-motion respected, but it carries a FLIP animation, a per-man focus-text echo, and a scripted read-aloud with a 9000/2400 ms timer fallback; that is somewhat more than the single order: -1 the thought needs.",
+    "wit": "‘Save the procession by changing its leader’ lands once on the surface, and the parable flip rewards a second look, though the punchline depends on the explanatory label below the picture."
+  },
+  "weighted_total": 27,
+  "verdict": "reject",
+  "references_named": [
+    "Pieter Bruegel the Elder, The Blind Leading the Blind (1568)",
+    "Gospel of Matthew 15:14",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Flexible Box Layout Module Level 1, order property",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "CSS order really does give sighted and non-sighted users different leaders, and mapping that onto Bruegel's parable so that the sighted are the ones misled is a clever, ethically clean inversion. All gates pass. However, the render-versus-source/accessibility-tree split is one of the most repeated moves in the recent catalogue, with Annunciation (dir=“rtl”) a near sibling. The page also explains its own mechanism, which flattens the double-coding.",
+  "reservations": "There is near-duplication of mechanism family with Annunciation (dir=“rtl”), Window Sign and Scrittura Speculare. The ‘Read aloud’ button is the artist's own script walking nextElementSibling, so the ‘for those who listen’ proof is staged rather than delivered by an actual assistive technology. On-page explanatory text does the work the mechanism should do silently.",
+  "revision_suggestion": "Cut the explanatory ‘how’ paragraph and the faux reader. Let the native Tab focus ring (or a real screen reader) be the only witness, so that a sighted visitor discovers the contradiction by tabbing. Consider dropping the FLIP animation so the reordering is as abrupt and unauthored as the layout engine makes it.",
+  "jury_model": "claude-opus-5-5"
+}
