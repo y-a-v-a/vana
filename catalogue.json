@@ -2342,5 +2342,13 @@
     "source": "Thomas Gainsborough, Mr and Mrs Andrews (c. 1750), National Gallery, London; W3C, CSS 2.1, section 14.2, The background; Pierre Bourdieu and Jean-Claude Passeron, Les Héritiers (1964); John Berger, Ways of Seeing (1972); Marcel Duchamp, the readymade; y-a-v-a, Art is Money (2013); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "The estate is a parent element's CSS background and the couple its child with none; background is not inherited in CSS, so it only shows behind them while they stay at home, unless you tick background: inherit.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-tainted-canvases-may-not-be-exported",
+    "title": "Tainted Canvases May Not Be Exported",
+    "year": 2026,
+    "source": "Caryatid from the Erechtheion, Athens (c. 420 BC), British Museum, London; The five other caryatids of the Erechtheion and the empty place, Acropolis Museum, Athens; British Museum Act 1963, section 5: Disposal of objects; Marcel Duchamp / the readymade; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); SVG, the foreignObject element; WHATWG HTML Standard, canvas security: the origin-clean flag; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "Canvas tainting: an SVG <foreignObject> drawn on a canvas makes Chrome and Safari refuse toDataURL() with their own error message, while the same picture without that element exports normally; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

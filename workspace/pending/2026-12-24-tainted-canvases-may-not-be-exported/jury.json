@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-24-tainted-canvases-may-not-be-exported",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Canvas tainting via the origin-clean flag is a mechanism the catalogue has not used, and Elgin restitution is a new found object. But the format of a browser refusal shown verbatim as the verdict is already a recurring catalogue trope (Pop-up Art, Le Plein, Refused to Apply Inline Style, Tzanck Check's DataCloneError), so the pairing reads as a known move.",
+    "nuance": "The work achieves concept = execution: the browser taints the canvas because of the element's name, foreignObject, not the pixels' provenance, which neatly mirrors the legal fiction. But the on-page ‘why’ paragraph and the British Museum Act gloss explain the joke outright, and the cast is told apart by a cosmetic paleness, so double-coding is undercut by wall text.",
+    "narrative": "It names la-trahison-des-images.be as the prior work and touches P6 (original vs copy, Benjamin), but the link is stated rather than enacted, and the chance/order axis is barely legible beyond browser-dependent outcomes.",
+    "craft": "The build is clean and CSP-locked, with a real refusal and no fakery. It carries a Safari triple-draw retry loop, an explanatory paragraph and a paleness filter that slightly exceed the smallest build that completes the thought.",
+    "wit": "Chrome's ‘Tainted canvases may not be exported’ lands as a museum lawyer's line on the surface. It lands again on re-reading, when foreignObject turns out to name the Elgin marble itself."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Caryatid from the Erechtheion, British Museum",
+    "Acropolis Museum caryatids and the empty place",
+    "British Museum Act 1963, section 5",
+    "Marcel Duchamp / the readymade",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "SVG foreignObject",
+    "WHATWG HTML Standard, origin-clean flag",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A real, unfaked browser security rule decides whether the original may leave London: the taint is triggered by the element's name, foreignObject, while an identical-pixel cast exports freely. This makes the canvas-taint rule a sharp, dry analogue of museum restitution law. The mechanism and the subject are fresh for the catalogue. However, the ‘refusal-as-verdict’ structure is now a familiar house move, and the page explains its own joke.",
+  "reservations": "The ‘why’ paragraph explains the pun and the legal parallel on the page, which runs against P7. The outcome depends on the browser: Firefox and some current engines may not taint, so many visitors get the ‘no objection’ branch, where the work's central line never appears. The cast's paleness is decorative rather than structural. Chance/order positioning is weak.",
+  "revision_suggestion": "Cut the explanatory paragraph and let the error message, the element name in view-source, and the empty place carry the argument. Make the cast differ only structurally (no tint), so sameness of pixels is the point. Consider surfacing which engine ruled, so the browser-dependent verdict reads as part of the work rather than an inconsistency.",
+  "jury_model": "claude-opus-5-5"
+}

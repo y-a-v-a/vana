@@ -1,0 +1,17 @@
+{
+  "title": "Tainted Canvases May Not Be Exported",
+  "summary": "Try to send the British Museum's caryatid back to her five sisters in Athens: the browser refuses to let a foreign object leave the canvas, but a cast may go.",
+  "mechanism": "Canvas tainting: an SVG <foreignObject> drawn on a canvas makes Chrome and Safari refuse toDataURL() with their own error message, while the same picture without that element exports normally; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Caryatid from the Erechtheion, Athens (c. 420 BC), British Museum, London",
+    "The five other caryatids of the Erechtheion and the empty place, Acropolis Museum, Athens",
+    "British Museum Act 1963, section 5: Disposal of objects",
+    "Marcel Duchamp / the readymade",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "SVG, the foreignObject element",
+    "WHATWG HTML Standard, canvas security: the origin-clean flag",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
