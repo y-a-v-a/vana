@@ -1,0 +1,15 @@
+{
+  "title": "The Last Supper (<table>)",
+  "summary": "Judas is written at the table without a cell, so the browser puts him out in front of it, where painters used to seat him; give him a <td> and you get Leonardo's version.",
+  "mechanism": "HTML foster parenting: the parser takes anything inside a <table> that is not in a cell and puts it before the table; clicking a guest adds or removes their <td> and the browser parses the same guest list again; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Leonardo da Vinci, The Last Supper (1495-98), Santa Maria delle Grazie, Milan",
+    "Andrea del Castagno, The Last Supper (c. 1447), Sant'Apollonia, Florence",
+    "Domenico Ghirlandaio, The Last Supper (1480), Ognissanti, Florence",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, parsing HTML documents: 'Foster parenting happens when content is misnested in tables'",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

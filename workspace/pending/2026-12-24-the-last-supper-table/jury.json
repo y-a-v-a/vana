@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-24-the-last-supper-table",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Castagno/Ghirlandaio seat-the-traitor-in-front iconography is a fresh found object, but HTML foster parenting already appears in the catalogued Lamp of Memory (Restored on Parse), and 'famous painting enacted by one browser layout rule' is now the catalogue's house formula (Raft of the Medusa float, Blind Leading the Blind order, Noli me tangere pointer-events).",
+    "nuance": "Concept equals execution: no script moves Judas, the parser expels him and wrap-reverse makes 'before the table' the viewer's side, and expelling Jesus with the same click quietly carries the 'it never looks at the guest' reading; but the live caption and the footer spell out both the joke and the art history, so the restraint the top anchors require is missing.",
+    "narrative": "It names la-trahison-des-images.be as the work it follows and claims the order side of the axis, and the strict rule is genuinely enacted, but it extends the browser-finishes-the-painting line rather than answering the 2012 piece with a move of its own.",
+    "craft": "The structure is clean: misnested custom elements are cropped from one inlined image, re-parsed via innerHTML, and the state is read back from the DOM; the huge base64 WebP, the hover-sync and the Intl.ListFormat captions are slightly more than the thought needs.",
+    "wit": "The surface gag (the traitor is the one without a table cell) lands at once and lands again on re-reading, when Jesus or the whole company can be thrown out and the caption adds 'and does not ask why'; the humour largely is the mechanism."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Leonardo da Vinci, The Last Supper (1495-98)",
+    "Andrea del Castagno, The Last Supper (c. 1447)",
+    "Domenico Ghirlandaio, The Last Supper (1480)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, foster parenting",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight, honest match of an iconographic convention to a real parser rule. The browser does the expelling, the work holds with JavaScript off, and the page reads its verdict back from the parsed DOM. It is a competent instance of a formula the catalogue has used many times, and foster parenting itself was already used as material in The Lamp of Memory. The captions over-explain a joke that would land unaided.",
+  "reservations": "Mechanism overlap with The Lamp of Memory (foster parenting) and strong formula fatigue with the recent painting-plus-CSS/HTML-rule series. The caption and footer explain the iconography and the standard, which undercuts P7. The multi-megabyte inlined image is heavy for a one-tag argument.",
+  "revision_suggestion": "Cut the explanatory footer and most of the live caption: let the view-source/inspect discrepancy and a bare wall label carry the art history. Consider pushing the argument somewhere only this rule can go, for example letting the expelled figure's parsed position, not the painting, decide the work's title or price (P6), so it answers la-trahison rather than repeating it.",
+  "jury_model": "claude-opus-5-5"
+}

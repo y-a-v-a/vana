@@ -1,0 +1,9 @@
+# The Last Supper (`<table>`)
+
+For a long time painters had a simple way to show who the traitor was: they gave him the wrong seat. In the Last Suppers of Andrea del Castagno (c. 1447) and Domenico Ghirlandaio (1480), everyone sits behind the table and Judas sits alone in front of it. Leonardo (1495–98) put him back among the others.
+
+HTML has the same rule. Whatever is written inside a `<table>` but not in a cell is taken out by the browser and put before the table. The HTML Standard calls this foster parenting: it "happens when content is misnested in tables." In the source of this page all thirteen guests are written at the table, in Leonardo's order, and only Judas has no `<td>`. View the source and he sits between Andrew and Peter. Inspect the page and he is outside.
+
+The mechanism is the argument (P1). No script moves Judas; the browser's parser throws him out while the page loads, even with JavaScript switched off. Click him and he gets his `<td>`, the table opens up, and Leonardo's painting is complete. The difference between the two compositions is one tag. Click anyone else and the same happens to them, Jesus included: the browser looks at the cell and never at the guest. CSS does one thing here: it turns the room round, so that "before the table" is on our side of it.
+
+At first sight it is a joke about a table at the Last Supper (P7, P9). Behind it is a question about who is guilty and who was only seated badly. The painting and the parser's rule are both found objects (P2), and the build is one picture and one missing tag (P3). It sits on the order side of the chance/order axis (P5): a strict rule, carried out without looking. It follows *la-trahison-des-images.be* (2012), where the browser's layout also finished the argument of a famous painting. CC BY 4.0, no cookies, no trackers, no requests (P8).
