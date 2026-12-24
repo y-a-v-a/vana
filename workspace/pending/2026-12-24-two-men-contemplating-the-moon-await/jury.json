@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-24-two-men-contemplating-the-moon-await",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "An unsettleable Promise awaited one line before men.remove() is a fresh mechanism, but the pairing has been seen: the catalogue has already worked through many ECMAScript language rules as found objects (comma operator, var/let scope, ==, truthiness, ASI), so this is a new entry in an established series rather than a new location.",
+    "nuance": "Concept equals execution: the visible text really is executed, and the figures persist only because the await never resolves. But the side panel spells out the mechanism in prose ('await stops it until Godot comes… The line after that takes the men away'), and the Beckett anecdote is needed to connect Friedrich to Godot, so the work gives a single, explained reading.",
+    "narrative": "It names a prior work it answers, The webpage going on and off (‘forever by repeating’ vs ‘forever by never reaching the next line’), but that answer is stated in the rationale rather than enacted, and the work barely touches the chance/order axis or the value/authenticity thread.",
+    "craft": "The build is clean and honest: it runs the page's own text verbatim, the disclosed listen() hook is the only addition, the waiting clock reads live promise state, and there are no network calls or storage. It carries slightly more than the thought needs, though: a made-up substitute background, a separate figure cutout, a running clock, staged caption timing and an inline-style workaround.",
+    "wit": "The surface joke lands: the closing exchange of Godot, ‘Shall we go? / Yes, let's go.’, is followed by the code-literal fact that they do not move. It lands again on re-reading, when ‘Godot is pending’ is shown as a real Promise state and removing one word makes the men vanish."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Caspar David Friedrich, Two Men Contemplating the Moon (1819-20)",
+    "Caspar David Friedrich, Man and Woman Contemplating the Moon (c. 1824)",
+    "Samuel Beckett, Waiting for Godot (1953)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, async functions, await and Promise objects",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A competent, honest piece. The visible code is literally executed, and a never-settling Promise holds Friedrich's figures in the DOM, so the stillness of painting is staged as a program halted one line before exit. The Godot exchange gives it real wit. It is, however, another entry in a long run of 'one JavaScript language rule as readymade' works, and its wall text explains the joke rather than letting the mechanism carry it alone.",
+  "reservations": "This is the language-semantics formula again, after comma, var, ==, truthy and ASI. The explanatory paragraph pre-digests the joke. The Friedrich source image is replaced by a fabricated landscape plus a cutout, which weakens the readymade claim, even though it is disclosed. There is no position on the chance/order axis.",
+  "revision_suggestion": "Cut the explanatory paragraph and let the code plus the 'They do not move.' line carry the work. Consider using the actual public-domain painting and making the figures' removal reveal what the browser does with the hole, rather than an invented view. Alternatively, connect the work to value or authenticity, for example a 'pending' acquisition that never settles.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -2406,5 +2406,13 @@
     "source": "Lucas Cranach the Elder and workshop, The Ten Commandments (1516), Lutherhaus, Wittenberg; Deuteronomy 5, King James Version; John Calvin, Institutes of the Christian Religion, II.8.12: 'not as to the number of the parts, but the method of dividing them'; Martin Luther's numbering of the commandments; The Reformation's removal of images from churches; WHATWG HTML Standard, the ol element; y-a-v-a, But is it art? (2025); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "An HTML <ol> holds eleven unnumbered sentences and the browser counts only those displayed as list items; a radio button takes one out of the count, and a CSS :has() rule hides every image as soon as the ban on images has a number; no JavaScript, CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-two-men-contemplating-the-moon-await",
+    "title": "Two Men Contemplating the Moon (await)",
+    "year": 2026,
+    "source": "Caspar David Friedrich, Two Men Contemplating the Moon (1819-20), Galerie Neue Meister, Dresden; Caspar David Friedrich, Man and Woman Contemplating the Moon (c. 1824), Alte Nationalgalerie, Berlin; Samuel Beckett, Waiting for Godot (1953); Marcel Duchamp / the readymade; ECMA-262, async functions, await and Promise objects; y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "JavaScript await on a promise that can never be settled: the visible code is executed live and stops one line before men.remove(), so the figures stay in the DOM until the visitor takes out the word await; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

@@ -1,0 +1,15 @@
+{
+  "title": "Two Men Contemplating the Moon (await)",
+  "summary": "Friedrich's two men stay in their painting because the code that would take them away is still waiting for Godot.",
+  "mechanism": "JavaScript await on a promise that can never be settled: the visible code is executed live and stops one line before men.remove(), so the figures stay in the DOM until the visitor takes out the word await; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P9"],
+  "references": [
+    "Caspar David Friedrich, Two Men Contemplating the Moon (1819-20), Galerie Neue Meister, Dresden",
+    "Caspar David Friedrich, Man and Woman Contemplating the Moon (c. 1824), Alte Nationalgalerie, Berlin",
+    "Samuel Beckett, Waiting for Godot (1953)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, async functions, await and Promise objects",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY 4.0"
+}
