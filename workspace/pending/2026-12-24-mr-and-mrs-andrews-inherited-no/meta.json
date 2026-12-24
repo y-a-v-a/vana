@@ -1,0 +1,16 @@
+{
+  "title": "Mr and Mrs Andrews (Inherited: no)",
+  "summary": "Gainsborough's landowners can be dragged off their estate, and it turns out the background was never theirs: it was the parent's, shining through.",
+  "mechanism": "The estate is a parent element's CSS background and the couple its child with none; background is not inherited in CSS, so it only shows behind them while they stay at home, unless you tick background: inherit.",
+  "principles": ["P1", "P2", "P3", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Thomas Gainsborough, Mr and Mrs Andrews (c. 1750), National Gallery, London",
+    "W3C, CSS 2.1, section 14.2, The background",
+    "Pierre Bourdieu and Jean-Claude Passeron, Les Héritiers (1964)",
+    "John Berger, Ways of Seeing (1972)",
+    "Marcel Duchamp, the readymade",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

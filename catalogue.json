@@ -2334,5 +2334,13 @@
     "source": "Pieter Bruegel the Elder, The Blind Leading the Blind (1568), Museo di Capodimonte, Naples; Gospel of Matthew 15:14: 'If the blind lead the blind, both shall fall into the ditch'; Marcel Duchamp / the readymade; W3C CSS Flexible Box Layout Module Level 1, the order property: reordering and accessibility; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS order changes the sequence of flex items on the screen only, while screen readers, the Tab key and the read-aloud button follow the unchanged source order; both leaders are read back live from the layout and the DOM; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-24-mr-and-mrs-andrews-inherited-no",
+    "title": "Mr and Mrs Andrews (Inherited: no)",
+    "year": 2026,
+    "source": "Thomas Gainsborough, Mr and Mrs Andrews (c. 1750), National Gallery, London; W3C, CSS 2.1, section 14.2, The background; Pierre Bourdieu and Jean-Claude Passeron, Les Héritiers (1964); John Berger, Ways of Seeing (1972); Marcel Duchamp, the readymade; y-a-v-a, Art is Money (2013); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "The estate is a parent element's CSS background and the couple its child with none; background is not inherited in CSS, so it only shows behind them while they stay at home, unless you tick background: inherit.",
+    "status": "pending"
   }
 ]

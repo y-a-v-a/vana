@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-24-mr-and-mrs-andrews-inherited-no",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Reading class and inheritance through CSS’s ‘Inherited: no’ property table is a fresh found-object, but the move (a cut-out figure from a canonical painting driven by one CSS rule) repeats a heavily mined catalogue formula, closest to Noli me tangere (pointer-events: none), and the underlying behaviour is simple transparency over a parent background.",
+    "nuance": "It is double-coded with restraint: the surface gag is a couple dragged out of their own portrait, sitting on air while the dog looks up at nobody, and the literate reading (Berger’s landowners, Bourdieu’s inheritance that passes for personal quality) rides on a spec quote, a one-line caption and a single checkbox; the misaligned ‘copy’ that background: inherit hands them is a good second beat rather than an explanation.",
+    "narrative": "It names Art is Money and la-trahison-des-images.be and sits on the value/class axis (P6), but those links are stated in the motivation rather than enacted, and the chance/order placement (‘which parent you are placed in is chance’) is asserted, not built.",
+    "craft": "The build is one parent, one transparent child, one :has() rule and a short drag script that only moves them, with keyboard access and edge clamping and nothing superfluous; the heavy inline reconstructed estate is the necessary material, not decoration.",
+    "wit": "The title, the meta description (‘A couple with a very good background’) and the ‘Only moves them’ script comment land on the surface and again once the Berger and Bourdieu reading clicks, though the humour carries the mechanism rather than being it."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "Thomas Gainsborough, Mr and Mrs Andrews (c. 1750)",
+    "W3C CSS 2.1, 14.2 The background",
+    "Pierre Bourdieu & Jean-Claude Passeron, Les Héritiers (1964)",
+    "John Berger, Ways of Seeing (1972)",
+    "Marcel Duchamp, the readymade",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight, well-judged piece in which CSS’s non-inherited background enacts Berger’s reading of Gainsborough’s landowners: the land was the parent’s all along, and dragging the couple away exposes it. The ethics are clean (CC BY, a CSP with default-src 'none', no storage) and the build is minimal. It is competent rather than exceptional on novelty and narrative because the painting-plus-one-CSS-rule formula is now saturated in the catalogue.",
+  "reservations": "The core behaviour is ordinary transparency, so any absolutely positioned cut-out would ‘reveal’ the same thing, and the shine-through argument leans on the quoted spec line. The background: inherit copy is cover-sized to the couple’s own box, so it is a mismatched fragment, which works as a joke but is not acknowledged on the page. How the estate behind the couple was reconstructed is not disclosed. Close kin to Noli me tangere in form.",
+  "revision_suggestion": "Make the inherited copy legibly ‘the estate’ (for example, inherit with background-attachment matched to the parent) so that leaving with the inheritance reads as clearly as leaving without it. Also state on the page how the hidden land was reconstructed, since that fabrication is itself part of the provenance argument.",
+  "jury_model": "claude-opus-5-5"
+}
