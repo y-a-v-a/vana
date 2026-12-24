@@ -2302,5 +2302,13 @@
     "source": "Rainer Maria Rilke, Archaïscher Torso Apollos (Archaic Torso of Apollo), 1908; Torso of Miletus, Louvre, Paris (photo: Marie-Lan Nguyen, public domain); Marcel Duchamp / the readymade; W3C CSS Will Change Module Level 1: 'Specifying a value that's not recognized as a property is fine; it simply has no effect'; y-a-v-a manifesto: 'There is no art piece, only change'; y-a-v-a, Panta Rhei (Read-Only) (2026)",
     "mechanism": "CSS will-change accepts almost any word as an announcement of change, so body { will-change: life } is valid and has no effect, while all and none are refused; visitors type their own promise, the browser rules on it, and getComputedStyle compares the body with and without it every second; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-narcissus-webkit-box-reflect",
+    "title": "Narcissus (-webkit-box-reflect)",
+    "year": 2026,
+    "source": "Caravaggio, Narcissus (1597-99), Galleria Nazionale d'Arte Antica, Palazzo Barberini, Rome; Leon Battista Alberti, De pictura (1435), Book II: Narcissus as the inventor of painting; Ovid, Metamorphoses, Book III: 'si se non noverit'; WebKit, the non-standard CSS property -webkit-box-reflect; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS -webkit-box-reflect paints a mirror image below an element without adding an element, layout space or a click target, so the browser's own hit test finds nothing in the water; a switch shows Caravaggio's full canvas instead, where the reflection can be held, and browsers without the property show no reflection; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "rejected"
   }
 ]

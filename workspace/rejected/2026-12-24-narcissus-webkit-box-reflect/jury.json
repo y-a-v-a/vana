@@ -1,0 +1,45 @@
+{
+  "work_id": "2026-12-24-narcissus-webkit-box-reflect",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object -webkit-box-reflect is new to the catalogue, but the move (a picture you can see yet cannot hit-test) closely repeats Noli me tangere (pointer-events: none), and render-only-not-in-the-DOM is by now a crowded catalogue trope, so the pairing is a familiar mechanism under a new label.",
+    "nuance": "Concept equals execution: the reflection is an unhittable paint-only artifact, which is Ovid's illusion and Alberti's definition of painting at once. But the #says text and the 'There is nothing here.' label spell out the joke, Firefox included, so the work does not rely on restraint to land.",
+    "narrative": "It names la-trahison-des-images.be and states the progression from 'image is not the thing' to 'image with no thing'. That answer is asserted in the motivation rather than enacted, and the work does not sit legibly on the chance/order axis.",
+    "craft": "The build is clean and small: one CSS declaration, the native hit test, a CSS.supports fallback and a strict CSP. The required inlined image is heavy, and the explanatory status messages carry slightly more than the thought needs.",
+    "wit": "The surface gag (grab him, grab the water, your hand closes on nothing) lands, and it lands again on re-reading through the Tiresias twist, where Firefox's missing prefix lets Narcissus live to old age. The vendor's non-standard status becomes the prophecy."
+  },
+  "weighted_total": 28,
+  "verdict": "reject",
+  "references_named": [
+    "Caravaggio, Narcissus (1597-99)",
+    "Leon Battista Alberti, De pictura (1435)",
+    "Ovid, Metamorphoses, Book III",
+    "WebKit -webkit-box-reflect",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass. The paint-only, hit-test-invisible reflection genuinely enacts both Ovid's error and Alberti's claim that Narcissus invented painting, and the Firefox/Tiresias fork is a good browser-dependent twist. However, the see-but-cannot-touch mechanism closely shadows Noli me tangere (pointer-events: none) and the catalogue's many render-only pieces. The on-page text also over-explains the joke.",
+  "reservations": "The work is near-adjacent to Noli me tangere in both argument and experience. The live status text explains the joke and even narrates the Firefox case inside browsers that do paint the reflection, which undercuts P7 restraint. Its place on the chance/order axis is absent.",
+  "revision_suggestion": "Strip the explanatory #says copy and the 'There is nothing here.' label so the empty hit and the Caravaggio toggle carry the work unaided. Keep only the Ovid line for browsers without -webkit-box-reflect, so the Tiresias joke surfaces only where the vendor's omission actually spares him.",
+  "jury_model": "claude-opus-5-5"
+}

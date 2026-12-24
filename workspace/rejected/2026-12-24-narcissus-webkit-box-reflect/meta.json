@@ -1,0 +1,14 @@
+{
+  "title": "Narcissus (-webkit-box-reflect)",
+  "summary": "You can take hold of Caravaggio's Narcissus, but not of his reflection: the browser only painted it, and there is nothing there.",
+  "mechanism": "CSS -webkit-box-reflect paints a mirror image below an element without adding an element, layout space or a click target, so the browser's own hit test finds nothing in the water; a switch shows Caravaggio's full canvas instead, where the reflection can be held, and browsers without the property show no reflection; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Caravaggio, Narcissus (1597-99), Galleria Nazionale d'Arte Antica, Palazzo Barberini, Rome",
+    "Leon Battista Alberti, De pictura (1435), Book II: Narcissus as the inventor of painting",
+    "Ovid, Metamorphoses, Book III: 'si se non noverit'",
+    "WebKit, the non-standard CSS property -webkit-box-reflect",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

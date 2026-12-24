@@ -1,0 +1,9 @@
+Caravaggio's Narcissus leans over the water and looks at himself. On this page his canvas is cut off at the waterline, and the browser supplies the other half with one CSS declaration, `-webkit-box-reflect: below`. You can take hold of Narcissus and move him, and the reflection comes along. If you reach for the reflection, your hand closes on nothing. Let him go and he returns to the water.
+
+The mechanism is the argument (P1). The browser paints this reflection as a last touch, without adding anything to the page. It is not an element, it takes up no room, and a click goes straight through it to the empty space behind. That is Narcissus's mistake in Ovid: he loves something that is not there. It is also Alberti's definition of painting. In *De pictura* (1435) he names Narcissus as its inventor and asks: "What is painting but the act of embracing by means of art the surface of the pool?" The reflection is the only thing on this page that is nothing but painting.
+
+A switch hands the job back to Caravaggio. He painted the man and the water on one canvas, so there you can take hold of the reflection, and Narcissus comes with it. The two reflections also differ: the browser copies him exactly, while Caravaggio made his darker and less obedient (P2, P7).
+
+The property comes from WebKit, never became a standard and still carries its maker's prefix. Firefox does not have it. In Ovid, Tiresias says Narcissus will live to old age if he never comes to know himself, so in Firefox he sees only dark water and lives. The browser you bring decides how the myth ends, which no print can do (P4, P9).
+
+The work answers *la-trahison-des-images.be* (2012). There the browser stretched Magritte's pipe to show that an image is not the thing. Here the browser makes an image with no thing behind it at all.
