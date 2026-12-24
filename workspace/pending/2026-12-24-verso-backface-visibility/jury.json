@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-24-verso-backface-visibility",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "backface-visibility and Gijsbrechts are a fresh found-object pairing the catalogue lacks, but the CSS-transform family is already well worked (Costruzione Legittima, The Ambassadors, Scrittura Speculare's scaleX mirror), so the move reads as a new property in a familiar genre rather than a new location.",
+    "nuance": "Concept equals execution: turning a painted verso reveals the same verso, because a CSS element has no reverse and the browser re-draws the front mirrored. The mirrored ‘36’ is the only trace of the turn, and the hidden toggle and edge-on vanishing add a literate second reading with no explanatory text on the page. The authenticity reading (the verso as the place of provenance) is asserted in the motivation rather than carried by the page.",
+    "narrative": "It names la-trahison-des-images.be as its antecedent and the relation (stretching versus looking behind) is real, but it is stated rather than extended, and the claim to sit at the ‘order’ end of the axis (two turns return you home) is nominal.",
+    "craft": "One image, one angle variable and a clean pointer/click/toggle script; the drop-shadow, floor gradient, eased 1.3s transitions and perspective-origin staging are tasteful but a little more set dressing than the thought needs.",
+    "wit": "The surface gag (turn over the back of a painting and find the back of a painting) lands at once, and lands again on re-reading when the mirrored nails and number reveal that the browser forged the reverse, and again when ‘hidden’ empties it."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Cornelis Norbertus Gijsbrechts, Trompe l'oeil. The Reverse of a Framed Painting (1670)",
+    "The trompe-l'oeil tradition",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Transforms Module Level 2, backface-visibility",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight, honest mechanism-as-message piece. The CSS default that an element has no back, and so shows its front mirrored, is exactly Gijsbrechts' joke turned inside out, and the mirrored inventory number is a precise, quiet tell. It passes every gate and double-codes well. It is held back by sitting in an already crowded CSS-transform lineage, and by a narrative claim (order axis, authenticity) that the motivation states more than the page enacts.",
+  "reservations": "Close in family to Scrittura Speculare (mirror via transform) and The Ambassadors (perspective rotation). P5 and P6 are claimed in the motivation but barely present on the page. The ‘Please turn over on both sides’ line is a static footer that never actually turns.",
+  "revision_suggestion": "Make the authenticity argument visible through the mechanism. For example, let the wall label or inventory slip live on the element's true backface: a real second element that only appears when backface-visibility is hidden and a sibling is rotated. The museum's provenance apparatus then exists only on a side CSS refuses to draw by default.",
+  "jury_model": "claude-opus-5-5"
+}

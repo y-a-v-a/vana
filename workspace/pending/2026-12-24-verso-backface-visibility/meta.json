@@ -1,0 +1,14 @@
+{
+  "title": "Verso (backface-visibility)",
+  "summary": "Gijsbrechts painted the back of a painting around 1670; here you can finally turn it over, and on the other side is the back of a painting.",
+  "mechanism": "CSS backface-visibility: an element has no reverse, so past 90 degrees the browser draws its front again in mirror image (visible, the default) or nothing at all (hidden); one image, turned by click or drag, with the live value switchable on the label; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Cornelis Norbertus Gijsbrechts, Trompe l'oeil. The Reverse of a Framed Painting (1670), SMK, National Gallery of Denmark, Copenhagen",
+    "The trompe-l'oeil tradition",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Transforms Module Level 2, backface-visibility",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}
