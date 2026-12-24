@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-24-you-must-change-your-life-will-change",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "CSS will-change is a found object the catalogue has not used, but a CSS property read as a literal pun on a canonical work is by now the catalogue's most worn template (overflow-anchor, pointer-events, visibility:hidden, !important and more), so the pairing has been seen.",
+    "nuance": "Concept and execution are one object: the browser really accepts ‘life’ and the per-second diff reports that only will-change itself changed, and the headless torso next to the headless <body> doubles the reading; but the footer and the verdict lines spell out that will-change ‘does not change it’, so the page explains its own joke.",
+    "narrative": "The motivation names the manifesto line ‘only change’ and Panta Rhei (Read-Only) as the prior work it inverts (forbidden vs. announced-but-absent change); this is stated more than enacted, and the work sits nowhere legible on the chance/order axis.",
+    "craft": "Clean, CSP-locked and correct on the spec's exclusions (all, none and will-change refused, auto read back as no promise), but the button presets, the many verdict branches and the CSS.supports ‘known’ heuristic are slightly more than the one-line thought needs.",
+    "wit": "The joke lands on the surface (a page promising to change its life and doing nothing) and again on re-reading: ‘Changed so far: will-change’, ‘your promise is not kept’, the refusal of ‘everything’ and ‘nothing’, and Rilke's headless torso facing a headless body element."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Rainer Maria Rilke, Archaïscher Torso Apollos (1908)",
+    "Torso of Miletus, Louvre",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Will Change Module Level 1",
+    "y-a-v-a manifesto: ‘There is no art piece, only change’",
+    "y-a-v-a, Panta Rhei (Read-Only) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tidy, honest P1 work: the browser's own grammar accepts a promise of change and a live getComputedStyle diff proves the promise does nothing. Rilke's imperative meets the web's syntax for good intentions, and the torso/body pun gives it a second layer. It passes every gate, but it arrives as one more entry in an already long run of ‘CSS property as literal pun’ works, and it explains itself on the page.",
+  "reservations": "The footer and verdict copy explain the mechanism, which weakens P7's ‘no wall text’ standard. The format is heavily repeated across the recent catalogue. The chance/order axis is absent.",
+  "revision_suggestion": "Cut the explanatory footer sentence and let the live diff (‘Changed so far: will-change’) carry the argument alone. Also consider dropping the preset buttons, so the visitor's own typed promise is the only input and the page comes closer to the one-line build it claims to be.",
+  "jury_model": "claude-opus-5-5"
+}

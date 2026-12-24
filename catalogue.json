@@ -2294,5 +2294,13 @@
     "source": "Peter Paul Rubens, The Judgement of Paris (probably 1632-5), National Gallery, London; The Greek myth of the Judgement of Paris: the golden apple and the three bribes; Marcel Duchamp / the readymade; WHATWG HTML Standard, selecting an image source from a source set (srcset and sizes); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, But is it art? (2025)",
     "mechanism": "HTML srcset with width descriptors: the browser compares the stated widths with the space and screen it has to fill, opens only the smallest claim that is big enough (the first in line if claims are equal), and never checks them against the real 480 pixels; the script only passes on the claims and reads currentSrc back; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-you-must-change-your-life-will-change",
+    "title": "You Must Change Your Life (will-change)",
+    "year": 2026,
+    "source": "Rainer Maria Rilke, Archaïscher Torso Apollos (Archaic Torso of Apollo), 1908; Torso of Miletus, Louvre, Paris (photo: Marie-Lan Nguyen, public domain); Marcel Duchamp / the readymade; W3C CSS Will Change Module Level 1: 'Specifying a value that's not recognized as a property is fine; it simply has no effect'; y-a-v-a manifesto: 'There is no art piece, only change'; y-a-v-a, Panta Rhei (Read-Only) (2026)",
+    "mechanism": "CSS will-change accepts almost any word as an announcement of change, so body { will-change: life } is valid and has no effect, while all and none are refused; visitors type their own promise, the browser rules on it, and getComputedStyle compares the body with and without it every second; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

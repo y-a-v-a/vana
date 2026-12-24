@@ -1,0 +1,15 @@
+{
+  "title": "You Must Change Your Life (will-change)",
+  "summary": "Rilke's headless statue orders you to change your life; the page answers with a valid CSS promise to do so, which the browser accepts and which changes nothing.",
+  "mechanism": "CSS will-change accepts almost any word as an announcement of change, so body { will-change: life } is valid and has no effect, while all and none are refused; visitors type their own promise, the browser rules on it, and getComputedStyle compares the body with and without it every second; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Rainer Maria Rilke, Archaïscher Torso Apollos (Archaic Torso of Apollo), 1908",
+    "Torso of Miletus, Louvre, Paris (photo: Marie-Lan Nguyen, public domain)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Will Change Module Level 1: 'Specifying a value that's not recognized as a property is fine; it simply has no effect'",
+    "y-a-v-a manifesto: 'There is no art piece, only change'",
+    "y-a-v-a, Panta Rhei (Read-Only) (2026)"
+  ],
+  "license": "CC BY 4.0"
+}
