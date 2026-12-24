@@ -1,0 +1,47 @@
+{
+  "work_id": "2026-12-24-new-york-city-i-orientation-3",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The Exif Orientation tag (0x0112) is a new found-object for the catalogue, and so is the documented 2022 finding that New York City I has hung upside down; the pairing works only because browsers apply image-orientation: from-image by default, and a print, which you can simply turn, could not do it.",
+    "nuance": "Concept and execution are one object: the browser trusts one header byte (byte 31 of the file, verified as the Orientation short value) the way the museum trusted the name on the back of the frame; the surface gag is a Mondrian you can flip without being able to tell which way is right, and the literate reading concerns authority over a priceless object, with the short label staying factual rather than spelling out the analogy.",
+    "narrative": "It answers Maleglitch (2010) cleanly: there, corrupted data became the image; here the data is intact and only the header acts. But its place on the chance/order axis is asserted in the motivation rather than enacted on the page.",
+    "craft": "The build is minimal and the code is part of the idea: one inlined JPEG, no transform anywhere, the first 38 real file bytes rendered with byte 31 as the only button, and a Blob re-hang plus a download that carries the byte home; only a little layout CSS goes beyond the smallest build.",
+    "wit": "The joke lands on the surface (click a hex digit and a Mondrian turns over) and again on re-reading, in the deadpan captions ‘Up, according to a photograph from 1944’ and ‘Up, according to the museum’, and in the realisation that the file format has no value for ‘Mondrian kept turning it’."
+  },
+  "weighted_total": 38,
+  "verdict": "strong",
+  "references_named": [
+    "Piet Mondrian, New York City I (1941), Kunstsammlung Nordrhein-Westfalen, Düsseldorf",
+    "Susanne Meyer-Büser's finding that New York City I hangs upside down (2022)",
+    "Marcel Duchamp / the readymade",
+    "Exif, the Orientation tag (0x0112); W3C CSS Images Module, image-orientation: from-image",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A precise mechanism-as-message piece: the single byte that tells a browser which way is up is put on display as the equivalent of the note on the back of the frame, and toggling it re-hangs the painting with no rotation anywhere in the page's own code. The byte offset and the header bytes check out, and the work depends entirely on browser behaviour that paper cannot reproduce. It reads at two depths with restraint, and its delivery ethics (CSP default-src 'none', image inlined, CC BY) are clean.",
+  "reservations": "The chance/order positioning, Mondrian's order against an arbitrary orientation, is claimed in the rationale rather than legible on the page. The work also silently depends on user agents honouring Exif orientation by default; a browser that ignores the byte shows nothing happening, and the page offers no fallback.",
+  "revision_suggestion": "Let the page itself show the order/chance tension, for instance by noting that the format admits only eight orientations and none of them means ‘unresolved’, rather than leaving that point to the motivation text.",
+  "jury_model": "claude-opus-5-5"
+}

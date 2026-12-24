@@ -1,0 +1,14 @@
+{
+  "title": "New York City I (Orientation: 3)",
+  "summary": "Mondrian's unsigned tape painting, said to have hung upside down for decades, is turned by changing the one byte in the file that tells the browser which way is up.",
+  "mechanism": "The Exif orientation tag (0x0112) in a JPEG header: the browser turns the picture by this byte alone, and a click rewrites it between 3 and 1 in the file's own bytes while the image data and the CSS stay the same; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Piet Mondrian, New York City I (1941), Kunstsammlung Nordrhein-Westfalen, Düsseldorf",
+    "Susanne Meyer-Büser's finding that New York City I hangs upside down (2022)",
+    "Marcel Duchamp / the readymade",
+    "Exif, the Orientation tag (0x0112); W3C CSS Images Module, image-orientation: from-image",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "license": "CC BY 4.0"
+}

@@ -2318,5 +2318,13 @@
     "source": "Marcel Duchamp, L.H.O.O.Q. (1919); Marcel Duchamp, L.H.O.O.Q. rasée (1965); Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris (photo: C2RMF, public domain); Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); ECMA-262, object spread (shallow copy); WHATWG HTML Standard, structuredClone(); y-a-v-a, l-h-o-o-q.org (2010)",
     "mechanism": "JavaScript object spread { ...louvre } copies the title and address but shares the nested ImageData, so pencil pixels written to the postcard's face also appear on the original; structuredClone(louvre) copies the face as well and keeps the damage on the postcard; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-new-york-city-i-orientation-3",
+    "title": "New York City I (Orientation: 3)",
+    "year": 2026,
+    "source": "Piet Mondrian, New York City I (1941), Kunstsammlung Nordrhein-Westfalen, Düsseldorf; Susanne Meyer-Büser's finding that New York City I hangs upside down (2022); Marcel Duchamp / the readymade; Exif, the Orientation tag (0x0112); W3C CSS Images Module, image-orientation: from-image; y-a-v-a, Maleglitch (2010)",
+    "mechanism": "The Exif orientation tag (0x0112) in a JPEG header: the browser turns the picture by this byte alone, and a click rewrites it between 3 and 1 in the file's own bytes while the image data and the CSS stay the same; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
