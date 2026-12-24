@@ -1,0 +1,15 @@
+{
+  "title": "Art Never Expresses Anything but Itself (Model Collapse)",
+  "summary": "Sixteen people say what art is; the page learns from their sentences, writes sixteen new ones, learns from those, and goes on until one sentence is left, usually one that nobody ever said.",
+  "mechanism": "A minimal language model (a word-to-next-word table) is retrained in the browser on the page's own current text every round; random sampling loses words until every word has one possible follower, and each word keeps the colour of its first author, so horizontal stripes become vertical ones; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P4", "P5", "P7", "P8", "P10"],
+  "references": [
+    "Oscar Wilde, The Decay of Lying (1891): 'Art never expresses anything but itself'",
+    "Ilia Shumailov et al., AI models collapse when trained on recursively generated data (Nature, 2024)",
+    "Joseph Kosuth, Art after Philosophy (1969): 'Art is the definition of art'",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

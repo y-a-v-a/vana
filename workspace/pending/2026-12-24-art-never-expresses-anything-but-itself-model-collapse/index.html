@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Never Expresses Anything but Itself (Model Collapse)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 1.25rem;
+  background: #fff; color: #111; font: 400 .9rem/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .8rem 2.5rem }
+h1 { font-size: 1.05rem; font-weight: 700 }
+header p { max-width: 46rem }
+#say { min-width: 20.5rem; font-variant-numeric: tabular-nums }
+button { font: inherit; color: inherit; background: none; border: 0; padding: .3rem 0; margin-right: 1rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer }
+ol { flex: 1; list-style: none; display: grid; grid-auto-rows: 1fr }
+li { display: grid; grid-template-columns: 1fr 9.5rem; min-height: 2.1rem }
+q { quotes: none; display: flex; background: var(--c); color: #000; font-size: clamp(1rem, 1.95vw, 2.3rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.15 }
+q, q span { align-items: center; padding-left: .3em }
+q:has(span) { padding: 0; align-items: stretch; background: none }
+q span { display: flex; flex: 1 0 auto; padding-right: .1em }
+cite { font-style: normal; align-self: center; padding-left: .9rem; white-space: nowrap }
+footer { font-size: .78rem; color: #555 }
+footer a { color: inherit }
+@media (max-width: 760px) {
+  li { grid-template-columns: 1fr 6.4rem; min-height: 3.1rem }
+  q { font-size: .92rem; flex-wrap: wrap }
+  cite { font-size: .72rem; padding-left: .5rem }
+  #say { min-width: 0 }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Art Never Expresses Anything but Itself (Model Collapse)</h1>
+    <p>Sixteen people say what art is. The page reads them, learns which word can follow which, and writes sixteen new sentences in their place. Then it reads those. Every word keeps the colour of the person it came from.</p>
+  </div>
+  <div>
+    <p id="say">Round 0. 16 different sentences.</p>
+    <button id="run" hidden>Pause</button><button id="back" hidden>Bring the people back</button>
+  </div>
+</header>
+
+<ol id="wall">
+<li style="--c:#f2c230"><q>Art is a jealous mistress</q><cite>Emerson</cite></li>
+<li style="--c:#3f86e6"><q>A work of art is a corner of nature seen through a temperament</q><cite>Zola</cite></li>
+<li style="--c:#f59cbd"><q>Art never expresses anything but itself</q><cite>Wilde</cite></li>
+<li style="--c:#2fa356"><q>Art is limitation</q><cite>Chesterton</cite></li>
+<li style="--c:#f4822c"><q>Art does not reproduce the visible but makes visible</q><cite>Klee</cite></li>
+<li style="--c:#a9dcf2"><q>Art is a lie that makes us realize truth</q><cite>Picasso</cite></li>
+<li style="--c:#a5a8ad"><q>Art is magic delivered from the lie of being truth</q><cite>Adorno</cite></li>
+<li style="--c:#f7ee8b"><q>Art is the creation of forms symbolic of human feeling</q><cite>Langer</cite></li>
+<li style="--c:#ec4a35"><q>Modernism used art to call attention to art</q><cite>Greenberg</cite></li>
+<li style="--c:#e4e1d8"><q>Art is art-as-art and everything else is everything else</q><cite>Reinhardt</cite></li>
+<li style="--c:#12a5a0"><q>Art is anything you can get away with</q><cite>McLuhan</cite></li>
+<li style="--c:#d8bb8c"><q>The idea becomes a machine that makes the art</q><cite>LeWitt</cite></li>
+<li style="--c:#b69aea"><q>Art is the definition of art</q><cite>Kosuth</cite></li>
+<li style="--c:#e64f9f"><q>Good business is the best art</q><cite>Warhol</cite></li>
+<li style="--c:#b4e0b0"><q>Art is the concrete representation of our most subtle feelings</q><cite>Martin</cite></li>
+<li style="--c:#bd7a45"><q>Art is a guaranty of sanity</q><cite>Bourgeois</cite></li>
+</ol>
+
+<footer>
+  y-a-v-a, 2026. After Oscar Wilde, <i>The Decay of Lying</i> (1891), and Ilia Shumailov et al., <i>AI models collapse when trained on recursively generated data</i> (2024).
+  The sentences belong to the people who said them; the rest is <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">CC BY 4.0</a>. No cookies, no tracking, nothing stored or sent.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id), rows = [...$('wall').children]
+const START = Symbol(), END = Symbol(), LONGEST = 13   // words; the longest sentence a person said here (Zola)
+const text = row => row.firstChild.textContent.trim()
+const said = new Map(rows.map(r => [text(r), r.lastChild.textContent]))
+const people = rows.map(r => text(r).split(' ').map(word => ({ word, colour: r.style.getPropertyValue('--c') })))
+let round, still, timer
+
+const hang = sentences => sentences.forEach((s, i) => {
+  rows[i].firstChild.replaceChildren(...s.flatMap(({ word, colour }) => {
+    const span = document.createElement('span')
+    span.textContent = word
+    span.style.background = colour
+    return [span, ' ']
+  }))
+  rows[i].lastChild.textContent = said.get(text(rows[i])) ?? 'nobody'
+})
+
+// The only training data is what is on the page at this moment.
+const learn = () => {
+  const next = new Map()
+  for (const row of rows) {
+    let last = START
+    for (const span of [...row.querySelectorAll('span'), null]) {
+      const token = span ? { word: span.textContent, colour: span.style.background } : { word: END }
+      if (!next.has(last)) next.set(last, [])
+      next.get(last).push(token)
+      last = token.word
+    }
+  }
+  return next
+}
+
+const write = next => {
+  for (;;) {
+    const s = []
+    for (let last = START; s.length <= LONGEST;) {
+      const options = next.get(last), token = options[Math.random() * options.length | 0]
+      if (token.word === END) return s
+      s.push(token)
+      last = token.word
+    }
+  }
+}
+
+const report = () => {
+  const n = new Set(rows.map(text)).size
+  $('say').textContent = `Round ${round}. ` + (still === null
+    ? `${n} different sentence${n > 1 ? 's' : ''}.`
+    : `Nothing has changed since round ${still}.`)
+}
+
+const step = () => {
+  const next = learn()
+  // one possible follower for every word: chance has nothing left to choose from
+  if (still === null && [...next.values()].every(o => o.every(t => t.word === o[0].word && t.colour === o[0].colour))) still = round
+  hang(rows.map(() => write(next)))
+  round++
+  report()
+  wait()
+}
+
+const wait = () => { timer = setTimeout(step, round ? Math.max(900, 2600 * .9 ** round) : 7000) }
+const pause = () => { clearTimeout(timer); timer = null; $('run').textContent = 'Continue' }
+const play = () => { $('run').textContent = 'Pause'; wait() }
+const begin = () => { clearTimeout(timer); round = 0; still = null; hang(people); report(); play() }
+
+$('run').onclick = () => { if (timer) pause(); else { $('run').textContent = 'Pause'; step() } }
+$('back').onclick = begin
+$('run').hidden = $('back').hidden = false
+begin()
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause()
+</script>
+</body>
+</html>

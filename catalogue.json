@@ -2414,5 +2414,13 @@
     "source": "Caspar David Friedrich, Two Men Contemplating the Moon (1819-20), Galerie Neue Meister, Dresden; Caspar David Friedrich, Man and Woman Contemplating the Moon (c. 1824), Alte Nationalgalerie, Berlin; Samuel Beckett, Waiting for Godot (1953); Marcel Duchamp / the readymade; ECMA-262, async functions, await and Promise objects; y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "JavaScript await on a promise that can never be settled: the visible code is executed live and stops one line before men.remove(), so the figures stay in the DOM until the visitor takes out the word await; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-art-never-expresses-anything-but-itself-model-collapse",
+    "title": "Art Never Expresses Anything but Itself (Model Collapse)",
+    "year": 2026,
+    "source": "Oscar Wilde, The Decay of Lying (1891): 'Art never expresses anything but itself'; Ilia Shumailov et al., AI models collapse when trained on recursively generated data (Nature, 2024); Joseph Kosuth, Art after Philosophy (1969): 'Art is the definition of art'; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "A minimal language model (a word-to-next-word table) is retrained in the browser on the page's own current text every round; random sampling loses words until every word has one possible follower, and each word keeps the colour of its first author, so horizontal stripes become vertical ones; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

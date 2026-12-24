@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-24-art-never-expresses-anything-but-itself-model-collapse",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Recursive self-training on the page’s own live DOM text is a found-object the catalogue lacks (model collapse as a process, not an image), and only a running program could stage it; it falls short of 5 because the engine is a bigram Markov chain, the same text-generator lineage as Modernipsum, Artist’s Statement and Still and Chew.",
+    "nuance": "Concept and execution are one object: the training data is the wall itself, colour is provenance, and horizontal stripes turning vertical make the collapse legible without reading. But the header paragraph spells out the mechanism and the title names the literate reading (‘Model Collapse’), so the second depth is handed over rather than discovered.",
+    "narrative": "It answers A Chance of Order directly by inverting it: chance runs until it consumes itself into order, an absorbing state that sits legibly on the chance/order axis. It also extends Modernipsum’s art-talk generator into a closing loop, which falls just short of a genuinely new move for the twenty-year argument.",
+    "craft": "The build is compact and honest: CSP none, reduced-motion pause, a real fixed-point check, and generated sentences that match a real quote get their author back. It carries a little more than the thought needs: an explanatory header paragraph, a retry loop for over-long sentences, and a convergence test that relies on browser-normalised colour strings.",
+    "wit": "‘Nobody’ signing ‘Good business is limitation’ lands on the surface, and on re-reading Wilde’s sentence occasionally winning by luck turns his praise into a diagnosis."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Oscar Wilde, The Decay of Lying (1891)",
+    "Ilia Shumailov et al., AI models collapse when trained on recursively generated data (Nature, 2024)",
+    "Joseph Kosuth, Art after Philosophy (1969)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "The page really retrains a minimal language model on its own current text each round, so model collapse is enacted rather than illustrated. Colour-as-authorship turns the loss of variety into a visible stripe inversion that ends in one sentence. All gates pass: it is web-native, open-licensed, makes no requests and attributes its sources. The strongest move is narrative: chance consuming itself into order, answering A Chance of Order.",
+  "reservations": "The header text and title explain both the mechanism and the reading, which weakens the double-coding. A bigram table is a stretch as ‘AI’, so the P10 interrogation is about model collapse in general rather than about any actual model. The colour-equality convergence check depends on browser-normalised style strings.",
+  "revision_suggestion": "Cut the header’s explanatory paragraph to a single line (or nothing) and let the stripes and the ‘nobody’ attributions carry the reading. Optionally keep colours in a JS-side token record instead of reading them back from span.style, so the fixed-point test does not depend on CSS serialisation.",
+  "jury_model": "claude-opus-5-5"
+}
