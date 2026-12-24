@@ -1,0 +1,7 @@
+{
+  "id": "2026-12-24-for-you-infinite-scroll",
+  "at": "2026-12-24T08:28:54.805Z",
+  "error": "Claude Code returned an error result: Prompt is too long · the request is ~1427135 tokens (limit 1000000) but this conversation is only ~397237 tokens — the rest is system prompt, tool definitions, and attachment content. A single-exchange conversation cannot be compacted; reduce attached files/tools or start with less context.",
+  "violations": [],
+  "costUsd": 2.70638808
+}

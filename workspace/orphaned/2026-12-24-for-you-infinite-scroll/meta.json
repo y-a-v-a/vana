@@ -1,0 +1,23 @@
+{
+  "title": "For You (Infinite Scroll)",
+  "summary": "Tiepolo's fourteen Stations of the Cross as a phone feed: you cannot skip one, and unlike a feed it ends.",
+  "mechanism": "Infinite scroll: the next station is only added to the page once the visitor has come to rest at the last one, so no flick can pass it, and after fourteen nothing more is added; a checkbox adds all fourteen at once and counts the ones flown past; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "references": [
+    "Giandomenico Tiepolo, Via Crucis (1747-49), Oratory of the Crucifix, San Polo, Venice (photos: Didier Descouens, CC BY-SA 4.0)",
+    "The Way of the Cross and its norms: fourteen crosses, and movement from one station to the next",
+    "The infinite scroll and the 'For You' feed",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, @_hashtag_god (2017)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
