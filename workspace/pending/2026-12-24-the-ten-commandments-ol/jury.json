@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-24-the-ten-commandments-ol",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The browser's ordered-list numbering, which counts only boxes displayed as list items, is a fresh found object, but the catalogue already holds CSS counters (Schreibzeit), radio groups (Turner Prize) and zero-JS :has() toggles, so the pairing is familiar.",
+    "nuance": "The browser really does the counting, which is the Luther/Calvin dispute, and the Cranach painting depending on the count that allows it is a fine double reading; but the three captions spell out the verdict every time, and the hide rule is keyed to the radio state rather than to the counter, so only one reading survives on the surface.",
+    "narrative": "It names But is it art? (2025) and la-trahison-des-images.be (2012) and states how it answers them, but it barely enacts that reply, and its place on the chance/order axis (strict order, 'where you start counting') appears only in the motivation.",
+    "craft": "Two functional CSS rules, eleven radios, a native <ol>, no JavaScript and a strict CSP make this the smallest build that completes the thought; the inline JPEG is the necessary material, and only the redundant explanatory captions and footer go beyond what is needed.",
+    "wit": "The surface gag (pick which commandment loses its number and the painting survives only one choice) lands, and it lands again darkly on re-reading: un-numbering 'Thou shalt not kill' still costs the picture."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Lucas Cranach the Elder and workshop, The Ten Commandments (1516)",
+    "Deuteronomy 5, King James Version",
+    "John Calvin, Institutes II.8.12",
+    "Martin Luther's numbering of the commandments",
+    "Reformation iconoclasm",
+    "WHATWG HTML Standard, the ol element",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A precise, restrained zero-JavaScript piece. The browser's list numbering stands in for the contested Protestant count of the commandments, and image-ban iconoclasm follows from where the counting starts. The art-historical hinge is sharp: Cranach's panel itself uses the Lutheran count. The mechanism is real and minimal, but the page explains its own verdict in captions and a footer.",
+  "reservations": "The captions and the footer explain the joke (P7). The image-hiding rule reads the checked radio rather than the counter itself, so the 'browser does the counting' claim is partly parallel rather than causal. The chance/order placement is asserted rather than staged.",
+  "revision_suggestion": "Remove the three explanatory captions, or reduce them to a bare wall label, so the visitor discovers the Luther/Calvin consequence from the numbering alone. If possible, tie the hiding to the list state itself, for example by styling off the li's display or marker presence, so that the count, not the radio, governs the ban.",
+  "jury_model": "claude-opus-5-5"
+}

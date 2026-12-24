@@ -1,0 +1,17 @@
+{
+  "title": "The Ten Commandments (<ol>)",
+  "summary": "Eleven sentences, ten numbers: choose the one that goes without, and only if it is the ban on images may the painting stay.",
+  "mechanism": "An HTML <ol> holds eleven unnumbered sentences and the browser counts only those displayed as list items; a radio button takes one out of the count, and a CSS :has() rule hides every image as soon as the ban on images has a number; no JavaScript, CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Lucas Cranach the Elder and workshop, The Ten Commandments (1516), Lutherhaus, Wittenberg",
+    "Deuteronomy 5, King James Version",
+    "John Calvin, Institutes of the Christian Religion, II.8.12: 'not as to the number of the parts, but the method of dividing them'",
+    "Martin Luther's numbering of the commandments",
+    "The Reformation's removal of images from churches",
+    "WHATWG HTML Standard, the ol element",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

@@ -1,0 +1,9 @@
+# The Ten Commandments (`<ol>`)
+
+The Bible says there are ten commandments, but it does not number them. In the text used here there are eleven sentences, so one has to go without a number. Luther kept the old count, in which the ban on images is only a part of no. 1, and his churches kept their paintings. Calvin made the ban no. 2 and joined the two sentences about coveting to get back to ten. His churches were cleared of images. In the *Institutes* (II.8.12) he says that the others "conceal it under the first", and that the question is "not as to the number of the parts, but the method of dividing them".
+
+An HTML `<ol>` has the same problem. The page contains sentences and no numbers, and the browser counts whatever is a list item. The visitor chooses the one sentence that is not, and all the others are renumbered. One rule in the style sheet hides every image on the page as soon as the ban on images has a number. So the painting hangs there only while exactly that sentence goes without. Take the number away from "Thou shalt not kill" instead, and the painting still goes. (P1, P3, P5: a strict order, and everything depends on where you start counting.)
+
+The painting is *The Ten Commandments* by Lucas Cranach the Elder and his workshop (1516), made for the town hall of Wittenberg. It is not a neutral illustration. It has ten scenes, and the second is about taking God's name in vain, so it uses the count that lets it exist. Its first scene even shows a statue on a column and a portrait of God. (P2, P7)
+
+The work answers *But is it art?* (2025), where the page simply says YES. Here the question comes earlier, whether there may be art at all, and the answer depends on a list. It also follows *la-trahison-des-images.be* (2012), in which the browser's layout does the arguing. There is no JavaScript: only a list, eleven radio buttons and a few lines of CSS. (P4, P8, P9)

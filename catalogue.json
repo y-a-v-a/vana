@@ -2398,5 +2398,13 @@
     "source": "Leonardo da Vinci, The Last Supper (1495-98), Santa Maria delle Grazie, Milan; Andrea del Castagno, The Last Supper (c. 1447), Sant'Apollonia, Florence; Domenico Ghirlandaio, The Last Supper (1480), Ognissanti, Florence; Marcel Duchamp / the readymade; WHATWG HTML Standard, parsing HTML documents: 'Foster parenting happens when content is misnested in tables'; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "HTML foster parenting: the parser takes anything inside a <table> that is not in a cell and puts it before the table; clicking a guest adds or removes their <td> and the browser parses the same guest list again; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-the-ten-commandments-ol",
+    "title": "The Ten Commandments (<ol>)",
+    "year": 2026,
+    "source": "Lucas Cranach the Elder and workshop, The Ten Commandments (1516), Lutherhaus, Wittenberg; Deuteronomy 5, King James Version; John Calvin, Institutes of the Christian Religion, II.8.12: 'not as to the number of the parts, but the method of dividing them'; Martin Luther's numbering of the commandments; The Reformation's removal of images from churches; WHATWG HTML Standard, the ol element; y-a-v-a, But is it art? (2025); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "An HTML <ol> holds eleven unnumbered sentences and the browser counts only those displayed as list items; a radio button takes one out of the count, and a CSS :has() rule hides every image as soon as the ban on images has a number; no JavaScript, CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
