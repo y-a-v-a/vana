@@ -1,0 +1,9 @@
+In 1877 John Ruskin wrote that James McNeill Whistler had asked two hundred guineas "for flinging a pot of paint in the public's face". It may be the most famous bad review in the history of art. Whistler sued, won one farthing and went bankrupt. In 1892 he sold the same painting for eight hundred guineas, and called it four pots of paint.
+
+On this page *The Falling Rocket* hangs on a red wall next to Ruskin's sentence, which stands inside one line of code: `if ("…") wall.append(painting)`. You can edit the review, and you are invited to make it worse. Write that it is rubbish, that it is not art, or just "false": the painting stays. It comes down only when the field is completely empty.
+
+The mechanism is the argument (P1). An `if` in JavaScript doesn't read a text, it only checks that there is one. Every string counts as true except the empty one, so even the word "false" is true. The page adds no rule of its own to protect the picture. Anyone who wants to replace Ruskin's review by deleting it first meets the exception by accident: the painting falls off the wall at the last backspace and returns with the first letter of the next insult. In a print the insult would be there, but you couldn't find out that yours makes no difference (P4).
+
+The joke needs no code: you try to insult a painting off the wall and it doesn't work (P7, P9). Behind it is a question about value (P6). The art market and today's feeds, which count an angry comment as engagement, ask the same thing as this `if`: was anything said at all? Ignoring a work is the only bad review.
+
+The work follows y-a-v-a's *But is it art?* (2025), where the page says YES before you can object. Here you may object as much as you like, and that is what keeps the picture up. The found objects are a review and a language rule from 1995 (P2), and the build is one condition (P3). It is strict order (P5): the most arbitrary opinion goes in, and only true or false comes out.

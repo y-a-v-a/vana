@@ -2366,5 +2366,13 @@
     "source": "Arthur Rimbaud, 'Je est un autre', letters to Georges Izambard and Paul Demeny (May 1871); Rembrandt van Rijn, Self-Portrait (c. 1628), Rijksmuseum, Amsterdam; Rembrandt van Rijn, Self-Portrait at the Age of 34 (1640), National Gallery, London; Rembrandt van Rijn, Self-Portrait (1659), National Gallery of Art, Washington; Rembrandt van Rijn, Self-Portrait with Two Circles (c. 1665), Kenwood House, London; Rembrandt van Rijn, Self-Portrait at the Age of 63 (1669), National Gallery, London; Marcel Duchamp / the readymade; ECMA-262, var and let: per-iteration bindings in for loops; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "JavaScript variable scope: click handlers made in a loop with var all share one i, which has already moved past the last portrait when they are called, while let gives each its own; the visible loop is the code that runs, and one click swaps the word; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-no-such-thing-as-a-bad-review-truthy",
+    "title": "No Such Thing as a Bad Review (truthy)",
+    "year": 2026,
+    "source": "James McNeill Whistler, Nocturne in Black and Gold: The Falling Rocket (c. 1875), Detroit Institute of Arts; John Ruskin, Fors Clavigera, letter 79 (1877); Whistler v. Ruskin (1878): damages of one farthing; Marcel Duchamp / the readymade; ECMA-262, ToBoolean: the empty string is the only false string; y-a-v-a, But is it art? (2025); y-a-v-a, For the Love of Fame (2009)",
+    "mechanism": "JavaScript truthiness: if (review) never reads the text and only checks that there is some, so every string, even \"false\", keeps the painting in the DOM and only the empty string removes it; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

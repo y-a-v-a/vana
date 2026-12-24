@@ -1,0 +1,16 @@
+{
+  "title": "No Such Thing as a Bad Review (truthy)",
+  "summary": "Whistler's Falling Rocket hangs on the wall as long as there is a review of it: rewrite Ruskin's insult as badly as you like and the painting stays, delete the last letter and it is gone.",
+  "mechanism": "JavaScript truthiness: if (review) never reads the text and only checks that there is some, so every string, even \"false\", keeps the painting in the DOM and only the empty string removes it; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "James McNeill Whistler, Nocturne in Black and Gold: The Falling Rocket (c. 1875), Detroit Institute of Arts",
+    "John Ruskin, Fors Clavigera, letter 79 (1877)",
+    "Whistler v. Ruskin (1878): damages of one farthing",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, ToBoolean: the empty string is the only false string",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, For the Love of Fame (2009)"
+  ],
+  "license": "CC BY 4.0"
+}

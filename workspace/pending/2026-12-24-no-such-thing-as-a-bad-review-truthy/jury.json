@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-24-no-such-thing-as-a-bad-review-truthy",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Whistler v. Ruskin is a found object the catalogue has never touched, but the mechanism is crowded territory: a visible line of JavaScript that runs live and exposes a language-semantics quirk already appears in ‘0,10’, ‘Rose Is a Rose’, ‘Less Is More’, ‘I Is Another’ and, closest of all, ‘Willful Violation’ with its truthiness-based if (document.all). It is a fresh found object in a pairing the catalogue has seen.",
+    "nuance": "Concept and execution are one object: the on-page if (“…”) wall.append(painting) is the hanging committee, and the empty string is the only bad review. It reads on two levels with restraint. The surface gag is that you cannot insult the picture off the wall; the literate reading is the farthing damages, the 200→800 guineas caption and attention-as-value. Nothing on the page explains the joke.",
+    "narrative": "It answers ‘But is it art?’ (YES before you object; here objection keeps the picture up) and touches P6 via the caption prices. The chance/order placement (‘strict order’) is asserted in the rationale rather than legible in the work, so the lineage is stated more than enacted.",
+    "craft": "A small, clean build: one condition, a textarea that autosizes, and a CSP of default-src 'none'. The page's pseudo-code matches the real if (review). Minor extras (hover-gated focus, faded ‘then’) do not bloat it, and the code is close to being the idea itself.",
+    "wit": "The joke lands on the surface (rewrite the insult and the painting stays). It lands again on re-reading, when the painting drops at the last backspace and returns with the first letter of a new insult. The humour is close to being the mechanism. The best beat, that typing ‘false’ is still true, is left for the visitor to discover."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "James McNeill Whistler, Nocturne in Black and Gold: The Falling Rocket (c. 1875)",
+    "John Ruskin, Fors Clavigera, letter 79 (1877)",
+    "Whistler v. Ruskin (1878)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, ToBoolean",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, For the Love of Fame (2009)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "All gates pass. The work makes JavaScript truthiness the hanging rule: any review, however hostile or even literally ‘false’, keeps the painting in the DOM, and only silence removes it. This is a tight, witty argument about attention as value, anchored in the most famous bad review in art history. Its weakness is novelty: it extends a dense catalogue series of executed-code-as-picture pieces, and the closest neighbour, ‘Willful Violation’, already stages an if-statement truthiness verdict.",
+  "reservations": "The mechanism family (a visible JS line executed live to expose a language quirk) is close to saturated in the catalogue, and ‘Willful Violation (typeof document.all)’ already builds its verdict on truthiness. The chance/order claim is nominal.",
+  "revision_suggestion": "Make the work differ more clearly from the truthiness precedent. One option is to have the empty-string verdict also settle something market-side, such as a live value or a ‘farthing’ ledger that only moves when the review is deleted. Another is to let the page itself invite the ‘false’ discovery, so the deepest joke is not held back in the rationale.",
+  "jury_model": "claude-opus-5-5"
+}
