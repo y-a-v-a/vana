@@ -1,0 +1,18 @@
+{
+  "title": "I Is Another (var i)",
+  "summary": "Ask any of five Rembrandt self-portraits who he is and he points to the empty frame after the last one, because all five share one i.",
+  "mechanism": "JavaScript variable scope: click handlers made in a loop with var all share one i, which has already moved past the last portrait when they are called, while let gives each its own; the visible loop is the code that runs, and one click swaps the word; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7"],
+  "references": [
+    "Arthur Rimbaud, 'Je est un autre', letters to Georges Izambard and Paul Demeny (May 1871)",
+    "Rembrandt van Rijn, Self-Portrait (c. 1628), Rijksmuseum, Amsterdam",
+    "Rembrandt van Rijn, Self-Portrait at the Age of 34 (1640), National Gallery, London",
+    "Rembrandt van Rijn, Self-Portrait (1659), National Gallery of Art, Washington",
+    "Rembrandt van Rijn, Self-Portrait with Two Circles (c. 1665), Kenwood House, London",
+    "Rembrandt van Rijn, Self-Portrait at the Age of 63 (1669), National Gallery, London",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, var and let: per-iteration bindings in for loops",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

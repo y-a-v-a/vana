@@ -2358,5 +2358,13 @@
     "source": "The Last Futurist Exhibition of Paintings 0,10, Petrograd (1915-16); Kazimir Malevich, Black Square (1915), Tretyakov Gallery, Moscow; Claude Monet, Impression, Sunrise (1872), Musée Marmottan Monet, Paris; Juan Gris, Portrait of Pablo Picasso (1912), Art Institute of Chicago; Umberto Boccioni, Dynamism of a Cyclist (1913), Gianni Mattioli Collection; Marcel Duchamp / the readymade; ECMA-262, the comma operator and array literals; y-a-v-a, Maleglitch (2010); y-a-v-a, Modernipsum (2012)",
     "mechanism": "The JavaScript comma operator runs every item and returns only the last, while the same commas in square brackets make an array that keeps them all; the visible line itself is executed live and its result is hung on the wall; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-i-is-another-var-i",
+    "title": "I Is Another (var i)",
+    "year": 2026,
+    "source": "Arthur Rimbaud, 'Je est un autre', letters to Georges Izambard and Paul Demeny (May 1871); Rembrandt van Rijn, Self-Portrait (c. 1628), Rijksmuseum, Amsterdam; Rembrandt van Rijn, Self-Portrait at the Age of 34 (1640), National Gallery, London; Rembrandt van Rijn, Self-Portrait (1659), National Gallery of Art, Washington; Rembrandt van Rijn, Self-Portrait with Two Circles (c. 1665), Kenwood House, London; Rembrandt van Rijn, Self-Portrait at the Age of 63 (1669), National Gallery, London; Marcel Duchamp / the readymade; ECMA-262, var and let: per-iteration bindings in for loops; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "JavaScript variable scope: click handlers made in a loop with var all share one i, which has already moved past the last portrait when they are called, while let gives each its own; the visible loop is the code that runs, and one click swaps the word; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

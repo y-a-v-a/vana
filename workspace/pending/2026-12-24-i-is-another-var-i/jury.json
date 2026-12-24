@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-24-i-is-another-var-i",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The var-closure-in-a-loop bug is a fresh found object, but ‘ECMA-262 quirk executed live from visible source’ is now a well-worn pairing in the catalogue (Comma Operator, ASI, ==, Math.min, typeof document.all), so the found object is new and the move is not.",
+    "nuance": "Concept and execution are one object: every portrait literally says i and the language answers someone else. But the #why paragraph (‘With var, all five share one i…’), the ‘says number N’ subtitle and the Rimbaud gloss (‘Programmers keep making it by accident’) explain the joke on the page instead of trusting it.",
+    "narrative": "It names Rimbaud and la-trahison-des-images.be and sits clearly on the strict-order side (‘the machine makes no mistake’). The link to the Magritte work is stated in the motivation rather than built into the piece, and the work does not widen the chance/order argument.",
+    "craft": "The build is small and honest: new Function runs the visible text, one word swaps var and let. The capture-phase ‘asked’ listener and the explanatory subtitle are extra machinery that serves only the explanation.",
+    "wit": "Clicking a Rembrandt lights the empty frame, and the joke lands on the surface. On re-reading it lands again: the off-by-one is the self-portrait he never painted because he died in 1669, and the zero-indexed ‘Number 0’ for the young Rembrandt adds a dry second beat."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Arthur Rimbaud, ‘Je est un autre’ letters (May 1871)",
+    "Rembrandt van Rijn, five self-portraits (c. 1628–1669)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262 var vs let per-iteration bindings",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P7",
+    "P9"
+  ],
+  "rationale": "This is a competent, clean P1 piece: the var/let closure bug does make ‘I is another’ literally true. The off-by-one landing on the self-portrait Rembrandt never painted is a genuinely good second reading. It stays at the catalogue's default level because its mechanism family, language semantics executed from visible source, is crowded, and because the page explains its own joke.",
+  "reservations": "The on-page explanatory text (the #why paragraph, the ‘says number N’ subtitle and the closing Rimbaud gloss) breaks P7's rule that the surface gag must land without wall text. The work also leans hard on the run of ECMA-262-quirk pieces already in the catalogue.",
+  "revision_suggestion": "Delete the #why paragraph, the ‘says number’ subtitle and the capture listener that feeds it. Cut the Rimbaud gloss down to the bare quotation. Let the red var/let word, the lit empty frame and its caption ‘Never painted. He died in 1669.’ carry the whole argument.",
+  "jury_model": "claude-opus-5-5"
+}
