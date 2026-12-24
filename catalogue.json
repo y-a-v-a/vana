@@ -2350,5 +2350,13 @@
     "source": "Caryatid from the Erechtheion, Athens (c. 420 BC), British Museum, London; The five other caryatids of the Erechtheion and the empty place, Acropolis Museum, Athens; British Museum Act 1963, section 5: Disposal of objects; Marcel Duchamp / the readymade; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); SVG, the foreignObject element; WHATWG HTML Standard, canvas security: the origin-clean flag; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "Canvas tainting: an SVG <foreignObject> drawn on a canvas makes Chrome and Safari refuse toDataURL() with their own error message, while the same picture without that element exports normally; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-24-0-10-comma-operator",
+    "title": "0,10 (Comma Operator)",
+    "year": 2026,
+    "source": "The Last Futurist Exhibition of Paintings 0,10, Petrograd (1915-16); Kazimir Malevich, Black Square (1915), Tretyakov Gallery, Moscow; Claude Monet, Impression, Sunrise (1872), Musée Marmottan Monet, Paris; Juan Gris, Portrait of Pablo Picasso (1912), Art Institute of Chicago; Umberto Boccioni, Dynamism of a Cyclist (1913), Gianni Mattioli Collection; Marcel Duchamp / the readymade; ECMA-262, the comma operator and array literals; y-a-v-a, Maleglitch (2010); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "The JavaScript comma operator runs every item and returns only the last, while the same commas in square brackets make an array that keeps them all; the visible line itself is executed live and its result is hung on the wall; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

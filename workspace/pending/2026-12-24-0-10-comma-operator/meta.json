@@ -1,0 +1,18 @@
+{
+  "title": "0,10 (Comma Operator)",
+  "summary": "Four art movements in one line of JavaScript: between round brackets only the last one stays on the wall, between square brackets they all do.",
+  "mechanism": "The JavaScript comma operator runs every item and returns only the last, while the same commas in square brackets make an array that keeps them all; the visible line itself is executed live and its result is hung on the wall; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7"],
+  "references": [
+    "The Last Futurist Exhibition of Paintings 0,10, Petrograd (1915-16)",
+    "Kazimir Malevich, Black Square (1915), Tretyakov Gallery, Moscow",
+    "Claude Monet, Impression, Sunrise (1872), Musée Marmottan Monet, Paris",
+    "Juan Gris, Portrait of Pablo Picasso (1912), Art Institute of Chicago",
+    "Umberto Boccioni, Dynamism of a Cyclist (1913), Gianni Mattioli Collection",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, the comma operator and array literals",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

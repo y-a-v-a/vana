@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-24-0-10-comma-operator",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The JavaScript comma operator is a new found object for the catalogue, but the move of executing the visible source line as live code was already made in So Much Depends (return ↵) and the source-versus-render series, so this is a fresh object in a familiar pairing.",
+    "nuance": "Concept and execution are one: the engine, not the author, discards each painting through `new Function` on the line's own textContent. However, the on-page paragraphs explain the 0,10 pun, the bracket rule and the avant-garde/museum reading, so the double reading is narrated rather than left to land.",
+    "narrative": "It answers Malevich and the 0,10 exhibition directly and enacts the ism-succession argument of Modernipsum as a strict order rule (last comma wins), placing it legibly on the order side of the chance/order axis opposite Maleglitch.",
+    "craft": "The build is clean and the 'line is the code' trick is economical, but four large embedded photographs redrawn onto canvases and a counter-plus-explanation layer make it more than the smallest build that completes the thought.",
+    "wit": "`(0,10)` evaluating to 10 lands as a surface gag, and it lands again on re-reading as the avant-garde's need to have and erase its predecessors; clicking Impressionism to make it 'the latest thing again' adds a further turn."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "The Last Futurist Exhibition of Paintings 0,10, Petrograd (1915-16)",
+    "Kazimir Malevich, Black Square (1915)",
+    "Claude Monet, Impression, Sunrise (1872)",
+    "Juan Gris, Portrait of Pablo Picasso (1912)",
+    "Umberto Boccioni, Dynamism of a Cyclist (1913)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, the comma operator and array literals",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P5",
+    "P6",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A genuinely sharp pun: the exhibition title 0,10 read as a JavaScript expression. The engine's comma operator literally performs the avant-garde's discard-the-predecessor logic, while array brackets perform the museum's hoarding. The mechanism really decides what hangs, since no author code filters the paintings. The work sits squarely in the ism-and-Malevich lineage on the order axis.",
+  "reservations": "The explanatory paragraphs spell out both the bracket rule and the 0,10 pun, which undercuts P7's 'no wall text needed'. Executing displayed source as live code repeats a move the catalogue has already made (So Much Depends). The heavy inline image payload exceeds P3 minimalism.",
+  "revision_suggestion": "Cut the explanatory prose to the bare line, the two bracket toggles and the tally ('4 painted, 3 thrown away, 1 on the wall'), and let the visitor discover the rule. Consider rendering the movements as tiny generated emblems instead of full photographs, so the code stays the protagonist.",
+  "jury_model": "claude-opus-5-5"
+}
