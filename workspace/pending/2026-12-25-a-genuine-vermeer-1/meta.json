@@ -1,0 +1,17 @@
+{
+  "title": "A Genuine Vermeer (±1)",
+  "summary": "A neural network that knows Van Meegeren's Supper at Emmaus is a fake declares it a genuine Vermeer after every colour moves by at most one step out of 255, a change you cannot see.",
+  "mechanism": "Adversarial example, made live: a small convolutional network trained on 507 paintings runs in the browser, its gradient says which way each colour value should move, and a change of ±1 out of 255 takes its verdict from about 23% to 95% Vermeer; CSP default-src 'none', image and network inlined, no storage, no network requests.",
+  "principles": ["P1", "P2", "P4", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Han van Meegeren, The Supper at Emmaus (1937), Museum Boijmans Van Beuningen, Rotterdam",
+    "Abraham Bredius, on the painting as 'the masterpiece of Johannes Vermeer of Delft' (The Burlington Magazine, 1937)",
+    "Johannes Vermeer",
+    "Ian Goodfellow, Jonathon Shlens and Christian Szegedy, Explaining and Harnessing Adversarial Examples (2014)",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Certificate of Authenticity (2026)",
+    "y-a-v-a, Autographic (In the Hand of Your Machine) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

@@ -2494,5 +2494,13 @@
     "source": "Michelangelo Buonarroti, Rime 151, 'Non ha l'ottimo artista alcun concetto' (c. 1540); Michelangelo Buonarroti, David (1501-04), Galleria dell'Accademia, Florence; Venus de Milo, Musée du Louvre, Paris; Winged Victory of Samothrace, Musée du Louvre, Paris; Antonio Canova, Psyche Revived by Cupid's Kiss, Musée du Louvre, Paris; Auguste Rodin, The Thinker (Le Penseur), National Gallery of Art, Washington; Marcel Duchamp, Fountain (1917), photographed by Alfred Stieglitz; Mason Kamb and Surya Ganguli, An Analytic Theory of Creativity in Convolutional Diffusion Models (2024); Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Images That Never Were (2025)",
     "mechanism": "Diffusion, run live and exactly: at each of 200 steps the page computes the ideal denoiser for its training set (the odds of each of six photographs given the noisy block) and removes noise accordingly, then compares the result pixel by pixel with the set; visitors can remove works and re-carve the same noise; CSP default-src 'none', images inlined, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-a-genuine-vermeer-1",
+    "title": "A Genuine Vermeer (±1)",
+    "year": 2026,
+    "source": "Han van Meegeren, The Supper at Emmaus (1937), Museum Boijmans Van Beuningen, Rotterdam; Abraham Bredius, on the painting as 'the masterpiece of Johannes Vermeer of Delft' (The Burlington Magazine, 1937); Johannes Vermeer; Ian Goodfellow, Jonathon Shlens and Christian Szegedy, Explaining and Harnessing Adversarial Examples (2014); Marcel Duchamp / the readymade; y-a-v-a, But is it art? (2025); y-a-v-a, Certificate of Authenticity (2026); y-a-v-a, Autographic (In the Hand of Your Machine) (2026)",
+    "mechanism": "Adversarial example, made live: a small convolutional network trained on 507 paintings runs in the browser, its gradient says which way each colour value should move, and a change of ±1 out of 255 takes its verdict from about 23% to 95% Vermeer; CSP default-src 'none', image and network inlined, no storage, no network requests.",
+    "status": "pending"
   }
 ]

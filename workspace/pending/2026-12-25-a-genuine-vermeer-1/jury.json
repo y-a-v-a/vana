@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-25-a-genuine-vermeer-1",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The gradient-sign adversarial attack is a mechanism the catalogue lacks, and Van Meegeren's Emmaus is a fresh found object. But the location (a small model trained and run live in the browser to put taste or authentication on trial) is already occupied by Indiscernible (ln 2), No. 5 (Authenticated), Dropout Piece and Model Collapse. This work is close to a mirror of Indiscernible: identical pixels with the same verdict there, imperceptible pixels with the opposite verdict here. A fresh mechanism with a seen pairing scores 3.",
+    "nuance": "Concept and execution are one object: the forgery is really computed and the expert is really fooled while the image visibly stays the same. However, the page carries two explanatory paragraphs on Bredius and the training statistics. The status lines also spell out the joke (‘This is the part that is a Vermeer’, ‘You were watching the whole time’). The double reading is therefore explained rather than left to land, so it scores 3.",
+    "narrative": "The lineage is named in the motivation: Certificate of Authenticity, Autographic and But is it art?. It also sits implicitly beside Not by AI and F for Fake, which share Van Meegeren. The chance/order axis appears only in the motivation (gradient versus random ±1 control) and is not staged on the page. The lineage is stated rather than enacted, so it scores 3.",
+    "craft": "An int8-quantised four-layer CNN with a hand-written forward pass and backpropagation fits in about sixty lines. The verdict is read back from the canvas itself (onTheWall), so the expert judges exactly the pixels the viewer sees, and the code's honesty is part of the claim. The heavy inline payload is necessary, and the three-way toggle is justified. The build is close to minimal, so it scores 4.",
+    "wit": "The ‘Make it a Vermeer’ button lands on the surface: a fake becomes genuine at a click while nothing visibly changes. It lands again on re-reading, as the Bredius parallel of giving the expert the Vermeer it hopes to find. The humour is carried by the mechanism, though the narration slightly over-tells it, so it scores 4."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Han van Meegeren, The Supper at Emmaus (1937)",
+    "Abraham Bredius (The Burlington Magazine, 1937)",
+    "Johannes Vermeer",
+    "Goodfellow, Shlens & Szegedy, Explaining and Harnessing Adversarial Examples (2014)",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Certificate of Authenticity (2026)",
+    "y-a-v-a, Autographic (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A genuine, live adversarial attack that makes an AI connoisseur certify a known forgery through changes no eye can see. It interrogates the model rather than merely using it, and it maps cleanly onto the Bredius episode. All gates pass and the mechanism really is the argument. It is held back by occupying an already crowded in-browser-ML-judges-art niche and by on-page text that explains the joke.",
+  "reservations": "Very close in structure to Indiscernible (ln 2), effectively its inverse, and Van Meegeren already appears twice in the catalogue. The explanatory paragraphs and narrating status lines undercut P7. The chance/order axis is legible only in the motivation file.",
+  "revision_suggestion": "Remove the Bredius and training paragraphs from the page, or move them into a collapsed cartel. Reduce the status line to the bare verdict and the one-step-out-of-255 fact. Stage the random ±1 control as a visible second button (chance) beside the gradient (order), so the axis and the argument are enacted rather than told.",
+  "jury_model": "claude-opus-5-5"
+}
