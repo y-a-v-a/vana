@@ -2526,5 +2526,13 @@
     "source": "Honoré de Balzac, Le Chef-d'œuvre inconnu (1831); Jean-Auguste-Dominique Ingres, La Grande Odalisque (1814), Musée du Louvre, Paris; Overfitting and early stopping in machine learning; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Maleglitch (2010)",
     "mechanism": "Overfitting, run live: a model of 6,032 waves is fitted to 6,600 randomly chosen spots of the painting by conjugate gradient steps, so its error on those spots keeps falling while the error in the whole picture falls for about ten steps and then rises; visitors can stop it and switch between the whole canvas and only the checked spots; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-wanderer-in-the-sea-of-fog-gradient-descent",
+    "title": "Wanderer in the Sea of Fog (Gradient Descent)",
+    "year": 2026,
+    "source": "Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1817), Hamburger Kunsthalle; Gradient descent and local minima in machine learning, and the walker in the fog used to explain them; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Images That Never Were (2025)",
+    "mechanism": "Gradient descent in its simplest form, run live: at every step the cut-out figure compares his colours with the painting where he stands and one step away on every side, moves to the smallest mismatch and stops when no step makes it smaller; visitors can drag him or drop him at random, and the page tries all 32,940 places to count how many lead home; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

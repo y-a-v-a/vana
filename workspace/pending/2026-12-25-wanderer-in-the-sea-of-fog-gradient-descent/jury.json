@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-25-wanderer-in-the-sea-of-fog-gradient-descent",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using a painting's own pixels as the loss landscape for gradient descent is a fresh terrain, but by now it is another entry in a crowded run of ML concepts executed live in the browser (overfitting, dropout, model collapse, diffusion, softmax, ViT, adversarial), so the pairing has been seen.",
+    "nuance": "Concept and execution are one object: the descent really runs on the canvas, and the fixed verdict ‘Every next step makes it worse, so this must be the place’ stands beside a gap the viewer can plainly see, which is real dramatic irony; but the side text spells out the mechanism and closes with ‘Machines learn this way too’, so the literate reading is handed over rather than left to be found.",
+    "narrative": "It inverts Friedrich, putting the man who sees everything above the fog down into the walker-in-fog of the optimisation textbook; it sits legibly on the chance/order axis (a random drop followed by a flawless rule) and clearly answers A Chance of Order, though the link to Images That Never Were is asserted more than enacted.",
+    "craft": "Clean, self-contained and CSP-locked, and the exhaustive survey of 32,940 starting places is a strong honest touch, but the halo gap canvas, the eased transitions and the drag handling are slightly more than the thought needs.",
+    "wit": "The confident wrong stop lands on the surface, and lands again when the survey count shows how many equally certain wrong homes exist; the humour carries the idea but is not itself the mechanism."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1817), Hamburger Kunsthalle",
+    "Gradient descent and local minima / the walker-in-fog explanation",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "The work makes a genuine P1 move: the painting itself is the loss surface, and a greedy local search really decides where the cut-out wanderer settles. The confident verdict, which is usually wrong, makes a sharp point about the certainty of optimisation. It also flips Friedrich's all-seeing figure into a blind one. The catalogue's recent ML-as-mechanism run lowers its novelty, and the explanatory panel flattens the double-coding.",
+  "reservations": "This is the latest in a dense series of ‘ML concept run live on a canonical painting’ works (Unknown Masterpiece, Dropout Piece, Best Artist Has No Idea, A Genuine Vermeer, In a Certain Order), so the formula is starting to show. The label text explains the joke and the mechanism, which works against P7. The motivation's figure of ‘about one in five’ is stated without support from the page, which only computes the count live.",
+  "revision_suggestion": "Cut the explanatory paragraph to the bare verdict and the live survey count, so the gap and the confident sentence carry the argument on their own. Consider dropping the halo and the eased transitions so the step-by-step walk is the only motion.",
+  "jury_model": "claude-opus-5-5"
+}
