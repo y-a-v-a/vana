@@ -1,0 +1,18 @@
+{
+  "title": "Attention Is All You Need (Salle des États)",
+  "summary": "Four paintings from the Mona Lisa's room share one wall: the longer you look at one, the more wall it gets and the less is left for the others.",
+  "mechanism": "Softmax, the function that divides attention inside a language model, is run live on the seconds the visitor has looked at each picture, and its shares are the pictures' actual widths, always adding up to 100%; stealing the Mona Lisa sets her score to −∞, as masking does in the model; CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P3", "P4", "P6", "P7", "P8", "P10"],
+  "references": [
+    "Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris",
+    "Paolo Veronese, The Wedding Feast at Cana (1563), Musée du Louvre, Paris",
+    "Paolo Veronese, La Bella Nani (c. 1560), Musée du Louvre, Paris",
+    "Titian, Man with a Glove (c. 1520), Musée du Louvre, Paris",
+    "The Salle des États, Musée du Louvre, Paris",
+    "The theft of the Mona Lisa (1911)",
+    "Ashish Vaswani et al., Attention Is All You Need (2017): softmax and masking",
+    "y-a-v-a, l-h-o-o-q.org (2010)",
+    "y-a-v-a, For the Love of Fame (2009)"
+  ],
+  "license": "CC BY 4.0"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "2026-12-25-attention-is-all-you-need-salle-des-etats",
+  "at": "2026-12-25T05:10:58.551Z",
+  "error": "Claude Code returned an error result: Prompt is too long · the request is ~1652424 tokens (limit 1000000) but this conversation is only ~458437 tokens — the rest is system prompt, tool definitions, and attachment content. A single-exchange conversation cannot be compacted; reduce attached files/tools or start with less context.",
+  "violations": [],
+  "costUsd": 1.2754188
+}

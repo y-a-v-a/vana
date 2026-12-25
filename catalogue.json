@@ -2470,5 +2470,13 @@
     "source": "Ad Reinhardt, Art-as-Art (1962): 'Art is art-as-art and everything else is everything else'; Johannes Vermeer, The Art of Painting (c. 1666-68), Kunsthistorisches Museum, Vienna; George Dickie, Art and the Aesthetic: An Institutional Analysis (1974); Marcel Duchamp / the readymade (nomination); W3C Selectors Level 4, the :not() pseudo-class; y-a-v-a, But is it art? (2025); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "The CSS :not() selector: the visible rule :not(.art) { display: none } is the page's own live <style> element, and because it also matches the painting's parents <main>, <body> and <html>, the painting only stays when visitors give all of them class=\"art\"; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-25-attention-is-all-you-need-salle-des-etats",
+    "title": "Attention Is All You Need (Salle des États)",
+    "year": 2026,
+    "source": "Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris; Paolo Veronese, The Wedding Feast at Cana (1563), Musée du Louvre, Paris; Paolo Veronese, La Bella Nani (c. 1560), Musée du Louvre, Paris; Titian, Man with a Glove (c. 1520), Musée du Louvre, Paris; The Salle des États, Musée du Louvre, Paris; The theft of the Mona Lisa (1911); Ashish Vaswani et al., Attention Is All You Need (2017): softmax and masking; y-a-v-a, l-h-o-o-q.org (2010); y-a-v-a, For the Love of Fame (2009)",
+    "mechanism": "Softmax, the function that divides attention inside a language model, is run live on the seconds the visitor has looked at each picture, and its shares are the pictures' actual widths, always adding up to 100%; stealing the Mona Lisa sets her score to −∞, as masking does in the model; CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "orphaned"
   }
 ]
