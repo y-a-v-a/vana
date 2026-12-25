@@ -2422,5 +2422,13 @@
     "source": "Oscar Wilde, The Decay of Lying (1891): 'Art never expresses anything but itself'; Ilia Shumailov et al., AI models collapse when trained on recursively generated data (Nature, 2024); Joseph Kosuth, Art after Philosophy (1969): 'Art is the definition of art'; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Modernipsum (2012)",
     "mechanism": "A minimal language model (a word-to-next-word table) is retrained in the browser on the page's own current text every round; random sampling loses words until every word has one possible follower, and each word keeps the colour of its first author, so horizontal stripes become vertical ones; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-bubbles-stoppropagation",
+    "title": "Bubbles (stopPropagation)",
+    "year": 2026,
+    "source": "John Everett Millais, Bubbles (A Child's World), 1886, Lady Lever Art Gallery, Port Sunlight; A. & F. Pears and Thomas J. Barratt, the Bubbles advertisement for Pears soap; Bubbles, colour print from the Illustrated London News, Christmas number 1887, Wellcome Collection (CC BY 4.0); Marcel Duchamp / the readymade; WHATWG DOM Standard, event dispatch: capturing, bubbling and stopPropagation(); y-a-v-a, Art is Money (2013); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "mechanism": "DOM event bubbling: the painting, Pears and Unilever are nested elements with their own click listeners, so every click on the picture reaches its owners; stopPropagation() lets Millais stop it at the painting, and { capture: true } lets the owners hear it before he can; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

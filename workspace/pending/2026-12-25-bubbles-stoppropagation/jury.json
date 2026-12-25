@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-25-bubbles-stoppropagation",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "DOM event propagation (bubbling, stopPropagation, capture) is a mechanism the catalogue has not used, and the Pears ad is a fresh readymade, but the pairing follows the catalogue's now-standard formula of one browser-spec feature plus one painting, so it opens no new location.",
+    "nuance": "Concept and execution are one: parents receive the click because of nesting, and putting the objection switches inside Unilever is a sharp second reading, but the page states the bubbling rule outright and the rising-bubble animation is admitted decoration, so the joke is partly explained rather than left to land.",
+    "narrative": "The work names Art is Money and the Slot Machine and moves the price from the label into the DOM structure, a real answer on the value/ownership axis, but it barely touches the chance/order axis and adds no new move to the argument.",
+    "craft": "Clean and functional, with honest reduced-motion handling and a correct listener swap for capture, but the timed rising-bubble choreography is a lot of code for a visual the motivation itself calls only a slowdown.",
+    "wit": "The bubble/bubbling pun is the mechanism itself, and it lands again when you notice that pressing 'Millais objects' also credits Unilever."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "John Everett Millais, Bubbles (A Child's World), 1886",
+    "A. & F. Pears / Thomas J. Barratt, Bubbles advertisement",
+    "Illustrated London News Christmas number 1887 print, Wellcome Collection",
+    "Marcel Duchamp / the readymade",
+    "WHATWG DOM Standard, event dispatch: capturing, bubbling, stopPropagation()",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "Event bubbling literally routes a click on the painting to the firms nested around it, so ownership-as-structure is enacted, not illustrated. The capture switch and the placement of the controls inside Unilever give the work a second, drier reading. It is a competent, well-made entry, but it follows the late catalogue's template closely and leans on explanatory copy and a decorative animation.",
+  "reservations": "The visible text explains the bubbling mechanism before the viewer discovers it, which weakens P7. The rising-bubble animation is decorative by the artist's own admission. The work is formulaically close to many recent spec-feature-plus-painting entries, and the chance/order axis is absent.",
+  "revision_suggestion": "Cut the explanatory sentence about bubbling and let the three counters teach the rule. Drop or minimise the animated bubble, or make it carry meaning, for example by letting the bubble pop only at whichever owner stops the click.",
+  "jury_model": "claude-opus-5-5"
+}

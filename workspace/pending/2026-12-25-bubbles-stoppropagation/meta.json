@@ -1,0 +1,16 @@
+{
+  "title": "Bubbles (stopPropagation)",
+  "summary": "Click the bubble in Millais's painting and the click also counts for the soap firm that bought the picture, and then for the company that bought the soap firm.",
+  "mechanism": "DOM event bubbling: the painting, Pears and Unilever are nested elements with their own click listeners, so every click on the picture reaches its owners; stopPropagation() lets Millais stop it at the painting, and { capture: true } lets the owners hear it before he can; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P6", "P7", "P8", "P9"],
+  "references": [
+    "John Everett Millais, Bubbles (A Child's World), 1886, Lady Lever Art Gallery, Port Sunlight",
+    "A. & F. Pears and Thomas J. Barratt, the Bubbles advertisement for Pears soap",
+    "Bubbles, colour print from the Illustrated London News, Christmas number 1887, Wellcome Collection (CC BY 4.0)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG DOM Standard, event dispatch: capturing, bubbling and stopPropagation()",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)"
+  ],
+  "license": "CC BY 4.0"
+}
