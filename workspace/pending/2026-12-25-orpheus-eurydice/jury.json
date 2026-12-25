@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-25-orpheus-eurydice",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Regex lookbehind is a fresh found-object that the catalogue lacks; Regular Expressionism used backtracking timing, not assertion semantics. But the pairing follows the now-familiar series formula of one language feature plus one canonical picture (comma operator, var i, truthy, await, ==), so the move itself has been seen many times.",
+    "nuance": "Concept and execution are one object: the zero-width assertion literally requires Eurydice to be present and then drops her from the result. The carved left-to-right names make 'behind' fall on the left in both marble and string, which is a genuine second layer. However, the post-click status text spells out 'This is called a lookbehind: it makes sure she is behind him, and then leaves her out of the result', so the page explains its own joke.",
+    "narrative": "It names la-trahison-des-images.be and The webpage going on and off, and the per-second walk loop does echo the latter's live run. The link is stated more than answered, and the work sits only faintly on the chance/order axis: a deterministic regex with no chance pole staged.",
+    "craft": "Small and self-contained, with no network, storage or cookies. The visible line is the line that runs, and the second click's native TypeError comes from party.match(look) returning null, so nothing is faked. Minor excess: the regex-to-HTML highlighting chain, and a hand-tuned clip table.",
+    "wit": "The joke lands on the surface (don't look back; he looks, and only he remains). It lands again on re-reading: the textbook use of lookbehind is stripping a dollar sign; the vendor error stands in for the ferryman; and old Safari keeps Eurydice safe."
+  },
+  "weighted_total": 32,
+  "verdict": "borderline",
+  "references_named": [
+    "Hermes, Eurydice and Orpheus, Roman copy of a Greek relief c. 420 BC, National Archaeological Museum, Naples",
+    "Ovid, Metamorphoses, Book X",
+    "Rainer Maria Rilke, Orpheus. Eurydike. Hermes (1904)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, lookbehind assertions (ES2018)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A tight concept-equals-execution piece: the lookbehind assertion's semantics (it checks for her presence, then excludes her) are the Orpheus myth, executed live on the visible line, and the second look fails with the browser's own error. Ethics, attribution and voice are in order, and it is materially distinct from Regular Expressionism. It reads as a competent entry in a crowded syntax-pun series rather than a step beyond it.",
+  "reservations": "The status message after clicking explains the lookbehind mechanism outright, undercutting P7's 'no wall text needed'. The work rides a formula the catalogue has repeated many times. Hermes vanishing along with Eurydice slightly blurs the myth reading, and the chance/order axis is absent.",
+  "revision_suggestion": "Cut the explanatory sentence after the click and let the code line, the cropped stone and the lingering fingers carry the reading. Consider keeping Hermes, for example /(?<=Eurydice )Orpheus/ applied after a split, so that only she is lost, which sharpens the myth's precision.",
+  "jury_model": "claude-opus-5-5"
+}

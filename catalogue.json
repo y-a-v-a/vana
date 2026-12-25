@@ -2446,5 +2446,13 @@
     "source": "Titian, Sisyphus (1548-49), Museo del Prado, Madrid; Homer, Odyssey, Book XI: the stone of Sisyphus; Dionysius of Halicarnassus, On Literary Composition: Homer's line rolls down with the rock; Francis Alÿs, Rehearsal I (El Ensayo), Tijuana (1999-2001); Marcel Duchamp / the readymade; W3C CSS Scroll Snap Module Level 1, scroll-snap-type: mandatory; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "CSS scroll-snap-type: mandatory: every scroll must end on a snap position and the page has only one, at the foot of the hill, so the browser undoes each push; a radio button switches the rule to none and the painting stays; the scroll container is rotated to a slope taken from the window's shape; no JavaScript, CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-orpheus-eurydice",
+    "title": "Orpheus (?<=Eurydice)",
+    "year": 2026,
+    "source": "Hermes, Eurydice and Orpheus, Roman copy of a Greek relief of about 420 BC, National Archaeological Museum, Naples (photo: Rijksmuseum, CC0); Ovid, Metamorphoses, Book X: Orpheus and Eurydice; Rainer Maria Rilke, Orpheus. Eurydike. Hermes (1904); Marcel Duchamp / the readymade; ECMA-262, regular expressions: lookbehind assertions (ES2018); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "Regular expression lookbehind: every second the visible line matches all three names, and one click wraps the first two in (?<= ), which requires them to be there but returns only Orpheus; the result decides how much of the relief is shown, and a second look throws the browser's own TypeError; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

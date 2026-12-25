@@ -1,0 +1,16 @@
+{
+  "title": "Orpheus (?<=Eurydice)",
+  "summary": "Hermes, Eurydice and Orpheus walk on for as long as you don't press 'Look back': a regular expression's lookbehind makes sure she is behind him and then leaves her out of the result.",
+  "mechanism": "Regular expression lookbehind: every second the visible line matches all three names, and one click wraps the first two in (?<= ), which requires them to be there but returns only Orpheus; the result decides how much of the relief is shown, and a second look throws the browser's own TypeError; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Hermes, Eurydice and Orpheus, Roman copy of a Greek relief of about 420 BC, National Archaeological Museum, Naples (photo: Rijksmuseum, CC0)",
+    "Ovid, Metamorphoses, Book X: Orpheus and Eurydice",
+    "Rainer Maria Rilke, Orpheus. Eurydike. Hermes (1904)",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, regular expressions: lookbehind assertions (ES2018)",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY 4.0"
+}
