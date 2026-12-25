@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-25-painter-man-woman",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The work treats the word-embedding analogy and its rarely stated rule that the answer may not be a word from the question as a new found-object, and it runs the arithmetic live in the browser; no catalogued work uses this. It is not a new location, though: in-browser ML probes are already in the catalogue (Indiscernible, Dropout Piece, Still and Chew, Model Collapse), so the pairing has precedent.",
+    "nuance": "Concept and execution are one object: the checkbox is the argument, and the live answer is written straight into Leyster's wall label ('painter' becomes 'painting'). But the #why paragraph states the point on the page ('It only works with this rule'), and the live count spells out the conclusion, so the second reading is explained rather than left for the viewer to reach.",
+    "narrative": "It cites But is it art? and Modernipsum, and the Leyster/Hals misattribution adds strong art-historical lineage on value and authenticity. The answer to the prior works is stated in the motivation rather than enacted, and the claim to sit on the order axis (P5) is a gloss. Why Have There Been No Great Women Artists? already covers this subject and is not acknowledged.",
+    "craft": "The page is clean and self-contained, with no network, a live per-word count and an honest out-of-vocabulary message. However, the vectors are quantized to 6-bit characters, which undercuts the motivation's claim that the page holds 'the real numbers'. The answer also visibly depends on the 10k vocabulary cut, which the motivation admits.",
+    "wit": "The surface gag ('Judith Leyster, painting') lands at once. It lands again on re-reading, once you see that the rule rather than the model demoted her and that the 1893 lawsuit repeated the same sum."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Judith Leyster, Carousing Couple (1630)",
+    "Frans Hals (former attribution)",
+    "Nissim, van Noord & van der Goot, Fair Is Better than Sensational (2020)",
+    "Mikolov et al., word2vec king − man + woman = queen (2013)",
+    "Pennington, Socher & Manning, GloVe (2014)",
+    "Parker & Pollock, Old Mistresses (1981)",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "This is a genuine interrogation of the model in the sense of P10. The exclusion rule hidden inside the famous analogy is the mechanism, and the label rewriting Leyster from painter to painting fuses the AI argument with a real attribution scandal. Gates pass and the joke is sharp. The page over-explains its own reveal, though, and the work overlaps in subject with the catalogued Nochlin piece.",
+  "reservations": "The #why text and live tally state the conclusion, which weakens the double-coding. The 'real numbers' claim is loose given the 6-bit quantization. The result depends on the vocabulary cut. The framing of the rule as the culprit simplifies the Nissim et al. argument, and the subject overlaps with Why Have There Been No Great Women Artists? (<fieldset disabled>).",
+  "revision_suggestion": "Cut the explanatory #why sentences and let the struck-through 'painter' in the nearest-words list and the flipping wall label carry the argument alone. Describe the vectors as quantized GloVe. Name the Nochlin fieldset piece as a prior work this one answers.",
+  "jury_model": "claude-opus-5-5"
+}

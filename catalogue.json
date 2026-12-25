@@ -2478,5 +2478,13 @@
     "source": "Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris; Paolo Veronese, The Wedding Feast at Cana (1563), Musée du Louvre, Paris; Paolo Veronese, La Bella Nani (c. 1560), Musée du Louvre, Paris; Titian, Man with a Glove (c. 1520), Musée du Louvre, Paris; The Salle des États, Musée du Louvre, Paris; The theft of the Mona Lisa (1911); Ashish Vaswani et al., Attention Is All You Need (2017): softmax and masking; y-a-v-a, l-h-o-o-q.org (2010); y-a-v-a, For the Love of Fame (2009)",
     "mechanism": "Softmax, the function that divides attention inside a language model, is run live on the seconds the visitor has looked at each picture, and its shares are the pictures' actual widths, always adding up to 100%; stealing the Mona Lisa sets her score to −∞, as masking does in the model; CSP default-src 'none', images inlined, no storage, no network.",
     "status": "orphaned"
+  },
+  {
+    "id": "2026-12-25-painter-man-woman",
+    "title": "Painter − Man + Woman",
+    "year": 2026,
+    "source": "Judith Leyster, Carousing Couple (1630), Musée du Louvre, Paris; Frans Hals, to whom the painting was attributed until 1893; Malvina Nissim, Rik van Noord and Rob van der Goot, Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor (Computational Linguistics, 2020); The word2vec analogy king − man + woman = queen (Tomas Mikolov et al., 2013); Jeffrey Pennington, Richard Socher and Christopher Manning, GloVe: Global Vectors for Word Representation (2014); Rozsika Parker and Griselda Pollock, Old Mistresses: Women, Art and Ideology (1981); Marcel Duchamp / the readymade; y-a-v-a, But is it art? (2025); y-a-v-a, Modernipsum (2012)",
+    "mechanism": "Word-vector arithmetic runs live in the browser on real GloVe numbers for 9,426 words; one checkbox applies or lifts the usual rule that the answer may not be a word from the question, and with it lifted the page tries every word and counts how many come back unchanged; CSP default-src 'none', image and numbers inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

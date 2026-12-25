@@ -1,0 +1,18 @@
+{
+  "title": "Painter − Man + Woman",
+  "summary": "AI's most famous sum, done with the word painter: take away man, add woman, and the answer is painting, until you switch off the rule that forbids the answer painter.",
+  "mechanism": "Word-vector arithmetic runs live in the browser on real GloVe numbers for 9,426 words; one checkbox applies or lifts the usual rule that the answer may not be a word from the question, and with it lifted the page tries every word and counts how many come back unchanged; CSP default-src 'none', image and numbers inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Judith Leyster, Carousing Couple (1630), Musée du Louvre, Paris",
+    "Frans Hals, to whom the painting was attributed until 1893",
+    "Malvina Nissim, Rik van Noord and Rob van der Goot, Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor (Computational Linguistics, 2020)",
+    "The word2vec analogy king − man + woman = queen (Tomas Mikolov et al., 2013)",
+    "Jeffrey Pennington, Richard Socher and Christopher Manning, GloVe: Global Vectors for Word Representation (2014)",
+    "Rozsika Parker and Griselda Pollock, Old Mistresses: Women, Art and Ideology (1981)",
+    "Marcel Duchamp / the readymade",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, Modernipsum (2012)"
+  ],
+  "license": "CC BY 4.0"
+}
