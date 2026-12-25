@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-25-in-a-certain-order",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Using positional embeddings as the material for Denis's 'certain order' is a fresh found-object, but a small model trained and run live in the browser is now a familiar mechanism in this catalogue (Vermeer ±1, Dropout Piece, Attention Is All You Need, Painter − Man + Woman), so the pairing has been seen.",
+    "nuance": "The checkbox sits inside Denis's own sentence and strikes through 'in a certain order', so the clause becomes the switch and the four answers are his words; the six-decimal readout proves the invariance without argument, though the #say status line spells out what the viewer should notice.",
+    "narrative": "It names and answers A Chance of Order (order becomes an optional setting rather than half of the drawing) and inverts A Genuine Vermeer (everything changes, the verdict does not), and it sits legibly on the chance/order axis through a crypto-random shuffle set against a switchable order.",
+    "craft": "It is self-contained with an inline image, inline weights, CSP default-src 'none', no storage and a hand-written forward pass, but the paced pairwise re-hanging animation and the explanatory status prose are more than the thought needs.",
+    "wit": "Confetti confidently identified as a war horse lands at once, and it lands again on re-reading as the machine performing the exact opposite of Denis's lesson."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Maurice Denis, Définition du néo-traditionnisme (Art et critique, 1890)",
+    "Jacques-Louis David, Napoleon Crossing the Alps (1801), Château de Malmaison",
+    "Alexey Dosovitskiy et al., An Image Is Worth 16x16 Words (2020)",
+    "Marcel Duchamp / the readymade",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, A Genuine Vermeer (±1) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "The permutation invariance of a transformer without position embeddings is used as an argument about Denis's definition of a picture: the clause 'in a certain order' is literally the checkbox that adds the positions. Concept and execution are the same object, and the exact-to-six-decimals sameness of the verdict across shuffles is the proof on the page. It extends the AI-interrogation chapter coherently, but it belongs to an increasingly crowded run of in-browser trained-model works.",
+  "reservations": "The catalogue is saturating with 'small model trained and run live in the browser' pieces, which caps novelty. The #say line partly explains the joke the checkbox already makes. The training and hold-out claims (1,792 paintings, David excluded, 71%) cannot be verified from the page. Permutation invariance without positional encoding is a textbook property, so the literate reading depends on Denis rather than on a discovery about the model.",
+  "revision_suggestion": "Cut the status sentences down to the bare state (for example only the count of misplaced squares) and let the struck-through clause and the unchanging percentages carry the argument. Consider dropping the animated re-hanging in favour of an instant swap, so the build is no larger than the thought.",
+  "jury_model": "claude-opus-5-5"
+}

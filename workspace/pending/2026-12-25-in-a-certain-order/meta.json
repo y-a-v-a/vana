@@ -1,0 +1,16 @@
+{
+  "title": "In a Certain Order",
+  "summary": "A painting of Napoleon is cut into 120 squares and shuffled, and a vision model still calls it a war horse with exactly the same certainty, until you tick the last words of Maurice Denis's definition of a picture.",
+  "mechanism": "A small vision transformer runs live in the browser: without position embeddings its answer is the same for any arrangement of the squares, and one checkbox adds the positions, after which the shuffled picture becomes 'a flat surface covered with colours'; CSP default-src 'none', image and model inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Maurice Denis, Définition du néo-traditionnisme (Art et critique, 1890)",
+    "Jacques-Louis David, Napoleon Crossing the Alps (1801), Château de Malmaison",
+    "Alexey Dosovitskiy et al., An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)",
+    "Marcel Duchamp / the readymade",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, A Genuine Vermeer (±1) (2026)"
+  ],
+  "license": "CC BY 4.0"
+}
