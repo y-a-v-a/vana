@@ -1,0 +1,11 @@
+# The Best Artist Has No Idea
+
+Around 1540 Michelangelo wrote that the best artist has no idea that a block of marble does not already contain under its excess. The hand only has to take the excess away. An image model works the same way: it starts from a block of random noise and removes noise until a picture is left. Here the block is noise, and it is carved while you watch. Something always turns out to be inside: *David*, the *Venus de Milo*, or sometimes a urinal.
+
+The carving is a real calculation, not a cross-fade (P1, P10). At every step the page works out how likely each of its six photographs is to be what lies under the noise, takes the average, and removes a little of everything else. This is the exact answer that a diffusion model is trained to approximate for this training set. The bars under the photographs show those odds. They start roughly equal, and one of them fills up while the block still looks like plain noise. The finished block is then compared with the training set pixel by pixel, which is how the page can report "New statues: 0". A model that did its training task perfectly could only hand back its training set. Research on diffusion models suggests that real ones make new pictures because they fall short of this ideal (Kamb and Ganguli, *An Analytic Theory of Creativity in Convolutional Diffusion Models*, 2024).
+
+The argument is in the second button. Take *David* out of the training set and the same block, with exactly the same noise, turns out to have contained *Psyche* "all along". Michelangelo's sentence stays true, but the statue was never in the marble. It was in the training set. With all six removed, the block contains a block.
+
+The work sits directly on the chance/order axis (P5). The noise is pure chance and decides which statue you get; the training set is the order and decides what there is to get. It answers *A Chance of Order* (2021), and it is the reverse of *Images That Never Were* (2025): these are the images that always were. Duchamp's *Fountain* is in the set because it is the one sculpture that nobody carved, and here it comes out of the stone like the others (P2). The title is Michelangelo's own sentence, stopped too early (P7, P9).
+
+Everything runs in the page: no requests, no storage, no cookies (P8). The six photographs are public domain or CC0, cropped and turned to greyscale.

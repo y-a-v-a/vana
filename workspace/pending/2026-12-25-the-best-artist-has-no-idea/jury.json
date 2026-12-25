@@ -1,0 +1,54 @@
+{
+  "work_id": "2026-12-25-the-best-artist-has-no-idea",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object is new to the catalogue: the exact, closed-form ideal denoiser of a diffusion model, computed live as Bayes odds over six photographs; the work interrogates the model's theoretical limit instead of using a model, and only the browser-as-calculator can stage it per visit.",
+    "nuance": "Concept and execution are the same object: the carving is the real denoising computation, the odds bars are the posterior, and 'New statues: 0' is an honest pixel-equality check. The surface reads as marble emerging from noise, with a urinal among the statues; the literate reading is that a perfect model can only return its training set. The footer line about the denoiser 'an image model is trained to become' leans slightly toward explanation.",
+    "narrative": "It enacts rather than states its lineage: noise is chance, the training set is order, so it sits squarely on the P5 axis; it inverts Images That Never Were into images that always were; and it extends the AI chapter with a move the catalogue lacked, creativity as the model's failure.",
+    "craft": "The build is lean and the maths is clean, but the 'something new' branch and its tally can never fire under the exact denoiser, the reverse-path fallback adds weight, and the inline JPEGs dominate the file; it is competent and slightly more than needed.",
+    "wit": "The title, Michelangelo's sentence cut off early, Fountain emerging from marble that nobody carved, and 'Block contains a block' each land on the surface and again once the memorisation argument is understood."
+  },
+  "weighted_total": 39,
+  "verdict": "strong",
+  "references_named": [
+    "Michelangelo, Rime 151 (c. 1540)",
+    "Michelangelo, David",
+    "Venus de Milo",
+    "Winged Victory of Samothrace",
+    "Antonio Canova, Psyche Revived by Cupid's Kiss",
+    "Auguste Rodin, The Thinker",
+    "Marcel Duchamp, Fountain (1917)",
+    "Kamb & Ganguli, An Analytic Theory of Creativity in Convolutional Diffusion Models (2024)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A genuine AI interrogation: the page runs the exact optimal denoiser, so the claim that a perfect diffusion model only regurgitates its training set is computed rather than illustrated. The take-it-out button turns Michelangelo's statue-already-in-the-marble into statue-already-in-the-dataset, with the same noise each time. It sits legibly between chance and order and answers Images That Never Were directly. The craft is slightly heavier than the thought needs.",
+  "reservations": "The footer states the photographs are 'public domain or CC0', but the credited David photograph (Jörg Bittner Unna) is, as far as I know, licensed CC BY, so the licence claim should be verified and corrected; the photographer is credited by name. The 'something new' outcome is effectively unreachable, so that code path and its tally are vestigial. The footer comes close to explaining the literate joke.",
+  "revision_suggestion": "Verify and correct the per-image licences (state CC BY where it applies). Remove or repurpose the unreachable 'something new' branch, for example by offering an imperfect, smoothed denoiser that can produce a new statue, which would make Kamb & Ganguli's 'creativity as failure' playable rather than cited. Trim the footer's explanatory clause.",
+  "jury_model": "claude-opus-5-5"
+}

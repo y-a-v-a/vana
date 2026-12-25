@@ -1,0 +1,20 @@
+{
+  "title": "The Best Artist Has No Idea",
+  "summary": "A block of random noise is carved until the statue inside appears; take that statue out of the training set and the same block turns out to have contained another one all along.",
+  "mechanism": "Diffusion, run live and exactly: at each of 200 steps the page computes the ideal denoiser for its training set (the odds of each of six photographs given the noisy block) and removes noise accordingly, then compares the result pixel by pixel with the set; visitors can remove works and re-carve the same noise; CSP default-src 'none', images inlined, RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Michelangelo Buonarroti, Rime 151, 'Non ha l'ottimo artista alcun concetto' (c. 1540)",
+    "Michelangelo Buonarroti, David (1501-04), Galleria dell'Accademia, Florence",
+    "Venus de Milo, Musée du Louvre, Paris",
+    "Winged Victory of Samothrace, Musée du Louvre, Paris",
+    "Antonio Canova, Psyche Revived by Cupid's Kiss, Musée du Louvre, Paris",
+    "Auguste Rodin, The Thinker (Le Penseur), National Gallery of Art, Washington",
+    "Marcel Duchamp, Fountain (1917), photographed by Alfred Stieglitz",
+    "Mason Kamb and Surya Ganguli, An Analytic Theory of Creativity in Convolutional Diffusion Models (2024)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

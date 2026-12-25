@@ -2486,5 +2486,13 @@
     "source": "Judith Leyster, Carousing Couple (1630), Musée du Louvre, Paris; Frans Hals, to whom the painting was attributed until 1893; Malvina Nissim, Rik van Noord and Rob van der Goot, Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor (Computational Linguistics, 2020); The word2vec analogy king − man + woman = queen (Tomas Mikolov et al., 2013); Jeffrey Pennington, Richard Socher and Christopher Manning, GloVe: Global Vectors for Word Representation (2014); Rozsika Parker and Griselda Pollock, Old Mistresses: Women, Art and Ideology (1981); Marcel Duchamp / the readymade; y-a-v-a, But is it art? (2025); y-a-v-a, Modernipsum (2012)",
     "mechanism": "Word-vector arithmetic runs live in the browser on real GloVe numbers for 9,426 words; one checkbox applies or lifts the usual rule that the answer may not be a word from the question, and with it lifted the page tries every word and counts how many come back unchanged; CSP default-src 'none', image and numbers inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-the-best-artist-has-no-idea",
+    "title": "The Best Artist Has No Idea",
+    "year": 2026,
+    "source": "Michelangelo Buonarroti, Rime 151, 'Non ha l'ottimo artista alcun concetto' (c. 1540); Michelangelo Buonarroti, David (1501-04), Galleria dell'Accademia, Florence; Venus de Milo, Musée du Louvre, Paris; Winged Victory of Samothrace, Musée du Louvre, Paris; Antonio Canova, Psyche Revived by Cupid's Kiss, Musée du Louvre, Paris; Auguste Rodin, The Thinker (Le Penseur), National Gallery of Art, Washington; Marcel Duchamp, Fountain (1917), photographed by Alfred Stieglitz; Mason Kamb and Surya Ganguli, An Analytic Theory of Creativity in Convolutional Diffusion Models (2024); Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Images That Never Were (2025)",
+    "mechanism": "Diffusion, run live and exactly: at each of 200 steps the page computes the ideal denoiser for its training set (the odds of each of six photographs given the noisy block) and removes noise accordingly, then compares the result pixel by pixel with the set; visitors can remove works and re-carve the same noise; CSP default-src 'none', images inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]
