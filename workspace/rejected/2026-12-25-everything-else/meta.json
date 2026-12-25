@@ -1,0 +1,16 @@
+{
+  "title": "Everything Else",
+  "summary": "Ad Reinhardt's 'everything else is everything else' as one line of CSS: remove everything that is not art, and the painting goes too, because the wall it hangs on is not art.",
+  "mechanism": "The CSS :not() selector: the visible rule :not(.art) { display: none } is the page's own live <style> element, and because it also matches the painting's parents <main>, <body> and <html>, the painting only stays when visitors give all of them class=\"art\"; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Ad Reinhardt, Art-as-Art (1962): 'Art is art-as-art and everything else is everything else'",
+    "Johannes Vermeer, The Art of Painting (c. 1666-68), Kunsthistorisches Museum, Vienna",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp / the readymade (nomination)",
+    "W3C Selectors Level 4, the :not() pseudo-class",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

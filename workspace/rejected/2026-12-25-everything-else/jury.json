@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-25-everything-else",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The :not() selector is new to the catalogue, but CSS selectors as art verdicts have been run many times already (Base Magica :has, White Painting :empty, Madonna :only-child, :defined, The Ten Commandments :has), so this is a familiar mechanism under a new label.",
+    "nuance": "Concept and execution are one object: the printed rule is the page's live <style>, and its match on <html>/<body>/<main> is the argument. But the status report spells out the punchline ('The painting is art, but <main> around it is not, so it went too'), and an instruction paragraph tells visitors to nominate the tags, so the literate reading is explained rather than left to land.",
+    "narrative": "It names and answers But is it art? (2025), going from YES-to-everything to YES-to-one-thing-is-not-enough, and it ties Reinhardt to Dickie through DOM ancestry. It states its place at the order pole, but the institution-as-container move largely repeats Base Magica (:has), so the lineage is stated more than extended.",
+    "craft": "The build is clean: cascade layers make the single unlayered rule win, media toggling switches the live sheet, a timer restores the page because a hidden page cannot be clicked, and the report is counted from getClientRects. It carries slightly more than needed: a long verdict-prose generator and positioned tag chrome.",
+    "wit": "The surface gag lands at once (remove everything that is not art and the art goes too). It lands again on re-reading: once wall, body and document are all called art, what disappears is the title, the licence and y-a-v-a's own name, so the author is the first thing classed as not art. The choice of Vermeer's The Art of Painting adds a quiet third layer."
+  },
+  "weighted_total": 28,
+  "verdict": "reject",
+  "references_named": [
+    "Ad Reinhardt, Art-as-Art (1962)",
+    "Johannes Vermeer, The Art of Painting (c. 1666-68)",
+    "George Dickie, Art and the Aesthetic: An Institutional Analysis (1974)",
+    "Marcel Duchamp / the readymade (nomination)",
+    "W3C Selectors Level 4, :not()",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, honest piece: one live CSS rule runs Reinhardt's sentence literally, and the browser's ancestor chain turns it into Dickie's institutional theory. The best moment is the second-order joke, where naming the institution art erases the artist's name and licence. It is held back by heavy overlap with the catalogue's long run of selector-as-verdict works and by on-page prose that explains the punchline instead of trusting the mechanism.",
+  "reservations": "Derivative of the many CSS-selector nomination works already in the catalogue (especially Base Magica's container-recognises-occupant move). The status report and instruction text over-explain the joke, which goes against P7.",
+  "revision_suggestion": "Cut the explanatory verdict prose down to the bare count ('0 of 22 elements'), and let the vanished byline and licence carry the second reading without comment. Consider making the nomination happen by editing the class attribute of the visible rule's targets directly, so that no instruction paragraph is needed.",
+  "jury_model": "claude-opus-5-5"
+}
