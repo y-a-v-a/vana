@@ -1,0 +1,9 @@
+**DEC.30,2011** is a date painting that can't be made in Samoa. On Kawara painted the date, and only on the day itself; a canvas that wasn't finished by midnight was thrown away. At the end of Thursday 29 December 2011 Samoa moved across the date line, and the next day was Saturday the 31st. The page runs a clock in Apia over that midnight, again and again. The canvas goes from DEC.29 to DEC.31. In Pago Pago, 125 km away, the same page paints the 30th without trouble.
+
+The mechanism is the argument (P1). Browsers carry a history of the world's clocks so that they can tell the time anywhere. The script only passes in a moment and asks what day that was in `Pacific/Apia`; the browser writes the date on the canvas. The script counts how many seconds it finds for each day, and draws each day as wide as it was long. For Friday the 30th in Apia it finds none, so that day is on the page with a width of zero. The visitor can drag through all 48 hours and look for it. There is no trick to find, because the gap is in the calendar and not in the work (P2, P4).
+
+It answers Kawara's *Today* series, and the earlier *Today* (2026) in this catalogue. That page paints whatever day the visitor is in. This one takes the only rule Kawara couldn't bend, the day itself, and finds a place where a government bent it (P5: strict order, with a hole in it). It also follows *The webpage going on and off* (2023): one change, repeated for ever.
+
+The hole has a price (P6). Samoa gave up the day to share a working week with Australia and New Zealand, and anyone due to work that Friday still had to be paid for it. So there is a day that nobody made, nobody saw, and somebody paid for. The art market will know the feeling (P9).
+
+One canvas, one line to drag, a few places to try (P3). The visitor's own time zone is read on the page and sent nowhere. CC BY 4.0, no cookies, no tracking, no requests (P8).

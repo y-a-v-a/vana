@@ -2430,5 +2430,13 @@
     "source": "John Everett Millais, Bubbles (A Child's World), 1886, Lady Lever Art Gallery, Port Sunlight; A. & F. Pears and Thomas J. Barratt, the Bubbles advertisement for Pears soap; Bubbles, colour print from the Illustrated London News, Christmas number 1887, Wellcome Collection (CC BY 4.0); Marcel Duchamp / the readymade; WHATWG DOM Standard, event dispatch: capturing, bubbling and stopPropagation(); y-a-v-a, Art is Money (2013); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
     "mechanism": "DOM event bubbling: the painting, Pears and Unilever are nested elements with their own click listeners, so every click on the picture reaches its owners; stopPropagation() lets Millais stop it at the painting, and { capture: true } lets the owners hear it before he can; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-dec-30-2011",
+    "title": "DEC.30,2011",
+    "year": 2026,
+    "source": "On Kawara, Today series (1966-2013); Samoa's move across the International Date Line, 29-31 December 2011; IANA Time Zone Database, Pacific/Apia; ECMA-402, Intl.DateTimeFormat; y-a-v-a, Today (2026); y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "The browser's built-in time zone history (Intl.DateTimeFormat with timeZone Pacific/Apia) writes the date on the canvas and gives each day its width in seconds, so 30 December gets 0 in Apia and 86,400 in Pago Pago; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

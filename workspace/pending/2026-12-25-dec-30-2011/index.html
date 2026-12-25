@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>DEC.30,2011</title>
+<style>
+  :root {
+    --d29: #2a2c2f; --d30: #b3261e; --d31: #1d4168;
+    --wall: #e4e7e8; --ink: #1b1d1f; --soft: #50565a;
+    --hand: Futura, "Century Gothic", "Gill Sans", "Trebuchet MS", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--wall); color: var(--ink);
+    font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center; padding: clamp(16px, 2.6vh, 48px) 16px;
+  }
+  main { width: min(100%, 720px, max(300px, 72vh)); }
+
+  #painting {
+    container-type: inline-size; aspect-ratio: 13 / 9;
+    display: grid; place-items: center;
+    background: var(--d29); color: #fff;
+    box-shadow: 0 1px 1px #0003, 0 14px 26px -12px #0006;
+  }
+  #painting[data-day="30"] { background: var(--d30); }
+  #painting[data-day="31"] { background: var(--d31); }
+  #date { font: 500 13.6cqw/1 var(--hand); white-space: nowrap; }
+
+  #clock {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 22px 0 8px; font: 500 20px/1.2 var(--hand);
+  }
+  #time { font-variant-numeric: tabular-nums; }
+
+  /* Every day is as wide as it was long. */
+  #days { position: relative; display: flex; height: 44px; }
+  #days span {
+    width: 0; overflow: hidden; color: #fff; white-space: nowrap;
+    font: 500 16px/44px var(--hand); text-indent: 12px;
+    transition: width .5s ease-out;
+  }
+  #d29 { background: var(--d29); } #d30 { background: var(--d30); } #d31 { background: var(--d31); }
+  #find {
+    -webkit-appearance: none; appearance: none; background: none;
+    position: absolute; left: 0; top: -5px; height: 54px; margin: 0; cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  #find::-webkit-slider-runnable-track { height: 54px; }
+  #find::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 4px; height: 54px;
+    background: #fff; border: 1px solid var(--ink);
+  }
+  #find::-moz-range-track { height: 54px; background: none; }
+  #find::-moz-range-thumb {
+    width: 4px; height: 54px; box-sizing: border-box; border-radius: 0;
+    background: #fff; border: 1px solid var(--ink);
+  }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  #places { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 10px 0 18px; }
+  #places button {
+    font: inherit; color: var(--soft); background: none; border: 0; cursor: pointer;
+    padding: 8px 0 6px; border-bottom: 2px solid transparent;
+  }
+  #places button:hover { color: var(--ink); }
+  #places button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+
+  h1 { font: 500 20px/1.3 var(--hand); }
+  #length { margin-bottom: 14px; }
+  p + p { margin-top: 10px; }
+  footer { margin-top: 12px; font-size: 14px; color: var(--soft); }
+  a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { #days span { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="painting" data-day="29"><div id="date">DEC.29,2011</div></div>
+
+  <div id="clock"><span id="where">Apia, Samoa</span><span id="time">23:59:55</span></div>
+  <div id="days">
+    <span id="d29">29</span><span id="d30">30</span><span id="d31">31</span>
+    <input id="find" type="range" min="0" step="1" aria-label="Look for 30 December 2011">
+  </div>
+  <div id="places" role="group" aria-label="Where to paint"></div>
+
+  <h1>DEC.30,2011</h1>
+  <p id="length" role="status"></p>
+  <p>On Kawara painted the date, and only on the day itself. A canvas that wasn’t finished by midnight was thrown away. Nobody could have painted this one in Samoa. The day after Thursday 29 December 2011 was Saturday the 31st. Drag the line and look for the Friday.</p>
+  <p>The country had moved across the date line, to work on the same days as Australia and New Zealand. Anyone due to work on that Friday still had to be paid for it.</p>
+  <footer>y-a-v-a, 2026. After On Kawara, <i>Today</i> series (1966–2013). <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">CC BY 4.0</a>. No cookies, no tracking.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const BEFORE = 5, AFTER = 7;          // seconds shown either side of midnight
+
+const places = [
+  { zone: 'Pacific/Apia', name: 'Apia', full: 'Apia, Samoa', label: 'Apia' },
+  { zone: 'Pacific/Pago_Pago', name: 'Pago Pago', full: 'Pago Pago, American Samoa', label: 'Pago Pago, 125 km away' }
+];
+// The visitor's own clock. It is read here and goes nowhere.
+const own = Intl.DateTimeFormat().resolvedOptions().timeZone;
+if (own && !places.some(p => p.zone === own)) {
+  const name = own.split('/').pop().replace(/_/g, ' ');
+  places.push({ zone: own, name, full: name, label: name + ', on your clock' });
+}
+
+// The script passes in a moment. The browser says what day that was in this place.
+function calendar(zone) {
+  const f = new Intl.DateTimeFormat('en-US', {
+    timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'short', day: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+  return t => Object.fromEntries(f.formatToParts(t).map(p => [p.type, p.value]));
+}
+
+// Count the seconds of each day by walking through the week, a quarter of an hour at a time.
+function measure(place) {
+  place.at = calendar(place.zone);
+  place.seconds = { 29: 0, 30: 0, 31: 0 };
+  for (let t = Date.UTC(2011, 11, 28); t < Date.UTC(2012, 0, 3); t += 900000) {
+    const { month, day } = place.at(t);
+    if (month !== 'Dec' || !(day in place.seconds)) continue;
+    place.start ??= t;
+    place.seconds[day] += 900;
+  }
+  place.total = place.seconds[29] + place.seconds[30] + place.seconds[31];
+}
+places.forEach(measure);
+const longest = Math.max(...places.map(p => p.total));
+
+let here, from, since, looping;
+
+function run(second, loop) {
+  from = second; since = performance.now(); looping = loop;
+  paint();
+}
+
+function paint() {
+  const midnight = here.seconds[29];
+  let s = from + Math.floor((performance.now() - since) / 1000);
+  if (looping ? s >= midnight + AFTER : s >= here.total) return run(midnight - BEFORE, true);
+  const now = here.at(here.start + s * 1000);
+  const date = `${now.month.toUpperCase()}.${now.day},${now.year}`;
+  if ($('date').textContent !== date) $('date').textContent = date;
+  $('painting').dataset.day = now.day;
+  $('time').textContent = `${now.hour}:${now.minute}:${now.second}`;
+  $('find').value = s;
+  return `${date} ${now.hour}:${now.minute}`;
+}
+
+function go(place) {
+  here = place;
+  $('where').textContent = place.full;
+  for (const d of [29, 30, 31]) $('d' + d).style.width = place.seconds[d] / longest * 100 + '%';
+  $('find').style.width = place.total / longest * 100 + '%';
+  $('find').max = place.total - 1;
+  $('length').textContent =
+    `Time to paint it in ${place.name}: ${place.seconds[30].toLocaleString('en')} seconds.`;
+  for (const b of $('places').children) b.setAttribute('aria-pressed', b.place === place);
+  run(place.seconds[29] - BEFORE, true);
+}
+
+for (const place of places) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.place = place; b.textContent = place.label;
+  b.onclick = () => go(place);
+  $('places').append(b);
+}
+$('find').oninput = e => {
+  run(+e.target.value, false);
+  e.target.setAttribute('aria-valuetext', paint());
+};
+
+go(places[0]);
+setInterval(paint, 100);
+</script>
+</body>
+</html>

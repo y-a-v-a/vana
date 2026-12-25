@@ -1,0 +1,15 @@
+{
+  "title": "DEC.30,2011",
+  "summary": "A date painting that cannot be made in Samoa, because the country skipped 30 December 2011: at midnight the canvas goes from DEC.29 to DEC.31, and your browser agrees.",
+  "mechanism": "The browser's built-in time zone history (Intl.DateTimeFormat with timeZone Pacific/Apia) writes the date on the canvas and gives each day its width in seconds, so 30 December gets 0 in Apia and 86,400 in Pago Pago; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P8", "P9"],
+  "references": [
+    "On Kawara, Today series (1966-2013)",
+    "Samoa's move across the International Date Line, 29-31 December 2011",
+    "IANA Time Zone Database, Pacific/Apia",
+    "ECMA-402, Intl.DateTimeFormat",
+    "y-a-v-a, Today (2026)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY 4.0"
+}
