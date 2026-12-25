@@ -2510,5 +2510,13 @@
     "source": "Maurice Denis, Définition du néo-traditionnisme (Art et critique, 1890); Jacques-Louis David, Napoleon Crossing the Alps (1801), Château de Malmaison; Alexey Dosovitskiy et al., An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020); Marcel Duchamp / the readymade; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, A Genuine Vermeer (±1) (2026)",
     "mechanism": "A small vision transformer runs live in the browser: without position embeddings its answer is the same for any arrangement of the squares, and one checkbox adds the positions, after which the shuffled picture becomes 'a flat surface covered with colours'; CSP default-src 'none', image and model inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-saint-denis-carries-on-document-head",
+    "title": "Saint Denis Carries On (document.head)",
+    "year": 2026,
+    "source": "Léon Bonnat, Le Martyre de saint Denis (1874-88), Panthéon, Paris (photo: Benoît Prieur, CC0); The legend of Saint Denis, the bishop who carried his own head; Marquise du Deffand, on Saint Denis's walk: 'il n'y a que le premier pas qui coûte' (letter to d'Alembert, 7 July 1763); The Beatitudes (Gospel of Matthew 5); Marcel Duchamp / the readymade; WHATWG HTML Standard, the definitions of document.head and document.title; y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "document.head.remove() strips the page of title and styles, and document.body.append(head) brings both back while document.head stays null, because the HTML Standard only counts a head directly under <html> but takes the title from anywhere in the document; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

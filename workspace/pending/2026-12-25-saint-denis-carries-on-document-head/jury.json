@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-25-saint-denis-carries-on-document-head",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The gap between document.head (only a head directly under <html> counts) and document.title (the first <title> anywhere) is a fresh and accurate found-object; but rendering the <head> as art material is already in the catalogue in ‘Untitled (Partition Removed)’, and pairing an obscure browser rule with an old-master painting is by now the house formula, so the pairing has been seen.",
+    "nuance": "It is double-coded with restraint: the surface gag is a beheaded page that loses its gold, its layout and its tab title, then keeps talking while the browser says ‘no head’; the literate reading is the work's head (title, label, price) speaking for the body, and the institution caring only whether that head sits in its proper place. Bonnat's moment matches the second click; the header recaps the legend but does not explain the joke.",
+    "narrative": "It names Bonnat and la-trahison-des-images.be and answers both in substance, but la-trahison is cited as the default ancestor again, and the work has no legible position on the chance/order axis.",
+    "craft": "Three steps on one button, a real spec behaviour, the CSP, and a code comment (‘without a head the browser ignores this line’) that is itself part of the idea; the ticking sermon and the ‘As I was saying’ regex are the only extras, and both serve the preaching-head conceit.",
+    "wit": "Watching a headless page preach in the tab lands on the surface; the art-world beatitudes (‘Blessed are the dead, for their prices shall rise’, ‘Blessed are the headless, for they shall be called antique’) land again on re-reading, as does the cut-off sermon resuming with ‘As I was saying’."
+  },
+  "weighted_total": 35,
+  "verdict": "borderline",
+  "references_named": [
+    "Léon Bonnat, Le Martyre de saint Denis (1874-88)",
+    "Legend of Saint Denis (cephalophore)",
+    "Marquise du Deffand, 'il n'y a que le premier pas qui coûte' (1763)",
+    "The Beatitudes (Matthew 5)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, document.head and document.title",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The mechanism is spec-correct and is the legend. With the head removed, title and style vanish and title writes are ignored. Re-parented into the body, the head goes on styling the page and speaking in the tab while document.head stays null. The head/body split carries a real argument about the label and price that speak for a work, delivered with dry art-world beatitudes. It sits within the catalogue's recent browser-rule-plus-old-master template and close to the head-rendering of ‘Untitled (Partition Removed)’, which limits novelty.",
+  "reservations": "The formula of an obscure browser rule plus a canonical painting plus la-trahison as ancestor is now highly repetitive in the catalogue. Head rendering overlaps ‘Untitled (Partition Removed)’. The work has no chance/order position, and its link to the value critique (P6) rests mostly on the beatitude text rather than on the mechanism.",
+  "revision_suggestion": "Let the mechanism carry the market critique: put the price and label inside the re-parented <head>, so the officially non-existent head is what appraises the body. Name a prior work the piece answers beyond la-trahison, for example the head/hidden-metadata argument of ‘Untitled (Partition Removed)’.",
+  "jury_model": "claude-opus-5-5"
+}

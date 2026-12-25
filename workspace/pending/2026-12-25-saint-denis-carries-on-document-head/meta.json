@@ -1,0 +1,16 @@
+{
+  "title": "Saint Denis Carries On (document.head)",
+  "summary": "Behead the page and it loses its title and all its styling; let the body pick the head up and the browser insists there is no head, while the head goes on preaching.",
+  "mechanism": "document.head.remove() strips the page of title and styles, and document.body.append(head) brings both back while document.head stays null, because the HTML Standard only counts a head directly under <html> but takes the title from anywhere in the document; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Léon Bonnat, Le Martyre de saint Denis (1874-88), Panthéon, Paris (photo: Benoît Prieur, CC0)",
+    "The legend of Saint Denis, the bishop who carried his own head",
+    "Marquise du Deffand, on Saint Denis's walk: 'il n'y a que le premier pas qui coûte' (letter to d'Alembert, 7 July 1763)",
+    "The Beatitudes (Gospel of Matthew 5)",
+    "Marcel Duchamp / the readymade",
+    "WHATWG HTML Standard, the definitions of document.head and document.title",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
