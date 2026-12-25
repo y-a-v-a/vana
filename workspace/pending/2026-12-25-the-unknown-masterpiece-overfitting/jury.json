@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-25-the-unknown-masterpiece-overfitting",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Overfitting is a fresh found-object the catalogue lacks, but the pairing of ‘train a small model live in the page on a canonical painting’ is now familiar after Model Collapse, Dropout, A Genuine Vermeer, In a Certain Order and The Best Artist Has No Idea; this is a new model behaviour in a known slot, not a new location.",
+    "nuance": "The ‘Seen by Poussin / Frenhofer’ switch shows two honest renders of one state, a finished Odalisque on the checked spots and a ruin everywhere else, while the live table reports ‘his best yet’ against ‘best at touch N’; the surviving foot comes from real sampling density, not decoration, so concept and execution are one object with a surface gag and a literate reading.",
+    "narrative": "It inverts Maleglitch, where corrupt data made the picture and here sound data plus diligence ruins it, and it sits legibly on the chance/order axis: random spots on every visit, a deterministic conjugate-gradient rule doing the damage, answering A Chance of Order directly.",
+    "craft": "The build is tight and honest: a real DCT-basis least-squares model, pause on visibility change, a battery cap, prefers-reduced-motion respected, and painterly naming (brush, touch, look) in the code; but the on-page paragraphs restate what the switch already shows, and the hurrying pace() is cosmetic, so it is slightly more than needed.",
+    "wit": "‘Error on the spots he checks: his best yet’ beside a rising true error, the ‘ten years, young man’ status line and the verdict ‘You stopped him N touches too late’ land on the surface and again once you grasp that early stopping can only be judged after the fact."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Honoré de Balzac, Le Chef-d'œuvre inconnu (1831)",
+    "Jean-Auguste-Dominique Ingres, La Grande Odalisque (1814)",
+    "Overfitting and early stopping in machine learning",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A genuine overfitting run, with near as many basis functions as checked spots, enacts Frenhofer's delusion. The model's own metric improves at every touch while the true picture decays, and the Poussin/Frenhofer toggle makes both truths visible at once. All gates pass. It interrogates the model rather than merely using it, and it answers Maleglitch with a clean inversion. It stops short of strong mainly because the live-ML-on-a-painting format is now well worn in this catalogue.",
+  "reservations": "The ML-interrogation strand is crowded (Model Collapse, Dropout, Vermeer ±1, ViT, diffusion, word2vec, softmax), so novelty rests on the specific behaviour rather than on a new ontology. The foot's survival is engineered by deliberately oversampling that corner. The disclosure is honest, but it is a thumb on the scale. The second wall-text paragraph names and explains overfitting, which the mechanism already demonstrates.",
+  "revision_suggestion": "Cut the explanatory paragraph that names overfitting and let the two error figures and the Seen-by switch carry the argument. Consider letting the foot's survival emerge from something intrinsic to the painting, such as local smoothness, rather than a hard-coded sampling quota.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -2518,5 +2518,13 @@
     "source": "Léon Bonnat, Le Martyre de saint Denis (1874-88), Panthéon, Paris (photo: Benoît Prieur, CC0); The legend of Saint Denis, the bishop who carried his own head; Marquise du Deffand, on Saint Denis's walk: 'il n'y a que le premier pas qui coûte' (letter to d'Alembert, 7 July 1763); The Beatitudes (Gospel of Matthew 5); Marcel Duchamp / the readymade; WHATWG HTML Standard, the definitions of document.head and document.title; y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "document.head.remove() strips the page of title and styles, and document.body.append(head) brings both back while document.head stays null, because the HTML Standard only counts a head directly under <html> but takes the title from anywhere in the document; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-the-unknown-masterpiece-overfitting",
+    "title": "The Unknown Masterpiece (Overfitting)",
+    "year": 2026,
+    "source": "Honoré de Balzac, Le Chef-d'œuvre inconnu (1831); Jean-Auguste-Dominique Ingres, La Grande Odalisque (1814), Musée du Louvre, Paris; Overfitting and early stopping in machine learning; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Maleglitch (2010)",
+    "mechanism": "Overfitting, run live: a model of 6,032 waves is fitted to 6,600 randomly chosen spots of the painting by conjugate gradient steps, so its error on those spots keeps falling while the error in the whole picture falls for about ten steps and then rises; visitors can stop it and switch between the whole canvas and only the checked spots; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

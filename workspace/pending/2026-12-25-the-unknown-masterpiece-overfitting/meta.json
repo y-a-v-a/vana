@@ -1,0 +1,15 @@
+{
+  "title": "The Unknown Masterpiece (Overfitting)",
+  "summary": "A small model paints Ingres's Grande Odalisque and does not know when to stop: by its own numbers every touch is an improvement, while the picture turns into a wall of confused colour with one living foot left in the corner.",
+  "mechanism": "Overfitting, run live: a model of 6,032 waves is fitted to 6,600 randomly chosen spots of the painting by conjugate gradient steps, so its error on those spots keeps falling while the error in the whole picture falls for about ten steps and then rises; visitors can stop it and switch between the whole canvas and only the checked spots; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Honoré de Balzac, Le Chef-d'œuvre inconnu (1831)",
+    "Jean-Auguste-Dominique Ingres, La Grande Odalisque (1814), Musée du Louvre, Paris",
+    "Overfitting and early stopping in machine learning",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
