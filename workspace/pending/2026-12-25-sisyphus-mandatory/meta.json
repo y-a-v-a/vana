@@ -1,0 +1,17 @@
+{
+  "title": "Sisyphus (mandatory)",
+  "summary": "You scroll to push Titian's Sisyphus up a hill; when you stop, your browser is obliged to take it back down.",
+  "mechanism": "CSS scroll-snap-type: mandatory: every scroll must end on a snap position and the page has only one, at the foot of the hill, so the browser undoes each push; a radio button switches the rule to none and the painting stays; the scroll container is rotated to a slope taken from the window's shape; no JavaScript, CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P7", "P8", "P9"],
+  "references": [
+    "Titian, Sisyphus (1548-49), Museo del Prado, Madrid",
+    "Homer, Odyssey, Book XI: the stone of Sisyphus",
+    "Dionysius of Halicarnassus, On Literary Composition: Homer's line rolls down with the rock",
+    "Francis Alÿs, Rehearsal I (El Ensayo), Tijuana (1999-2001)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Scroll Snap Module Level 1, scroll-snap-type: mandatory",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY 4.0"
+}

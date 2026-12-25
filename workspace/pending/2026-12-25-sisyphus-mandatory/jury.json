@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-25-sisyphus-mandatory",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "CSS scroll-snap-type: mandatory with a single snap point at the foot of the hill is a mechanism the catalogue has not used, but the pairing (one CSS property plus a canonical Old Master, with a radio toggle to the other value) is the late catalogue's house template, so it is a fresh mechanism inside a familiar form.",
+    "nuance": "Concept and execution are one: the browser's obligation to snap is the gods' sentence, and the recursion (pushing a picture of a man pushing) is clean. However, the label spells the joke out ('your browser has to take it to the nearest stopping place. There is one, at the bottom'), and the feed reading lives mainly in the motivation, so this is a single reading with explanation rather than restrained double-coding.",
+    "narrative": "It names la-trahison-des-images.be and The webpage going on and off, and reframes the Creed loop as repetition that runs only on the visitor's labour; Homer and Alÿs give deep lineage. The rule-versus-effort tension is stated rather than placed legibly on the chance/order axis.",
+    "craft": "Zero JavaScript, strict CSP and an inlined image are good, but the rotated-container trigonometry (atan2/tan/cos, two media-query rebalances) is heavy. Mandatory snap with no forward snap point may make discrete mouse-wheel pushes barely register on some engines, so the core gesture risks feeling broken outside trackpad and touch use.",
+    "wit": "Pushing Sisyphus uphill only for the browser to roll him back lands on first scroll; 'The gods have gone home' on the none setting and the feed reading land again on reflection."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Titian, Sisyphus (1548-49), Museo del Prado",
+    "Homer, Odyssey XI",
+    "Dionysius of Halicarnassus, On Literary Composition",
+    "Francis Alÿs, Rehearsal I (1999-2001)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Scroll Snap Module Level 1",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A competent, gate-passing work in which a real browser obligation (mandatory scroll snap) enacts Sisyphus's punishment with no script. The self-referential image choice and the toggle to 'none' are well judged. It is held back by a label that explains its own mechanism, by the now-familiar CSS-property-plus-Old-Master formula, and by geometry-heavy CSS whose core interaction may misbehave with a mouse wheel.",
+  "reservations": "The on-page label states the joke outright. Engine behaviour of mandatory snap with only a backward snap point may suppress visible movement for discrete wheel input, which would turn labour into nothing happening. The feed critique relies on the motivation text rather than the page.",
+  "revision_suggestion": "Cut the explanatory sentence and keep only the Homer line, so the snap-back is discovered rather than announced. Test wheel, keyboard and touch across engines, and simplify the rotated-slope geometry to the minimum that keeps the push visible.",
+  "jury_model": "claude-opus-5-5"
+}

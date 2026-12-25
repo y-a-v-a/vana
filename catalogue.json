@@ -2438,5 +2438,13 @@
     "source": "On Kawara, Today series (1966-2013); Samoa's move across the International Date Line, 29-31 December 2011; IANA Time Zone Database, Pacific/Apia; ECMA-402, Intl.DateTimeFormat; y-a-v-a, Today (2026); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "The browser's built-in time zone history (Intl.DateTimeFormat with timeZone Pacific/Apia) writes the date on the canvas and gives each day its width in seconds, so 30 December gets 0 in Apia and 86,400 in Pago Pago; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-sisyphus-mandatory",
+    "title": "Sisyphus (mandatory)",
+    "year": 2026,
+    "source": "Titian, Sisyphus (1548-49), Museo del Prado, Madrid; Homer, Odyssey, Book XI: the stone of Sisyphus; Dionysius of Halicarnassus, On Literary Composition: Homer's line rolls down with the rock; Francis Alÿs, Rehearsal I (El Ensayo), Tijuana (1999-2001); Marcel Duchamp / the readymade; W3C CSS Scroll Snap Module Level 1, scroll-snap-type: mandatory; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "CSS scroll-snap-type: mandatory: every scroll must end on a snap position and the page has only one, at the foot of the hill, so the browser undoes each push; a radio button switches the rule to none and the painting stays; the scroll container is rotated to a slope taken from the window's shape; no JavaScript, CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
