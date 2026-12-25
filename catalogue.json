@@ -2454,5 +2454,13 @@
     "source": "Hermes, Eurydice and Orpheus, Roman copy of a Greek relief of about 420 BC, National Archaeological Museum, Naples (photo: Rijksmuseum, CC0); Ovid, Metamorphoses, Book X: Orpheus and Eurydice; Rainer Maria Rilke, Orpheus. Eurydike. Hermes (1904); Marcel Duchamp / the readymade; ECMA-262, regular expressions: lookbehind assertions (ES2018); y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "Regular expression lookbehind: every second the visible line matches all three names, and one click wraps the first two in (?<= ), which requires them to be there but returns only Orpheus; the result decides how much of the relief is shown, and a second look throws the browser's own TypeError; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-25-dropout-piece-p-0-5",
+    "title": "Dropout Piece (p = 0.5)",
+    "year": 2026,
+    "source": "Lee Lozano, Dropout Piece (begun c. 1970); Lee Lozano, General Strike Piece (1969); Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever and Ruslan Salakhutdinov, Dropout: A Simple Way to Prevent Neural Networks from Overfitting (JMLR, 2014); Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, But is it art? (2025)",
+    "mechanism": "A small neural network is trained live in the browser with dropout (random units are removed at every step and the rest are scaled up); visitors then remove units themselves and compare with the same network trained without dropout; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

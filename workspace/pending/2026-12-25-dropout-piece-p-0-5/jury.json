@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-25-dropout-piece-p-0-5",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Dropout as a found object, with units you can remove by hand, is fresh. But training a model live in the browser is already in the catalogue twice, in Indiscernible (ln 2) and Art Never Expresses Anything but Itself (Model Collapse), and Lozano's Dropout Piece is already the reference of Scripting: None, so the pairing has been seen.",
+    "nuance": "Concept equals execution: the picture is the rescaled sum of the painters present, so ART's survival is a computed result rather than a scripted one. But the surface gag only becomes an argument through the on-page paragraph explaining dropout and the Lozano link, so there is a single reading supported by text, not restrained double-coding.",
+    "narrative": "It answers Lozano by splitting Dropout Piece, which is absorbed, from General Strike Piece, which is total. It sits legibly on the chance/order axis: random absence during training produces robust order. It extends A Chance of Order and But is it art?, though Lozano is now a thrice-used saint.",
+    "craft": "It is a clean single file with a hand-written training step and correct inverted-dropout gradients, CSP 'none' and RAM only. It carries somewhat more than needed: two full schools, per-painter tile renders with gain normalisation, and progress messaging.",
+    "wit": "The 'General strike' button is the only one that kills the picture, and 'It had been trained for that' lands on re-reading as a cynical verdict on withdrawal as an art gesture. The second joke does lean on the label."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Lee Lozano, Dropout Piece (c. 1970)",
+    "Lee Lozano, General Strike Piece (1969)",
+    "Srivastava, Hinton et al., Dropout (JMLR, 2014)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A genuine pun made operational: a network trained live with dropout absorbs the removal of artists, while the identical network trained without dropout degrades. This turns Lozano's withdrawal into a cynical claim that systems trained on absence grow stronger from it, and it separates dropout from strike. The model is interrogated by hand rather than merely used, which satisfies P10. It is competent and honest, but the live-trained browser model is now a familiar move in this catalogue, and the page explains its own joke.",
+  "reservations": "Lozano's Dropout Piece is already the cited source of Scripting: None, and In-browser model training already appears in Indiscernible and Model Collapse. The explanatory paragraphs carry much of the argument; without them a casual viewer sees only a robust picture. The N/stays rescale on visitor removal is a design choice that props up survival, even though it is applied equally to both schools.",
+  "revision_suggestion": "Cut the explanatory paragraph to the title, the two radio labels and the closing line, and let the with/without comparison carry the argument. Consider showing the no-dropout school's failure side by side rather than behind a toggle, so the surface reading lands without wall text.",
+  "jury_model": "claude-opus-5-5"
+}

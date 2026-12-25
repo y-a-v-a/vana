@@ -1,0 +1,15 @@
+{
+  "title": "Dropout Piece (p = 0.5)",
+  "summary": "64 small painters learn to paint the word ART while a random half of them is always away, so when you make artists drop out, ART hardly notices.",
+  "mechanism": "A small neural network is trained live in the browser with dropout (random units are removed at every step and the rest are scaled up); visitors then remove units themselves and compare with the same network trained without dropout; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Lee Lozano, Dropout Piece (begun c. 1970)",
+    "Lee Lozano, General Strike Piece (1969)",
+    "Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever and Ruslan Salakhutdinov, Dropout: A Simple Way to Prevent Neural Networks from Overfitting (JMLR, 2014)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "license": "CC BY 4.0"
+}
