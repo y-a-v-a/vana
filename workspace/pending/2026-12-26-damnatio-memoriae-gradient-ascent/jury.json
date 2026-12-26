@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-26-damnatio-memoriae-gradient-ascent",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Machine unlearning by gradient ascent is a new found-object for the catalogue. The form, though, is a small network trained live in the browser on portraits, which the catalogue already has many times over (Overfitting, Gradient Descent, Dropout, PCA, Model Collapse). A fresh object in a familiar pairing earns a 3.",
+    "nuance": "Concept and execution are one thing: a single sign flip both erases Geta and brings him back, the wall is the network's zero grey, and nothing is animated or stored. But the live status messages and the wall label spell out the punchline ('to draw that you have to remember him exactly'). Because the page explains its own double reading, this is a 3.",
+    "narrative": "It names Images That Never Were and turns that work around (a documented attack, with the AI made to carry it out). The answer is stated in the motivation rather than staged against the earlier work, and the chance/order axis is only gestured at through the user's timing against a strict rule.",
+    "craft": "The training loop is tight and honest, with real gradient ascent and orthogonal name codes so the damage stays with Geta. Several elements are more than the thought needs: the 'Swap light and dark' button applies a CSS invert to make the reveal legible, there are 'Learn him again' and 'Keep forgetting' states, and five large inline images are embedded. Clean, slightly more than needed.",
+    "wit": "On the surface it is a game: try to stop at a bare wall, overshoot, and the brother comes back as a ghost. On re-reading, the order to forget turns out to require perfect memory, which carries the joke into right-to-be-forgotten requests."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Severan Tondo, c. 200, Altes Museum, Berlin",
+    "Damnatio memoriae of Geta, ordered by Caracalla, 211",
+    "Jang et al., Knowledge Unlearning for Mitigating Privacy Risks in Language Models, ACL 2023",
+    "y-a-v-a, Images That Never Were, 2025"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A real interrogation of the model: the published unlearning method, a sign-flipped training step, runs live, and its mathematics turns erasure into an exact negative. The historical erasure maps onto the mechanism precisely, and the stop-in-time interaction puts the user in Caracalla's place. It is held back by joining an already crowded series of in-browser ML pieces and by on-page copy that explains its own punchline.",
+  "reservations": "The narration ('A bare wall is only 0% like him… to draw that you have to remember him exactly') and the CSS invert button do the reader's work for them, which weakens P7. The 'train a tiny net on canonical images in the browser' format is becoming a catalogue formula, so novelty rests on the choice of method rather than on a new location.",
+  "revision_suggestion": "Cut the explanatory status lines down to bare numbers (the likeness percentage alone) and drop the invert button, so the viewer has to recognise the inverted Geta unaided. Consider removing 'Learn him again' so the forgetting can only be undone by reloading, which is itself a small restoration.",
+  "jury_model": "claude-opus-5-5"
+}

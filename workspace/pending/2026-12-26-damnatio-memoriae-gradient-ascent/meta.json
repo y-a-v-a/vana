@@ -1,0 +1,13 @@
+{
+  "title": "Damnatio Memoriae (Gradient Ascent)",
+  "summary": "A neural network learns the family of the Severan Tondo by heart; order it to forget the erased brother and, unless you stop in time, he comes back as his own exact negative.",
+  "mechanism": "A small network trains live in the browser, then unlearns Geta by gradient ascent: the same training step with one sign flipped, which passes the blank wall and carries on to his negative.",
+  "principles": ["P1", "P2", "P5", "P7", "P9", "P10"],
+  "references": [
+    "Severan Tondo, c. 200, Altes Museum, Berlin",
+    "Damnatio memoriae of Geta, ordered by Caracalla, 211",
+    "Jang et al., Knowledge Unlearning for Mitigating Privacy Risks in Language Models, ACL 2023",
+    "y-a-v-a, Images That Never Were, 2025"
+  ],
+  "license": "CC BY 4.0"
+}
