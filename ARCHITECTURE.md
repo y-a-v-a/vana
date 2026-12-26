@@ -61,7 +61,7 @@ wake:
     if time budget exceeded → STOP (nothing this wake)
     if $ fuse tripped → STOP
     else → archive to rejected/, continue
-  sleep until the next scheduled wake (hourly)
+  sleep until the next wake (every 48h)
 ```
 
 ## Components (`src/`)
@@ -153,8 +153,8 @@ out; later wakes then stop at once until the next UTC day.
 - **Time budget:** 20 min wall-clock per wake (loop-until-pass within it).
 - **$ fuse:** $5/wake and $50/day, computed from real token usage (`total_cost_usd`
   for the generator, and for an `anthropic` jury, OpenRouter pricing × usage for an `openrouter` one). A trip stops the wake.
-- **Schedule:** every hour on the hour, local time (`schedule` in
-  `vana.config.json`), via the daemon's own timer.
+- **Schedule:** every 48 hours (`interval` in `vana.config.json`), via the
+  daemon's own timer. Counted from the end of the previous wake, or from a restart.
 - **Resilience:** launchd `RunAtLoad` + `KeepAlive` restart the daemon on crash
   and on reboot. Secrets reach it from `~/.config/vana/secrets.env`; the plist
   also runs `zsh -lc`, so `.zshenv` is sourced for anything not in that file.

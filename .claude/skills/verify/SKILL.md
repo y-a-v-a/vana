@@ -82,9 +82,10 @@ curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:4737/candidate/$id"
 To read a route's headers, use a GET (`curl -s -D - -o /dev/null <url>`):
 `curl -I` sends HEAD, which `handle()` doesn't route, so you'd see no CSP.
 
-Wakes run on a wall-clock schedule (`schedule` in `vana.config.json`, e.g.
-every hour on the hour), so a restart does **not** shift the next wake. Do check
-`npm run status` first, though: restarting *during* a wake kills it mid-run.
+Wakes run on a plain interval (`interval` in `vana.config.json`, 48 hours), so a
+restart **does** shift the next wake: it counts 48 hours from the restart. (A
+`schedule` block, when present, holds its wall-clock times instead.) Also check
+`npm run status` first: restarting *during* a wake kills it mid-run.
 
 ## Step 6 — Deploy surface (only if you changed the public site)
 

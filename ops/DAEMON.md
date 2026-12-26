@@ -34,7 +34,7 @@ schedule; `VANA_WAKE_ON_START=1` makes the daemon wake the moment it boots.
 
 ## When it wakes
 
-`vana.config.json` takes either form; it is currently set to every hour on the hour. A `schedule` block wins when present:
+`vana.config.json` takes either form; it is currently set to a plain interval of 48 hours. A `schedule` block wins when present:
 
 ```json
 "schedule": { "days": ["mon", "thu"], "times": ["12:00", "20:00"] }

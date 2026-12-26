@@ -30,7 +30,7 @@ DNA  →  generate (Claude Opus)  →  jury (a separate model call)  →  hard h
   ([how](#switching-the-jury)). The harness, not the model, computes the gates and the verdict.
 - **Hard gate** — nothing goes live without my approval. The jury's verdict stays
   private; the work, and its motivation, go public.
-- **Autonomous** — a daemon wakes every hour, bounded by a time + dollar
+- **Autonomous** — a daemon wakes every two days, bounded by a time + dollar
   budget, and emails me when something clears the gate.
 
 The full as-built design is in **[ARCHITECTURE.md](ARCHITECTURE.md)**; the decision
