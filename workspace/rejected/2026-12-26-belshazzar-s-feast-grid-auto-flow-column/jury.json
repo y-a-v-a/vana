@@ -1,0 +1,52 @@
+{
+  "work_id": "2026-12-26-belshazzar-s-feast-grid-auto-flow-column",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "A single CSS layout property re-staging an Old Master is by now a catalogue formula (Annunciation dir=rtl, The Blind Leading the Blind order:-1, The Last Supper table, Sisyphus scroll-snap); grid-auto-flow and Rembrandt are new to it, but this is a familiar mechanism with a new label.",
+    "nuance": "The mechanism maps closely onto Rembrandt's own painted answer to why the wise men could not read the wall, Menasseh's column layout, so the same source order is unreadable only because of fill direction; but the price reading is delivered partly by on-page text ('So that was the price', the Daniel-as-critic line), and that explaining keeps it to a single, well-executed reading.",
+    "narrative": "It names and answers Three Ball Total Equilibrium Slot Machine (price and sold dot) and Art is Money, and claims the order end of the axis, but that axis placement is asserted in the rationale rather than staged by the work.",
+    "craft": "Zero JavaScript, one checkbox with :has(), the painting's own letters re-hung as grid items via a single sprite indexed by --n, CSP locked: the smallest build that completes the thought, apart from some hand-tuned rotation and positioning fudge.",
+    "wit": "The unreadable museum label lands on the surface; on re-reading, the full stop as red sold dot and Daniel as the first well-paid critic land again."
+  },
+  "weighted_total": 29,
+  "verdict": "reject",
+  "references_named": [
+    "Rembrandt van Rijn, Belshazzar's Feast (c. 1636-38)",
+    "Menasseh ben Israel, De termino vitae (1639)",
+    "Book of Daniel 5",
+    "Charles Clermont-Ganneau (1886)",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Grid Layout, grid-auto-flow",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A precise, historically grounded pairing. The CSS fill-direction choice really is the same choice Rembrandt painted, and the mina/shekel reading turns the wall text into a price tag with a sold dot. The execution is clean and script-free and passes every gate. Its weakness is formulaic novelty: it is one more instance of 'one CSS property re-reads one painting', a pattern the recent catalogue has already used repeatedly.",
+  "reservations": "The catalogue is saturated with single-CSS-property restagings of Old Masters. The on-page copy spells out the money reading instead of letting the layout alone deliver it. The English label being set in columns is a contrivance that mirrors the wall rather than arising from it.",
+  "revision_suggestion": "Cut the explanatory #said lines and let the label's own transformation and the sold dot carry the price reading. Look for a way the money reading emerges from the mechanism itself, for example the weights summing in the layout, rather than from accompanying text.",
+  "jury_model": "claude-opus-5-5"
+}

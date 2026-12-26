@@ -2566,5 +2566,13 @@
     "source": "Nicolas Poussin, Les Bergers d'Arcadie / Et in Arcadia ego (c. 1638), Musée du Louvre, Paris; The memento mori tradition; Marcel Duchamp / the readymade; ECMA-262, let and const declarations: the temporal dead zone; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, The webpage going on and off (2023)",
     "mechanism": "JavaScript's temporal dead zone: a let declaration owns its name from the start of the block, so reading it throws the browser's own error until that line has run, at a moment drawn by Math.random(); the five visible lines are the code that runs, and visitors can take the declaration out; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-26-belshazzar-s-feast-grid-auto-flow-column",
+    "title": "Belshazzar's Feast (grid-auto-flow: column)",
+    "year": 2026,
+    "source": "Rembrandt van Rijn, Belshazzar's Feast (c. 1636-38), National Gallery, London; Menasseh ben Israel, De termino vitae (1639): the writing on the wall set in columns; Book of Daniel, chapter 5; Charles Clermont-Ganneau (1886): mene, mene, tekel, upharsin as weights of money; Marcel Duchamp / the readymade; W3C CSS Grid Layout Module, grid-auto-flow; y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Art is Money (2013); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "CSS grid auto-placement: grid-auto-flow: column fills the grid downwards, as Rembrandt painted the letters, and row fills it along the lines, so the same letters in the same source order become readable; Rembrandt's own painted letters are the grid items, switched by a checkbox and :has(); no JavaScript, CSP default-src 'none', images inlined, no storage, no network.",
+    "status": "rejected"
   }
 ]

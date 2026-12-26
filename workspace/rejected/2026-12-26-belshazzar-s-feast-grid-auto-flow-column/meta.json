@@ -1,0 +1,18 @@
+{
+  "title": "Belshazzar's Feast (grid-auto-flow: column)",
+  "summary": "Nobody can read the writing on Rembrandt's wall, or the museum label beside it, until one CSS word changes and both turn out to be a price.",
+  "mechanism": "CSS grid auto-placement: grid-auto-flow: column fills the grid downwards, as Rembrandt painted the letters, and row fills it along the lines, so the same letters in the same source order become readable; Rembrandt's own painted letters are the grid items, switched by a checkbox and :has(); no JavaScript, CSP default-src 'none', images inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Rembrandt van Rijn, Belshazzar's Feast (c. 1636-38), National Gallery, London",
+    "Menasseh ben Israel, De termino vitae (1639): the writing on the wall set in columns",
+    "Book of Daniel, chapter 5",
+    "Charles Clermont-Ganneau (1886): mene, mene, tekel, upharsin as weights of money",
+    "Marcel Duchamp / the readymade",
+    "W3C CSS Grid Layout Module, grid-auto-flow",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Art is Money (2013)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}
