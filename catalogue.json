@@ -2550,5 +2550,13 @@
     "source": "Leonardo da Vinci, notebooks, §508 (ed. and trans. Jean Paul Richter): 'when you look at a wall spotted with stains'; Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris; Leonardo da Vinci, drawing of a Tuscan landscape (1473), Uffizi, Florence; Peter Paul Rubens, copy after Leonardo's lost Battle of Anghiari, Musée du Louvre, Paris; Richard Henderson, Avoiding the pitfalls of single particle cryo-electron microscopy: Einstein from noise (PNAS, 2013); Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Images That Never Were (2025)",
     "mechanism": "Live selection bias: random black-and-white pictures are compared with three small Leonardo references and only sorted, never altered; the averages of kept and rejected pictures are drawn on two canvases, and one button merges them back into static; CSP default-src 'none', images inlined, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-eigen-kunst-eerst-pca",
+    "title": "Eigen Kunst Eerst (PCA)",
+    "year": 2026,
+    "source": "Matthew Turk and Alex Pentland, Eigenfaces for Recognition (1991); Eigen Kunst Eerst, Vincent Bruijn's name as an art critic; Marcel Duchamp, L.H.O.O.Q. (1919); y-a-v-a, l-h-o-o-q.org (2010); Leonardo da Vinci, Mona Lisa; Johannes Vermeer, Girl with a Pearl Earring; Portraits of the Dutch Golden Age, Rijksmuseum, Amsterdam",
+    "mechanism": "A live principal component analysis (eigenfaces) in the browser splits each picture into own + error; admitting a picture to the collection recalculates the eigenvectors and brings its error to 0%, though the picture has not changed.",
+    "status": "pending"
   }
 ]

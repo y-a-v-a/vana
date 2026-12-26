@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-26-eigen-kunst-eerst-pca",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Live eigenface PCA is a mechanism the catalogue lacks, but the pairing of an exact model running in the page on a canon of paintings has already been seen in The Best Artist Has No Idea, The Unknown Masterpiece, A Genuine Vermeer and In a Certain Order, so this is a fresh mechanism inside a familiar format.",
+    "nuance": "Concept and execution are one object: admitting a picture recomputes the eigenvectors and drops its error to 0% while the pixels stay the same. However, the header paragraph explains the eigen = own pun and names the error before the visitor finds either, so the surface joke arrives as wall text and the piece holds a single strong reading on the page.",
+    "narrative": "It answers Turk & Pentland and y-a-v-a's l-h-o-o-q.org ('nobody drew the moustache; the collection did') and sits on the order side as strict calculation producing unpainted ghosts. Turning the artist's own critic name Eigen Kunst Eerst into the subject enacts the maker/critic convergence the DNA names as the current arc.",
+    "craft": "The build is clean and self-contained: Jacobi decomposition on the small Gram matrix, one inlined sprite, CSP default-src 'none', and handling for reduced motion and accessibility. Mobile layout rules and the animated rebuild are a little more than the thought needs.",
+    "wit": "The Mona Lisa comes back as a moustached burgher and the disabled button reads 'Somebody has to be the norm'. The joke lands on the surface and again when you see Comenius at 0% and Vermeer at 53%."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Matthew Turk and Alex Pentland, Eigenfaces for Recognition (1991)",
+    "Eigen Kunst Eerst (Vincent Bruijn's critic name)",
+    "Marcel Duchamp, L.H.O.O.Q. (1919)",
+    "y-a-v-a, l-h-o-o-q.org (2010)",
+    "Leonardo da Vinci, Mona Lisa",
+    "Johannes Vermeer, Girl with a Pearl Earring",
+    "Portraits of the Dutch Golden Age, Rijksmuseum"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P5",
+    "P6",
+    "P7",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A live PCA in which institutional admission is literally a step in the calculation: inclusion zeroes the 'error' of an unchanged picture, and removal makes part of it wrong. The model is interrogated rather than used, and the self-referential title ties the piece tightly to the artist's own critic persona. It is a solid, legible work. It is held back by an explanatory header and by a format (exact ML model run in the browser on a canon) that the recent catalogue has already used several times.",
+  "reservations": "The header text spells out the eigen = own pun and the 'error' framing before the visitor can discover them, which weakens P7. The work is close in form to The Best Artist Has No Idea and other in-page ML pieces. The echo of the slogan 'Eigen volk eerst' appears only in the motivation, and the artist should confirm he is comfortable with that association under his own critic name.",
+  "revision_suggestion": "Cut the header paragraph down to the title and let the 'Own: / Error:' readouts and the admit button carry the pun. Move the explanation of the method into the footer only.",
+  "jury_model": "claude-opus-5-5"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Eigen Kunst Eerst (PCA)",
+  "summary": "A page that learned faces from 36 portraits of the Dutch Golden Age rebuilds every other picture out of those, and calls whatever doesn't fit the error.",
+  "mechanism": "A live principal component analysis (eigenfaces) in the browser splits each picture into own + error; admitting a picture to the collection recalculates the eigenvectors and brings its error to 0%, though the picture has not changed.",
+  "principles": ["P1", "P2", "P5", "P6", "P7", "P9", "P10"],
+  "references": [
+    "Matthew Turk and Alex Pentland, Eigenfaces for Recognition (1991)",
+    "Eigen Kunst Eerst, Vincent Bruijn's name as an art critic",
+    "Marcel Duchamp, L.H.O.O.Q. (1919)",
+    "y-a-v-a, l-h-o-o-q.org (2010)",
+    "Leonardo da Vinci, Mona Lisa",
+    "Johannes Vermeer, Girl with a Pearl Earring",
+    "Portraits of the Dutch Golden Age, Rijksmuseum, Amsterdam"
+  ],
+  "license": "CC BY-SA 4.0"
+}
