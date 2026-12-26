@@ -2630,5 +2630,13 @@
     "source": "Lucas Cranach the Elder, Adam and Eve (1526), The Courtauld, London; Robert W. Floyd and Louis Steinberg, An Adaptive Algorithm for Spatial Greyscale (1976); Augustine of Hippo, the doctrine of original sin; Genesis 3: Adam blames Eve, Eve blames the serpent; Exsultet: 'O felix culpa'; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Maleglitch (2010)",
     "mechanism": "Floyd–Steinberg error diffusion, run live in serpentine order: one dot forced to the wrong colour changes over twelve thousand later dots, and a radio button stops errors being passed on, which leaves a bare threshold image; CSP default-src 'none', picture data inlined, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-signed-all-over",
+    "title": "Signed All Over",
+    "year": 2026,
+    "source": "Giovanni Morelli, attribution by ears and fingernails (19th century); 10 PRINT CHR$(205.5+RND(1)); : GOTO 10, the one-line maze program for the Commodore 64; Nick Montfort et al., 10 PRINT CHR$(205.5+RND(1)); : GOTO 10 (MIT Press, 2012); John Kirchenbauer et al., A Watermark for Large Language Models (2023); Sumanth Dathathri et al., Scalable watermarking for identifying large language model outputs (Nature, 2024): SynthID-Text; Rembrandt van Rijn, as a name; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, But is it art? (2025)",
+    "mechanism": "A statistical watermark, as used in AI-written text: a name, the place and the four neighbouring strokes decide which way each stroke of a 10 PRINT maze leans, and a live count of agreeing strokes finds the maker even after visitors turn many of them by hand; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

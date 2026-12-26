@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Signed All Over</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 20px 32px;
+    display: flex; align-items: center; justify-content: center; gap: 44px;
+    background: #a9a1ee; color: #17104f;
+    font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  canvas {
+    display: block; flex: none; aspect-ratio: 40 / 25; background: #2c2175;
+    width: min(100vw - 428px, (100vh - 64px) * 1.6);
+    touch-action: none; cursor: crosshair;
+  }
+  main { flex: none; width: 320px; }
+  h1 { font-size: 16px; margin: 0; }
+  p { margin: 0 0 12px; }
+  form { margin: 0; font-size: 27px; font-weight: bold; line-height: 1.25; }
+  form label { display: block; }
+  form span { display: flex; }
+  input {
+    flex: 1; min-width: 0; font: inherit; color: inherit; background: none; padding: 0 0 2px;
+    border: 0; border-bottom: 3px solid; border-radius: 0; outline: 0;
+  }
+  input:focus-visible { background: #c9c4f7; }
+  #verdict { font-size: 44px; font-weight: bold; line-height: 1.1; margin: 12px 0 4px; min-height: 1.1em; }
+  #count { min-height: 2.9em; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  #make {
+    display: block; width: 100%; padding: 11px 14px; margin: 0 0 12px; border: 0; border-radius: 0;
+    background: #17104f; color: #f3f59a; font-weight: bold; text-align: left; overflow-wrap: anywhere;
+  }
+  #make:disabled { opacity: .35; cursor: default; }
+  .try { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+  button:focus-visible { outline: 3px solid #17104f; outline-offset: 3px; }
+  small { display: block; font-size: 12.5px; line-height: 1.45; border-top: 1px solid; padding-top: 10px; }
+  a { color: inherit; }
+  @media (max-width: 900px) {
+    body { flex-direction: column; justify-content: flex-start; padding: 16px; gap: 18px; }
+    canvas { width: min(100%, 720px); }
+    main { width: min(100%, 720px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="picture" role="img" aria-label="A maze of a thousand diagonal strokes, each leaning left or right, as if by the toss of a coin."></canvas>
+
+<main>
+  <h1>Signed All Over</h1>
+  <p>y-a-v-a, 2026<br>1,000 strokes, / or \</p>
+
+  <form id="ask">
+    <label for="name">Is this by</label>
+    <span><input id="name" value="Rembrandt" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false">?</span>
+  </form>
+  <p id="verdict" role="status"></p>
+  <p id="count"></p>
+
+  <button id="make"></button>
+  <p>Or try <button class="try" id="artist">y-a-v-a</button>, or <button class="try" id="self">your own name</button>.</p>
+
+  <p>A stroke can lean either way and the maze looks no different. So the maker let a name decide, stroke by stroke. Google’s Gemini signs its texts in much the same way, in the choice between words that would do equally well.</p>
+  <p>Drag over the picture to turn strokes round and get rid of the signature.</p>
+
+  <small>
+    After Giovanni Morelli, who recognised painters by the ears and fingernails they did without thinking, and <i>10 PRINT</i>, the one-line maze program for the Commodore&nbsp;64.<br>
+    <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> y-a-v-a. No cookies, no tracking.
+  </small>
+</main>
+
+<script>
+const W = 40, H = 25, N = W * H;              // the Commodore 64's screen
+const strokes = new Uint8Array(N);            // 0 is \, 1 is /
+let maker = "y-a-v-a";
+
+// Which way would this name lean here? It depends on the name, the place,
+// and the four neighbouring strokes that were already there.
+const plain = name => name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+function keyOf(name) {
+  let k = 2166136261;
+  for (const c of plain(name)) k = Math.imul(k ^ c.codePointAt(0), 16777619);
+  return k;
+}
+function lean(key, i) {
+  const x = i % W, at = (j, there) => there ? strokes[j] : 0;
+  const before = at(i - 1, x > 0) | at(i - W - 1, x > 0) << 1 | strokes[i - W] << 2 | at(i - W + 1, x < W - 1) << 3;
+  let h = key ^ Math.imul(i * 16 + before + 1, 0x9E3779B1);
+  h = Math.imul(h ^ h >>> 16, 0x85EBCA6B);
+  h = Math.imul(h ^ h >>> 13, 0xC2B2AE35);
+  return (h ^ h >>> 16) >>> 31;
+}
+
+function make(name) {
+  const key = keyOf(name);
+  crypto.getRandomValues(strokes);
+  for (let i = 0; i < W; i++) strokes[i] &= 1;               // the top row is left to chance
+  for (let i = W; i < N; i++) strokes[i] = lean(key, i);     // nothing else is
+  maker = plain(name);
+}
+
+const $ = id => document.getElementById(id);
+const picture = $("picture"), pen = picture.getContext("2d"), field = $("name");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let printed = 0, checked = 0, running = 0;
+
+function draw() {
+  const s = picture.width / W, key = keyOf(field.value), asked = plain(field.value) !== "";
+  const loose = new Path2D, signed = new Path2D;
+  let agree = 0;
+  for (let i = 0; i < printed; i++) {
+    const x = i % W * s, y = (i / W | 0) * s;
+    const yes = asked && i >= W && i < checked && strokes[i] === lean(key, i);
+    agree += yes;
+    const path = yes ? signed : loose;
+    if (strokes[i]) { path.moveTo(x, y + s); path.lineTo(x + s, y); }
+    else { path.moveTo(x, y); path.lineTo(x + s, y + s); }
+  }
+  pen.clearRect(0, 0, picture.width, picture.height);
+  pen.lineWidth = s * .2; pen.lineCap = "round";
+  pen.strokeStyle = "#7d72dc"; pen.stroke(loose);
+  pen.strokeStyle = "#f3f59a"; pen.stroke(signed);
+  report(agree, asked);
+}
+
+function report(agree, asked) {
+  const name = field.value.trim(), total = Math.max(0, checked - W), mine = plain(name) === maker;
+  const yes = agree > total / 2 + 2 * Math.sqrt(total);      // four standard deviations from a coin
+  const done = checked === N;
+  let verdict = "", count = "";
+  if (!asked) verdict = "By whom?";
+  else if (total) {
+    count = `${agree} of ${total} strokes agree, the yellow ones.`;
+    if (done) {
+      verdict = !yes ? (mine ? "Not any more." : "No.") : agree < total ? "Yes, still." : "Yes.";
+      count += yes ? " No coin does that." : " A coin would do as well.";
+    }
+  }
+  if ($("verdict").textContent !== verdict) $("verdict").textContent = verdict;
+  $("count").textContent = count;
+  const article = /^[aeiou]/i.test(name) ? "an" : "a";
+  $("make").textContent = !asked ? "Make it a …" : mine && yes ? `Make another ${name}` : `Make it ${article} ${name}`;
+  $("make").disabled = !asked;
+}
+
+// Print the maze, then go over it stroke by stroke with the name.
+function run(from) {
+  cancelAnimationFrame(running);
+  printed = from; checked = 0;
+  if (still.matches) { printed = checked = N; return draw(); }
+  let last;
+  (function step(now) {
+    const go = last === undefined ? 0 : (now - last) * .8;   // 800 strokes a second
+    last = now;
+    if (printed < N) printed = Math.min(N, Math.ceil(printed + go));
+    else checked = Math.min(N, Math.ceil(checked + go));
+    draw();
+    if (checked < N) running = requestAnimationFrame(step);
+  })();
+}
+function settle() { cancelAnimationFrame(running); printed = checked = N; draw(); }
+
+field.oninput = settle;
+$("ask").onsubmit = e => { e.preventDefault(); run(N); };
+$("artist").onclick = () => { field.value = "y-a-v-a"; run(N); };
+$("self").onclick = () => { field.value = ""; settle(); field.focus(); };
+$("make").onclick = () => { make(field.value); run(0); };
+
+// Turning strokes round by hand.
+let hand = null, over = -1;
+function touch(x, y) {
+  const i = Math.floor(y) * W + Math.floor(x);
+  if (x < 0 || y < 0 || x >= W || y >= H || i === over) return;
+  strokes[over = i] ^= 1;
+}
+const place = e => {
+  const r = picture.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H];
+};
+picture.onpointerdown = e => {
+  picture.setPointerCapture(e.pointerId);
+  over = -1; hand = place(e); touch(...hand); settle();
+};
+picture.onpointermove = e => {
+  if (!hand) return;
+  const [x, y] = place(e), [u, v] = hand, n = Math.ceil(Math.hypot(x - u, y - v) * 4) || 1;
+  for (let k = 1; k <= n; k++) touch(u + (x - u) * k / n, v + (y - v) * k / n);
+  hand = [x, y]; settle();
+};
+picture.onpointerup = picture.onpointercancel = () => { hand = null; };
+
+new ResizeObserver(() => {
+  picture.width = Math.round(picture.clientWidth * devicePixelRatio);
+  picture.height = Math.round(picture.width * H / W);
+  draw();
+}).observe(picture);
+
+make("y-a-v-a");
+run(0);
+</script>
+</body>
+</html>

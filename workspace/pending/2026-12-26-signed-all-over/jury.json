@@ -1,0 +1,53 @@
+{
+  "work_id": "2026-12-26-signed-all-over",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Statistical LLM text watermarking (Kirchenbauer / SynthID-Text) is a new found-object for the catalogue, and the 10 PRINT maze is new source material; but the page reimplements the method rather than interrogating a real model, which is the familiar recent pattern of ‘run an ML technique live under an art-historical frame’ (A Genuine Vermeer, Dropout Piece, Blue Period), so the pairing has been seen.",
+    "nuance": "Concept and execution are tightly one object: the context-hashed lean function is the signature, the one-click ‘Make it a Rembrandt’ is the forgery, and dragging is the attempted removal; yet the side panel explains the trick (‘So the maker let a name decide… Google’s Gemini signs its texts in much the same way’) and tells you how to remove the signature, so the double reading is partly spelled out rather than left to land.",
+    "narrative": "It enacts rather than states its lineage: only the top row is random and the other 24 rows are determined, which places it legibly on the chance/order axis as a reply to A Chance of Order, and it moves But is it art? to ‘whose is it?’ through a sound Morelli-to-watermark argument about attribution.",
+    "craft": "Compact and correct: the 4-sigma threshold (total/2 + 2√total) is right for a fair coin, neighbour-context hashing makes erasure degrade the way the text claims, CSP default-src 'none' is set and nothing is stored; the print-then-check animation is slightly more than needed, but the lean() function itself is the signature.",
+    "wit": "‘Is this by Rembrandt? No.’, then one click gives ‘Make it a Rembrandt’ and ‘Yes.’, and scribbling gives ‘Not any more.’; the joke lands on the surface and again once you understand that a watermark certifies the key, not the hand."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Giovanni Morelli, attribution by ears and fingernails",
+    "10 PRINT CHR$(205.5+RND(1)); : GOTO 10 (Commodore 64)",
+    "Nick Montfort et al., 10 PRINT (MIT Press, 2012)",
+    "John Kirchenbauer et al., A Watermark for Large Language Models (2023)",
+    "Sumanth Dathathri et al., SynthID-Text (Nature, 2024)",
+    "Rembrandt van Rijn, as a name",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, But is it art? (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "A well-built, honest piece in which an AI-text watermarking scheme becomes a distributed signature on a 10 PRINT maze. Forging attribution takes one click, while erasing it takes sustained vandalism, which makes the point that provenance-by-key says nothing about the hand. The chance/order staging (one random row, the rest determined by a name) answers A Chance of Order directly. It passes all gates. Its weaknesses are a side panel that over-explains and a reimplement-the-algorithm format the recent catalogue has used many times.",
+  "reservations": "The explanatory paragraph and the drag instruction do work the interface already does; the Gemini sentence in particular turns the literate reading into wall text. It simulates watermarking rather than probing an actual model's watermark, so P10's ‘interrogate the model’ is met only by analogy.",
+  "revision_suggestion": "Cut the explanatory paragraph and the Gemini line, and leave the ask/verdict/make loop to carry the argument; let the shrinking count teach the drag. Optionally detect a real watermark signal (e.g. run the same detector on pasted text) so the work interrogates a deployed system rather than a model of it.",
+  "jury_model": "claude-opus-5-5"
+}
