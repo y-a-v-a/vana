@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-26-the-judgement-of-solomon-split",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Splitting a surrogate pair with split(\"\") is a real web-only cut, but the catalogue already mines UTF-16 code units and emoji assembly (Character Limit's String.length toll, Zero Width Joiner, COPY / COPY), so this is a fresh pairing of a known found-object rather than new ground.",
+    "nuance": "Concept and execution are one object: the page holds the only copy, the halves render as � or a box, and reunion requires one half to be given up, so the sacrifice is the join. The identical claimant glyphs mean the code cannot tell the mother either, and the collectors' case repeats the same line to opposite effect, all without explanatory text, though 'Both are delighted' states its punchline outright.",
+    "narrative": "It names and inverts Zero Width Joiner (joined to make an artist, cut to make owners) and reuses the Slot Machine's red dot for a fractional-ownership P6 critique, but the lineage is mostly stated in the motivation, and the work does not sit legibly on the chance/order axis.",
+    "craft": "The build is compact and the button shows the exact line that runs. Some layer is beyond the thought: the Poussin colour-band gradient is decorative, there is a [hidden] override hack, and the scripted setTimeout return of the child is staging rather than mechanism.",
+    "wit": "Half a baby drawn as a replacement character lands on sight. It lands again when two delighted collectors each get a red dot on a � (or, in Safari, an empty frame), which works as a precise jab at fractional shares."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Nicolas Poussin, The Judgement of Solomon (1649)",
+    "1 Kings 3:16-28",
+    "Fractional ownership of paintings",
+    "Marcel Duchamp / the readymade",
+    "Unicode UTF-16 surrogate pairs / U+FFFD",
+    "ECMA-262 String.prototype.split",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work's split(\"\") really does divide an indivisible character into two worthless halves, and only a join (one party giving up) restores it, so the biblical test is enacted rather than illustrated. The second case turns the same operation into a dry critique of fractional art ownership: halves of nothing, each with a red sold dot. Gates pass cleanly: CC BY-SA, a strict CSP, no storage and proper attribution.",
+  "reservations": "The material territory (UTF-16 code units, emoji glyph construction) is well trodden in the recent catalogue. The mother's identification and the child's return are scripted by a timeout rather than arising from the mechanism. The Poussin colour-band backdrop and the line 'Both are delighted' are a touch more than the idea needs, and the chance/order axis is absent.",
+  "revision_suggestion": "Let the reunion be driven only by the visitor's act of concatenation, with no timed hand-back. Consider dropping the stated 'Both are delighted' so that the red dots on � carry the joke alone. The fractional-share case could also be sharpened by letting the collectors split again (into code units of code units, or into the UTF-8 bytes of the replacement character) to show value dividing toward nothing.",
+  "jury_model": "claude-opus-5-5"
+}

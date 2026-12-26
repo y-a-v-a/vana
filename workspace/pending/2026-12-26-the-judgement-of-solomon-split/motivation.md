@@ -1,0 +1,11 @@
+# The Judgement of Solomon (split)
+
+Two women claim the same child. There is no evidence, so King Solomon orders the child divided and gives half to each. One woman would rather lose him than have half, and that is how the king knows who the mother is. In JavaScript the king's order can be carried out. The character 👶 is stored as two halves, so `"👶".length` is 2 and `"👶".split("")` cuts the child down the middle. Each woman gets a string of length 1 that stands for nothing, and the browser has to draw something in its place: Chrome shows �, Safari an empty box.
+
+The cut is not a picture of a cut (P1). The page holds the only child in play, and after the order there is no child anywhere in it. The two halves are of no use to anyone who keeps them, but nothing has been lost either: put together again they are exactly 👶. That can only happen if one of the women gives up her half. The two women are the same character, so neither the king nor the code can tell them apart. Either may turn out to be the mother. What decides it is the giving up, not anything you could see in her face (P6).
+
+Then comes the next case: two collectors and one painting, 🖼. The order is the same, the line of code is the same and the damage is the same. This time nobody offers to give anything up. Each half gets a red dot, and both owners are delighted. Paintings really are sold in shares now, and a share, like half a character, is worth something only as long as nobody asks to see the picture. In Safari each collector ends up with an empty frame, which I did not arrange (P2, P9).
+
+The work answers Nicolas Poussin's *The Judgement of Solomon* (1649), the strictest of his symmetrical compositions: king in the middle, a claimant on either side. The painting itself is not shown. What remains is its order, as flat bands of grey, ochre, blue and dark red, with a cast of emoji that the maker of your device drew (P3, P7). It follows *Zero Width Joiner (Who May Hold the Palette)* (2026), in which characters were joined to make an artist. Here one is cut to make two owners. The red dot comes from *Three Ball Total Equilibrium Slot Machine* (2020), where a whole work was sold.
+
+Everything runs in the page, in about 7 kB: no images, no requests, no storage, no cookies (P8).

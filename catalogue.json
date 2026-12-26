@@ -2534,5 +2534,13 @@
     "source": "Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1817), Hamburger Kunsthalle; Gradient descent and local minima in machine learning, and the walker in the fog used to explain them; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Images That Never Were (2025)",
     "mechanism": "Gradient descent in its simplest form, run live: at every step the cut-out figure compares his colours with the painting where he stands and one step away on every side, moves to the smallest mismatch and stops when no step makes it smaller; visitors can drag him or drop him at random, and the page tries all 32,940 places to count how many lead home; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-the-judgement-of-solomon-split",
+    "title": "The Judgement of Solomon (split)",
+    "year": 2026,
+    "source": "Nicolas Poussin, The Judgement of Solomon (1649), Musée du Louvre, Paris; 1 Kings 3:16-28, King James Version; Fractional ownership of paintings, sold in shares; Marcel Duchamp / the readymade; The Unicode Standard, UTF-16 surrogate pairs and U+FFFD REPLACEMENT CHARACTER; ECMA-262, String.prototype.split; y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026)",
+    "mechanism": "An emoji is stored as two UTF-16 halves (a surrogate pair), so \"👶\".split(\"\") cuts it into two strings that the browser can only draw as � or an empty box, and joining them restores it exactly; the page's own text holds the only copy in play; CSP default-src 'none', no images, no storage, no network.",
+    "status": "pending"
   }
 ]

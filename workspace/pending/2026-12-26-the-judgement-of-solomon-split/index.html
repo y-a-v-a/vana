@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The Judgement of Solomon (split)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #cac4af; }
+  body { --u: min(12.5vw, 14.5vh); min-height: 100vh; display: grid; grid-template-rows: minmax(max-content, 1fr) auto;
+         color: #17110b; font: 17px/1.4 Baskerville, "Libre Baskerville", "Palatino Linotype", Georgia, serif; }
+
+  /* Poussin's room: grey door, ochre wall, blue column, dark red hanging, and back again. */
+  main { display: grid; grid-template: auto 1fr auto / 46fr 8fr 46fr; align-items: end; justify-items: center;
+         background: linear-gradient(90deg, #8c8871 13%, #a87a42 0 33%, #4d3c2a 0 35%, #6c7a8c 0 41%, #3f1713 0 59%,
+                                            #6c7a8c 0 65%, #4d3c2a 0 67%, #a87a42 0 87%, #8c8871 0); }
+  .glyph { display: block; line-height: 1.12; white-space: nowrap;
+           font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Baskerville, Georgia, serif; }
+  #king { grid-area: 1 / 1 / 2 / -1; font-size: calc(var(--u) * 1.9); padding-top: calc(var(--u) * .12); }
+  #plinth { grid-area: 2 / 1 / 4 / -1; width: 24%; min-width: 96px; text-align: center; }
+  #child { height: 1.12em; font-size: calc(var(--u) * 1.45); display: grid; justify-content: center; }
+  #plinth .length { background: #b3ab8d; border-top: 10px solid #cfc8ad; padding: calc(var(--u) * .3) 0 calc(var(--u) * .36); }
+  .claim { grid-row: 1 / 4; display: grid; justify-items: center; text-align: center; padding-bottom: calc(var(--u) * .3); }
+  .claim:nth-of-type(2) { grid-column: 1; }
+  .claim:nth-of-type(3) { grid-column: 3; }
+  .who { font-size: calc(var(--u) * 1.9); }
+  .holds { font-size: calc(var(--u) * 1.45); height: 1.12em; }
+  .length { display: block; font-size: 17px; line-height: 1.4; min-height: 1.4em; }
+  .claim .length { margin-top: calc(var(--u) * .16); }
+  .act { min-height: 48px; margin-top: 8px; display: grid; place-items: center; }
+  .sold { display: flex; align-items: center; gap: 9px; font-size: 19px; }
+  .sold::before { content: ""; width: 19px; height: 19px; border-radius: 50%; background: #c8171a; }
+
+  footer { display: grid; grid-template-columns: 1fr minmax(300px, 1.3fr) 1fr; gap: 24px 40px; padding: 26px clamp(18px, 3vw, 44px) 30px; }
+  h1 { font-size: clamp(28px, 2.7vw, 44px); line-height: 1.05; font-weight: 400; text-wrap: balance; }
+  #court { text-align: center; }
+  #says { font-size: clamp(21px, 1.9vw, 29px); line-height: 1.25; min-height: 2.5em; display: grid; place-items: center; text-wrap: balance; }
+  #credit { font-size: 14px; }
+  button { font: inherit; font-size: 18px; line-height: 1.25; color: #fff6e2; background: #a5301a; border: 0; border-radius: 0;
+           padding: 11px 18px 12px; cursor: pointer; }
+  button:hover { background: #17110b; }
+  button code { display: block; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  :focus-visible { outline: 3px solid #17110b; outline-offset: 3px; }
+  [hidden] { display: block !important; visibility: hidden; }
+  a { color: inherit; }
+
+  @media (max-width: 760px) {
+    body { --u: min(15vw, 12vh); }
+    footer { grid-template-columns: 1fr; padding-top: 14px; }
+    #court { order: -1; }
+    .claim button { font-size: 16px; padding: 9px 8px; max-width: 30vw; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="king" class="glyph" role="img" aria-label="King Solomon">🤴</div>
+  <div class="claim">
+    <span class="glyph who"></span><span class="glyph holds" id="left"></span><span class="length"></span>
+    <span class="act"></span>
+  </div>
+  <div class="claim">
+    <span class="glyph who"></span><span class="glyph holds" id="right"></span><span class="length"></span>
+    <span class="act"></span>
+  </div>
+  <div id="plinth"><span class="glyph" id="child"></span><span class="length"></span></div>
+</main>
+<footer>
+  <h1>The Judgement of Solomon</h1>
+  <div id="court"><p id="says" role="status"></p><button type="button" id="order"></button></div>
+  <p id="credit">y-a-v-a, 2026. After Nicolas Poussin, <cite>The Judgement of Solomon</cite> (1649), Louvre, Paris, and 1 Kings 3. The figures are emoji, drawn by the maker of your device. <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No cookies, no tracking, no requests.</p>
+</footer>
+<script>
+const [child, left, right, order, says] = ['child', 'left', 'right', 'order', 'says'].map(id => document.getElementById(id));
+const acts = document.querySelectorAll('.act');
+
+const cases = [
+  { thing: '👶', claimant: '👩', plea: 'Two women, one child. Each says it is hers.',
+    order: 'Divide the living child in two', cut: '“Let it be neither mine nor thine, but divide it.”' },
+  { thing: '🖼', claimant: '🧐', plea: 'Two collectors, one painting. Each says it is theirs.',
+    order: 'Divide the painting in two', cut: 'Both are delighted.' }
+];
+let n = 0;
+
+// Only the page holds the child: every line below reads it from there and puts it back there.
+function divide() {
+  [left.textContent, right.textContent] = child.textContent.split("");
+  child.textContent = '';
+  if (n === 0) {
+    offer(acts[0], right, left);
+    offer(acts[1], left, right);
+  } else for (const act of acts) act.innerHTML = '<span class="sold">Sold</span>';
+  tell(cases[n].cut, n && 'Next case', next);
+  acts[0].querySelector('button')?.focus({ preventScroll: true });
+}
+
+function give(to, from) {
+  to.textContent = left.textContent + right.textContent;
+  from.textContent = '';
+}
+
+function offer(act, to, from) {
+  const button = document.createElement('button');
+  button.textContent = '“Let her have the child”';
+  button.onclick = () => {
+    for (const a of acts) a.replaceChildren();
+    give(to, from);
+    tell('“O my lord, give her the living child.”');
+    setTimeout(() => {
+      give(from, to);
+      tell('“She is the mother thereof.”', 'Next case', next);
+      order.focus({ preventScroll: true });
+    }, 2600);
+  };
+  act.replaceChildren(button);
+}
+
+function next() { n = 1 - n; open(); }
+
+function open() {
+  const c = cases[n];
+  child.textContent = c.thing;
+  left.textContent = right.textContent = '';
+  for (const act of acts) act.replaceChildren();
+  for (const who of document.querySelectorAll('.who')) who.textContent = c.claimant;
+  tell(c.plea, c.order, divide, `"${c.thing}".split("")`);
+}
+
+function tell(words, label, action, code) {
+  says.textContent = words;
+  order.hidden = !label;
+  if (label) {
+    order.textContent = label;
+    order.onclick = action;
+    if (code) order.append(Object.assign(document.createElement('code'), { textContent: code }));
+  }
+  for (const holder of [child, left, right]) {
+    const l = holder.textContent.length;
+    holder.nextElementSibling.textContent = l || holder === child ? 'length ' + l : '';
+  }
+}
+open();
+</script>
+</body>
+</html>
