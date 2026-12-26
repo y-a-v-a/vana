@@ -1,0 +1,16 @@
+{
+  "title": "Disegno e Colore (4:2:0)",
+  "summary": "99.6% of this Titian's colour is gone and he still looks finished; take the same from the drawing and he falls apart: the JPEG has settled Florence against Venice.",
+  "mechanism": "JPEG chroma subsampling: the page splits the painting into light and colour (YCbCr) and thins either layer live, then has the browser save it as a JPEG and reads the sampling factors in that file's header to decide whether the browser is of the school of Florence or Venice; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Titian, Bacchus and Ariadne (1520-23), National Gallery, London",
+    "Giorgio Vasari, Lives (1568): Michelangelo on Titian, 'it was a pity that in Venice men did not learn to draw well from the beginning'",
+    "The Renaissance quarrel of disegno (Florence) and colore (Venice)",
+    "Marcel Duchamp / the readymade",
+    "ITU-T T.81, the JPEG standard: sampling factors in the frame header; 4:2:0 chroma subsampling",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "license": "CC BY 4.0"
+}

@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-26-disegno-e-colore-4-2-0",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Chroma subsampling and the browser's own JPEG frame header are a fresh found object, but the JPEG codec is already heavily worked in the catalogue (Maleglitch, I Am Sitting in a Room (Re-encoded), Abstract Painting (Backlit), New York City I (Orientation: 3)), so the pairing is new while the material is familiar.",
+    "nuance": "The mechanism is the argument: Y is kept, Cb/Cr are thinned, and the browser is sorted into a school by its sampling factors. The page's own paragraphs then spell the joke out (‘The JPEG agrees with Michelangelo…’) and the verdict line explains it again, so the surface gag leans on wall text instead of resting on the image.",
+    "narrative": "It answers Maleglitch by inverting it, so that the damage is what nobody sees, and it follows la-trahison-des-images in claiming ‘this is not a Titian’. It sits legibly on the order pole and folds the Renaissance disegno/colore value quarrel into the twenty-year argument about format and authenticity.",
+    "craft": "The code is clean and self-contained, with an inlined image, CSP default-src 'none' and a header parse without libraries. The two layer previews, the seven-step slider, the radio toggle and the explanatory prose are a little more than the thought needs.",
+    "wit": "The ‘99.6% of the colour is gone and you didn't notice’ admission lands at once. The browser being declared Florentine by default and Venetian only at maximum quality lands again on re-reading."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Titian, Bacchus and Ariadne (1520-23), National Gallery, London",
+    "Giorgio Vasari, Lives (1568): Michelangelo on Titian",
+    "The Renaissance quarrel of disegno (Florence) and colore (Venice)",
+    "Marcel Duchamp / the readymade",
+    "ITU-T T.81, JPEG sampling factors; 4:2:0 chroma subsampling",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, la-trahison-des-images.be (2012)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A sharp, double-coded piece. JPEG chroma subsampling literally takes Michelangelo's side against Titian, and the browser's own encoder is drafted into the quarrel by reading the sampling factors in its frame header. All gates pass and the concept is the execution. However, the JPEG is a thoroughly mined material in this catalogue, and the page explains its own joke in prose.",
+  "reservations": "The paragraphs on the page and the verdict sentence pre-chew the argument that the image and slider already enact, which weakens P7. The fifth JPEG-based work in the catalogue risks saturating the codec as a found object, and the ‘36 Titians on Wikimedia’ claim is unverifiable decoration.",
+  "revision_suggestion": "Cut the explanatory paragraphs down to the Vasari quotation and the live browser verdict, so the viewer discovers the colour loss and only then learns that their own browser is Florentine. Consider dropping the layer previews to reach the smallest build.",
+  "jury_model": "claude-opus-5-5"
+}

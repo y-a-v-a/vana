@@ -2574,5 +2574,13 @@
     "source": "Rembrandt van Rijn, Belshazzar's Feast (c. 1636-38), National Gallery, London; Menasseh ben Israel, De termino vitae (1639): the writing on the wall set in columns; Book of Daniel, chapter 5; Charles Clermont-Ganneau (1886): mene, mene, tekel, upharsin as weights of money; Marcel Duchamp / the readymade; W3C CSS Grid Layout Module, grid-auto-flow; y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Art is Money (2013); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "CSS grid auto-placement: grid-auto-flow: column fills the grid downwards, as Rembrandt painted the letters, and row fills it along the lines, so the same letters in the same source order become readable; Rembrandt's own painted letters are the grid items, switched by a checkbox and :has(); no JavaScript, CSP default-src 'none', images inlined, no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-26-disegno-e-colore-4-2-0",
+    "title": "Disegno e Colore (4:2:0)",
+    "year": 2026,
+    "source": "Titian, Bacchus and Ariadne (1520-23), National Gallery, London; Giorgio Vasari, Lives (1568): Michelangelo on Titian, 'it was a pity that in Venice men did not learn to draw well from the beginning'; The Renaissance quarrel of disegno (Florence) and colore (Venice); Marcel Duchamp / the readymade; ITU-T T.81, the JPEG standard: sampling factors in the frame header; 4:2:0 chroma subsampling; y-a-v-a, Maleglitch (2010); y-a-v-a, la-trahison-des-images.be (2012)",
+    "mechanism": "JPEG chroma subsampling: the page splits the painting into light and colour (YCbCr) and thins either layer live, then has the browser save it as a JPEG and reads the sampling factors in that file's header to decide whether the browser is of the school of Florence or Venice; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]
