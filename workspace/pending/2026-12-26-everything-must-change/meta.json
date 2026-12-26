@@ -1,0 +1,14 @@
+{
+  "title": "Everything Must Change",
+  "summary": "Delacroix's Liberty has every pixel moved sixteen times and ends up exactly as it was; keep even a small part of it and the old picture takes hours to return.",
+  "mechanism": "Arnold's cat map runs live on a 987 × 987 canvas as a strict pixel permutation that returns to the start after 16 steps; pixels the visitor keeps are jumped over, and the page computes the new return time from the pixels' own cycles.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Eugène Delacroix, La Liberté guidant le peuple (1830)",
+    "Giuseppe Tomasi di Lampedusa, Il Gattopardo (1958)",
+    "Vladimir Arnold's cat map",
+    "y-a-v-a, A Chance of Order (2021), after Kenneth Martin",
+    "y-a-v-a, The webpage going on and off (2023), after Martin Creed"
+  ],
+  "license": "CC BY 4.0"
+}

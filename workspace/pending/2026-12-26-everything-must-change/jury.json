@@ -1,0 +1,49 @@
+{
+  "work_id": "2026-12-26-everything-must-change",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Arnold's cat map is a fresh mechanism for the catalogue, and the live return time computed from each pixel's cycles is new, but the found object is a canonical painting and the scrambling cat map is a well-known math demo, so this is a fresh mechanism on a familiar pairing.",
+    "nuance": "Concept and execution are one object: a forward-only permutation restores the old order, which is Tancredi's advice carried out literally. It is double-coded with restraint, a painting that shatters and returns on the surface and the etymology of ‘revolution’ and the July Monarchy for the literate viewer. The ‘Keep Liberty’ inversion, where holding on to freedom delays the old order by hours, earns the extra point. The square 987 grid shown at a 325:260 aspect and the eased shear animation are interpretive layers, not the permutation itself, so this stops short of 5.",
+    "narrative": "It sits legibly on the chance/order axis as order disguised as chance and explicitly answers A Chance of Order, The webpage going on and off and the manifesto's ‘only change’. The answer is enacted, not merely stated, but it extends existing threads rather than adding a new move.",
+    "craft": "The build is clean, self-contained, offline and respects reduced-motion, with a correct cycle and LCM computation. It carries slightly more than the thought needs: the jumper indirection, the two-pass shear animation, the overlay tint and the Stop/Keep-nothing controls.",
+    "wit": "The Lampedusa line lands as the surface gag when the painting snaps back intact. It lands again on re-reading, when keeping 2.8% of Liberty postpones the restoration from 27 seconds to more than ten hours, and the counter's honest 974,168 of 974,169 adds a dry aside."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Eugène Delacroix, La Liberté guidant le peuple (1830)",
+    "Giuseppe Tomasi di Lampedusa, Il Gattopardo (1958)",
+    "Vladimir Arnold's cat map",
+    "y-a-v-a, A Chance of Order (2021), after Kenneth Martin",
+    "y-a-v-a, The webpage going on and off (2023), after Martin Creed",
+    "y-a-v-a manifesto: 'There is no art piece, only change'"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "The work passes every gate. A strict pixel permutation that only moves forward yet restores the painting enacts Lampedusa's paradox on a painting of a revolution that swapped one king for another. The interactive ‘keep’ mechanic, whose return time is computed from real cycle lengths, gives a second, sharper reading. The mechanism is mathematical rather than browser-native, and the cat-map-on-an-image trope is familiar, which holds novelty to competent.",
+  "reservations": "The cat map is a classic image-scrambling demo and not a web mechanism, so a looped video could carry most of the surface. The interactive return-time calculation rescues G1 but only just. The square 987-pixel grid is stretched to the canvas aspect ratio, so the restored ‘identical’ picture is a resampled square, and the shear animation is interpolated presentation rather than the permutation itself.",
+  "revision_suggestion": "Tie the mechanism more tightly to the web medium. For example, derive N from the viewer's actual canvas pixel dimensions so that each device's revolution has a different period, shown on the label. Alternatively, drop the eased shear frames so that only true permutation states are ever shown.",
+  "jury_model": "claude-opus-5-5"
+}

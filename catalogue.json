@@ -2638,5 +2638,13 @@
     "source": "Giovanni Morelli, attribution by ears and fingernails (19th century); 10 PRINT CHR$(205.5+RND(1)); : GOTO 10, the one-line maze program for the Commodore 64; Nick Montfort et al., 10 PRINT CHR$(205.5+RND(1)); : GOTO 10 (MIT Press, 2012); John Kirchenbauer et al., A Watermark for Large Language Models (2023); Sumanth Dathathri et al., Scalable watermarking for identifying large language model outputs (Nature, 2024): SynthID-Text; Rembrandt van Rijn, as a name; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, But is it art? (2025)",
     "mechanism": "A statistical watermark, as used in AI-written text: a name, the place and the four neighbouring strokes decide which way each stroke of a 10 PRINT maze leans, and a live count of agreeing strokes finds the maker even after visitors turn many of them by hand; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-everything-must-change",
+    "title": "Everything Must Change",
+    "year": 2026,
+    "source": "Eugène Delacroix, La Liberté guidant le peuple (1830); Giuseppe Tomasi di Lampedusa, Il Gattopardo (1958); Vladimir Arnold's cat map; y-a-v-a, A Chance of Order (2021), after Kenneth Martin; y-a-v-a, The webpage going on and off (2023), after Martin Creed",
+    "mechanism": "Arnold's cat map runs live on a 987 × 987 canvas as a strict pixel permutation that returns to the start after 16 steps; pixels the visitor keeps are jumped over, and the page computes the new return time from the pixels' own cycles.",
+    "status": "pending"
   }
 ]
