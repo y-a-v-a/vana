@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-26-a-wall-spotted-with-stains-selection-bias",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object is new to the catalogue: the ‘Einstein from noise’ error from cryo-EM, run as a live per-visit sorting machine. Up to a million coin-toss pictures are only kept or rejected, never altered, which differs clearly from the diffusion piece and the Baldessari best-of-N piece, and no print could hold both piles and their merge.",
+    "nuance": "Concept and execution are one object, and the work is double-coded. A casual viewer watches the Mona Lisa surface from static with her negative beside her; a literate viewer reads Leonardo’s stained wall, curatorial selection, and authorship located purely in the yes/no. The merge button that dissolves her back into noise is the argument, not an illustration of it.",
+    "narrative": "It answers Leonardo §508 directly and sits legibly at the extreme of the chance/order axis, where all material is chance and the only order is one binary choice. It names A Chance of Order and Images That Never Were, and adds a P6 reading (museums show one pile only). That is clearly better than a name-drop, but the generative-AI selection link (best-of-N, training-data filtering) is left implicit, so it does not quite extend the argument with a new move.",
+    "craft": "The bit-sliced 8-bit counters and byte lookup tables are elegant and keep the build small. However, the ramp-up timing logic is fussy, and the roughly 60× contrast amplification, though honestly disclosed, is where the image is actually made visible, so the build is clean but slightly more than the thought needs.",
+    "wit": "The joke lands twice. First the face appears from coin tosses; then the rejects turn out to be her photographic negative. ‘Put the two piles back together’ erasing her is a dry, cheerful-cynic punchline carried by the mechanism itself."
+  },
+  "weighted_total": 39,
+  "verdict": "strong",
+  "references_named": [
+    "Leonardo da Vinci, notebooks §508 (Richter)",
+    "Leonardo da Vinci, Mona Lisa",
+    "Leonardo da Vinci, Tuscan landscape drawing (1473)",
+    "Rubens after Leonardo, Battle of Anghiari",
+    "Richard Henderson, Einstein from noise (PNAS, 2013)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A rigorous, honest enactment of selection bias: no pixel is ever drawn, yet a Leonardo emerges from averaging the kept static, and merging the piles proves she existed only in the choosing. Mechanism and argument coincide, the surface gag needs no label, and the piece sits squarely on the chance/order axis with a pointed institutional reading. It is distinct from the catalogue’s diffusion and best-of-N works because it sorts rather than alters.",
+  "reservations": "The visible image depends on a roughly 60× contrast boost, which is disclosed in the footer but is a quiet act of making that the ‘nothing is drawn’ claim glosses over. The obvious AI reading (best-of-N curation, learned-taste filtering of datasets) is not invoked, although it would place the work in the current P10 chapter. The on-page paragraph slightly pre-explains the rule.",
+  "revision_suggestion": "Let the viewer toggle the contrast amplification as a second ‘choice’ that is also visible authorship, or state it as part of the argument. Consider one line or option that frames the keep/reject threshold as a model’s aesthetic filter, so the piece explicitly answers the AI-selection discourse.",
+  "jury_model": "claude-opus-5-5"
+}

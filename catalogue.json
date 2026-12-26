@@ -2542,5 +2542,13 @@
     "source": "Nicolas Poussin, The Judgement of Solomon (1649), Musée du Louvre, Paris; 1 Kings 3:16-28, King James Version; Fractional ownership of paintings, sold in shares; Marcel Duchamp / the readymade; The Unicode Standard, UTF-16 surrogate pairs and U+FFFD REPLACEMENT CHARACTER; ECMA-262, String.prototype.split; y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Zero Width Joiner (Who May Hold the Palette) (2026)",
     "mechanism": "An emoji is stored as two UTF-16 halves (a surrogate pair), so \"👶\".split(\"\") cuts it into two strings that the browser can only draw as � or an empty box, and joining them restores it exactly; the page's own text holds the only copy in play; CSP default-src 'none', no images, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-a-wall-spotted-with-stains-selection-bias",
+    "title": "A Wall Spotted with Stains (Selection Bias)",
+    "year": 2026,
+    "source": "Leonardo da Vinci, notebooks, §508 (ed. and trans. Jean Paul Richter): 'when you look at a wall spotted with stains'; Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris; Leonardo da Vinci, drawing of a Tuscan landscape (1473), Uffizi, Florence; Peter Paul Rubens, copy after Leonardo's lost Battle of Anghiari, Musée du Louvre, Paris; Richard Henderson, Avoiding the pitfalls of single particle cryo-electron microscopy: Einstein from noise (PNAS, 2013); Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Images That Never Were (2025)",
+    "mechanism": "Live selection bias: random black-and-white pictures are compared with three small Leonardo references and only sorted, never altered; the averages of kept and rejected pictures are drawn on two canvases, and one button merges them back into static; CSP default-src 'none', images inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

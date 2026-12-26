@@ -1,0 +1,26 @@
+{
+  "title": "A Wall Spotted with Stains (Selection Bias)",
+  "summary": "The page makes up to a million pictures of pure static and keeps the ones that look a little more like a face than not; their average becomes the Mona Lisa, the rejects become her negative, and putting the two piles back together leaves only static.",
+  "mechanism": "Live selection bias: random black-and-white pictures are compared with three small Leonardo references and only sorted, never altered; the averages of kept and rejected pictures are drawn on two canvases, and one button merges them back into static; CSP default-src 'none', images inlined, RAM only, no storage, no network.",
+  "principles": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "references": [
+    "Leonardo da Vinci, notebooks, §508 (ed. and trans. Jean Paul Richter): 'when you look at a wall spotted with stains'",
+    "Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris",
+    "Leonardo da Vinci, drawing of a Tuscan landscape (1473), Uffizi, Florence",
+    "Peter Paul Rubens, copy after Leonardo's lost Battle of Anghiari, Musée du Louvre, Paris",
+    "Richard Henderson, Avoiding the pitfalls of single particle cryo-electron microscopy: Einstein from noise (PNAS, 2013)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Images That Never Were (2025)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
