@@ -1,0 +1,18 @@
+{
+  "title": "The Whole by My Hand (Speculative Decoding)",
+  "summary": "A pupil paints most of a Rubens, and the rule for correcting the pupil makes sure that nobody can tell from the paint.",
+  "mechanism": "Speculative decoding, the method used to run large language models faster, paints the picture live: a program that only knows a blurred copy puts down eight dabs at a time, a second one that knows the whole painting accepts each dab with chance min(1, p/q) or repaints it, and every dab ends up with exactly the odds it would have had without the pupil; CSP default-src 'none', picture data inlined, RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P6", "P7", "P8", "P10"],
+  "references": [
+    "Peter Paul Rubens, Daniel in the Lions' Den (c. 1614-16), National Gallery of Art, Washington",
+    "Peter Paul Rubens, letter to Sir Dudley Carleton with a priced list of pictures (1618), translated in W. N. Sainsbury, Original Unpublished Papers Illustrative of the Life of Sir Peter Paul Rubens (1859)",
+    "Yaniv Leviathan, Matan Kalman and Yossi Matias, Fast Inference from Transformers via Speculative Decoding (2023)",
+    "Charlie Chen et al., Accelerating Large Language Model Decoding with Speculative Sampling (2023)",
+    "Marcel Duchamp / the readymade",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020)",
+    "y-a-v-a, Off the Main Thread (Spot Painting) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

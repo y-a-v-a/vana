@@ -2590,5 +2590,13 @@
     "source": "Caravaggio, The Incredulity of Saint Thomas (c. 1601-02), Sanssouci, Potsdam; Gospel of John 20:24-29: 'Blessed are they that have not seen, and yet have believed'; Oded Goldreich, Silvio Micali and Avi Wigderson, the zero-knowledge proof for graph three-colouring (1986); Piet Mondrian, the grid of black lines with red, yellow and blue; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Kenneth Martin, Chance and Order; y-a-v-a, But is it art? (2025); y-a-v-a, A Chance of Order (2021)",
     "mechanism": "A live zero-knowledge proof (graph three-colouring): every field's colour is sealed with a SHA-256 hash before the visitor picks a border, only the two colours beside it are shown, then all colours are swapped and sealed again; the doubt is calculated from the number of looks, and a record of them can be faked without any painting; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-the-whole-by-my-hand-speculative-decoding",
+    "title": "The Whole by My Hand (Speculative Decoding)",
+    "year": 2026,
+    "source": "Peter Paul Rubens, Daniel in the Lions' Den (c. 1614-16), National Gallery of Art, Washington; Peter Paul Rubens, letter to Sir Dudley Carleton with a priced list of pictures (1618), translated in W. N. Sainsbury, Original Unpublished Papers Illustrative of the Life of Sir Peter Paul Rubens (1859); Yaniv Leviathan, Matan Kalman and Yossi Matias, Fast Inference from Transformers via Speculative Decoding (2023); Charlie Chen et al., Accelerating Large Language Model Decoding with Speculative Sampling (2023); Marcel Duchamp / the readymade; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Three Ball Total Equilibrium Slot Machine (2020); y-a-v-a, Off the Main Thread (Spot Painting) (2026)",
+    "mechanism": "Speculative decoding, the method used to run large language models faster, paints the picture live: a program that only knows a blurred copy puts down eight dabs at a time, a second one that knows the whole painting accepts each dab with chance min(1, p/q) or repaints it, and every dab ends up with exactly the odds it would have had without the pupil; CSP default-src 'none', picture data inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

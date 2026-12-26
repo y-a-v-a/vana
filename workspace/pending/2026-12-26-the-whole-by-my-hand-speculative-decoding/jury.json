@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-26-the-whole-by-my-hand-speculative-decoding",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Speculative decoding is a new found object for the catalogue, and Rubens's workshop is a new pairing for it, but the format is now a familiar series (Overfitting, Gradient Descent, Dropout, Diffusion, Adversarial, ViT, PCA), so it is a fresh object inside a seen pairing rather than a new location.",
+    "nuance": "Concept and execution are one object: the min(1, p/q) acceptance rule really makes the output distribution identical, so the pupil cannot be read from the paint. The ‘Only what Rubens painted’ toggle is a genuinely emergent second reading. But the side panel spells the joke out (‘From the paint, nobody can tell’, ‘the answer carries the large one’s name’), which is wall text by the DNA’s standard.",
+    "narrative": "Rubens’s 1618 Carleton list (‘Original, the whole by my hand’ against ‘will pass as original’) is a precise, documented hinge. The work answers Off the Main Thread directly: there the assistants could not coordinate, here the master’s check is exactly what erases them. It sits legibly on chance/order (dice under a rule that changes nothing about the whole) and on value (600 florins both ways).",
+    "craft": "Small and correct. look() is a faithful speculative-decoding implementation with draft-conditioned q, residual resampling and discard after the first rejection, and the commented function is itself the argument. The inline palette and image data are necessary, reduced motion is handled, and the noscript line earns its place.",
+    "wit": "The ‘Price, florins 600 / 600’ row lands on the surface, and it lands again once you see the near-identical colour error and the master’s reduced looks. It is a dry cheerful-cynic punchline carried by the numbers the mechanism produces."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Peter Paul Rubens, Daniel in the Lions' Den (c. 1614-16)",
+    "Rubens, letter to Sir Dudley Carleton (1618)",
+    "Leviathan, Kalman & Matias, Fast Inference from Transformers via Speculative Decoding (2023)",
+    "Chen et al., Accelerating LLM Decoding with Speculative Sampling (2023)",
+    "Marcel Duchamp / the readymade",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Off the Main Thread (Spot Painting) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P10"
+  ],
+  "rationale": "A rigorous, honest enactment: the distribution-preserving acceptance rule of speculative decoding is the old attribution question written as a formula, so the workshop vanishes from the paint by mathematical necessity while the price stays at 600 florins. The 1618 Carleton quotation and the emergent ‘drawing’ in the Rubens-only view give it real art-historical depth and a fair reply to Off the Main Thread. All gates pass and execution is clean. It loses ground on nuance because the panel explains the punchline, and on novelty because ‘ML method run live on an Old Master’ is by now a crowded sub-series.",
+  "reservations": "The explanatory paragraphs tell the viewer the joke (‘nobody can tell’, the AI-model analogy) instead of letting the price row and the toggle carry it. The work also joins a dense run of near-identical-format ML-on-painting pieces, which dilutes its novelty. The claim that the colour error ‘comes out the same’ holds only statistically per run, so a visitor may see small differences and doubt the argument.",
+  "revision_suggestion": "Cut the side text to the 1618 quotation, the ledger and the toggles. Let the matching price and error rows and the Rubens-only view do the arguing, and move the AI analogy into the title or a single footnote.",
+  "jury_model": "claude-opus-5-5"
+}
