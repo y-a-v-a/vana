@@ -1,0 +1,18 @@
+{
+  "title": "Blue Period (Mode Collapse)",
+  "summary": "Two neural networks learn live on the page, a painter and a critic; because the critic judges one picture at a time, the painter fills the whole wall with one colour, then another, and nobody programmed its periods.",
+  "mechanism": "A generative adversarial network trained live in the browser: with a critic that judges each picture alone, the painter falls into mode collapse and moves from colour to colour; one radio button lets the critic also take in how much the 24 pictures differ (minibatch standard deviation, the known remedy), and variety returns; CSP default-src 'none', RAM only, no storage, no network.",
+  "principles": ["P1", "P4", "P5", "P6", "P7", "P8", "P9", "P10"],
+  "references": [
+    "Pablo Picasso, the Blue Period (1901-04) and the Rose Period (1904-06)",
+    "Attributed to Pablo Picasso, Vogue (1956): 'Success is dangerous. One begins to copy oneself'",
+    "Ian Goodfellow et al., Generative Adversarial Nets (2014)",
+    "Tim Salimans et al., Improved Techniques for Training GANs (2016): minibatch discrimination",
+    "Tero Karras et al., Progressive Growing of GANs (2018): minibatch standard deviation",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, For the Love of Fame (2009)",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "license": "CC BY 4.0"
+}

@@ -2614,5 +2614,13 @@
     "source": "E. H. Gombrich, Art and Illusion (1960), part three: The Beholder's Share; Moni Naor and Adi Shamir, Visual Cryptography (Eurocrypt 1994); Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris; Katsushika Hokusai, The Great Wave off Kanagawa (c. 1831); Marcel Duchamp, Fountain (1917), photographed by Alfred Stieglitz; W3C Compositing and Blending, mix-blend-mode: difference; y-a-v-a, The Agreeing Internet (2009); y-a-v-a, Maleglitch (2010)",
     "mechanism": "Two-share visual cryptography in the browser: one fixed random sheet and a second sheet, also noise, are combined only by CSS mix-blend-mode: difference, so the picture exists only where they overlap; 'something else' lets visitors draw and rewrites only their own half; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-blue-period-mode-collapse",
+    "title": "Blue Period (Mode Collapse)",
+    "year": 2026,
+    "source": "Pablo Picasso, the Blue Period (1901-04) and the Rose Period (1904-06); Attributed to Pablo Picasso, Vogue (1956): 'Success is dangerous. One begins to copy oneself'; Ian Goodfellow et al., Generative Adversarial Nets (2014); Tim Salimans et al., Improved Techniques for Training GANs (2016): minibatch discrimination; Tero Karras et al., Progressive Growing of GANs (2018): minibatch standard deviation; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, For the Love of Fame (2009); y-a-v-a, The Agreeing Internet (2009)",
+    "mechanism": "A generative adversarial network trained live in the browser: with a critic that judges each picture alone, the painter falls into mode collapse and moves from colour to colour; one radio button lets the critic also take in how much the 24 pictures differ (minibatch standard deviation, the known remedy), and variety returns; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

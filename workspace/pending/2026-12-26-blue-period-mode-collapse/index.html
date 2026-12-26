@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Blue Period (Mode Collapse)</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: #ecebe7; color: #1b1b1a;
+         font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif }
+  #wall { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(14px, 2.3vw, 36px);
+          padding: clamp(20px, 3vw, 44px) clamp(18px, 4vw, 64px) }
+  #wall i { display: block; min-height: clamp(70px, 11.5vh, 190px); background: #999;
+            box-shadow: 0 1px 1px #0003, 0 7px 14px -5px #0005; transition: background-color .12s linear }
+  #career { display: block; width: 100%; height: 64px; background: #dddcd7; image-rendering: pixelated }
+  main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px clamp(28px, 5vw, 80px);
+         padding: 24px clamp(18px, 4vw, 64px) 26px; background: #fff }
+  #period { font-size: clamp(40px, 5.8vw, 88px); line-height: 1; white-space: nowrap; font-weight: 700; letter-spacing: -.035em; min-height: 1em }
+  #count { margin-top: 12px; font-variant-numeric: tabular-nums }
+  fieldset { border: 0; padding: 0; margin-top: 22px }
+  legend { padding: 0; font-weight: 700 }
+  label { display: block; padding: 5px 0; cursor: pointer }
+  input { accent-color: #1b1b1a; width: 17px; height: 17px; margin: 0 9px 0 0; vertical-align: -3px }
+  button { font: inherit; margin-top: 12px; padding: 5px 16px; border: 1px solid #1b1b1a; background: none; color: inherit; cursor: pointer }
+  button:hover { background: #1b1b1a; color: #fff }
+  :focus-visible { outline: 3px solid #1b1b1a; outline-offset: 3px }
+  .text { max-width: 34em }
+  .text > * + * { margin-top: 12px }
+  h1 { font-size: 16px }
+  blockquote { padding-left: 14px; border-left: 3px solid #1b1b1a }
+  footer { grid-column: 1 / -1; max-width: 88em; font-size: 13px; color: #595955 }
+  a { color: inherit }
+  @media (max-width: 760px) {
+    #wall { grid-template-columns: repeat(6, 1fr); gap: 13px }
+    #wall i { min-height: 66px }
+    #career { height: 52px }
+    main { grid-template-columns: 1fr }
+  }
+</style>
+</head>
+<body>
+<div id="wall" role="img" aria-label="Twenty-four single-colour canvases, repainted live by a small neural network"></div>
+<canvas id="career" height="24" role="img" aria-label="The painter's career so far: one column for every attempt, one row for every canvas"></canvas>
+
+<main>
+  <section>
+    <p id="period">Student work</p>
+    <p id="count">&nbsp;</p>
+    <fieldset>
+      <legend>The critic looks at</legend>
+      <label><input type="radio" name="critic" value="1" checked>one picture at a time</label>
+      <label><input type="radio" name="critic" value="24">the whole wall at once</label>
+    </fieldset>
+    <button id="pause" type="button">Pause</button>
+  </section>
+
+  <section class="text">
+    <h1>Blue Period (Mode Collapse)</h1>
+    <p>Two small neural networks are learning on this page. The critic knows art in eight colours. The painter has never seen any of it. It only finds out what the critic likes, and paints 24 more.</p>
+    <p>Nobody told it to have periods. Engineers call this mode collapse and count it as a fault. In a museum, each period gets its own room.</p>
+    <blockquote>“Success is dangerous. One begins to copy oneself, and to copy oneself is more dangerous than to copy others.”<br>attributed to Pablo Picasso, <cite>Vogue</cite>, 1956</blockquote>
+  </section>
+
+  <footer>
+    y-a-v-a, 2026. Neural networks, pixels on screen. After Pablo Picasso’s Blue Period (1901–04) and Rose Period (1904–06), and Ian Goodfellow et al., <cite>Generative Adversarial Nets</cite> (2014).
+    The strip is the career so far, one column per attempt; the critic comes by every fifteen.
+    AI-generated. No cookies, no tracking, nothing stored or sent.
+    <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  </footer>
+</main>
+
+<script>
+'use strict';
+const WALL = 24, TRIES = 15, Z = 2, F = 24;          // canvases; attempts between two visits of the critic
+const COLOURS = ['rose', 'orange', 'ochre', 'green', 'turquoise', 'azure', 'blue', 'violet'];
+const $ = id => document.getElementById(id);
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+const noise = n => Float64Array.from({ length: n * Z }, gauss);
+const odds = v => 1 / (1 + Math.exp(-v));
+
+// A plain neural network: forward, backward, and one Adam step.
+class Net {
+  constructor(...sizes) {
+    this.s = sizes; this.L = sizes.length - 1; this.t = 0;
+    this.W = sizes.slice(1).map((m, l) => { const n = sizes[l];
+      return Float64Array.from({ length: (n + 1) * m }, (_, k) => (k + 1) % (n + 1) ? gauss() * Math.sqrt(2 / (n + m)) : 0) });
+    [this.g, this.M, this.V] = [0, 0, 0].map(() => this.W.map(w => new Float64Array(w.length)));
+  }
+  forward(x, N) {
+    this.N = N; this.a = [x];
+    this.W.forEach((w, l) => { const n = this.s[l], m = this.s[l + 1], p = this.a[l], o = new Float64Array(N * m);
+      for (let r = 0; r < N; r++) for (let j = 0, k = 0; j < m; j++, k++) {
+        let v = 0; for (let i = r * n, e = i + n; i < e; i++, k++) v += w[k] * p[i];
+        v += w[k]; o[r * m + j] = l < this.L - 1 ? Math.tanh(v) : v }
+      this.a.push(o) });
+    return this.a[this.L];
+  }
+  backward(d, learn) {
+    for (let l = this.L - 1; l >= 0; l--) {
+      const n = this.s[l], m = this.s[l + 1], w = this.W[l], g = this.g[l], p = this.a[l], o = this.a[l + 1], back = new Float64Array(this.N * n);
+      for (let r = 0; r < this.N; r++) for (let j = 0, k = 0; j < m; j++, k++) {
+        const y = o[r * m + j], q = d[r * m + j] * (l < this.L - 1 ? 1 - y * y : 1);
+        for (let i = r * n, e = i + n; i < e; i++, k++) { back[i] += q * w[k]; if (learn) g[k] += q * p[i] }
+        if (learn) g[k] += q }
+      d = back }
+    return d;
+  }
+  step() {
+    const a = 1 - .5 ** ++this.t, b = 1 - .999 ** this.t;
+    this.W.forEach((w, l) => { const g = this.g[l], M = this.M[l], V = this.V[l];
+      for (let i = 0; i < w.length; i++) {
+        M[i] = .5 * M[i] + .5 * g[i]; V[i] = .999 * V[i] + .001 * g[i] * g[i];
+        w[i] -= .003 * M[i] / a / (Math.sqrt(V[i] / b) + 1e-8); g[i] = 0 } });
+  }
+}
+
+const painter = new Net(Z, 24, 24, 2);               // noise in, colour out
+const eye = new Net(2, 24, F), mind = new Net(2 * F, 24, 1);  // the critic: a look at each picture, then an opinion
+let wholeWall = false;
+
+// What the critic knows: eight colours, evenly round the colour circle.
+const art = n => { const x = new Float64Array(2 * n);
+  for (let i = 0; i < n; i++) { const h = Math.floor(Math.random() * 8) * Math.PI / 4;
+    x[2 * i] = Math.cos(h) + gauss() * .08; x[2 * i + 1] = Math.sin(h) + gauss() * .08 }
+  return x };
+
+// The critic's opinion of every picture on two walls, and what would change it.
+// With `wholeWall` on, it also takes in how much the pictures on a wall differ. That is the only difference.
+const N = 2 * WALL;
+function judge(x, truth, learn) {
+  const e = eye.forward(x, N), m = new Float64Array(N * 2 * F), mean = new Float64Array(2 * F), spread = new Float64Array(2 * F);
+  const at = (i, f) => (i < WALL ? 0 : F) + f;
+  if (wholeWall) {
+    for (let i = 0; i < N; i++) for (let f = 0; f < F; f++) mean[at(i, f)] += e[i * F + f] / WALL;
+    for (let i = 0; i < N; i++) for (let f = 0; f < F; f++) spread[at(i, f)] += (e[i * F + f] - mean[at(i, f)]) ** 2 / WALL;
+    for (let q = 0; q < 2 * F; q++) spread[q] = Math.sqrt(spread[q] + 1e-4);
+  }
+  for (let i = 0; i < N; i++) for (let f = 0; f < F; f++) { m[i * 2 * F + f] = e[i * F + f]; m[i * 2 * F + F + f] = spread[at(i, f)] }
+  const g = mind.backward(mind.forward(m, N).map(v => (odds(v) - truth) / N), learn), d = new Float64Array(N * F), s = new Float64Array(2 * F);
+  for (let i = 0; i < N; i++) for (let f = 0; f < F; f++) { d[i * F + f] = g[i * 2 * F + f]; s[at(i, f)] += g[i * 2 * F + F + f] }
+  if (wholeWall) for (let i = 0; i < N; i++) for (let f = 0; f < F; f++)
+    d[i * F + f] += s[at(i, f)] * (e[i * F + f] - mean[at(i, f)]) / (WALL * spread[at(i, f)]);
+  return eye.backward(d, learn);
+}
+
+function visit() {                                   // the critic learns to tell art from the painter's work
+  judge(art(N), 1, true); judge(painter.forward(noise(N), N), 0, true);
+  eye.step(); mind.step();
+}
+function attempt() {                                 // the painter changes whatever pleases the critic more
+  painter.backward(judge(painter.forward(noise(N), N), 1, false), true); painter.step();
+}
+
+// The exhibition: 24 fixed starting points, so each canvas is one row in the career.
+const ideas = noise(WALL), frames = [...Array(WALL)].map(() => $('wall').appendChild(document.createElement('i')));
+const strip = $('career'), ink = strip.getContext('2d');
+const COL = 3;
+let career = [], attempts = 0, periods = 0, last = -1, rush = 1800, pace = .4, grown = false;
+
+function paint() {
+  const w = painter.forward(ideas, WALL), n = Array(8).fill(0);
+  const wall = frames.map((_, i) => { const a = w[2 * i], b = w[2 * i + 1], r = Math.hypot(a, b), c = .135 * Math.min(1, 1.15 / r);
+    if (r > .45) n[(Math.round(Math.atan2(b, a) / Math.PI * 4) + 8) % 8]++;
+    return `oklab(.63 ${(a * c).toFixed(4)} ${(b * c).toFixed(4)})` });
+  career.push(wall); if (career.length > 2000) career = career.slice(-1500);
+  const most = Math.max(...n), hue = n.indexOf(most), kinds = n.filter(Boolean).length, name = COLOURS[hue], period = most >= 18;
+  if (period && grown && hue !== last) { periods++; last = hue }
+  if (period && grown && !wholeWall) rush = 0;
+  return () => {
+    frames.forEach((f, i) => f.style.backgroundColor = wall[i]); chart();
+    $('period').textContent = !grown ? 'Student work' : period ? name[0].toUpperCase() + name.slice(1) + ' Period'
+      : wholeWall && kinds > 4 ? 'Retrospective' : 'Between periods';
+    $('count').textContent = (period ? `${most} of 24 canvases are ${name}.` : kinds ? `${kinds} of 8 colours on the wall.` : 'Grey.')
+      + (periods ? ` Periods so far: ${periods}.` : '');
+  };
+}
+function chart() {
+  const wide = strip.width = Math.ceil(strip.clientWidth / COL);
+  career.slice(-wide).forEach((wall, x) => wall.forEach((c, y) => { ink.fillStyle = c; ink.fillRect(x, y, 1, 1) }));
+}
+
+let running = !matchMedia('(prefers-reduced-motion: reduce)').matches, due = 0, before = 0;
+function frame(now) {
+  if (!running) return;
+  const gone = Math.min(now - before, 200), stop = performance.now() + gone * .6; before = now;
+  // Ten attempts a second, so a period can be watched. Student years, and the change after a change of critic, are played faster.
+  due = Math.min(due + gone * (rush > 0 ? pace : .01), 80);
+  let show;
+  while (due >= 1 && performance.now() < stop) {
+    if (attempts++ % TRIES === 0) visit();
+    attempt(); due--; if (--rush === 0) { grown = true; due = 0 }
+    show = paint() }
+  if (show) show();
+  requestAnimationFrame(frame);
+}
+function go(on) { running = on; $('pause').textContent = on ? 'Pause' : 'Start'; if (on) { before = performance.now(); requestAnimationFrame(frame) } }
+$('pause').onclick = () => go(!running);
+document.querySelectorAll('[name=critic]').forEach(r => { r.checked = r.value === '1';
+  r.onchange = () => { wholeWall = r.value === '24'; if (grown) { rush = 1200; pace = wholeWall ? .4 : .05 } } });
+addEventListener('resize', chart);
+paint()(); go(running);
+</script>
+</body>
+</html>

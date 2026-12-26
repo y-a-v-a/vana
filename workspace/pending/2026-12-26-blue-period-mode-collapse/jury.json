@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-26-blue-period-mode-collapse",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "GAN mode collapse is a fresh found-object for the catalogue, but the pairing of a live in-browser ML failure mode with a canonical art-historical figure is already well established (Model Collapse, Dropout Piece, Overfitting, Gradient Descent, Damnatio Memoriae, Speculative Decoding), so this is a fresh mechanism inside a seen pairing.",
+    "nuance": "Concept and execution are one object: the radio button changes only how the critic judges (one picture vs. minibatch spread) and that alone produces or dissolves the ‘periods’. But the on-page text spells the joke out (‘Engineers call this mode collapse… In a museum, each period gets its own room’). The period labels, the student-work fast-forward and the ‘Retrospective’ name are authored framing on top of the emergent behaviour, so the work gives a single, explained reading rather than restrained double-coding.",
+    "narrative": "It answers A Chance of Order on the chance/order axis: random initialisation is collapsed into order by the wish to please. It also extends P6 legibly, with a market that judges one picture at a time making signature style. The Agreeing Internet echo (a painter that agrees with one critic) is enacted rather than merely name-dropped.",
+    "craft": "Compact hand-written nets and a GAN in vanilla JS with no dependencies, CSP-locked. Training has to be steered for display by rush/pace speed hacks, a hard-coded 18-of-24 period threshold, and a career strip that is redrawn whole on every frame, so the build is clean but slightly more than the thought needs.",
+    "wit": "‘Ochre Period’ announced over a wall of identical canvases lands at once. ‘Retrospective’ and ‘Between periods’ land again once you see that the style came from the critic and not from the painter."
+  },
+  "weighted_total": 33,
+  "verdict": "borderline",
+  "references_named": [
+    "Pablo Picasso, Blue Period (1901-04) and Rose Period (1904-06)",
+    "Attributed to Pablo Picasso, Vogue (1956)",
+    "Ian Goodfellow et al., Generative Adversarial Nets (2014)",
+    "Tim Salimans et al., Improved Techniques for Training GANs (2016)",
+    "Tero Karras et al., Progressive Growing of GANs (2018)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, For the Love of Fame (2009)",
+    "y-a-v-a, The Agreeing Internet (2009)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P10"
+  ],
+  "rationale": "A live GAN whose best-known pathology, mode collapse, is read as an artist's ‘periods’. A single switch in the critic's way of judging, minibatch standard deviation, turns signature style into variety, which makes a real argument that style comes from the mode of judgement and from the market. Gates pass and the mechanism genuinely is the argument. It is, however, one more entry in a now dense run of ‘live ML failure mode × canonical artist’ works, and its page text explains the gag.",
+  "reservations": "The series of live-ML-training works is saturating, so novelty now depends on the pairing more than on the location. The museum-room joke is stated on the page instead of being left to the wall. Emergence is partly stage-managed by speed and threshold tuning, so the ‘nobody programmed its periods’ claim is softened by authored labelling.",
+  "revision_suggestion": "Cut the explanatory paragraph and let the wall label and the period name carry the joke alone. Consider dropping the fast-forward of ‘student years’ so the collapse is shown at its true pace. Also consider making the career strip itself the priced, catalogued object (periods as saleable rooms) to sharpen the P6 reading without adding prose.",
+  "jury_model": "claude-opus-5-5"
+}
