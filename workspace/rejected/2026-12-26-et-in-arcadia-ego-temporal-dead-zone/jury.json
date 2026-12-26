@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-26-et-in-arcadia-ego-temporal-dead-zone",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The temporal dead zone is a new found-object, but the delivery repeats a formula the catalogue has used many times: a public-domain painting, visible code that runs live, and one toggle that removes a word or line (cf. ‘Two Men Contemplating the Moon (await)’, ‘I Is Another (var i)’, ‘Orpheus (?<=Eurydice)’). It reads as a familiar mechanism with a new label.",
+    "nuance": "Concept and execution are one object: a line that has not yet run really does govern the present, and the browser’s own error is death’s inscription. But the #note paragraph spells out the joke (‘Programmers call this the temporal dead zone…’), which works against the restraint the DNA asks for.",
+    "narrative": "It sits legibly on the chance/order axis, with a strict language rule against a 1-in-100 Math.random end. It also positions itself against ‘The webpage going on and off’ (forever versus finite). The answer to that work is stated in the motivation more than enacted on the page.",
+    "craft": "The build is compact and the five lines on screen are literally what executes. Costs: a large inlined JPEG, a CSP widened with ‘unsafe-eval’ for AsyncFunction, and verbose state-dependent note copy that carries more than the work needs.",
+    "wit": "Asking a tomb about death and getting ‘Cannot access 'ego' before initialization’ lands immediately. It lands again for the literate reader: Latin ‘ego’ as death’s ‘I’, a binding named ego that cannot yet be read, and ‘ego is not defined’ once death is removed."
+  },
+  "weighted_total": 28,
+  "verdict": "reject",
+  "references_named": [
+    "Nicolas Poussin, Les Bergers d'Arcadie / Et in Arcadia ego (c. 1638)",
+    "memento mori tradition",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262 temporal dead zone (let/const)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A precise and genuinely funny pairing: the TDZ enacts ‘even in Arcadia, there am I’, with death owning its name before its line runs and the tomb answering in the engine’s own words. The chance-timed ending and the removable line make it live and web-only. It falls short of strong for two reasons. First, it reuses the catalogue’s now-standard ‘painting plus visible executable code plus one toggle’ template. Second, the page carries an explanatory paragraph that names and explains the mechanism.",
+  "reservations": "The mechanism belongs to a long series of nearly identical JS-semantics restagings, so G6 passes on source and specific mechanism rather than on form. The on-page note explains the joke, against P7. The CSP needs ‘unsafe-eval’.",
+  "revision_suggestion": "Cut the #note explanations down to the bare state (for example ‘Day n.’ / ‘No more days.’) so the error message carries the argument alone. Also consider dropping the remove-line button, or making the removal less tutorial, so the work moves away from the toggle template; the single finite run is the stronger gesture.",
+  "jury_model": "claude-opus-5-5"
+}

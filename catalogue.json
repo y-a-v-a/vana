@@ -2558,5 +2558,13 @@
     "source": "Matthew Turk and Alex Pentland, Eigenfaces for Recognition (1991); Eigen Kunst Eerst, Vincent Bruijn's name as an art critic; Marcel Duchamp, L.H.O.O.Q. (1919); y-a-v-a, l-h-o-o-q.org (2010); Leonardo da Vinci, Mona Lisa; Johannes Vermeer, Girl with a Pearl Earring; Portraits of the Dutch Golden Age, Rijksmuseum, Amsterdam",
     "mechanism": "A live principal component analysis (eigenfaces) in the browser splits each picture into own + error; admitting a picture to the collection recalculates the eigenvectors and brings its error to 0%, though the picture has not changed.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-et-in-arcadia-ego-temporal-dead-zone",
+    "title": "Et in Arcadia ego (Temporal Dead Zone)",
+    "year": 2026,
+    "source": "Nicolas Poussin, Les Bergers d'Arcadie / Et in Arcadia ego (c. 1638), Musée du Louvre, Paris; The memento mori tradition; Marcel Duchamp / the readymade; ECMA-262, let and const declarations: the temporal dead zone; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, The webpage going on and off (2023)",
+    "mechanism": "JavaScript's temporal dead zone: a let declaration owns its name from the start of the block, so reading it throws the browser's own error until that line has run, at a moment drawn by Math.random(); the five visible lines are the code that runs, and visitors can take the declaration out; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "rejected"
   }
 ]

@@ -1,0 +1,16 @@
+{
+  "title": "Et in Arcadia ego (Temporal Dead Zone)",
+  "summary": "Poussin's shepherds read the tomb once a second and the browser answers \"Cannot access 'ego' before initialization\", until the line about death runs.",
+  "mechanism": "JavaScript's temporal dead zone: a let declaration owns its name from the start of the block, so reading it throws the browser's own error until that line has run, at a moment drawn by Math.random(); the five visible lines are the code that runs, and visitors can take the declaration out; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P9"],
+  "references": [
+    "Nicolas Poussin, Les Bergers d'Arcadie / Et in Arcadia ego (c. 1638), Musée du Louvre, Paris",
+    "The memento mori tradition",
+    "Marcel Duchamp / the readymade",
+    "ECMA-262, let and const declarations: the temporal dead zone",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, The webpage going on and off (2023)"
+  ],
+  "license": "CC BY-SA 4.0"
+}
