@@ -1,0 +1,17 @@
+{
+  "title": "The Incredulity of Saint Thomas (Zero Knowledge)",
+  "summary": "Push Caravaggio's finger into any line of a covered painting: each look makes you surer that it exists, you never see it, and half the time it is a lie.",
+  "mechanism": "A live zero-knowledge proof (graph three-colouring): every field's colour is sealed with a SHA-256 hash before the visitor picks a border, only the two colours beside it are shown, then all colours are swapped and sealed again; the doubt is calculated from the number of looks, and a record of them can be faked without any painting; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"],
+  "references": [
+    "Caravaggio, The Incredulity of Saint Thomas (c. 1601-02), Sanssouci, Potsdam",
+    "Gospel of John 20:24-29: 'Blessed are they that have not seen, and yet have believed'",
+    "Oded Goldreich, Silvio Micali and Avi Wigderson, the zero-knowledge proof for graph three-colouring (1986)",
+    "Piet Mondrian, the grid of black lines with red, yellow and blue",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

@@ -2582,5 +2582,13 @@
     "source": "Titian, Bacchus and Ariadne (1520-23), National Gallery, London; Giorgio Vasari, Lives (1568): Michelangelo on Titian, 'it was a pity that in Venice men did not learn to draw well from the beginning'; The Renaissance quarrel of disegno (Florence) and colore (Venice); Marcel Duchamp / the readymade; ITU-T T.81, the JPEG standard: sampling factors in the frame header; 4:2:0 chroma subsampling; y-a-v-a, Maleglitch (2010); y-a-v-a, la-trahison-des-images.be (2012)",
     "mechanism": "JPEG chroma subsampling: the page splits the painting into light and colour (YCbCr) and thins either layer live, then has the browser save it as a JPEG and reads the sampling factors in that file's header to decide whether the browser is of the school of Florence or Venice; CSP default-src 'none', image inlined, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-the-incredulity-of-saint-thomas-zero-knowledge",
+    "title": "The Incredulity of Saint Thomas (Zero Knowledge)",
+    "year": 2026,
+    "source": "Caravaggio, The Incredulity of Saint Thomas (c. 1601-02), Sanssouci, Potsdam; Gospel of John 20:24-29: 'Blessed are they that have not seen, and yet have believed'; Oded Goldreich, Silvio Micali and Avi Wigderson, the zero-knowledge proof for graph three-colouring (1986); Piet Mondrian, the grid of black lines with red, yellow and blue; Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935); Kenneth Martin, Chance and Order; y-a-v-a, But is it art? (2025); y-a-v-a, A Chance of Order (2021)",
+    "mechanism": "A live zero-knowledge proof (graph three-colouring): every field's colour is sealed with a SHA-256 hash before the visitor picks a border, only the two colours beside it are shown, then all colours are swapped and sealed again; the doubt is calculated from the number of looks, and a record of them can be faked without any painting; CSP default-src 'none', image inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

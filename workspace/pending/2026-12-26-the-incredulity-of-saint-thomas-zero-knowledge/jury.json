@@ -1,0 +1,52 @@
+{
+  "work_id": "2026-12-26-the-incredulity-of-saint-thomas-zero-knowledge",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The catalogue already has crypto (Certificate of Authenticity, Secret Painting, Zone de Sensibilité), but an interactive zero-knowledge proof is new: a live commit-and-reveal protocol with its own simulated transcript is a fresh found-object and mechanism that only computation can stage, though it stops short of opening a new location.",
+    "nuance": "Concept and execution are one object, and the work is double-coded: the finger-in-the-wound gag for the casual viewer, and for the literate one the ZK simulator argument that a transcript proves nothing, read as Benjamin's here-and-now; but the side panel spends two paragraphs spelling out the rules, so it is not fully restrained.",
+    "narrative": "It explicitly answers But is it art? (YES taken on trust becomes YES checked without end and still believed), and it sits legibly on the chance/order axis (a strict colouring rule believed only through random challenges); it extends the authenticity line rather than adding a move the argument lacked.",
+    "craft": "It works and is self-contained under a strict CSP, but carries a very large inline WebP hand, a brute-force colouring enumeration and retry loop, and hashes truncated to 32 bits that weaken the seal it claims; it is clean, but more than the thought needs.",
+    "wit": "The joke lands on the surface (Thomas' doubt as a percentage that never reaches zero) and again on re-reading, when John 20:29 turns out to describe the protocol and the indistinguishable 'Tell the others' films make the apostles' problem literal."
+  },
+  "weighted_total": 39,
+  "verdict": "strong",
+  "references_named": [
+    "Caravaggio, The Incredulity of Saint Thomas (c. 1601-02)",
+    "Gospel of John 20:24-29",
+    "Goldreich, Micali & Wigderson, zero-knowledge proof for graph three-colouring (1986)",
+    "Piet Mondrian, grid compositions",
+    "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction (1935)",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, But is it art? (2025)",
+    "y-a-v-a, A Chance of Order (2021)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "rationale": "The protocol itself is the argument. Sealing commitments, re-permuting the colours after each look and honestly calculating the doubt all enact belief without sight. The simulated testimony makes the zero-knowledge property, that a transcript is worthless to others, tangible as Benjamin's aura. It is a genuinely new found-object for the catalogue, tied clearly to But is it art? and to the chance/order axis.",
+  "reservations": "The on-page text explains the mechanics at some length, which leans on wall text. SHA-256 is truncated to 4 bytes, so the binding is weaker than the 'seal' rhetoric claims. The heavy inline image and the exhaustive colouring search bloat the build. The Mondrian reference is loose.",
+  "revision_suggestion": "Cut the explanatory paragraphs down to one line and let the doubt counter and the slit teach the rules. Show the full digest, or at least 128 bits, so the seal is honest. Consider a smaller hand asset or a cropped detail of it.",
+  "jury_model": "claude-opus-5-5"
+}
