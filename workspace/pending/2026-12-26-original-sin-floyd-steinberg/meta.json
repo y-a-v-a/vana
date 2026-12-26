@@ -1,0 +1,17 @@
+{
+  "title": "Original Sin (Floyd–Steinberg)",
+  "summary": "Cranach's Adam and Eve in black and white dots that each pass their error on: eat the apple and one wrong dot changes thousands after it, but stop the inheritance and most of the garden disappears.",
+  "mechanism": "Floyd–Steinberg error diffusion, run live in serpentine order: one dot forced to the wrong colour changes over twelve thousand later dots, and a radio button stops errors being passed on, which leaves a bare threshold image; CSP default-src 'none', picture data inlined, RAM only, no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Lucas Cranach the Elder, Adam and Eve (1526), The Courtauld, London",
+    "Robert W. Floyd and Louis Steinberg, An Adaptive Algorithm for Spatial Greyscale (1976)",
+    "Augustine of Hippo, the doctrine of original sin",
+    "Genesis 3: Adam blames Eve, Eve blames the serpent",
+    "Exsultet: 'O felix culpa'",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "license": "CC BY 4.0"
+}

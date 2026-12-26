@@ -2622,5 +2622,13 @@
     "source": "Pablo Picasso, the Blue Period (1901-04) and the Rose Period (1904-06); Attributed to Pablo Picasso, Vogue (1956): 'Success is dangerous. One begins to copy oneself'; Ian Goodfellow et al., Generative Adversarial Nets (2014); Tim Salimans et al., Improved Techniques for Training GANs (2016): minibatch discrimination; Tero Karras et al., Progressive Growing of GANs (2018): minibatch standard deviation; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, For the Love of Fame (2009); y-a-v-a, The Agreeing Internet (2009)",
     "mechanism": "A generative adversarial network trained live in the browser: with a critic that judges each picture alone, the painter falls into mode collapse and moves from colour to colour; one radio button lets the critic also take in how much the 24 pictures differ (minibatch standard deviation, the known remedy), and variety returns; CSP default-src 'none', RAM only, no storage, no network.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-original-sin-floyd-steinberg",
+    "title": "Original Sin (Floyd–Steinberg)",
+    "year": 2026,
+    "source": "Lucas Cranach the Elder, Adam and Eve (1526), The Courtauld, London; Robert W. Floyd and Louis Steinberg, An Adaptive Algorithm for Spatial Greyscale (1976); Augustine of Hippo, the doctrine of original sin; Genesis 3: Adam blames Eve, Eve blames the serpent; Exsultet: 'O felix culpa'; Kenneth Martin, Chance and Order; y-a-v-a, A Chance of Order (2021); y-a-v-a, Maleglitch (2010)",
+    "mechanism": "Floyd–Steinberg error diffusion, run live in serpentine order: one dot forced to the wrong colour changes over twelve thousand later dots, and a radio button stops errors being passed on, which leaves a bare threshold image; CSP default-src 'none', picture data inlined, RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

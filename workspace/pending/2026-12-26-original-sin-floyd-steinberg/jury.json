@@ -1,0 +1,51 @@
+{
+  "work_id": "2026-12-26-original-sin-floyd-steinberg",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 4,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Floyd–Steinberg error diffusion as a found object is new to the catalogue, and the live demonstration that one forced dot reshapes twelve thousand later ones is web-native; but 1-bit dithering is a familiar net-art aesthetic, and the format (old master + named algorithm + parable) repeats a pattern the 2026 catalogue already uses heavily (Overfitting, Gradient Descent, Dropout, Model Collapse), so it is a fresh mechanism in a seen pairing.",
+    "nuance": "Concept equals execution: the algorithm literally refuses to let any dot keep its error. The felix culpa inversion, where stopping the inheritance darkens the garden from 25% to 15%, is a genuine second reading produced by the mechanism. Against that, the on-page paragraph explains the error-passing rule outright, and the credit line explains the 'serpentine' pun instead of leaving it to be found, so the surface leans on the label.",
+    "narrative": "It names and actually answers A Chance of Order: a strict, randomness-free rule produces unpredictable divergence, which places it legibly on the chance/order axis. It also links to Maleglitch, where format faults become the image.",
+    "craft": "A single self-contained page: the painting is inlined as one character per dot, the diffusion runs in a ~20-line serpentine loop, canvas scaling is snapped to whole device pixels so no dot can turn grey, reduced motion is honoured, and the CSP is strict; nothing is superfluous beyond the necessary data string.",
+    "wit": "'Eat the apple', 'Baptise' (the red washes off, the changed dots stay) and 'The apple is finished' land on the surface. The serpentine scan order and the inherited error that makes the picture visible pay off again on re-reading."
+  },
+  "weighted_total": 34,
+  "verdict": "borderline",
+  "references_named": [
+    "Lucas Cranach the Elder, Adam and Eve (1526), The Courtauld",
+    "Robert W. Floyd and Louis Steinberg, An Adaptive Algorithm for Spatial Greyscale (1976)",
+    "Augustine of Hippo, original sin",
+    "Genesis 3",
+    "Exsultet, 'O felix culpa'",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, A Chance of Order (2021)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "Error diffusion is a precise vehicle for inherited fault: the mechanism passes on every error, so one bite visibly cascades down the picture. Switching inheritance off shows that the inherited error is what makes the image legible, a real felix culpa argument enacted rather than illustrated. It passes all gates, is cleanly built, and sits squarely on the chance/order axis, answering A Chance of Order. It is held back by a familiar dithering aesthetic, a now-routine 'canon painting + ML/CS algorithm' template, and wall text that explains more than it should.",
+  "reservations": "The explanatory paragraph and the 'Programmers call this serpentine' credit spell out the jokes, weakening P7's 'no wall text needed'. The novelty is mostly in the pairing; the series of algorithm-parable works risks formula.",
+  "revision_suggestion": "Cut the on-page explanation down to the buttons, the status line and a bare credit, and let 'serpentine' be discovered in the source or the title rather than glossed. Consider making the 'Every dot keeps its own' state reachable only by the act of baptism or refusal, so the felix culpa reading is found rather than offered as a labelled radio option.",
+  "jury_model": "claude-opus-5-5"
+}
