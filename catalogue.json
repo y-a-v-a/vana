@@ -2606,5 +2606,13 @@
     "source": "Severan Tondo, c. 200, Altes Museum, Berlin; Damnatio memoriae of Geta, ordered by Caracalla, 211; Jang et al., Knowledge Unlearning for Mitigating Privacy Risks in Language Models, ACL 2023; y-a-v-a, Images That Never Were, 2025",
     "mechanism": "A small network trains live in the browser, then unlearns Geta by gradient ascent: the same training step with one sign flipped, which passes the blank wall and carries on to his negative.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-26-the-beholder-s-share-2-of-2",
+    "title": "The Beholder's Share (2 of 2)",
+    "year": 2026,
+    "source": "E. H. Gombrich, Art and Illusion (1960), part three: The Beholder's Share; Moni Naor and Adi Shamir, Visual Cryptography (Eurocrypt 1994); Leonardo da Vinci, Mona Lisa (c. 1503-19), Musée du Louvre, Paris; Katsushika Hokusai, The Great Wave off Kanagawa (c. 1831); Marcel Duchamp, Fountain (1917), photographed by Alfred Stieglitz; W3C Compositing and Blending, mix-blend-mode: difference; y-a-v-a, The Agreeing Internet (2009); y-a-v-a, Maleglitch (2010)",
+    "mechanism": "Two-share visual cryptography in the browser: one fixed random sheet and a second sheet, also noise, are combined only by CSS mix-blend-mode: difference, so the picture exists only where they overlap; 'something else' lets visitors draw and rewrites only their own half; CSP default-src 'none', RAM only, no storage, no network.",
+    "status": "pending"
   }
 ]

@@ -1,0 +1,50 @@
+{
+  "work_id": "2026-12-26-the-beholder-s-share-2-of-2",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 4,
+    "nuance": 3,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Naor–Shamir two-share visual cryptography is a found object the catalogue lacks; here it is composited live by CSS mix-blend-mode, and the same fixed sheet agrees with each successive answer. Only a live page can do that. The difference-compositing primitive itself was already used in ‘The Difference (after Sturtevant)’, which keeps this from being a new ontology.",
+    "nuance": "Concept and execution are one: neither sheet holds the picture, the browser’s blend makes it, a one-square nudge destroys it, and the live ~50% coin-toss readout proves each share is empty alone. But the footer spells out the Gombrich/cryptography pun and the ‘proves nothing’ conclusion, and the anchor for 4 requires that nothing on the page explains the joke.",
+    "narrative": "It enacts rather than states its answer to The Agreeing Internet (2009) with ‘You are right… You are also right’, inverts Maleglitch’s noise-destroys-picture, and sits legibly on the chance/order axis, with the artist supplying pure chance and the viewer all the order.",
+    "craft": "It works cleanly under a strict CSP with RAM-only state, and the large base64 shares are necessary. The hand-rolled layout, the eased slide animation and the responsive repositioning are more machinery than the thought needs.",
+    "wit": "Static that turns into a urinal on request lands on the surface, and the joke lands again on re-reading: the ‘nothing’ answer yields solid black, and the page’s flattering certainty undoes itself."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "E. H. Gombrich, Art and Illusion (1960), The Beholder's Share",
+    "Moni Naor and Adi Shamir, Visual Cryptography (1994)",
+    "Leonardo da Vinci, Mona Lisa",
+    "Katsushika Hokusai, The Great Wave off Kanagawa",
+    "Marcel Duchamp, Fountain (1917)",
+    "W3C Compositing and Blending, mix-blend-mode: difference",
+    "y-a-v-a, The Agreeing Internet (2009)",
+    "y-a-v-a, Maleglitch (2010)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A genuinely fresh found object: visual cryptography makes Gombrich’s ‘beholder’s share’ literal, and the CSS difference blend is the only place the picture exists. The page agrees with every answer and backs it with proof, a precise and witty answer to The Agreeing Internet. Its weakness is that the strongest claim is partly asserted rather than enacted, and the footer explains the pun.",
+  "reservations": "The three ‘proving’ halves are precomputed by the artist and offered as a menu. So ‘whatever you say you see, there is a second sheet that proves you right’ is enacted only for canned answers and the drawing mode; for anything else it is asserted. The footer wall text explains the double meaning and the conclusion, which flattens the literate reading. Layout and animation code exceed the smallest build.",
+  "revision_suggestion": "Let the visitor type any word or title and compute their share live by rendering that text (or a drawing) to the 288² grid and XORing it with the artist’s fixed sheet, so the universal agreement is performed rather than claimed. Cut the explanatory footer paragraphs down to the label and credits.",
+  "jury_model": "claude-opus-5-5"
+}
