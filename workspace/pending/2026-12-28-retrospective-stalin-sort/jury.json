@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-28-retrospective-stalin-sort",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 4,
+    "narrative": 4,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "Stalin sort as a found object, applied to Malevich's late redating, is new to the catalogue; but the mechanism is a generic Array.filter that does not depend on any browser or platform behaviour, and live sorting and ordering already appear in Implementation-Defined, Number 1 Goes First and The Order of Things, so the pairing is fresh but the medium is not.",
+    "nuance": "Concept and execution are one object: the displayed script is the script that runs. Telling the truth erases the museum, and the wall closes up with no gap, like a retouched Soviet photograph. The redating debate reads underneath a clear click-gag. The intro instruction and the footer gloss of 'a joke by programmers' explain slightly more than they need to.",
+    "narrative": "It explicitly answers Maleglitch (chance) and A Chance of Order (rule-making order) by making order the thing that destroys. That places it clearly on the chance/order axis and extends the Malevich thread (Art is Money, Googlevich) into authenticity and false provenance.",
+    "craft": "Clean, accessible and CSP-locked, and the trace is correct: correcting Flower Girl leaves exactly two pictures. The FLIP close-up animation, the staggered fades and the grayscale filter on Black Square are more than the thought strictly needs, although the close-up does serve the retouching reading.",
+    "wit": "The programmers' joke name lands on first contact. It lands again once you notice that Malevich was redating his past in exactly the years of Stalin's turn against abstraction, and again when the self-portrait signed with a black square always survives. The pun's political weight keeps it from being pure play."
+  },
+  "weighted_total": 36,
+  "verdict": "borderline",
+  "references_named": [
+    "Kazimir Malevich, Flower Girl, Haymaking, Girls in the Field (late works with false early dates)",
+    "Kazimir Malevich, Black Square (1915, dated 1913 on the reverse)",
+    "Stalin sort (programmers' joke)",
+    "Retouched Soviet photographs",
+    "y-a-v-a, Maleglitch (2010)",
+    "y-a-v-a, A Chance of Order (2021), after Kenneth Martin"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P6",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A live, literal Stalin sort hangs eleven Malevich works by the artist's own falsified dates, so correcting a lie makes the retrospective collapse. The algorithm enacts the argument that a retrospective is a sort performed in the service of a progress narrative. The work is tightly double-coded and art-historically precise, and it sits squarely in the y-a-v-a Malevich lineage while turning 'order' into the destructive pole of the chance/order axis. It is held back by a generic mechanism (an array filter rather than a browser affordance) and by some interface surplus.",
+  "reservations": "The mechanism is ordinary JavaScript and not a web-native behaviour, so the work could in principle run in any language environment. This weakens the 'only the web' claim. The Stalin pun carries political weight that a less careful viewer could read as glib. The grayscale filter applied to the Black Square photograph quietly alters a reproduction in a work about authenticity, which goes uncommented.",
+  "revision_suggestion": "Bind the sort more tightly to the page itself. For example, show the before and after arrays in the console, or let the corrected dates persist only in location.hash so that a shared 'truthful' URL arrives as a near-empty retrospective. Also drop the grayscale filter, or name it on the label as a deliberate retouching.",
+  "jury_model": "claude-opus-5-5"
+}

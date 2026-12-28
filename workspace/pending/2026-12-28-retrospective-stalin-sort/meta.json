@@ -1,0 +1,14 @@
+{
+  "title": "Retrospective (Stalin Sort)",
+  "summary": "Eleven Malevich paintings hang in order of the dates he gave them; correct one of his four false dates and the pictures that are now out of order disappear.",
+  "mechanism": "Stalin sort, the programmers' joke that sorts a list by removing whatever is out of order, hangs the wall and runs again each time a visitor corrects a false date or puts it back; the code shown on the page is the code that runs.",
+  "principles": ["P1", "P2", "P3", "P5", "P6", "P7", "P9"],
+  "references": [
+    "Kazimir Malevich, late paintings with false early dates (Flower Girl, Haymaking, Girls in the Field) and Black Square, 1915",
+    "Stalin sort (programmers' joke)",
+    "Retouched Soviet photographs",
+    "y-a-v-a, Maleglitch, 2010",
+    "y-a-v-a, A Chance of Order, 2021, after Kenneth Martin"
+  ],
+  "license": "CC BY 4.0"
+}
