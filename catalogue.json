@@ -2654,5 +2654,13 @@
     "source": "Kazimir Malevich, late paintings with false early dates (Flower Girl, Haymaking, Girls in the Field) and Black Square, 1915; Stalin sort (programmers' joke); Retouched Soviet photographs; y-a-v-a, Maleglitch, 2010; y-a-v-a, A Chance of Order, 2021, after Kenneth Martin",
     "mechanism": "Stalin sort, the programmers' joke that sorts a list by removing whatever is out of order, hangs the wall and runs again each time a visitor corrects a false date or puts it back; the code shown on the page is the code that runs.",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-30-banana",
+    "title": "baNaNa",
+    "year": 2026,
+    "source": "Maurizio Cattelan, Comedian (2019); Marcel Duchamp / the readymade; The JavaScript 'baNaNa' joke (\"b\" + \"a\" + +\"a\" + \"a\"); ECMA-262, the unary minus operator and NaN; y-a-v-a, Tragedian (2025)",
+    "mechanism": "JavaScript type coercion: the tape is a real '-' character in the page, so -\"a\" asks for a number, gives NaN, and NaN is spelled out inside the word; visitors drag the tape to any of four places or off the line, and the visible text is executed live each time; CSP default-src 'none', no storage, no network.",
+    "status": "rejected"
   }
 ]

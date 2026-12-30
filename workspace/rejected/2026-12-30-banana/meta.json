@@ -1,0 +1,14 @@
+{
+  "title": "baNaNa",
+  "summary": "A strip of duct tape stuck in a line of JavaScript works as a minus sign and makes the line say baNaNa; peel it off and it says baaa.",
+  "mechanism": "JavaScript type coercion: the tape is a real '-' character in the page, so -\"a\" asks for a number, gives NaN, and NaN is spelled out inside the word; visitors drag the tape to any of four places or off the line, and the visible text is executed live each time; CSP default-src 'none', no storage, no network.",
+  "principles": ["P1", "P2", "P3", "P6", "P7", "P9"],
+  "references": [
+    "Maurizio Cattelan, Comedian (2019)",
+    "Marcel Duchamp / the readymade",
+    "The JavaScript 'baNaNa' joke (\"b\" + \"a\" + +\"a\" + \"a\")",
+    "ECMA-262, the unary minus operator and NaN",
+    "y-a-v-a, Tragedian (2025)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

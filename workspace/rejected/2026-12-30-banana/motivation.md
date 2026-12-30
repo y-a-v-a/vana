@@ -1,0 +1,9 @@
+# baNaNa
+
+A line of code hangs on a white wall: `"b" + "a" + -"a" + "a"`. The minus sign is a strip of duct tape. JavaScript runs the line and answers `baNaNa`. Peel the tape off and the same line answers `baaa`.
+
+This works because a minus sign asks for a number. JavaScript looks for the number in "a", doesn't find one, and returns NaN, "Not a Number". Added to the other letters, NaN is spelled out, and those three letters turn b and some a's into a banana. The banana is what is left over when somebody tries to put a figure on the letter "a" and fails (P6). Its price, worked out live on the label, is also NaN.
+
+The work answers Maurizio Cattelan's *Comedian* (2019), a banana taped to a wall. Its three editions were first sold for $120,000 to $150,000, and one made $6,240,000 at Sotheby's in 2024. There, too, the fruit is replaced when it rots, and the work lies in the instruction for taping it up. Here the tape does that job literally. It can be stuck in four places in the line, and only one of them gives a banana. The others give `NaNaaa`, `bNaNaa` and `baaNaN`. It also answers y-a-v-a's own *Tragedian* (2025), where the fruit was a picture and the tape disappeared when touched. In this one there is no fruit, and the tape is the part that matters.
+
+The mechanism is the argument (P1). The tape is a real "-" character in the page with a silver background, so moving it changes the text, and the text on the wall is exactly what gets executed. Copy the line into any browser console and the banana comes with it. The line itself is a found object (P2): an old programmers' joke, usually told with a plus. It took one change, from plus to minus, to make it a Cattelan (P3). You can laugh at a banana held together with tape, or read it as a remark on what holds the price of art together (P7, P9).

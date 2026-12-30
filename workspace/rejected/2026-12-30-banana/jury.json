@@ -1,0 +1,46 @@
+{
+  "work_id": "2026-12-30-banana",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 2,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "The found object is the widely circulated JS ‘baNaNa’ meme, and the method of executing the visible line of code live is already used many times in the catalogue (0,10, I Is Another, No Such Thing as a Bad Review, Rose Is a Rose, Two Men Contemplating the Moon, Et in Arcadia ego); Cattelan is already covered by Tragedian, so the only new step is swapping plus for minus, a familiar mechanism with a new label.",
+    "nuance": "The tape really is the minus operator that produces the banana, so concept equals execution, and price = Number(result) = NaN gives a second, literate reading about unquantifiable value; but the #says paragraph explains the NaN coercion outright, so the joke is partly carried by wall text rather than left to land.",
+    "narrative": "It names and answers Comedian and the artist’s own Tragedian (fruit gone, tape remains) and ties into the P6 price thread, but it does not sit legibly on the chance/order axis, so the lineage is stated more than extended.",
+    "craft": "The build is clean and executes exactly the textContent on the wall, with a sensible CSP; the four drop spots, the free drag, keyboard handling and the explanatory status text are slightly more than the thought needs.",
+    "wit": "Duct tape that works as a minus sign, so that the tape itself makes the banana, means the humour is the mechanism, and the NaN price lands again on a second reading; it stops short of 5 because the core punchline is borrowed from a well-known programmers’ meme."
+  },
+  "weighted_total": 28,
+  "verdict": "reject",
+  "references_named": [
+    "Maurizio Cattelan, Comedian (2019)",
+    "Marcel Duchamp / the readymade",
+    "The JavaScript 'baNaNa' joke",
+    "ECMA-262, the unary minus operator and NaN",
+    "y-a-v-a, Tragedian (2025)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P3",
+    "P6",
+    "P7",
+    "P9"
+  ],
+  "rationale": "A tight, funny pairing: the tape is literally the operator that makes the banana, and the price resolves to NaN, so the market critique is computed rather than asserted. However, it rests on a borrowed meme and on the catalogue’s most repeated move (visible code executed live). It is also the second Cattelan work after Tragedian, and the label over-explains the coercion.",
+  "reservations": "Derivative on two axes: the baNaNa meme is common internet currency, and the ‘executed line of code on the wall’ format is close to saturation in the catalogue. The #says text explains the joke, which weakens P7. There is no chance/order positioning.",
+  "revision_suggestion": "Cut the explanatory #says sentences and let the line, the output and the NaN price carry the work alone. Consider making the price the main register, for example a sold dot or auction ledger whose every figure computes to NaN, so the work advances the P6 thread beyond Tragedian instead of restaging the meme.",
+  "jury_model": "claude-opus-5-5"
+}
