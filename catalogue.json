@@ -2662,5 +2662,13 @@
     "source": "Maurizio Cattelan, Comedian (2019); Marcel Duchamp / the readymade; The JavaScript 'baNaNa' joke (\"b\" + \"a\" + +\"a\" + \"a\"); ECMA-262, the unary minus operator and NaN; y-a-v-a, Tragedian (2025)",
     "mechanism": "JavaScript type coercion: the tape is a real '-' character in the page, so -\"a\" asks for a number, gives NaN, and NaN is spelled out inside the word; visitors drag the tape to any of four places or off the line, and the visible text is executed live each time; CSP default-src 'none', no storage, no network.",
     "status": "rejected"
+  },
+  {
+    "id": "2026-12-30-the-origin-of-painting-drop-shadow",
+    "title": "The Origin of Painting (drop-shadow)",
+    "year": 2026,
+    "source": "Pliny the Elder, Natural History 35.151: the daughter of Butades of Corinth traces her lover's shadow; Kouros of Tenea (c. 560 BC), Glyptothek, Munich (photo: Mark Landon, CC BY 4.0); Marcel Duchamp / the readymade; W3C Filter Effects Module, drop-shadow(); Kenneth Martin, Chance and Order; y-a-v-a, la-trahison-des-images.be (2012); y-a-v-a, Narcissus (-webkit-box-reflect) (2026)",
+    "mechanism": "CSS filter: drop-shadow() on an element that slides out of the window: the shadow's offset grows by exactly the distance he moves, so the browser keeps painting it in place until he is removed from the DOM; visitors trace it with the pointer in SVG, and a reload brings him back and erases the drawing; CSP default-src 'none', image inlined, no storage, no network.",
+    "status": "pending"
   }
 ]

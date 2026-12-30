@@ -1,0 +1,16 @@
+{
+  "title": "The Origin of Painting (drop-shadow)",
+  "summary": "A young man leaves your window but his shadow stays on the wall; delete him and the shadow goes too, and only what you traced is left.",
+  "mechanism": "CSS filter: drop-shadow() on an element that slides out of the window: the shadow's offset grows by exactly the distance he moves, so the browser keeps painting it in place until he is removed from the DOM; visitors trace it with the pointer in SVG, and a reload brings him back and erases the drawing; CSP default-src 'none', image inlined, no storage, no network.",
+  "principles": ["P1", "P2", "P4", "P5", "P7", "P8", "P9"],
+  "references": [
+    "Pliny the Elder, Natural History 35.151: the daughter of Butades of Corinth traces her lover's shadow",
+    "Kouros of Tenea (c. 560 BC), Glyptothek, Munich (photo: Mark Landon, CC BY 4.0)",
+    "Marcel Duchamp / the readymade",
+    "W3C Filter Effects Module, drop-shadow()",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Narcissus (-webkit-box-reflect) (2026)"
+  ],
+  "license": "CC BY-SA 4.0"
+}

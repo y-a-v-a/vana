@@ -1,0 +1,48 @@
+{
+  "work_id": "2026-12-30-the-origin-of-painting-drop-shadow",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "scores": {
+    "novelty": 3,
+    "nuance": 3,
+    "narrative": 3,
+    "craft": 3,
+    "wit": 4
+  },
+  "score_notes": {
+    "novelty": "A fresh found-object (Pliny's Butades story) and a fresh property (filter: drop-shadow on a departing element), but the pairing follows a pattern the catalogue has used many times: a render-only CSS effect that belongs to its element, as in Narcissus (-webkit-box-reflect), Le Grand Verre and Rubrica.",
+    "nuance": "Deleting him to delete the shadow is a real dependency in the browser; but the shadow staying put while he leaves is not something the browser does on its own, because the artist wrote it into calc(var(--away) + …), so the claim that 'the browser has no objection' is partly staged; a single strong reading, with the live CSS readout half-explaining the joke.",
+    "narrative": "It names and answers Narcissus (2026) and la-trahison-des-images.be (2012) convincingly as a rival origin-of-painting story, but the chance/order axis is only stated: a computed shadow versus a hand-drawn line is asserted in the text, not built into the mechanism.",
+    "craft": "Clean and small apart from the necessary inlined photograph; the feTurbulence chalk filter and the eased seven-second transition are decoration rather than part of the thought, but nothing is broken or apologetic.",
+    "wit": "A statue that strolls off and forgets his shadow lands on sight, and lands again on re-reading as Pliny's farewell, with the 'away versus gone' distinction and the reload ultimatum ('the man or the picture')."
+  },
+  "weighted_total": 31,
+  "verdict": "borderline",
+  "references_named": [
+    "Pliny the Elder, Natural History 35.151 (Butades' daughter)",
+    "Kouros of Tenea (c. 560 BC), Glyptothek, Munich",
+    "Marcel Duchamp / the readymade",
+    "W3C Filter Effects Module, drop-shadow()",
+    "Kenneth Martin, Chance and Order",
+    "y-a-v-a, la-trahison-des-images.be (2012)",
+    "y-a-v-a, Narcissus (-webkit-box-reflect) (2026)"
+  ],
+  "principles_invoked": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "rationale": "A well-chosen origin myth staged through drop-shadow: the shadow belongs to the element, so deleting him deletes it, and reloading trades the tracing for the man. The work is ethically clean, properly credited and genuinely witty. Its central image, the shadow that stays while the body leaves, comes from an authored compensating offset rather than from browser behaviour, which weakens the P1 claim. It also sits close to Narcissus in method and theme.",
+  "reservations": "The persistence of the shadow is engineered: the artist adds var(--away) to the shadow offset, so the browser is obeying the artist, not revealing anything about shadows. The chance/order framing is only declarative. The piece is near-adjacent to Narcissus (-webkit-box-reflect) in both mechanism family and argument.",
+  "revision_suggestion": "Find a configuration in which the shadow stays because of how the browser actually works, not because the offset is cancelled by hand. For example, use position: fixed, or a containing-block effect where the filter's paint region is held by an ancestor. Alternatively, make the authored compensation the visible subject, so the page admits that the shadow keeps its place only by the artist's arithmetic. Let the traced line's chance quality actually feed back into the work.",
+  "jury_model": "claude-opus-5-5"
+}
